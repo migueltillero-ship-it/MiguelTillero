@@ -102,7 +102,11 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 .check{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:#fbfcfa;border:1px solid var(--line)}
 .check .i{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
-.check .y .i{background:var(--ok)} .check .n .i{background:var(--ko)}
+.check .y .i{background:var(--ok)} .check .n .i{background:var(--gold)}
+.check .n{background:#fffaf0;border-color:rgba(165,130,74,.35)}
+.estreno{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-bottom:16px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#0d4b38,#0d7f57);color:#f4efe2}
+.estreno b{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--gold2)}
+.estreno p{margin:0}
 .check small{display:block;color:var(--muted)}
 
 /* Fortalezas y refuerzo */
@@ -251,7 +255,7 @@ supabaseClient.rpc('ver_boletin', { p_token: token }).then(({ data, error }) => 
   const comps = inf.competencias || [];
   const partes = inf.partes || [];
   const plat = inf.plataforma || null;
-  const secs = [['res','Resultados'],['ej','Ejercicio por ejercicio'],['ciclo','El ciclo'],['plat','Plataforma'],['fuerte','Fortalezas'],['ref','A reforzar'],['metas','Metas'],['notas','Comentarios']];
+  const secs = [['res','Resultados'],['ej','Ejercicio por ejercicio'],['ciclo','El ciclo'],['plat','Plataforma'],['fuerte','Fortalezas'],['ref','Próximos pasos'],['metas','Metas'],['notas','Comentarios']];
 
   root.innerHTML = hero + `
     <nav class="nav no-print"><div class="nav-in">${secs.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</div></nav>
@@ -294,14 +298,16 @@ supabaseClient.rpc('ver_boletin', { p_token: token }).then(({ data, error }) => 
       </section>
 
       ${plat ? `<section class="sec reveal" id="plat">
-        <div class="kicker">Le travail personnel</div><h2>Lo que hizo en la plataforma</h2>
+        <div class="kicker">Le travail personnel</div><h2>Su camino en la plataforma</h2>
         <div class="card">
-          <div class="gauges">
+          ${estreno(plat) ? `<div class="estreno"><b>${esc((plat.fichas ? plat.fichas.t : 0) + (plat.deberes ? plat.deberes.t : 0))}</b>
+            <p>actividades listas en su espacio para el siguiente ciclo: ${plat.fichas ? esc(plat.fichas.t) + ' fichas de práctica' : ''}${plat.fichas && plat.deberes ? ' y ' : ''}${plat.deberes ? esc(plat.deberes.t) + ' deberes' : ''}. Las evaluaciones del ciclo ya quedaron hechas en la plataforma.</p></div>`
+          : `<div class="gauges">
             ${plat.fichas ? gauge(plat.fichas.h, plat.fichas.t, 'fichas de práctica', 'var(--co)') : ''}
             ${plat.deberes ? gauge(plat.deberes.h, plat.deberes.t, 'deberes entregados', 'var(--pe)') : ''}
             <div class="gauge"><div style="height:96px;display:flex;align-items:center;justify-content:center"><b style="margin:0;font-size:2.2rem">${esc(duracion(plat.minutos))}</b></div><span>de práctica registrada</span></div>
-          </div>
-          <ul class="check">${(plat.hecho || []).map(h => `<li class="${h.ok ? 'y' : 'n'}"><span class="i">${h.ok ? '✓' : '✕'}</span><div>${esc(h.t)}<small>${esc(h.nota || '')}</small></div></li>`).join('')}</ul>
+          </div>`}
+          <ul class="check">${(plat.hecho || []).map(h => `<li class="${h.ok ? 'y' : 'n'}"><span class="i">${h.ok ? '✓' : '◷'}</span><div>${esc(h.t)}<small>${esc(h.nota || '')}</small></div></li>`).join('')}</ul>
           ${plat.nota ? `<p class="muted" style="margin:.8rem 0 0;font-size:.85rem">${esc(plat.nota)}</p>` : ''}
         </div>
       </section>` : ''}
@@ -312,7 +318,7 @@ supabaseClient.rpc('ver_boletin', { p_token: token }).then(({ data, error }) => 
       </section>
 
       <section class="sec reveal" id="ref">
-        <div class="kicker">À renforcer</div><h2>Lo que hay que reforzar, y con qué ejercicios</h2>
+        <div class="kicker">À renforcer</div><h2>Lo siguiente que vamos a trabajar, y con qué ejercicios</h2>
         <div class="ref">${(inf.reforzar || []).map((r, i) => `
           <div class="card refc">
             <span class="num">${i + 1}</span><h3>${esc(r.t)}</h3>
@@ -338,6 +344,12 @@ supabaseClient.rpc('ver_boletin', { p_token: token }).then(({ data, error }) => 
     </div>`;
   animar();
 });
+
+// Cuando todavía no hay práctica registrada, un contador en cero no informa:
+// se muestra lo que queda listo para el siguiente ciclo.
+function estreno(plat){
+  return (!plat.fichas || !Number(plat.fichas.h)) && (!plat.deberes || !Number(plat.deberes.h));
+}
 
 function pie(){
   return `<div class="foot"><p>Prof. Miguel Tillero · Vive el francés. Este enlace es privado: compártelo solo con la familia.</p>
