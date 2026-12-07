@@ -8,99 +8,362 @@
 <title>Boletín de resultados · Vive el francés</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,600&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/supabase-config.js?v=1790500000"></script>
 <style>
-:root{--bg:#eef4ee;--surface:#fff;--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d3b2e;--em2:#0d7f57;--gold:#a5824a;--gold-soft:#f3e8d2;
---display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif;--mono:'Syne',ui-monospace,monospace}
+:root{--bg:#eef4ee;--surface:#fff;--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d3b2e;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--gold-soft:#f3e8d2;
+--co:#0d7f57;--ce:#2e6f95;--pe:#a5824a;--po:#8c3b5a;--ok:#0d7f57;--ko:#b4473a;
+--display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55}
-.wrap{max-width:760px;margin:0 auto;padding:28px 16px 48px}
-h1,h2{font-family:var(--display);line-height:1.1;margin:0}
-.kicker{font-family:var(--mono);font-size:0.88rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.top h1{font-size:clamp(2rem,6vw,2.8rem);margin:.3rem 0 .2rem}
-.top h1 em{color:var(--gold)}
-.top p{margin:.2rem 0 0;color:var(--muted)}
-.total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 14px;padding:16px 20px;border-radius:16px;background:var(--em);color:#fff}
-.total b{font-family:var(--display);font-size:2.60rem;line-height:1}
-.total small{font-family:var(--mono);font-size:0.97rem;opacity:.85}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;font-variant-numeric:lining-nums;
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 56px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+.kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* ── Cabecera de malaquita con veta y filete dorado ── */
+.hero{position:relative;overflow:hidden;color:#f4efe2;padding:44px 16px 40px;
+  background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),
+             radial-gradient(ellipse 70% 80% at 10% 100%,rgba(13,127,87,.40) 0%,transparent 65%),
+             linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 380' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%23f1dfae'/><stop offset='.5' stop-color='%23c9a45c'/><stop offset='1' stop-color='%23f1dfae'/></linearGradient></defs><path d='M-20 300 C 140 250, 210 120, 360 150 S 560 330, 700 200 S 880 40, 1030 90' fill='none' stroke='url(%23g)' stroke-width='1.6'/><path d='M-20 340 C 180 330, 260 230, 420 250 S 640 360, 790 270 S 930 150, 1030 190' fill='none' stroke='url(%23g)' stroke-width='1' opacity='.7'/></svg>") center/100% 100% no-repeat}
+.hero-in{position:relative;z-index:1;max-width:868px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.pill{display:inline-block;padding:.35rem 1rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;background:rgba(8,42,31,.35);color:var(--gold2);letter-spacing:.2em;font-size:.7rem;font-weight:600;text-transform:uppercase}
+.hero h1{font-weight:300;font-size:clamp(2.2rem,7vw,3.6rem);margin:.7rem 0 .3rem;color:#fff}
+.hero p{margin:0;color:rgba(244,239,226,.85)}
+.ring{width:150px;height:150px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .v b{font-family:var(--display);font-size:2.6rem;line-height:1;color:#fff}
+.ring .v small{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);max-width:110px}
+
+/* ── Navegación ── */
+.nav{position:sticky;top:0;z-index:5;background:rgba(238,244,238,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:868px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--fg);font-size:.82rem;font-weight:600;padding:.4rem .85rem;border-radius:999px;border:1px solid var(--line);background:#fff}
+.nav a:hover{border-color:var(--gold)}
+
+/* ── Tarjetas ── */
+.sec{margin-top:26px}
+.sec > h2{font-size:clamp(1.7rem,4.5vw,2.2rem);margin:.25rem 0 .9rem}
+.card{background:var(--surface);border:1px solid rgba(165,130,74,.38);border-radius:20px;padding:20px;box-shadow:0 14px 40px rgba(20,45,32,.10)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.muted{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* Competencias */
+.comps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.comp{border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,#fff,#f8faf7);border:1px solid var(--line);position:relative;overflow:hidden}
+.comp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.comp .k{font-size:.72rem;letter-spacing:.16em;font-weight:700;color:var(--c)}
+.comp .n{font-weight:600;margin-top:2px}
+.comp .s{font-family:var(--display);font-size:2.2rem;font-weight:700;line-height:1.05;margin-top:6px}
+.comp .s small{font-size:1rem;color:var(--muted);font-weight:600}
+.bar{height:8px;border-radius:4px;background:rgba(18,41,28,.08);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--c,var(--em2));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.radar{display:flex;align-items:center;justify-content:center}
+.radar svg{width:100%;max-width:340px;height:auto;overflow:visible}
+.radar .area{transform-origin:170px 170px;transform:scale(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.on .radar .area{transform:scale(1)}
+
+/* Ejercicios */
+.parts{display:grid;gap:12px}
+.part{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.part .tag{grid-row:span 2;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.06em;background:var(--c)}
+.part .t{font-size:.98rem}
+.part .p{font-family:var(--display);font-size:1.35rem;font-weight:700;white-space:nowrap}
+.part .p small{font-size:.9rem;color:var(--muted)}
+.part .bar{grid-column:2/4;margin-top:0}
+.pend{font-size:.82rem;font-weight:600;color:var(--gold);background:var(--gold-soft);padding:.2rem .6rem;border-radius:999px;white-space:nowrap}
+.leyenda{display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:14px;font-size:.85rem}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda i{width:12px;height:12px;border-radius:4px;background:var(--c)}
+
+/* Ciclo */
+.tl{position:relative;margin:0;padding:0 0 0 22px;list-style:none}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--em2),var(--gold))}
+.tl li{position:relative;padding:4px 0 10px}
+.tl li::before{content:"";position:absolute;left:-21px;top:10px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--em2)}
+.tl li:last-child::before{background:var(--gold);border-color:var(--gold)}
+.tl .f{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:.4rem .8rem;border-radius:999px;background:var(--gold-soft);border:1px solid rgba(165,130,74,.35);font-size:.88rem}
+
+/* Plataforma */
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.gauge{text-align:center;padding:14px 8px;border-radius:16px;border:1px solid var(--line);background:#fbfcfa}
+.gauge svg{width:96px;height:96px;transform:rotate(-90deg)}
+.gauge b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1;margin-top:-62px;margin-bottom:38px}
+.gauge span{font-size:.82rem;color:var(--muted);font-weight:600}
+.check{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:#fbfcfa;border:1px solid var(--line)}
+.check .i{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.check .y .i{background:var(--ok)} .check .n .i{background:var(--ko)}
+.check small{display:block;color:var(--muted)}
+
+/* Fortalezas y refuerzo */
+.forts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fort{padding:16px;border-radius:16px;background:linear-gradient(160deg,#0d4b38,#0d7f57);color:#f4efe2}
+.fort h3{font-size:1.35rem;color:#fff;margin-bottom:.35rem}
+.fort p{margin:0;font-size:.92rem;color:rgba(244,239,226,.9)}
+.ref{display:grid;gap:14px}
+.refc{border-left:4px solid var(--gold)}
+.refc .num{font-family:var(--display);font-size:2.4rem;line-height:.8;color:var(--gold);float:left;margin-right:12px}
+.refc h3{font-size:1.5rem}
+.refc .como{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--gold-soft);font-size:.95rem}
+.refc .como b{color:var(--gold)}
+.ejs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ejs a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;font-weight:600;font-size:.88rem;padding:.55rem 1rem;border-radius:999px;background:linear-gradient(135deg,#0d4b38,#0d7f57);box-shadow:0 8px 22px rgba(13,127,87,.25);transition:transform .2s}
+.ejs a:hover{transform:translateY(-2px)}
+
+/* Metas */
+.metas{display:grid;gap:16px}
+.meta .row{display:flex;justify-content:space-between;gap:10px;font-size:.95rem}
+.meta .track{position:relative;height:14px;border-radius:7px;background:rgba(18,41,28,.08);margin-top:6px}
+.meta .hoy{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:linear-gradient(90deg,#0d4b38,#0d7f57);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.meta .obj{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--gold)}
+.meta .obj::after{content:"";position:absolute;top:-6px;left:50%;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:var(--gold);border-radius:2px}
+
+/* Notas y comentarios */
 .card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.card h2{font-size:1.51rem}
-.nota{font-family:var(--display);font-size:2.40rem;font-weight:700;line-height:1;white-space:nowrap}
+.card h2{font-size:1.5rem}
+.nota{font-family:var(--display);font-size:2.4rem;font-weight:700;line-height:1;white-space:nowrap}
 .nota small{font-size:1.08rem;color:var(--muted)}
 .partes{display:grid;gap:.6rem;margin-top:14px}
-.parte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .8rem;font-size:1.04rem}
-.parte b{font-family:var(--mono);font-weight:400;font-size:0.97rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.barra{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.barra i{display:block;height:100%;background:var(--em2)}
-.com{margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:8px;font-size:1.05rem}
-.com{white-space:pre-line;text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.8}
-.com span{display:block;font-family:var(--mono);font-size:0.83rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
-.nota-pend{color:var(--muted);font-size:1.04rem}
-.foot{margin-top:26px;font-size:1.00rem;color:var(--muted)}
-.btn{display:inline-flex;padding:.55rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:700;font-size:0.98rem;cursor:pointer}
+.parte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .8rem;font-size:1rem}
+.parte b{font-weight:400;font-size:.95rem;color:var(--muted)}
+.parte .bar{grid-column:1/-1;margin-top:0}
+.com{margin-top:14px;padding:14px 16px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:8px;font-size:1.02rem;white-space:pre-line;text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.8}
+.com span{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;font-weight:700}
+.nota-pend{color:var(--muted)}
+.foot{margin-top:30px;font-size:.95rem;color:var(--muted)}
+.btn{display:inline-flex;padding:.6rem 1.1rem;border-radius:999px;border:1.5px solid rgba(165,130,74,.5);background:#fff;color:var(--fg);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
 .msg{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:40px;text-align:center}
-@media print{body{background:#fff}.no-print{display:none}.card{break-inside:avoid}}
+@media(max-width:720px){.hero-in{grid-template-columns:1fr}.ring{width:128px;height:128px}.grid2,.forts{grid-template-columns:1fr}.gauges{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:420px){.comps{grid-template-columns:1fr}.gauge svg{width:76px;height:76px}.gauge b{margin-top:-52px;margin-bottom:30px;font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.bar i,.meta .hoy,.radar .area{transition:none}}
+@media print{body{background:#fff}.nav,.no-print{display:none}.card,.sec{break-inside:avoid}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap" id="root"><p class="kicker" style="margin-top:40px">Cargando boletín…</p></div>
+<div id="root"><div class="wrap"><p class="kicker" style="margin-top:40px">Cargando boletín…</p></div></div>
 <script>
 (function(){
 'use strict';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const coma = v => String(v).replace('.', ',');
+const num = v => v == null || v === '' ? null : Number(v);
+const pct = (p, m) => m ? Math.max(0, Math.min(100, Math.round(p / m * 100))) : 0;
 const root = document.getElementById('root');
-const fallo = m => { root.innerHTML = `<div class="msg"><h2>Boletín no disponible</h2><p>${esc(m)}</p><p class="kicker">Vive el francés · Prof. Miguel Tillero</p></div>`; };
+const fallo = m => { root.innerHTML = `<div class="wrap"><div class="msg"><h2>Boletín no disponible</h2><p>${esc(m)}</p><p class="kicker">Vive el francés · Prof. Miguel Tillero</p></div></div>`; };
 const token = new URLSearchParams(location.search).get('t') || '';
-if(!/^[0-9a-f-]{36}$/i.test(token)) return fallo('El enlace está incompleto. Ábrelo tal como llegó por WhatsApp.');
+if(!/^[0-9a-f-]{36}$/i.test(token)) return fallo('El enlace está incompleto. Ábrelo tal como llegó.');
 if(typeof supabaseClient === 'undefined' || !supabaseClient) return fallo('No se pudo conectar. Revisa tu conexión y vuelve a intentarlo.');
 
 const NOMBRES = { escrita:'Prueba escrita', oral:'Prueba oral' };
-const duracion = min => { min = Math.round(Number(min) || 0); if (min < 60) return min + ' min'; const h = Math.floor(min / 60), m = min % 60; return h + ' h' + (m ? ' ' + m + ' min' : ''); };
 const QUE = {
-  escrita:'En línea: comprensión de audios, comprensión de lectura y redacción breve.',
-  oral:'Individual con el profesor: presentarse, hacer preguntas y resolver una situación de la vida diaria.'
+  escrita:'En línea: comprensión de audios, comprensión de lectura y redacción.',
+  oral:'Individual con el profesor: presentarse, exponer un tema y debatirlo.'
 };
+const COLOR = { CO:'var(--co)', CE:'var(--ce)', PE:'var(--pe)', PO:'var(--po)' };
+const SECN = { CO:'Comprensión oral', CE:'Comprensión escrita', PE:'Producción escrita', PO:'Producción oral' };
+const duracion = min => { min = Math.round(Number(min) || 0); if (min < 60) return min + ' min'; const h = Math.floor(min / 60), m = min % 60; return h + ' h' + (m ? ' ' + m + ' min' : ''); };
+const fechaCorta = f => { const [y, m, d] = String(f).split('-').map(Number); return d + ' ' + ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][m - 1]; };
+// Los enlaces de ejercicios solo pueden llevar al propio sitio: el informe lo
+// escribe el profesor, pero así un dato mal pegado nunca saca a la familia fuera.
+const enlace = h => /^https:\/\/migueltillero-ship-it\.github\.io\/MiguelTillero\//.test(h) || /^\.\.?\//.test(h) ? h : '#';
+
+function anillo(p, color, r, grosor){
+  const c = 2 * Math.PI * r;
+  return `<circle cx="${r + grosor}" cy="${r + grosor}" r="${r}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="${grosor}"/>
+    <circle class="arc" cx="${r + grosor}" cy="${r + grosor}" r="${r}" fill="none" stroke="${color}" stroke-width="${grosor}" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${c * (1 - p / 100)}" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/>`;
+}
+
+function radar(comps){
+  const cx = 170, cy = 170, R = 120, n = comps.length;
+  const pt = (i, f) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * f, cy + Math.sin(a) * R * f]; };
+  const anillos = [.25, .5, .75, 1].map(f => `<polygon points="${comps.map((_, i) => pt(i, f).join(',')).join(' ')}" fill="none" stroke="rgba(18,41,28,.12)"/>`).join('');
+  const ejes = comps.map((_, i) => `<line x1="${cx}" y1="${cy}" x2="${pt(i, 1)[0]}" y2="${pt(i, 1)[1]}" stroke="rgba(18,41,28,.12)"/>`).join('');
+  const area = comps.map((c, i) => pt(i, c.p == null ? 0 : c.p / c.m).join(',')).join(' ');
+  const etiquetas = comps.map((c, i) => { const [x, y] = pt(i, 1.2); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-family="Syne" font-size="13" font-weight="700" fill="${COLOR[c.k] || '#12291c'}">${esc(c.k)} ${c.p == null ? '·' : pct(c.p, c.m) + '%'}</text>`; }).join('');
+  const puntos = comps.map((c, i) => c.p == null ? '' : `<circle cx="${pt(i, c.p / c.m)[0]}" cy="${pt(i, c.p / c.m)[1]}" r="5" fill="${COLOR[c.k]}" stroke="#fff" stroke-width="2"/>`).join('');
+  return `<svg viewBox="-40 -10 420 360" role="img" aria-label="Gráfico de las cuatro competencias">${anillos}${ejes}
+    <g class="area"><polygon points="${area}" fill="rgba(13,127,87,.22)" stroke="#0d7f57" stroke-width="2.5" stroke-linejoin="round"/>${puntos}</g>${etiquetas}</svg>`;
+}
+
+function gauge(h, t, label, color){
+  const p = pct(h, t), r = 40, c = 2 * Math.PI * r;
+  return `<div class="gauge"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="${r}" fill="none" stroke="rgba(18,41,28,.08)" stroke-width="8"/>
+    <circle class="arc" cx="48" cy="48" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${c * (1 - p / 100)}" style="transition:stroke-dashoffset 1.4s ease"/></svg>
+    <b>${esc(h)}<small style="font-size:.9rem;color:var(--muted)"> / ${esc(t)}</small></b><span>${esc(label)}</span></div>`;
+}
+
+function seccionNotas(data){
+  return (data.notas || []).map(n => `
+    <section class="card reveal" style="margin-top:14px">
+      <div class="card-h">
+        <div><div class="kicker">${esc(NOMBRES[n.prueba] || n.prueba)}</div><h2>${esc(n.titulo)}</h2></div>
+        ${n.nota != null ? `<div class="nota">${coma(n.nota)}<small> / ${coma(n.maxima)}</small></div>` : '<div class="nota-pend">En revisión</div>'}
+      </div>
+      <p class="muted" style="margin:.5rem 0 0">${esc(QUE[n.prueba] || '')}</p>
+      ${n.detalle && Array.isArray(n.detalle.partes) ? `<div class="partes">${n.detalle.partes.map(p => `<div class="parte"><span>${esc(p.n)}</span><b>${coma(p.p)} / ${coma(p.m)}</b><span class="bar"><i data-w="${pct(Number(p.p), Number(p.m))}"></i></span></div>`).join('')}</div>` : ''}
+      ${n.comentario ? `<div class="com"><span>Comentario del profesor</span>${esc(n.comentario)}</div>` : ''}
+    </section>`).join('') || '<div class="msg"><p>Todavía no hay resultados publicados. Te avisaremos cuando estén listos.</p></div>';
+}
 
 supabaseClient.rpc('ver_boletin', { p_token: token }).then(({ data, error }) => {
   if(error) return fallo('No se pudo cargar el boletín. Vuelve a intentarlo en un momento.');
   if(!data) return fallo('Este enlace no corresponde a ningún boletín. Pide al profesor que te lo reenvíe.');
-  const notas = (data.notas || []).filter(n => n.nota != null);
-  const suma = notas.reduce((a, n) => a + Number(n.nota), 0), max = notas.reduce((a, n) => a + Number(n.maxima), 0);
   document.title = 'Boletín · ' + data.alumno;
-  root.innerHTML = `
-    <header class="top">
-      <div class="kicker">Vive el francés · Boletín de resultados</div>
-      <h1>${esc(data.alumno)}</h1>
-      <p>Français · Grupo ${esc(data.grupo)}</p>
-    </header>
-    ${notas.length > 1 ? `<div class="total"><div><div class="kicker" style="color:rgba(255,255,255,.75)">Resultado global</div><small>${Math.round(suma / max * 100)} %</small></div><div><b>${coma(suma)}</b> <small>/ ${coma(max)}</small></div></div>` : ''}
-    ${(data.notas || []).map(n => `
-      <section class="card">
-        <div class="card-h">
-          <div><div class="kicker">${esc(NOMBRES[n.prueba] || n.prueba)}</div><h2>${esc(n.titulo)}</h2></div>
-          ${n.nota != null ? `<div class="nota">${coma(n.nota)}<small> / ${coma(n.maxima)}</small></div>` : '<div class="nota-pend">En revisión</div>'}
+  const inf = data.informe || null;
+  const notas = (data.notas || []).filter(n => n.nota != null);
+
+  // El resultado global sale de las competencias del informe si lo hay (así
+  // entra la prueba oral con la escrita); si no, de las notas publicadas.
+  let suma = 0, max = 0, completo = true;
+  if(inf && Array.isArray(inf.competencias)){
+    inf.competencias.forEach(c => { if(num(c.p) == null){ completo = false; return; } suma += Number(c.p); max += Number(c.m); });
+  } else { notas.forEach(n => { suma += Number(n.nota); max += Number(n.maxima); }); }
+  const global = max ? pct(suma, max) : null;
+
+  const hero = `
+    <header class="hero"><div class="hero-in">
+      <div>
+        <span class="pill">Vive le français · Bilan de cycle</span>
+        <h1>${esc(data.alumno)}</h1>
+        <p>Français · ${esc(inf && inf.ciclo ? inf.ciclo : 'Grupo ' + data.grupo)}</p>
+        ${global != null ? `<p style="margin-top:.7rem;font-size:.95rem">${coma(suma)} de ${coma(max)} puntos${completo ? '' : ' en las pruebas ya corregidas'}</p>` : ''}
+      </div>
+      ${global != null ? `<div class="ring"><svg viewBox="0 0 150 150">${anillo(global, 'url(#oro)', 63, 12)}<defs><linearGradient id="oro" x1="0" x2="1"><stop offset="0" stop-color="#f1dfae"/><stop offset="1" stop-color="#c9a45c"/></linearGradient></defs></svg>
+        <div class="v"><b data-count="${global}">0</b><small>% global</small></div></div>` : ''}
+    </div></header>`;
+
+  if(!inf){
+    root.innerHTML = hero + `<div class="wrap">${seccionNotas(data)}${pie()}</div>`;
+    return animar();
+  }
+
+  const comps = inf.competencias || [];
+  const partes = inf.partes || [];
+  const plat = inf.plataforma || null;
+  const secs = [['res','Resultados'],['ej','Ejercicio por ejercicio'],['ciclo','El ciclo'],['plat','Plataforma'],['fuerte','Fortalezas'],['ref','A reforzar'],['metas','Metas'],['notas','Comentarios']];
+
+  root.innerHTML = hero + `
+    <nav class="nav no-print"><div class="nav-in">${secs.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</div></nav>
+    <div class="wrap">
+
+      <section class="sec reveal" id="res">
+        <div class="kicker">Les quatre compétences</div><h2>Resultados por competencia</h2>
+        <div class="grid2">
+          <div class="card radar">${radar(comps)}</div>
+          <div class="comps">${comps.map(c => `
+            <div class="comp" style="--c:${COLOR[c.k] || 'var(--em2)'}">
+              <div class="k">${esc(c.k)}</div><div class="n">${esc(c.n)}</div>
+              ${num(c.p) == null ? `<div class="s" style="font-size:1.2rem;margin-top:12px"><span class="pend">En corrección</span></div>`
+                : `<div class="s">${coma(c.p)}<small> / ${coma(c.m)}</small></div><div class="bar"><i data-w="${pct(c.p, c.m)}"></i></div>`}
+            </div>`).join('')}</div>
         </div>
-        <p style="margin:.5rem 0 0;color:var(--muted);font-size:1.03rem">${esc(QUE[n.prueba] || '')}</p>
-        ${n.detalle && Array.isArray(n.detalle.partes) ? `<div class="partes">${n.detalle.partes.map(p => {
-          const pct = p.m ? Math.max(0, Math.min(100, Math.round(Number(p.p) / Number(p.m) * 100))) : 0;
-          return `<div class="parte"><span>${esc(p.n)}</span><b>${coma(p.p)} / ${coma(p.m)}</b><span class="barra"><i style="width:${pct}%"></i></span></div>`;
-        }).join('')}</div>` : ''}
-        ${n.comentario ? `<div class="com"><span>Comentario del profesor</span>${esc(n.comentario)}</div>` : ''}
-      </section>`).join('') || '<div class="msg"><p>Todavía no hay resultados publicados. Te avisaremos cuando estén listos.</p></div>'}
-    ${data.actividad ? `<section class="card">
-        <div class="kicker">Constancia en la plataforma</div>
-        <h2>${esc(duracion(data.actividad.minutos_total))} de uso</h2>
-        <p style="margin:.5rem 0 0;color:var(--muted);font-size:1.03rem">${esc(data.alumno)} ha entrado ${esc(String(data.actividad.dias_con_uso || 0))} ${Number(data.actividad.dias_con_uso) === 1 ? 'día' : 'días'}${data.actividad.minutos_7_dias ? ', y esta última semana ha dedicado ' + esc(duracion(data.actividad.minutos_7_dias)) : ''}. Se cuenta el tiempo con la página abierta y en uso${data.actividad.desde ? ', desde el ' + esc(data.actividad.desde.split('-').reverse().join('/')) : ''}.</p>
+      </section>
+
+      <section class="sec reveal" id="ej">
+        <div class="kicker">Le détail de l’évaluation</div><h2>Ejercicio por ejercicio</h2>
+        <div class="card">
+          <div class="leyenda">${Object.keys(SECN).map(k => `<span style="--c:${COLOR[k]}"><i></i>${SECN[k]}</span>`).join('')}</div>
+          <div class="parts">${partes.map(p => `
+            <div class="part" style="--c:${COLOR[p.s] || 'var(--em2)'}">
+              <div class="tag">${esc(p.s)}</div>
+              <div class="t">${esc(p.n)}</div>
+              ${num(p.p) == null ? '<span class="pend">En corrección</span>' : `<div class="p">${coma(p.p)}<small> / ${coma(p.m)}</small></div>`}
+              <div class="bar"><i data-w="${num(p.p) == null ? 0 : pct(p.p, p.m)}"></i></div>
+            </div>`).join('')}</div>
+        </div>
+      </section>
+
+      <section class="sec reveal" id="ciclo">
+        <div class="kicker">Ce que nous avons vu</div><h2>Lo que trabajamos en el ciclo</h2>
+        <div class="grid2">
+          <div class="card"><ol class="tl">${(inf.contenidos || []).map(c => `<li><div class="f">${esc(fechaCorta(c.f))}</div><div>${esc(c.t)}</div></li>`).join('')}</ol></div>
+          <div class="card"><div class="kicker" style="margin-bottom:.7rem">Gramática y léxico del ciclo</div>
+            <div class="chips">${(inf.gramatica || []).map(g => `<span>${esc(g)}</span>`).join('')}</div></div>
+        </div>
+      </section>
+
+      ${plat ? `<section class="sec reveal" id="plat">
+        <div class="kicker">Le travail personnel</div><h2>Lo que hizo en la plataforma</h2>
+        <div class="card">
+          <div class="gauges">
+            ${plat.fichas ? gauge(plat.fichas.h, plat.fichas.t, 'fichas de práctica', 'var(--co)') : ''}
+            ${plat.deberes ? gauge(plat.deberes.h, plat.deberes.t, 'deberes entregados', 'var(--pe)') : ''}
+            <div class="gauge"><div style="height:96px;display:flex;align-items:center;justify-content:center"><b style="margin:0;font-size:2.2rem">${esc(duracion(plat.minutos))}</b></div><span>de práctica registrada</span></div>
+          </div>
+          <ul class="check">${(plat.hecho || []).map(h => `<li class="${h.ok ? 'y' : 'n'}"><span class="i">${h.ok ? '✓' : '✕'}</span><div>${esc(h.t)}<small>${esc(h.nota || '')}</small></div></li>`).join('')}</ul>
+          ${plat.nota ? `<p class="muted" style="margin:.8rem 0 0;font-size:.85rem">${esc(plat.nota)}</p>` : ''}
+        </div>
       </section>` : ''}
-    <div class="foot">
-      <p>Prof. Miguel Tillero · Vive el francés. Este enlace es privado: compártelo solo con la familia.</p>
-      <button class="btn no-print" onclick="window.print()">Imprimir o guardar en PDF</button>
+
+      <section class="sec reveal" id="fuerte">
+        <div class="kicker">Les points forts</div><h2>Lo que ya hace muy bien</h2>
+        <div class="forts">${(inf.fortalezas || []).map(f => `<div class="fort"><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></div>`).join('')}</div>
+      </section>
+
+      <section class="sec reveal" id="ref">
+        <div class="kicker">À renforcer</div><h2>Lo que hay que reforzar, y con qué ejercicios</h2>
+        <div class="ref">${(inf.reforzar || []).map((r, i) => `
+          <div class="card refc">
+            <span class="num">${i + 1}</span><h3>${esc(r.t)}</h3>
+            <p style="margin:.5rem 0 0;clear:left">${esc(r.d)}</p>
+            ${r.como ? `<div class="como"><b>Cómo practicarlo:</b> ${esc(r.como)}</div>` : ''}
+            ${(r.ej || []).length ? `<div class="ejs no-print">${r.ej.map(e => `<a href="${esc(enlace(e.href))}" target="_blank" rel="noopener">▶ ${esc(e.t)}</a>`).join('')}</div>` : ''}
+          </div>`).join('')}</div>
+        <p class="muted" style="font-size:.88rem;margin:.8rem 0 0">Los ejercicios se abren en su espacio de la plataforma: hay que entrar con su propia cuenta para que queden registrados y el profesor pueda verlos.</p>
+      </section>
+
+      ${(inf.metas || []).length ? `<section class="sec reveal" id="metas">
+        <div class="kicker">Objectifs du prochain cycle</div><h2>Hacia dónde vamos</h2>
+        <div class="card metas">${inf.metas.map(m => `
+          <div class="meta"><div class="row"><span>${esc(m.t)}</span><span class="muted">hoy ${esc(m.hoy)} % · meta ${esc(m.meta)} %</span></div>
+            <div class="track"><span class="hoy" data-w="${Math.min(100, Number(m.hoy) || 0)}"></span><span class="obj" style="left:calc(${Math.min(100, Number(m.meta) || 0)}% - ${Number(m.meta) >= 100 ? 3 : 2}px)"></span></div></div>`).join('')}</div>
+      </section>` : ''}
+
+      <section class="sec" id="notas">
+        <div class="kicker reveal">Les notes et le mot du professeur</div><h2 class="reveal">Notas y comentarios</h2>
+        ${seccionNotas(data)}
+      </section>
+      ${pie()}
     </div>`;
+  animar();
 });
+
+function pie(){
+  return `<div class="foot"><p>Prof. Miguel Tillero · Vive el francés. Este enlace es privado: compártelo solo con la familia.</p>
+    <button class="btn no-print" onclick="window.print()">Imprimir o guardar en PDF</button></div>`;
+}
+
+// Las barras, los anillos y las cifras se llenan cuando entran en pantalla.
+function animar(){
+  const llenar = el => {
+    el.querySelectorAll('[data-w]').forEach(b => { b.style.width = b.dataset.w + '%'; });
+    el.querySelectorAll('.arc[data-off]').forEach(a => { a.style.strokeDashoffset = a.dataset.off; });
+    el.querySelectorAll('[data-count]').forEach(n => {
+      const fin = Number(n.dataset.count), t0 = performance.now();
+      const paso = t => { const k = Math.min(1, (t - t0) / 1400); n.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if(k < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso);
+    });
+  };
+  const hero = document.querySelector('.hero'); if(hero) setTimeout(() => llenar(hero), 150);
+  const els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('print').matches){
+    els.forEach(e => { e.classList.add('on'); llenar(e); }); return;
+  }
+  const io = new IntersectionObserver(ents => ents.forEach(en => { if(en.isIntersecting){ en.target.classList.add('on'); llenar(en.target); io.unobserve(en.target); } }), { threshold: .12 });
+  els.forEach(e => io.observe(e));
+  window.addEventListener('beforeprint', () => els.forEach(e => { e.classList.add('on'); llenar(e); }));
+}
 })();
 </script>
 </body>
