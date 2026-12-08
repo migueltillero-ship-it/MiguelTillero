@@ -60,8 +60,9 @@ create or replace function public.mis_boletines()
 returns table(token uuid, alumno text, grupo text, creado_en timestamptz)
 language sql stable security definer set search_path = public as $$
   select b.token, b.alumno, b.grupo, b.creado_en from boletines b
-  where b.estudiante_id = auth.uid()
-     or b.estudiante_id in (select t.estudiante_id from tutorias t where t.representante_id = auth.uid())
+  where (b.estudiante_id = auth.uid()
+     or b.estudiante_id in (select t.estudiante_id from tutorias t where t.representante_id = auth.uid()))
+    and exists (select 1 from boletin_notas n where n.boletin_id = b.id and n.nota is not null)
   order by b.creado_en desc;
 $$;
 revoke all on function public.mis_boletines() from public;

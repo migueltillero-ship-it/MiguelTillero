@@ -1223,6 +1223,14 @@ function pintarCabeceraCurso(curso, grupo, insc) {
 // El informe de cada ciclo cerrado (gráficos, ejercicios, lo pendiente y el
 // comentario del profesor) vive en boletin.html; aquí solo se enlaza, para que
 // el alumno no dependa de que le reenvíen el enlace por WhatsApp.
+// «A1-OCT2026» → «Ciclo A1 de octubre de 2026»: el código interno no le dice nada al alumno.
+function nombreCiclo(codigo) {
+    if (codigo === 'B2-CIERRE') return 'Ciclo B2 de octubre a noviembre de 2026';
+    const MESES = { ENE: 'enero', FEB: 'febrero', MAR: 'marzo', ABR: 'abril', MAY: 'mayo', JUN: 'junio', JUL: 'julio', AGO: 'agosto', SEP: 'septiembre', OCT: 'octubre', NOV: 'noviembre', DIC: 'diciembre' };
+    const m = /^([A-C][12](?:\.\d)?)-([A-Z]{3})(\d{4})$/.exec(codigo || '');
+    return m && MESES[m[2]] ? `Ciclo ${m[1]} de ${MESES[m[2]]} de ${m[3]}` : 'Ciclo ' + (codigo || '');
+}
+
 async function pintarInformes() {
     const caja = document.getElementById('mis-informes');
     if (!caja) return;
@@ -1234,7 +1242,7 @@ async function pintarInformes() {
                   background:linear-gradient(135deg,#0d4b38,#0d7f57);border-radius:16px;padding:1rem 1.2rem;margin:0 0 1rem;
                   box-shadow:0 10px 26px rgba(13,127,87,.25)">
             <span><span style="display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#e3c98f">Informe del ciclo</span>
-                <b style="font-size:1.05rem">${esc(b.grupo === 'B2-CIERRE' ? 'Ciclo B2 de octubre a noviembre de 2026' : b.grupo)}</b>
+                <b style="font-size:1.05rem">${esc(nombreCiclo(b.grupo))}</b>
                 <span style="display:block;font-size:.9rem;opacity:.85">Resultados por competencia, ejercicio por ejercicio, lo que sigue y el comentario del profesor</span></span>
             <span style="font-size:1.5rem">→</span></a>`).join('');
 }
