@@ -421,13 +421,17 @@ DECK.push({ theme:'light', trans:'rise', label:'L’accent : toujours à la fin'
    <div class="abs b" data-s="4" data-fx="pop" style="left:120px;top:780px;width:1680px;font-family:var(--display);font-size:46px;font-style:italic;color:var(--chu)">⚠ Erreur typique : mettre un accent sur chaque mot. En français, toutes les syllabes sont égales… sauf la dernière.</div>` });
 
 DECK.push({ theme:'light', trans:'slide', label:'Activité 1 · Les pays',
-  notes:'Minutos 60 a 67. Actividad 1 de la ficha. Pista 1: los 25 países de la Unión Europea (lista de la ficha). Escuchar primero, luego repetir uno por uno acentuando la última sílaba (en dorado). Sin emoción, como quien lee una lista. Fíjate en Danemark, Portugal, Luxembourg: en español el acento va en otro lugar.',
+  notes:'Minutos 60 a 70. Actividad 1 de la ficha, en tres escuchas antes de ver nada. Clic 1: primera escucha sin leer, ¿cuántos países reconocen? Clic 2: segunda escucha, que anoten los que reconocen. Clic 3: tercera escucha, que verifiquen sus notas. Clics 4 a 6: la corrección, los 25 países con la sílaba acentuada en dorado; luego repetir uno por uno, sin emoción, como quien lee una lista. Fíjate en Danemark, Portugal, Luxembourg: en español el acento va en otro lugar.',
   html:`${chrome('Activité 1 · Piste 1','03 · Accent et rythme')}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">L’Europe <em>à la française</em></h2>
+   <div class="abs" style="left:120px;top:330px;width:1680px">
+     ${[['1<sup>re</sup> écoute', 'Écoutez sans rien écrire. Combien de pays reconnaissez-vous ?'], ['2<sup>e</sup> écoute', 'Notez les pays que vous reconnaissez.'], ['3<sup>e</sup> écoute', 'Vérifiez vos notes… puis on corrige ensemble !']]
+       .map((t, i) => `<div class="b" data-s="${i + 1}" data-until="${i + 2}" data-fx="blur" style="position:absolute;left:0;top:0;width:1680px"><div class="pill" style="--c:var(--nas)">${t[0]}</div><p class="h3" style="margin-top:30px">${t[1]}</p></div>`).join('')}
+   </div>
    <div class="abs" style="left:120px;top:290px;width:1680px;font-family:var(--display);font-size:46px;line-height:1.6;columns:3;column-gap:60px">
      ${['l’Allema<b>gne</b>','l’Autri<b>che</b>','la Belgi<b>que</b>','Chy<b>pre</b>','le Dane<b>mark</b>','l’Espa<b>gne</b>','l’Esto<b>nie</b>','la Fin<b>lande</b>','la <b>France</b>','la <b>Grèce</b>','la Hon<b>grie</b>','l’Ir<b>lande</b>','l’Ita<b>lie</b>','la Letto<b>nie</b>','la Litua<b>nie</b>','le Luxem<b>bourg</b>','<b>Malte</b>','les Pays-<b>Bas</b>','la Polo<b>gne</b>','le Portu<b>gal</b>','la Républi<b>que tchèque</b>','le Royaume-<b>Uni</b>','la Slova<b>quie</b>','la Slové<b>nie</b>','la <b>Suède</b>']
-       .map((p,i)=>`<div class="b" data-s="${1+Math.floor(i/9)}" data-fx="pop">${p.replace(/<b>/g,'<b style="color:var(--oro)">')}</div>`).join('')}</div>
-   <div class="abs" style="left:120px;top:900px">${piste(1,'Piste 1 · les pays')}</div>` });
+       .map((p,i)=>`<div class="b" data-s="${4+Math.floor(i/9)}" data-fx="pop">${p.replace(/<b>/g,'<b style="color:var(--oro)">')}</div>`).join('')}</div>
+   <div class="abs" style="left:1290px;top:880px">${piste(1,'Piste 1 · les pays')}</div>` });
 
 DECK.push({ theme:'light', trans:'wipe', label:'Activité 2 · Le groupe grandit',
   notes:'Minutos 67 a 75. Actividad 2. Explicación: el acento no es de la palabra sino del GRUPO. Cuando el grupo crece, el acento se desplaza al final. Marquen el ritmo con la mano en la mesa: 1-2-3, 1-2-3-4, 1-2-3-4-5, y luego la frase con el mismo golpe. Un solo aliento por frase. Pista 2.',
@@ -617,11 +621,20 @@ function montarQuiz(q){ const D = QUIZ[q.dataset.quiz]; q.dataset.ready = 1; let
 
 /* clics en botones, fichas y el avance general */
 /* Pistas de audio de la Fiche 1: un clic reproduce, otro clic detiene. */
+/* El botón dice en todo momento si la pista suena; si el navegador la bloquea,
+   un aviso lo dice en pantalla (en clase no sonaron y nadie supo por qué). En
+   Zoom o Teams, el sonido solo llega si se comparte con «sonido del equipo». */
 let pista = null;
+const etiqueta = b => b.dataset.txt || (b.dataset.txt = b.textContent.replace(/^[▶■]\s*/, ''));
+function marcar(b, sonando){ b.textContent = (sonando ? '■ ' : '▶ ') + etiqueta(b); b.classList.toggle('say', sonando); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-audio]'); if (!b) return;
   e.stopPropagation(); e.preventDefault();
-  if (pista && pista.dataset === b.dataset.audio && !pista.a.paused){ pista.a.pause(); b.classList.remove('say'); return; }
-  if (pista) pista.a.pause(); const a = new Audio(b.dataset.audio); a.play().catch(()=>{}); pista = { a, dataset: b.dataset.audio }; }, true);
+  if (pista && pista.dataset === b.dataset.audio && !pista.a.paused){ pista.a.pause(); marcar(b, false); return; }
+  if (pista){ pista.a.pause(); if (pista.b) marcar(pista.b, false); }
+  const a = new Audio(b.dataset.audio); pista = { a, b, dataset: b.dataset.audio };
+  a.addEventListener('ended', () => marcar(b, false));
+  a.addEventListener('error', () => { marcar(b, false); toast('No se pudo cargar el audio: revisa la conexión'); });
+  a.play().then(() => marcar(b, true)).catch(() => { marcar(b, false); toast('El navegador bloqueó el audio: vuelve a hacer clic'); }); }, true);
 stage.addEventListener('click', e => {
   const chipEl = e.target.closest('.chip'); if (chipEl){ chipEl.classList.remove('say'); void chipEl.offsetWidth; chipEl.classList.add('say'); speak(chipEl.dataset.say); return; }
   const act = e.target.closest('[data-act]'); if (act){ const a = act.dataset.act;

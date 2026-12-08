@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Les pays d’Europe · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=2"></script>
+<style>
+/* ===========================================================================
+   LES PAYS D'EUROPE · grabar los 25 países de la Activité 1 (Fiche 1, ritmo)
+   En clase la pista no se oyó bien al compartir pantalla, así que la actividad
+   se rehace aquí con calma: primero la explicación (por qué la última sílaba
+   pesa más y cómo funcionan los artículos), luego un país por pantalla con
+   modelo, grabación y envío. Cada grabación llega a «Grabaciones» del profesor
+   y su comentario vuelve a aparecer debajo del país.
+   =========================================================================== */
+:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--soft:#f3e8d2;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed;min-height:100vh}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+.hero{position:relative;overflow:hidden;color:#f4efe2;padding:26px 16px 22px;
+  background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.in{max-width:860px;margin:0 auto;position:relative}
+.pill{display:inline-block;padding:.3rem .9rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;color:var(--gold2);letter-spacing:.18em;font-size:.68rem;font-weight:600;text-transform:uppercase}
+.hero h1{font-weight:300;font-size:clamp(2rem,6vw,3rem);margin:.4rem 0 .1rem;color:#fff}
+.hero p{margin:0;color:rgba(244,239,226,.85)}
+.prog{position:sticky;top:0;z-index:5;background:rgba(238,244,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prog .in{display:flex;align-items:center;gap:12px;padding:10px 16px;font-weight:600;font-size:.9rem}
+.barra{flex:1;height:8px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em2),var(--gold));transition:width .5s}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 70px}
+.pant{display:none;animation:entra .5s cubic-bezier(.2,.8,.2,1)}
+.pant.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid rgba(165,130,74,.38);border-radius:20px;padding:22px;box-shadow:0 14px 40px rgba(20,45,32,.10);margin-top:14px}
+.kicker{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.h2{font-size:clamp(1.8rem,5vw,2.5rem);margin:.3rem 0 .5rem}
+.card p{text-align:justify}
+.rappel{border-left:4px solid var(--gold);background:#fffaf0}
+.ej{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.ej div{background:#f7faf7;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-family:var(--display);font-size:1.35rem}
+b.t{color:var(--em2)}
+.btn{font:600 .95rem var(--sans);border:0;border-radius:999px;padding:.7rem 1.3rem;cursor:pointer;background:var(--em);color:#fff;display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.borde{background:#fff;color:var(--em);border:1px solid var(--line)}
+.btn.grabando{background:#a33;animation:late 1s infinite}
+.btn:disabled{opacity:.5;cursor:default}
+@keyframes late{50%{box-shadow:0 0 0 8px rgba(170,51,51,.18)}}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.pais{font-family:var(--display);font-size:clamp(3rem,12vw,5.5rem);font-weight:500;text-align:center;margin:10px 0 0}
+.pais b{color:var(--em2)}
+.num{text-align:center;color:var(--muted);font-weight:600}
+.estado{margin-top:12px;font-size:.95rem;color:var(--muted);min-height:1.4em}
+.coment{margin-top:14px;padding:14px 16px;border-radius:14px;background:#eef6f1;border:1px solid rgba(13,127,87,.25);white-space:pre-line;text-align:justify}
+.coment b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--em2);margin-bottom:4px}
+audio{width:100%;margin-top:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.grid button{font:500 1.15rem var(--display);text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--fg)}
+.grid button.env{background:#eef6f1;border-color:rgba(13,127,87,.35)}
+.grid button.env::after{content:" ✓";color:var(--em2);font-family:var(--sans);font-size:.85rem}
+.grid button.com::after{content:" ✉";color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--em);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <span class="pill">Fiche 1 · le rythme</span>
+  <h1>Les pays d’Europe</h1>
+  <p>Escucha, repite y graba los 25 países. Tu profesor escucha cada grabación y te deja su comentario aquí mismo.</p>
+</div></header>
+<div class="prog"><div class="in"><span id="cuenta">0 / 25</span><div class="barra"><i id="barra"></i></div><button class="btn borde" type="button" id="b-mapa" style="padding:.35rem .9rem;font-size:.82rem">Ver los 25</button></div></div>
+
+<main class="wrap">
+  <!-- 1 · Explicación -->
+  <section class="pant on" data-p="intro">
+    <div class="card rappel">
+      <div class="kicker">Antes de grabar · la explicación</div>
+      <h2 class="h2">La última sílaba manda</h2>
+      <p>En español cada palabra tiene su propia sílaba fuerte, que puede estar al principio, en medio o al final (<i>Ale<u>ma</u>nia</i>, <i>Mé<u>xi</u>co</i>). En francés no: el acento cae siempre en la <b>última sílaba que se pronuncia</b>, y todas las anteriores se dicen parejas, sin subir ni bajar. Por eso los nombres de los países suenan tan distintos aunque se escriban casi igual.</p>
+      <p>Fíjate en que la última sílaba <b>pronunciada</b> no siempre es la última escrita: en <i>la Grèce</i> o <i>la Suède</i> la «e» final no suena, así que el peso cae en <b>Grè</b>- y en <b>Suè</b>-. En los ejemplos marcamos en verde la sílaba que se alarga un poco.</p>
+      <div class="ej"><div>l’Ita<b class="t">lie</b></div><div>le Portu<b class="t">gal</b></div><div>la <b class="t">Grèce</b></div><div>le Dane<b class="t">mark</b></div></div>
+      <p>El otro detalle son los <b>artículos</b>, que en francés van siempre con el país. Casi todos los que terminan en «e» son femeninos (<i>la France, la Belgique</i>); los demás, masculinos (<i>le Portugal, le Luxembourg</i>). Delante de vocal, los dos se convierten en <i>l’</i> y se unen a la palabra sin pausa (<i>l’Espagne</i> se dice como una sola palabra). Algunos países, como Chypre o Malte, son islas y no llevan artículo.</p>
+      <p><b>Errores típicos:</b> poner el acento a la española (<i>Por</i>-tugal), pronunciar la «e» final de <i>France</i> o <i>Suède</i>, y separar <i>l’</i> del nombre.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Paso 1 · escuchar la pista</div>
+      <p>Escucha la pista de la ficha <b>tres veces</b>: primero sin escribir nada, luego anotando los países que reconoces y por último para comprobar. Si no se oye nada, sube el volumen y vuelve a pulsar el botón.</p>
+      <div class="fila"><button class="btn gold" type="button" id="b-pista">▶ Piste 1 · les pays</button><span id="escuchas" class="kicker"></span></div>
+      <audio id="a-pista" src="audio/rythme/piste-1.mp3" preload="none"></audio>
+    </div>
+    <div class="card">
+      <div class="kicker">Paso 2 · grabar</div>
+      <p>Después irás país por país. En cada pantalla puedes oír el modelo, grabarte, escucharte y enviarlo. Si no te gusta, lo repites antes de enviarlo. No hace falta hacerlo todo de una vez: lo que envíes queda guardado y puedes seguir otro día.</p>
+      <div class="fila"><button class="btn" type="button" id="b-empezar">Empezar por el primero →</button></div>
+    </div>
+  </section>
+
+  <!-- 2 · Un país por pantalla -->
+  <section class="pant" data-p="pais">
+    <div class="card">
+      <div class="num" id="p-num"></div>
+      <div class="pais" id="p-nom"></div>
+      <div class="fila" style="justify-content:center">
+        <button class="btn borde" type="button" id="b-modelo">🔊 Escuchar el modelo</button>
+        <button class="btn" type="button" id="b-grabar">🎙 Grabar</button>
+        <button class="btn borde" type="button" id="b-rehacer" style="display:none">↺ Repetir</button>
+        <button class="btn gold" type="button" id="b-enviar" style="display:none">✉ Enviar al profesor</button>
+      </div>
+      <audio id="a-rec" controls style="display:none"></audio>
+      <div class="estado" id="p-estado"></div>
+      <div id="p-coment"></div>
+      <div class="nav"><button class="btn borde" type="button" id="b-ant">← Anterior</button><button class="btn" type="button" id="b-sig">Siguiente →</button></div>
+    </div>
+  </section>
+
+  <!-- 3 · Los 25 y el balance -->
+  <section class="pant" data-p="mapa">
+    <div class="card">
+      <div class="kicker">Tu recorrido</div>
+      <h2 class="h2" id="m-tit">Los 25 países</h2>
+      <p id="m-txt"></p>
+      <div class="grid" id="grid"></div>
+      <div class="fila"><button class="btn borde" type="button" id="b-volver">← Volver a la explicación</button></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const EJ = 'pays-europe';
+/* [nombre sin marcas, nombre con la sílaba tónica en negrita] */
+const PAISES = [['l’Allemagne','l’Allema<b>gne</b>'],['l’Autriche','l’Autri<b>che</b>'],['la Belgique','la Belgi<b>que</b>'],['Chypre','Chy<b>pre</b>'],['le Danemark','le Dane<b>mark</b>'],['l’Espagne','l’Espa<b>gne</b>'],['l’Estonie','l’Esto<b>nie</b>'],['la Finlande','la Fin<b>lande</b>'],['la France','la <b>France</b>'],['la Grèce','la <b>Grèce</b>'],['la Hongrie','la Hon<b>grie</b>'],['l’Irlande','l’Ir<b>lande</b>'],['l’Italie','l’Ita<b>lie</b>'],['la Lettonie','la Letto<b>nie</b>'],['la Lituanie','la Litua<b>nie</b>'],['le Luxembourg','le Luxem<b>bourg</b>'],['Malte','<b>Malte</b>'],['les Pays-Bas','les Pays-<b>Bas</b>'],['la Pologne','la Polo<b>gne</b>'],['le Portugal','le Portu<b>gal</b>'],['la République tchèque','la Républi<b>que tchèque</b>'],['le Royaume-Uni','le Royaume-<b>Uni</b>'],['la Slovaquie','la Slova<b>quie</b>'],['la Slovénie','la Slové<b>nie</b>'],['la Suède','la <b>Suède</b>']];
+const lee = (k, d) => { try { const v = localStorage.getItem('pe-' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } };
+const guarda = (k, v) => { try { localStorage.setItem('pe-' + k, JSON.stringify(v)); } catch(e){} };
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+let uid = null, porPais = {}, cur = lee('cur', 0);
+
+function pant(p){ document.querySelectorAll('.pant').forEach(s => s.classList.toggle('on', s.dataset.p === p)); window.scrollTo({ top: 0, behavior: 'smooth' }); if (p === 'mapa') pintarMapa(); }
+function progreso(){ const n = PAISES.filter(p => porPais[p[0]]).length; $('#cuenta').textContent = n + ' / 25'; $('#barra').style.width = (n / 25 * 100) + '%'; return n; }
+
+/* La pista: se cuentan las escuchas para guiar las tres pasadas */
+let escuchas = lee('escuchas', 0);
+const pintaEsc = () => $('#escuchas').textContent = escuchas ? ['', '1.ª escucha hecha · ahora anota', '2.ª escucha hecha · ahora comprueba', '3 escuchas hechas ✓'][Math.min(escuchas, 3)] : '';
+pintaEsc();
+$('#b-pista').onclick = () => { const a = $('#a-pista'), b = $('#b-pista');
+  if (!a.paused){ a.pause(); a.currentTime = 0; b.textContent = '▶ Piste 1 · les pays'; return; }
+  a.play().then(() => b.textContent = '■ Piste 1 · les pays').catch(() => toast('El navegador bloqueó el audio: vuelve a pulsar')); };
+$('#a-pista').onended = () => { $('#b-pista').textContent = '▶ Piste 1 · les pays'; escuchas++; guarda('escuchas', escuchas); pintaEsc(); };
+
+/* Modelo con la voz francesa del dispositivo */
+function decir(t){ if (!('speechSynthesis' in window)){ toast('Este navegador no tiene voz: usa la pista'); return; }
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .8;
+  const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); }
+$('#b-modelo').onclick = () => decir(PAISES[cur][0]);
+
+/* Pantalla de un país */
+function pintarPais(){
+  const [nom, marcado] = PAISES[cur], g = porPais[nom];
+  $('#p-num').textContent = 'País ' + (cur + 1) + ' de 25';
+  $('#p-nom').innerHTML = marcado;
+  limpiarGrab();
+  $('#p-estado').textContent = g ? (g.escuchado_en ? 'Enviado ✓ · tu profesor ya lo escuchó.' : 'Enviado ✓ · tu profesor lo escuchará pronto. Puedes grabarlo otra vez si quieres.') : '';
+  $('#p-coment').innerHTML = g && g.comentario ? `<div class="coment"><b>Comentario de tu profesor</b>${esc(g.comentario)}</div>` : '';
+  $('#b-ant').disabled = cur === 0;
+  $('#b-sig').textContent = cur === 24 ? 'Ver mi recorrido →' : 'Siguiente →';
+  guarda('cur', cur);
+}
+$('#b-ant').onclick = () => { if (cur > 0){ cur--; pintarPais(); } };
+$('#b-sig').onclick = () => { if (cur < 24){ cur++; pintarPais(); } else pant('mapa'); };
+$('#b-empezar').onclick = () => { const k = PAISES.findIndex(p => !porPais[p[0]]); cur = k < 0 ? 0 : k; pintarPais(); pant('pais'); };
+$('#b-mapa').onclick = () => pant('mapa');
+$('#b-volver').onclick = () => pant('intro');
+
+function pintarMapa(){
+  const n = progreso();
+  $('#m-tit').textContent = n === 25 ? '¡Los 25 países, enviados!' : 'Los 25 países';
+  $('#m-txt').textContent = n === 25 ? 'Muy bien: tu profesor ya tiene todas tus grabaciones. Cuando las escuche, verás su comentario en cada país (✉). Vuelve a escuchar la pista y compara tu ritmo con el suyo.'
+    : n ? `Llevas ${n} de 25. Los marcados con ✓ ya están enviados y los que tienen ✉, comentados. Pulsa cualquier país para grabarlo.` : 'Pulsa cualquier país para empezar por ahí.';
+  $('#grid').innerHTML = PAISES.map((p, i) => { const g = porPais[p[0]]; return `<button type="button" data-i="${i}" class="${g ? 'env' : ''} ${g && g.comentario ? 'com' : ''}">${p[0]}</button>`; }).join('');
+}
+$('#grid').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; cur = +b.dataset.i; pintarPais(); pant('pais'); };
+
+/* Grabadora */
+let rec = null, trozos = [], blob = null, t0 = 0, flujo = null;
+function limpiarGrab(){ if (rec && rec.state === 'recording') rec.stop(); blob = null; const a = $('#a-rec'); a.style.display = 'none'; a.removeAttribute('src');
+  $('#b-enviar').style.display = 'none'; $('#b-rehacer').style.display = 'none'; const b = $('#b-grabar'); b.style.display = ''; b.classList.remove('grabando'); b.textContent = '🎙 Grabar'; }
+$('#b-grabar').onclick = async () => { const b = $('#b-grabar');
+  if (rec && rec.state === 'recording'){ rec.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder){ $('#p-estado').textContent = 'Este navegador no permite grabar. Prueba con Chrome o desde tu teléfono.'; return; }
+  try { flujo = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch(e){ $('#p-estado').textContent = 'No se dio permiso al micrófono. Acéptalo en el aviso del navegador y vuelve a pulsar.'; return; }
+  trozos = []; t0 = Date.now(); rec = new MediaRecorder(flujo);
+  rec.ondataavailable = ev => { if (ev.data.size) trozos.push(ev.data); };
+  rec.onstop = () => { flujo.getTracks().forEach(t => t.stop()); blob = new Blob(trozos, { type: rec.mimeType || 'audio/webm' });
+    const a = $('#a-rec'); a.src = URL.createObjectURL(blob); a.style.display = '';
+    $('#b-enviar').style.display = ''; $('#b-rehacer').style.display = ''; b.style.display = 'none'; b.classList.remove('grabando'); b.textContent = '🎙 Grabar';
+    $('#p-estado').textContent = 'Escúchate antes de enviarlo: ¿cae el peso en la última sílaba?'; };
+  rec.start(); b.classList.add('grabando'); b.textContent = '■ Parar'; $('#p-estado').textContent = 'Grabando… di el país con su artículo.'; };
+$('#b-rehacer').onclick = () => { limpiarGrab(); $('#p-estado').textContent = ''; };
+$('#b-enviar').onclick = async () => { if (!blob || !sb || !uid) return; const b = $('#b-enviar'), nom = PAISES[cur][0];
+  b.disabled = true; b.textContent = 'Enviando…';
+  const ext = /mp4|aac/.test(blob.type) ? 'm4a' : (/ogg/.test(blob.type) ? 'ogg' : 'webm');
+  const ruta = uid + '/' + EJ + '/' + String(cur + 1).padStart(2, '0') + '-' + Date.now() + '.' + ext;
+  const fin = msg => { b.disabled = false; b.textContent = '✉ Enviar al profesor'; $('#p-estado').textContent = msg; };
+  const up = await sb.storage.from('grabaciones').upload(ruta, blob, { contentType: blob.type || 'audio/webm' });
+  if (up.error) return fin('No se pudo enviar: ' + up.error.message + '. Inténtalo de nuevo.');
+  const { data, error } = await sb.from('grabaciones').insert({ estudiante_id: uid, ejercicio: EJ, item: nom, archivo: ruta, segundos: Math.round((Date.now() - t0) / 100) / 10 }).select().single();
+  if (error) return fin('El audio subió, pero no quedó registrado: ' + error.message);
+  const antes = progreso();
+  porPais[nom] = data; b.disabled = false; b.textContent = '✉ Enviar al profesor';
+  pintarPais(); toast('Enviado ✓');
+  if (antes < 25 && progreso() === 25) avisarProfesor();
+  else if (cur < 24) setTimeout(() => { cur++; pintarPais(); }, 900);
+};
+
+/* Al completar los 25, el profesor recibe una petición en su bandeja para
+   escucharlos (una sola vez: si ya existe, no se repite). */
+async function avisarProfesor(){
+  const tema = 'Grabaciones · Les pays d’Europe (25/25)';
+  const { data: ya } = await sb.from('solicitudes_ayuda').select('id').eq('estudiante_id', uid).eq('tema', tema).limit(1);
+  if (!ya || !ya.length) await sb.from('solicitudes_ayuda').insert({ estudiante_id: uid, tema, detalle: 'Terminé de grabar los 25 países de Europa. Ya puedes escucharlos en Grabaciones.' });
+  pant('mapa'); toast('¡Los 25 enviados! Tu profesor ya está avisado');
+}
+
+/* Carga de lo ya enviado: se queda con la grabación más reciente de cada país */
+(async () => {
+  if (!sb) return;
+  const { data: s } = await sb.auth.getSession(); if (!s || !s.session) return;
+  uid = s.session.user.id;
+  const { data } = await sb.from('grabaciones').select('id,item,comentario,escuchado_en,enviado_en').eq('estudiante_id', uid).eq('ejercicio', EJ).order('enviado_en');
+  (data || []).forEach(g => {
+    const prev = porPais[g.item];
+    /* si una grabación anterior ya tenía comentario y la nueva aún no, se conserva el comentario a la vista */
+    porPais[g.item] = (prev && prev.comentario && !g.comentario) ? Object.assign({}, g, { comentario: prev.comentario }) : g;
+  });
+  progreso();
+  if (Object.keys(porPais).length) $('#b-empezar').textContent = 'Seguir donde lo dejé →';
+})();
+</script>
+</body>
+</html>

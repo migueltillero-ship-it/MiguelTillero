@@ -172,9 +172,23 @@ async function pintar(){
     const g = todas.find(x => x.id === id);
     g.comentario = el.querySelector('textarea').value.trim() || null; g.escuchado_en = new Date().toISOString();
     toast('Guardado'); pintarFiltros();
+    avisarAlumno(g);
     el.classList.remove('nueva');
     const est = el.querySelector('.estado'); est.textContent = 'Escuchada'; est.classList.add('ok');
   });
+}
+
+/* Al corregir, la alumna recibe un aviso en su espacio para volver a escuchar
+   sus grabaciones con el comentario. Uno por día como mucho: si se corrigen
+   veinticinco países seguidos, no le llegan veinticinco avisos. */
+async function avisarAlumno(g){
+  const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
+  const TIT = 'Miguel escuchó tus grabaciones';
+  const { data: ya } = await sb.from('avisos').select('id').eq('estudiante_id', g.estudiante_id).eq('titulo', TIT).eq('desde', hoy).limit(1);
+  if(ya && ya.length) return;
+  const hasta = new Date(Date.now() + 7 * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
+  const pagina = g.ejercicio === 'pays-europe' ? ' Ábrelas en «Les pays d’Europe» para ver su comentario debajo de cada país.' : ' Encontrarás su comentario junto a cada grabación.';
+  await sb.from('avisos').insert({ estudiante_id: g.estudiante_id, titulo: TIT, mensaje: 'Ya escuchó y comentó tus grabaciones.' + pagina, tipo: 'aviso', desde: hoy, hasta });
 }
 
 if(sb) sb.auth.getSession().then(({ data }) => data.session ? boot() : showLogin());
