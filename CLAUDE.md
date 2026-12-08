@@ -29,10 +29,14 @@ botón de copiar:
 
 ## Contexto del sitio
 
+- **Las clases son por Microsoft Teams** desde diciembre de 2026; Zoom ya no se
+  usa. El enlace de cada grupo va en `grupo_enlaces.enlace_zoom` (la columna
+  conserva el nombre antiguo para no romper las páginas; los botones dicen
+  «Entrar a la clase»). La función `zoom-grabaciones` quedó apagada.
 - Sitio estático en GitHub Pages. **Se publica desde `main`**: trabajar en otra
   rama no cambia nada de lo que ve el público.
 - El repositorio es **público**. El gancho `.githooks/pre-commit` bloquea
-  enlaces y contraseñas de Zoom y invitaciones de grupos de WhatsApp; esos
+  enlaces de reunión de Teams (y los antiguos de Zoom) e invitaciones de grupos de WhatsApp; esos
   datos van en la tabla `grupo_enlaces`, nunca en un archivo. El gancho solo
   funciona tras `git config core.hooksPath .githooks`.
 - Proyecto de Supabase en uso: `yfrdlzveleevkjqekdoq`
@@ -110,12 +114,12 @@ Esto vale para WhatsApp, para los avisos de la plataforma y para los correos.
   confirme por escrito sus horas y su horario:
   1. Acuerdo con `crear_acuerdo_desde_prospecto`, con el plan del Módulo 1 ya
      asignado (después de emitido, el plan no se puede cambiar sin rehacerlo).
-  2. Calendario del grupo (sesiones y horario) y enlace de Zoom en
+  2. Calendario del grupo (sesiones y horario) y enlace de Teams en
      `grupo_enlaces`.
-  3. Evento en Google Calendar **creado sin invitados y con el enlace de Zoom
+  3. Evento en Google Calendar **creado sin invitados y con el enlace de Teams
      en la ubicación**; el invitado se añade después (si se invita al crearlo,
      Google le pega un Google Meet que no se usa).
-  4. Un solo correo con fecha y hora, enlace de Zoom, acceso a su espacio,
+  4. Un solo correo con fecha y hora, enlace de Teams, acceso a su espacio,
      acuerdo por aceptar y el pago (sin condicionar nada).
   5. Se anota la confirmación, con fecha y hora exactas, en las notas de su
      acuerdo y de su ficha de solicitud.
