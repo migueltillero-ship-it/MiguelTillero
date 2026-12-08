@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tellement genré ! · Séance 2 · Vive el francés</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Space+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================================================
+   TELLEMENT GENRÉ ! · SÉANCE 2, CON LA PRESENTACIÓN DE LA PLATAFORMA
+   Motor y estilo de las presentaciones del sitio (de siffler-chuchoter-rythme.html).
+   Continuación de «Les sons et les voyelles»: misma paleta (malaquita y oro),
+   mismos tipos (Cormorant Garamond, Syne y Space Mono para las etiquetas) y la
+   misma firma al pie. Todo es CSS, SVG y un poco de JavaScript: no hay imágenes
+   externas, así que la presentación pesa poco y funciona sin conexión (salvo
+   las tipografías, que tienen respaldo).
+   Teclas: → / espacio / clic = avanzar · ← = retroceder · F = pantalla completa
+   · N = notas · S = sonido · B = saltar/incluir el bonus · ? = ayuda
+   =========================================================================== */
+:root{
+  --noche:#12332b; --bosque:#1f6b55; --menta:#eef5f0; --menta2:#d5e5db; --crema:#f3eee2;
+  --oro:#a5824a; --oro2:#7a5e2e; --oro-claro:#d9bd86; --tinta:#12332b; --suave:#44645a;
+  /* una familia de sonidos = un color, en todas las diapositivas */
+  --nas:#3b82c4; --sif:#1f9d73; --vib:#d99a12; --chu:#cf5b7d;
+  --display:'Cormorant Garamond',Georgia,serif; --sans:'Syne',Arial,sans-serif; --mono:'Space Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#06130f;overflow:hidden;font-family:var(--sans)}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);transform-origin:center center;overflow:hidden;background:#12332b}
+
+/* ── Diapositivas y transiciones ───────────────────────────────────────── */
+.slide{position:absolute;inset:0;visibility:hidden;opacity:0;z-index:1;overflow:hidden;
+  transition:opacity .9s ease,transform .95s cubic-bezier(.2,.7,.2,1),filter .9s ease,clip-path 1.05s cubic-bezier(.7,0,.2,1)}
+.slide.active{visibility:visible;opacity:1;z-index:3;transform:none;filter:none;clip-path:none}
+.slide.leaving{visibility:visible;opacity:1;z-index:2;transform:none;filter:none;clip-path:none;transition:none}
+.slide:not(.active):not(.leaving){transition:none}
+.slide[data-trans=zoom]{transform:scale(1.16);filter:blur(22px)}
+.slide[data-trans=slide]{transform:translateX(14%)}
+.slide[data-trans=rise]{transform:translateY(9%)}
+.slide[data-trans=flip]{transform:perspective(2600px) rotateY(-38deg) scale(.88);transform-origin:left center}
+.slide[data-trans=circle]{opacity:1;clip-path:circle(0% at 50% 50%)}
+.slide[data-trans=circle].active{clip-path:circle(150% at 50% 50%)}
+.slide[data-trans=wipe]{opacity:1;clip-path:inset(0 100% 0 0)}
+.slide[data-trans=wipe].active{clip-path:inset(0 0 0 0)}
+.slide[data-trans=iris]{opacity:1;clip-path:circle(0% at 80% 20%)}
+.slide[data-trans=iris].active{clip-path:circle(150% at 80% 20%)}
+/* el estado «activo» manda sobre el de partida de cada transición (misma especificidad: sin esto, ganaba el que iba después) */
+.slide.active[data-trans=zoom],.slide.active[data-trans=slide],.slide.active[data-trans=rise],.slide.active[data-trans=flip],.slide.leaving[data-trans]{transform:none;filter:none}
+.slide.leaving[data-trans=circle],.slide.leaving[data-trans=wipe],.slide.leaving[data-trans=iris]{clip-path:none}
+.slide.dark{background:radial-gradient(circle at 80% 20%,#1f6b55 0%,#12332b 62%);color:var(--crema)}
+.slide.light{background:radial-gradient(circle at 12% 0%,#f7fbf8 0%,var(--menta) 55%,#dcebe2 100%);color:var(--tinta)}
+.bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fl{position:absolute;font-family:var(--display);font-style:italic;color:#fff;opacity:.07;white-space:nowrap;
+  animation:flota var(--d,18s) ease-in-out infinite alternate}
+@keyframes flota{from{transform:translate(0,0) rotate(var(--r0,-4deg))}to{transform:translate(var(--dx,40px),var(--dy,-60px)) rotate(var(--r1,5deg))}}
+
+/* ── Texto ─────────────────────────────────────────────────────────────── */
+.abs{position:absolute}
+.lbl{font-family:var(--mono);font-size:27px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro2)}
+.dark .lbl{color:var(--oro-claro)}
+.top{position:absolute;left:120px;top:78px}
+.foot,.foot2{position:absolute;bottom:62px;font-family:var(--mono);font-size:25px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro2)}
+.foot{left:120px}.foot2{right:120px}
+.dark .foot,.dark .foot2{color:var(--oro-claro)}
+.h1{font-family:var(--display);font-weight:400;font-size:178px;line-height:.98;letter-spacing:-.01em}
+.h2{font-family:var(--display);font-weight:400;font-size:112px;line-height:1.02}
+.h3{font-family:var(--display);font-weight:500;font-size:64px;line-height:1.1}
+.h1 em,.h2 em,.h3 em{font-style:italic;color:var(--oro)}
+.dark .h1 em,.dark .h2 em,.dark .h3 em{color:var(--oro-claro)}
+.lead{font-size:42px;line-height:1.35;color:var(--suave);font-weight:400}
+.dark .lead{color:#bfd6cc}
+.p{font-size:34px;line-height:1.45;color:var(--suave)}
+.dark .p{color:#bfd6cc}
+.rule{width:150px;height:5px;background:var(--oro);border-radius:3px;margin:34px 0}
+.dark .rule{background:var(--oro-claro)}
+.mono{font-family:var(--mono)}
+em.i{font-style:italic}
+.nas{color:var(--nas)}.sif{color:var(--sif)}.vib{color:var(--vib)}.chu{color:var(--chu)}
+
+/* ── Construcción por pasos (clic a clic) ──────────────────────────────── */
+.b{opacity:0;transform:translateY(46px) scale(.98);transition:opacity .75s ease,transform .85s cubic-bezier(.2,.85,.2,1)}
+.b.on{opacity:1;transform:none}
+.b[data-fx=pop]{transform:scale(.35)}
+.b[data-fx=left]{transform:translateX(-140px)}
+.b[data-fx=right]{transform:translateX(140px)}
+.b[data-fx=blur]{filter:blur(24px);transform:scale(1.1)}
+.b[data-fx=wipe]{transform:none;clip-path:inset(0 100% 0 0);opacity:1;transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.b[data-fx=wipe].on{clip-path:inset(0 0 0 0)}
+.b[data-fx=flip]{transform:perspective(900px) rotateX(-85deg);transform-origin:top center}
+.b[data-fx=flip].on{transform:none}
+.b.on[data-fx]{opacity:1;transform:none;filter:none}
+.b.off{opacity:0!important;transform:scale(.96);visibility:hidden;transition:opacity .5s,transform .5s,visibility 0s .5s}
+.bo{opacity:0;transition:opacity .7s ease}.bo.on{opacity:1}.bo.off{opacity:0}
+.ln{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1)}
+.ln.on{stroke-dashoffset:0}
+.ln.dots{opacity:0;transition:opacity 2s .6s}.ln.dots.on{opacity:.8}
+
+/* ── Animaciones automáticas al entrar ─────────────────────────────────── */
+.slide.active .a-up{animation:aUp 1s cubic-bezier(.2,.85,.2,1) both}
+.slide.active .a-fade{animation:aFade 1.6s ease both}
+.slide.active .d1{animation-delay:.25s}.slide.active .d2{animation-delay:.5s}.slide.active .d3{animation-delay:.75s}
+.slide.active .a-pop{animation:aPop .9s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes aUp{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes aFade{from{opacity:0}to{opacity:1}}
+@keyframes aPop{from{opacity:0;transform:scale(.3) rotate(-8deg)}to{opacity:1;transform:none}}
+.slide.active .ghost{animation:gFade 1.8s ease both}
+@keyframes gFade{from{opacity:0}to{opacity:.07}}
+.shimmer{background:linear-gradient(100deg,var(--oro-claro) 20%,#fff7dd 45%,var(--oro-claro) 70%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:brilla 4s linear infinite}
+@keyframes brilla{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* ── Fichas de palabras (clic = escuchar) ──────────────────────────────── */
+.chip{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;text-align:left;
+  background:#fff;border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-left:10px solid var(--c);border-radius:26px;padding:20px 30px;
+  cursor:pointer;font:inherit;color:var(--tinta);box-shadow:0 14px 34px rgba(18,51,43,.10)}
+.chip[data-c=nas]{--c:var(--nas)}.chip[data-c=sif]{--c:var(--sif)}.chip[data-c=vib]{--c:var(--vib)}.chip[data-c=chu]{--c:var(--chu)}
+.chip .w{font-family:var(--display);font-size:64px;font-weight:500;line-height:1}
+.chip .ipa{font-family:var(--mono);font-size:26px;color:var(--c)}
+.chip::after{content:"♪";position:absolute;right:24px;top:18px;font-size:30px;color:var(--c);opacity:.55}
+.chip:hover{transform:translateY(-4px)}
+.chip.say{animation:latido .6s ease}
+@keyframes latido{40%{transform:scale(1.07);box-shadow:0 0 0 14px color-mix(in srgb,var(--c) 22%,transparent)}}
+.cu .chip{padding:12px 26px}.cu .chip .w{font-size:52px}
+.pill{display:inline-block;font-family:var(--mono);font-size:26px;letter-spacing:.12em;text-transform:uppercase;padding:10px 24px;border-radius:999px;
+  background:color-mix(in srgb,var(--c,var(--oro)) 16%,#fff);color:var(--c,var(--oro2));border:2px solid color-mix(in srgb,var(--c,var(--oro)) 55%,transparent)}
+.btn{font:inherit;font-family:var(--mono);font-size:28px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:0;border-radius:999px;
+  padding:18px 40px;background:linear-gradient(135deg,#12332b,var(--bosque));color:var(--crema);box-shadow:0 12px 28px rgba(18,51,43,.3);transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.gold{background:linear-gradient(135deg,var(--oro2),var(--oro));color:#fff}
+.btn.ghost{background:transparent;color:var(--tinta);box-shadow:none;border:2px solid var(--oro)}
+.card{background:#fff;border:2px solid rgba(165,130,74,.35);border-radius:34px;box-shadow:0 18px 44px rgba(18,51,43,.10)}
+
+/* resaltados de sonido dentro de las palabras */
+.hn,.hs,.hz,.hc{font-style:normal;border-radius:10px;padding:0 6px;margin:0 -2px}
+.hn{background:color-mix(in srgb,var(--nas) 22%,transparent);color:var(--nas)}
+.hs{background:color-mix(in srgb,var(--sif) 22%,transparent);color:var(--sif)}
+.hz{background:color-mix(in srgb,var(--vib) 26%,transparent);color:#9a6a00}
+.hc{background:color-mix(in srgb,var(--chu) 22%,transparent);color:var(--chu)}
+.dark .hs{color:#5be3b3}.dark .hz{color:#ffd166}.dark .hn{color:#8cc4f5}.dark .hc{color:#ff9fba}
+.hz.buzz{display:inline-block;animation:vibra .12s linear infinite}
+@keyframes vibra{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1.5px)}50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,1.5px)}100%{transform:translate(0,0)}}
+.hs.sss{display:inline-block;animation:sisea 2.4s ease-in-out infinite}
+@keyframes sisea{50%{transform:scaleX(1.18) skewX(-8deg)}}
+
+/* ── Interfaz fuera del escenario ──────────────────────────────────────── */
+#ui{position:fixed;left:0;right:0;bottom:0;z-index:20;pointer-events:none}
+#prog{height:5px;background:rgba(255,255,255,.08)}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro),var(--oro-claro));transition:width .5s ease}
+#count{position:fixed;right:14px;bottom:14px;font:12px var(--mono);letter-spacing:.1em;color:#fff;background:rgba(18,51,43,.7);padding:6px 12px;border-radius:999px;pointer-events:none;opacity:.85}
+#tools{position:fixed;right:14px;top:14px;z-index:30;display:flex;gap:8px;transition:opacity .4s}
+#tools button{font:600 13px var(--mono);background:rgba(18,51,43,.78);color:#e9dcb7;border:1px solid rgba(217,189,134,.5);border-radius:999px;padding:8px 14px;cursor:pointer}
+#tools button:hover{background:rgba(31,107,85,.95)}
+body.quiet #tools{opacity:0}
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(10,24,19,.95);color:#f3eee2;padding:18px 32px 24px;font:16px/1.55 var(--sans);display:none;border-top:2px solid var(--oro)}
+#notes.on{display:block}
+#notes b{font-family:var(--mono);color:var(--oro-claro);letter-spacing:.14em;font-size:12px;text-transform:uppercase;display:block;margin-bottom:6px}
+#help{position:fixed;inset:0;z-index:40;background:rgba(6,19,15,.92);color:#f3eee2;display:none;place-items:center;font:20px/1.9 var(--sans)}
+#help.on{display:grid}#help div{max-width:620px}#help kbd{font-family:var(--mono);background:#1f6b55;padding:2px 10px;border-radius:8px;margin-right:6px}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:50;background:#12332b;color:#e9dcb7;border:1px solid var(--oro);padding:10px 22px;border-radius:999px;font:600 14px var(--mono);opacity:0;transition:opacity .4s;pointer-events:none}
+#toast.on{opacity:1}
+canvas.scope{display:block;width:100%;height:100%}
+@media print{#tools,#ui,#count{display:none}}
+@media (prefers-reduced-motion:reduce){.fl,.shimmer,.hz.buzz,.hs.sss{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage"></div></div>
+<div id="ui"><div id="prog"><i></i></div></div>
+<div id="count"></div>
+<div id="tools"><button id="bSound" title="Sonido (S)">♪ SON</button><button id="bNotes" title="Notas (N)">NOTES</button><button id="bFull" title="Pantalla completa (F)">⛶</button><button id="bHelp" title="Ayuda (?)">?</button></div>
+<div id="notes"></div>
+<div id="help"><div><b style="font:600 14px var(--mono);letter-spacing:.2em;color:#d9bd86">ATAJOS</b><br>
+<kbd>→</kbd><kbd>espacio</kbd><kbd>clic</kbd> avanzar un paso<br><kbd>←</kbd> retroceder<br><kbd>F</kbd> pantalla completa<br>
+<kbd>N</kbd> notas de la clase (con los tiempos)<br><kbd>S</kbd> sonido sí / no<br><kbd>B</kbd> saltar o incluir las diapositivas bonus<br>
+<kbd>1</kbd>–<kbd>9</kbd> · <kbd>Inicio</kbd> · <kbd>Fin</kbd> ir a otra diapositiva<br>Las fichas de palabras suenan al hacer clic.</div></div>
+<div id="toast"></div>
+
+<script>
+/* ═══ 1. AUDIO: el silbido de la serpiente y el zumbido de la abeja se generan aquí ═══ */
+let AC = null, soundOn = true;
+function ac(){ if (!AC){ const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+function ruido(a, d){ const n = Math.floor(a.sampleRate * d), buf = a.createBuffer(1, n, a.sampleRate), x = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) x[i] = Math.random() * 2 - 1; const s = a.createBufferSource(); s.buffer = buf; return s; }
+/* [s]: ruido agudo, sin voz */
+function hiss(d = 1.7){ if (!soundOn) return; const a = ac(); if (!a) return; const t = a.currentTime;
+  const s = ruido(a, d), hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 4800;
+  const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .18); g.gain.setValueAtTime(.32, t + d - .35); g.gain.linearRampToValueAtTime(0, t + d);
+  s.connect(hp); hp.connect(g); g.connect(a.destination); s.start(t); }
+/* [z]: el mismo ruido, pero con la voz (un pulso grave) por debajo: eso es «vibrar» */
+function buzz(d = 1.7){ if (!soundOn) return; const a = ac(); if (!a) return; const t = a.currentTime;
+  const s = ruido(a, d), hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3800;
+  const am = a.createGain(); am.gain.value = .12; const lfo = a.createOscillator(); lfo.frequency.value = 95; const lg = a.createGain(); lg.gain.value = .12; lfo.connect(lg); lg.connect(am.gain);
+  const voz = a.createOscillator(); voz.type = 'sawtooth'; voz.frequency.value = 118; const vg = a.createGain(); vg.gain.value = .07;
+  const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.9, t + .18); g.gain.setValueAtTime(.9, t + d - .35); g.gain.linearRampToValueAtTime(0, t + d);
+  s.connect(hp); hp.connect(am); am.connect(g); voz.connect(vg); vg.connect(g); g.connect(a.destination);
+  lfo.start(t); voz.start(t); s.start(t); lfo.stop(t + d); voz.stop(t + d); }
+function speak(txt, rate = .82){ if (!soundOn || !('speechSynthesis' in window)) return; try{
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; u.rate = rate;
+  const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); }catch(e){} }
+
+/* ═══ 2. ESTILOS PROPIOS DE ESTA CLASE ═══ */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.grid{display:grid;gap:26px}
+.tile{background:#fff;border:2px solid rgba(165,130,74,.35);border-radius:30px;padding:28px 32px;box-shadow:0 16px 40px rgba(18,51,43,.10);color:var(--tinta)}
+.tile h4{font-family:var(--display);font-weight:600;font-size:52px;line-height:1.05;margin-bottom:10px}
+.tile p{font-size:30px;line-height:1.4;color:var(--suave)}
+.tile .ico{font-size:64px;line-height:1;margin-bottom:12px;display:block}
+.dark .tile{background:rgba(255,255,255,.06);border-color:rgba(217,189,134,.35);color:var(--crema)}
+.dark .tile p{color:#bfd6cc}
+.tag{display:inline-block;font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;padding:8px 20px;border-radius:999px;background:var(--crema);color:var(--oro2);border:2px solid rgba(165,130,74,.45);margin:0 10px 12px 0}
+.dark .tag{background:rgba(217,189,134,.12);color:var(--oro-claro)}
+.ex{font-family:var(--display);font-style:italic;font-size:44px;line-height:1.3;color:var(--tinta)}
+.ex b{font-style:normal;color:var(--oro2);font-weight:600}
+.dark .ex{color:var(--crema)}.dark .ex b{color:var(--oro-claro)}
+.card-v{width:250px;height:330px;border-radius:26px;background:#fff;box-shadow:0 18px 40px rgba(18,51,43,.18);display:flex;flex-direction:column;justify-content:space-between;padding:22px;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card-v .vf{font-family:var(--mono);font-size:22px;letter-spacing:.1em;color:var(--oro2)}
+.card-v .q{font-family:var(--display);font-size:40px;line-height:1.1;color:var(--tinta)}
+.card-v.flip{transform:rotate(-3deg) scale(1.04);background:#12332b}
+.card-v.flip .q{color:var(--crema)}.card-v.flip .vf{color:var(--oro-claro)}
+.agenda li{list-style:none;display:grid;grid-template-columns:90px 1fr auto;align-items:baseline;gap:20px;padding:16px 0;border-bottom:2px solid rgba(165,130,74,.25)}
+.agenda .n{font-family:var(--display);font-size:64px;color:var(--oro);line-height:1}
+.agenda .t{font-family:var(--display);font-size:54px;line-height:1.1}
+.agenda .m{font-family:var(--mono);font-size:24px;color:var(--suave)}
+.sit{font-family:var(--display);font-size:72px;line-height:1.15;min-height:180px}
+.mq .q2{font-family:var(--display);font-size:72px;line-height:1.2;color:var(--tinta);min-height:190px}
+.mq .opt{font-family:var(--sans);font-size:36px;font-weight:600;padding:18px 34px;border-radius:24px;border:3px solid rgba(31,107,85,.4);background:#fff;color:var(--bosque);cursor:pointer;transition:transform .2s}
+.mq .opt:hover{transform:translateY(-3px)}
+.mq .opt.ok{background:var(--sif);color:#fff;border-color:var(--sif);animation:latido .6s}
+.mq .opt.no{opacity:.45;animation:sacude .45s}
+.mq .fb{font-family:var(--display);font-style:italic;font-size:46px;min-height:64px;margin-top:18px}
+@keyframes sacude{25%{transform:translateX(-14px)}50%{transform:translateX(14px)}75%{transform:translateX(-8px)}}
+.url{font-family:var(--mono);font-size:26px;color:var(--bosque);background:var(--menta2);padding:6px 16px;border-radius:12px}
+.big-q{font-family:var(--display);font-size:110px;line-height:1.05}
+.big-q em{color:var(--oro-claro)}
+</style>`);
+
+/* ═══ 3. LAS DIAPOSITIVAS ═══ */
+const DECK = [];
+const chrome = (lab, sec) => `<div class="top lbl">${lab}</div><div class="foot">Vive el francés · B2</div><div class="foot2">${sec}</div>`;
+const SEC = 'Tellement genré ! · Séance 2';
+
+/* 1 · Portada */
+DECK.push({ theme:'dark', trans:'zoom', label:'Portada',
+  notes:'Minutos 0 a 3. Bienvenida. Mientras van entrando: «Bonsoir ! Comment s’est passé votre week-end ?». Hoy son dos cosas: seguimos con la unidad 2 y, por primera vez, nos tomamos un momento para conocer juntos la plataforma.',
+  html:`<div class="abs" style="left:120px;top:210px;width:1600px">
+     <div class="lbl a-up">Unité 2 · Séance du lundi 7 décembre</div>
+     <h1 class="h1 a-up d1" style="margin-top:26px">Tellement <em class="shimmer">genré</em>&nbsp;!</h1>
+     <div class="rule a-up d2"></div>
+     <p class="lead a-up d3" style="font-size:52px">Réagir, nuancer, se retenir… <br>et découvrir <em class="i" style="color:var(--oro-claro)">notre plateforme</em>.</p></div>
+   <div class="foot">Vive el francés · B2</div><div class="foot2">Prof. Miguel Tillero</div>` });
+
+/* 2 · Feuille de route */
+DECK.push({ theme:'light', trans:'slide', label:'Feuille de route',
+  notes:'Minuto 3. Presenta el plan sin detenerte: así saben que la plataforma tiene su momento y que no se come la clase.',
+  html:`${chrome('Feuille de route', SEC)}
+   <ol class="agenda abs" style="left:120px;top:170px;width:1680px">
+     <li class="b" data-s="1" data-fx="left"><span class="n">1</span><span class="t">On se rappelle : la séance passée</span><span class="m">8 min</span></li>
+     <li class="b" data-s="1" data-fx="left"><span class="n">2</span><span class="t">La plateforme : <em class="i">à quoi ça va nous servir ?</em></span><span class="m">22 min</span></li>
+     <li class="b" data-s="1" data-fx="left"><span class="n">3</span><span class="t">En équipe mixte : exprimer un effet, émettre une réserve</span><span class="m">15 min</span></li>
+     <li class="b" data-s="1" data-fx="left"><span class="n">4</span><span class="t">La retenue : je n’ose pas…</span><span class="m">7 min</span></li>
+     <li class="b" data-s="1" data-fx="left"><span class="n">5</span><span class="t">Ça passe pas ! Réagir à l’offense</span><span class="m">18 min</span></li>
+     <li class="b" data-s="1" data-fx="left"><span class="n">6</span><span class="t">Le verbe <em class="i">passer</em> et <em class="i">soit… soit…</em></span><span class="m">12 min</span></li>
+     <li class="b" data-s="1" data-fx="left"><span class="n">7</span><span class="t">Bilan et mission pour mercredi</span><span class="m">8 min</span></li>
+   </ol>` });
+
+/* 3 · Rappel: el juego de los estereotipos */
+const CARTAS = ['Les femmes font mieux le ménage.', 'Les hommes ne peuvent faire qu’une chose à la fois.', 'Les hommes conduisent mieux.', 'Les hommes sont impulsifs.', 'Les femmes sont bavardes.', 'Les hommes sont insensibles.', 'Les femmes ont moins de force.', 'Les hommes ont plus d’ambitions.'];
+DECK.push({ theme:'light', trans:'zoom', label:'Rappel · Vrai ou faux ?',
+  notes:'Minutos 3 a 8. Repaso de la unidad 2 (libro p. 26). Clic en una carta para voltearla y pide a alguien que reaccione con una expresión: «N’importe quoi !», «C’est tellement cliché !», «Ça dépend…», «Je suis plutôt d’accord». Insiste en que justifiquen. La carta «Les hommes ont plus d’ambitions» sirve de puente con el documento de TV5Monde de la sesión pasada (la cosmética africana y la ambición): pregunta qué recuerdan del video.',
+  html:`${chrome('On se rappelle · Le jeu des stéréotypes', SEC)}
+   <div class="abs" style="left:120px;top:150px;width:1680px;display:flex;flex-wrap:wrap;gap:26px;justify-content:center">
+     ${CARTAS.map((c, i) => `<div class="card-v b" data-s="1" data-fx="pop" data-flip style="transition-delay:${i * 60}ms"><span class="vf">VRAI OU FAUX ? · ${i + 1}</span><span class="q">${c}</span></div>`).join('')}
+   </div>
+   <div class="abs b" data-s="2" style="left:120px;bottom:130px;width:1680px;text-align:center">
+     <span class="tag">N’importe quoi !</span><span class="tag">C’est tellement cliché !</span><span class="tag">Ça dépend…</span><span class="tag">Je suis plutôt d’accord</span></div>` });
+
+/* 4 · Rappel: tellement, pourvu que, avoir hâte */
+DECK.push({ theme:'dark', trans:'circle', label:'Rappel · tellement, pourvu que',
+  notes:'Minutos 8 a 10. Tres frases en voz alta, con énfasis (es el punto de pronunciación de la unidad: l’emphase). Pide a cada uno completar una frase con su propia experiencia de la semana.',
+  html:`${chrome('On se rappelle · Grammaire', SEC)}
+   <div class="abs" style="left:120px;top:190px;width:1680px">
+     <p class="ex b" data-s="1">J’étais <b>tellement</b> fatigué(e) <b>que</b>… <span style="opacity:.6">(conséquence)</span></p>
+     <p class="ex b" data-s="2" style="margin-top:40px">Il y a <b>tellement de</b> stéréotypes <b>que</b>…</p>
+     <p class="ex b" data-s="3" style="margin-top:40px"><b>Pourvu que</b> le cours de ce soir <b>soit</b>… <span style="opacity:.6">(+ subjonctif)</span></p>
+     <p class="ex b" data-s="4" style="margin-top:40px">J’<b>ai hâte de</b> + infinitif · J’<b>ai hâte que</b> + subjonctif</p>
+   </div>` });
+
+/* 5 · Plataforma: pregunta abierta */
+DECK.push({ theme:'dark', trans:'zoom', label:'Plateforme · La question',
+  notes:'Minutos 10 a 16. Lluvia de ideas, primero sin mostrar nada. Pregunta abierta y deja que cada uno conteste. Truco: obliga a usar las expresiones de la etiqueta, que son justo el objetivo de la lección de hoy (exprimer un effet). Escribe sus ideas en el chat o en voz alta. No corrijas todavía, solo recoge.',
+  html:`${chrome('Notre plateforme', SEC)}
+   <div class="abs" style="left:120px;top:200px;width:1680px">
+     <p class="big-q a-up">À votre avis, à quoi va nous <em>servir</em> la plateforme ?</p>
+     <div class="rule a-up d1"></div>
+     <div class="b" data-s="1" style="margin-top:20px">
+       <span class="tag">Ça va nous permettre de…</span><span class="tag">Ça va nous aider à…</span><span class="tag">Ça favorise…</span><span class="tag">Ça évite de…</span></div>
+     <p class="lead b" data-s="2" style="margin-top:30px">Et si vous avez un doute : <em class="i" style="color:var(--oro-claro)">J’ai une petite réserve sur… · Je tique un peu sur…</em></p>
+   </div>` });
+
+/* 6 · Plataforma: lo que hay dentro */
+const PLAT = [
+  ['📅', 'Le calendrier', 'Les huit séances du cycle, avec les dates exactes et le thème de chaque cours.'],
+  ['✅', 'Mon assiduité', 'Chaque présence est enregistrée : vous voyez votre parcours séance après séance.'],
+  ['📝', 'Mes devoirs', 'Les consignes, la date limite, et votre texte envoyé directement au prof.'],
+  ['🎯', 'Les fiches', 'Des exercices corrigés tout de suite, avec l’explication avant la pratique.'],
+  ['📊', 'Mes résultats', 'Vos notes, le détail par compétence et le commentaire du professeur.'],
+  ['👨‍👩‍👦', 'Pour la famille', 'Un espace en lecture seule pour suivre les progrès, sans rien demander.']];
+DECK.push({ theme:'light', trans:'rise', label:'Plateforme · Ce qu’on y trouve',
+  notes:'Minutos 16 a 20. Revela tarjeta por tarjeta y compáralas con lo que dijeron: «Ah, vous l’aviez dit !». En cada una, pide una frase con la expresión de efecto: «Le calendrier, ça évite de se tromper de date».',
+  html:`${chrome('Notre plateforme · Ce qu’on y trouve', SEC)}
+   <div class="abs grid" style="left:120px;top:160px;width:1680px;grid-template-columns:repeat(3,1fr)">
+     ${PLAT.map((p, i) => `<div class="tile b" data-s="${i + 1}" data-fx="pop"><span class="ico">${p[0]}</span><h4>${p[1]}</h4><p>${p[2]}</p></div>`).join('')}
+   </div>` });
+
+/* 7 · Plataforma: visita guiada en vivo */
+DECK.push({ theme:'light', trans:'slide', label:'Plateforme · Visite guidée',
+  notes:'Minutos 20 a 27. Sal de la presentación y comparte tu pantalla con su panel (o el tuyo en vista de alumno). Recorre en este orden: entrar, el curso con el calendario, Mi asistencia, Mis pendientes y los deberes, Materiales con las fichas B2, Mis resultados. Pide que cada uno entre al mismo tiempo desde su teléfono o su computadora. Si alguien no recuerda la contraseña, desde la página de acceso puede pedir un enlace nuevo.',
+  html:`${chrome('Notre plateforme · Visite guidée', SEC)}
+   <div class="abs" style="left:120px;top:170px;width:1680px">
+     <div class="tile b" data-s="1" data-fx="left" style="display:flex;gap:30px;align-items:center"><span class="h2" style="color:var(--oro)">1</span><div><h4>J’entre avec mon compte</h4><p><span class="url">migueltillero-ship-it.github.io/MiguelTillero/login.html</span></p></div></div>
+     <div class="tile b" data-s="2" data-fx="left" style="display:flex;gap:30px;align-items:center;margin-top:22px"><span class="h2" style="color:var(--oro)">2</span><div><h4>Mon cours : le calendrier et mon assiduité</h4><p>Les huit séances, jusqu’au lundi 11 janvier.</p></div></div>
+     <div class="tile b" data-s="3" data-fx="left" style="display:flex;gap:30px;align-items:center;margin-top:22px"><span class="h2" style="color:var(--oro)">3</span><div><h4>Mes pendientes et mes devoirs</h4><p>Ce qui reste à faire, avec la date.</p></div></div>
+     <div class="tile b" data-s="4" data-fx="left" style="display:flex;gap:30px;align-items:center;margin-top:22px"><span class="h2" style="color:var(--oro)">4</span><div><h4>Les fiches et mes résultats</h4><p>On s’entraîne, et le prof voit le travail de chacun.</p></div></div>
+   </div>` });
+
+/* 8 · Plataforma: misión en directo */
+DECK.push({ theme:'dark', trans:'circle', label:'Plateforme · Mission',
+  notes:'Minutos 27 a 32. Misión en vivo: que todos abran la ficha «Tellement genré ! · nommer les clichés» desde su cuenta y hagan los dos primeros ejercicios ahora. Tú ves en tu panel que quedó registrado: díselo en voz alta, motiva mucho. Cierra la parte de plataforma con una ronda rápida: «Pour moi, la plateforme va m’aider à…» y, si quieren, una reserva.',
+  html:`${chrome('Mission en direct', SEC)}
+   <div class="abs" style="left:120px;top:190px;width:1680px">
+     <p class="lbl a-up" style="font-size:30px">5 minutes · chacun avec son compte</p>
+     <h2 class="h2 a-up d1" style="margin-top:20px">Ouvrez la fiche <em>« Tellement genré ! »</em><br>et faites les deux premiers exercices.</h2>
+     <div class="rule a-up d2"></div>
+     <p class="lead b" data-s="1">Pour finir, un tour de table :</p>
+     <p class="ex b" data-s="1" style="margin-top:16px">« Pour moi, la plateforme va m’<b>aider à</b>… » <br>« J’ai <b>une petite réserve sur</b>… »</p>
+   </div>` });
+
+/* 9 · En équipe mixte: pour / contre */
+DECK.push({ theme:'light', trans:'wipe', label:'En équipe mixte · Pour ou contre',
+  notes:'Minutos 32 a 40. Libro p. 30, actividades 17 y 18. Primero: ¿qué deportes mixtos conocen? (le patinage artistique, le tennis en double mixte, le badminton…). Luego revela los argumentos y pide que cada uno elija uno a favor y uno en contra, con «D’un côté, c’est vrai que… Mais d’un autre côté…».',
+  html:`${chrome('En équipe mixte ! · p. 30', SEC)}
+   <div class="abs" style="left:120px;top:150px;width:1680px">
+     <h2 class="h3 a-up">Des équipes mixtes dans le sport : <em>pour ou contre ?</em></h2>
+     <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:30px">
+       <div class="tile b" data-s="1" data-fx="left"><h4 style="color:var(--sif)">POUR</h4>
+         <p>· Ça aide à briser et à déconstruire les stéréotypes.</p><p>· Ça apprend l’égalité et le respect.</p><p>· Ça permet une meilleure socialisation.</p></div>
+       <div class="tile b" data-s="2" data-fx="right"><h4 style="color:var(--chu)">CONTRE</h4>
+         <p>· Ça revient à nier les différences de morphologie.</p><p>· Ça peut se révéler dangereux.</p><p>· Ça poserait des problèmes de vestiaires.</p></div>
+     </div>
+     <p class="ex b" data-s="3" style="margin-top:34px;text-align:center"><b>D’un côté</b>, c’est vrai que… <b>Mais d’un autre côté</b>…</p>
+   </div>` });
+
+/* 10 · Exprimer un effet / émettre une réserve */
+DECK.push({ theme:'dark', trans:'zoom', label:'Exprimer un effet · une réserve',
+  notes:'Minutos 40 a 44. La explicación antes de practicar. Efecto: aider à + infinitivo; permettre de + infinitivo; favoriser / entraîner + nombre; éviter de / empêcher de + infinitivo. Reserva: más suave que oponerse. «Je tique un peu sur» es familiar. Error típico: «ça aide de» (es «aider à») y «ça permet à faire» (es «permettre de»).',
+  html:`${chrome('Communication · p. 31 et 36', SEC)}
+   <div class="abs grid" style="left:120px;top:160px;width:1680px;grid-template-columns:1fr 1fr">
+     <div class="tile b" data-s="1"><h4>Exprimer un effet</h4>
+       <p class="ex" style="font-size:38px">Ça <b>aide à</b> + inf.<br>Ça <b>permet de</b> + inf.<br>Ça <b>favorise</b> / ça <b>entraîne</b> + nom<br>Ça <b>évite de</b> / ça <b>empêche de</b> + inf.</p></div>
+     <div class="tile b" data-s="2"><h4>Émettre une réserve</h4>
+       <p class="ex" style="font-size:38px">J’ai <b>une petite réserve sur</b>…<br>Je suis (plutôt) <b>réticent(e) sur</b>…<br>Je <b>tique un peu sur</b>… <span style="opacity:.6">(familier)</span></p></div>
+   </div>
+   <p class="lead b" data-s="3" style="position:absolute;left:120px;bottom:140px;width:1680px">⚠️ On dit <em class="i" style="color:var(--oro-claro)">ça aide <b>à</b></em> et <em class="i" style="color:var(--oro-claro)">ça permet <b>de</b></em>, jamais « ça aide de » ni « ça permet à faire ».</p>` });
+
+/* 11 · Quiz: effet ou réserve, préposition */
+DECK.push({ theme:'light', trans:'slide', label:'Jeu · La bonne préposition',
+  notes:'Minutos 44 a 47. Juego rápido: que contesten en voz alta antes de hacer clic. Clic en la respuesta para corregir.',
+  html:`${chrome('Jeu · La bonne construction', SEC)}<div class="abs mq" data-mq="effet" style="left:160px;top:170px;width:1600px;text-align:center"></div>` });
+
+/* 12 · La retenue */
+DECK.push({ theme:'light', trans:'rise', label:'La retenue',
+  notes:'Minutos 47 a 54. Libro p. 31, actividades 20 y 21. Explica: «je n’ose pas» (miedo o timidez), «je me retiens de» (lo quiero hacer pero me controlo), «je ne me permets pas de» (por respeto o educación). Las tres van seguidas de infinitivo. Luego, actividad 21: que cada uno cuente algo que no se atreve a hacer en el trabajo, en un viaje o en una reunión.',
+  html:`${chrome('Exprimer la retenue · p. 31', SEC)}
+   <div class="abs" style="left:120px;top:160px;width:1680px">
+     <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+       <div class="tile b" data-s="1" data-fx="pop"><h4>Je n’ose pas</h4><p>la peur, la timidité</p><p class="ex" style="font-size:34px;margin-top:12px">Je <b>n’ose pas</b> poser des questions sur leur vie privée.</p></div>
+       <div class="tile b" data-s="2" data-fx="pop"><h4>Je me retiens de</h4><p>j’en ai envie, mais je me contrôle</p><p class="ex" style="font-size:34px;margin-top:12px">Je <b>me retiens d’</b>insulter mes adversaires.</p></div>
+       <div class="tile b" data-s="3" data-fx="pop"><h4>Je ne me permets pas de</h4><p>par respect, par politesse</p><p class="ex" style="font-size:34px;margin-top:12px">Je <b>ne me permets pas de</b> les questionner.</p></div>
+     </div>
+     <p class="ex b" data-s="4" style="margin-top:40px;text-align:center">Et vous ? Au travail, en voyage, en réunion… qu’est-ce que vous <b>n’osez pas</b> faire ?</p>
+   </div>` });
+
+/* 13 · Ça passe pas: el cartel */
+DECK.push({ theme:'dark', trans:'circle', label:'Ça passe pas !',
+  notes:'Minutos 54 a 58. Libro p. 32, actividad 22. Lee las frases del cartel belga y pregunta: ¿a quién se dicen? ¿por qué son sexistas? Después, el testimonio de Lucie (act. 23): ¿qué piensan de la reacción de sus colegas y de la de ella?',
+  html:`${chrome('Ça passe pas ! · p. 32', SEC)}
+   <div class="abs" style="left:120px;top:170px;width:1680px">
+     <h2 class="h2 a-up">« C’est <em>sexiste</em> »</h2>
+     <div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:40px">
+       ${['Tu t’occupes de prendre des notes ?', 'Oh, t’as tes règles ou quoi ?!', 'Chut, laisse-moi t’expliquer…', 'Comment tu vas, ma jolie ?'].map((t, i) => `<div class="tile b" data-s="${i + 1}" data-fx="pop" style="max-width:780px"><p class="ex" style="font-size:46px">« ${t} »</p></div>`).join('')}
+     </div>
+     <p class="lead b" data-s="5" style="margin-top:36px">À qui dit-on ces phrases ? Pourquoi sont-elles sexistes ?</p>
+   </div>` });
+
+/* 14 · Juger un propos / réagir à l'offense */
+DECK.push({ theme:'light', trans:'zoom', label:'Juger · Réagir à l’offense',
+  notes:'Minutos 58 a 63. La explicación. Para juzgar: de lo más suave («Ça va, ça passe», «C’est pour rire») a lo más fuerte («C’est inacceptable»). Para reaccionar a la ofensa: del registro estándar al familiar («Je lui rentre dedans», «J’en ai marre»). Ojo con «Je me sens blasé(e)»: es cansado, harto, no «blasé» en el sentido español.',
+  html:`${chrome('Juger un propos · Réagir à l’offense', SEC)}
+   <div class="abs grid" style="left:120px;top:160px;width:1680px;grid-template-columns:1fr 1fr">
+     <div class="tile b" data-s="1"><h4>Juger un propos</h4>
+       <p><span class="tag">Ça va, ça passe</span><span class="tag">C’est pour rire</span><span class="tag">Ça part d’une bonne intention</span><span class="tag">C’est une mauvaise blague</span><span class="tag">C’est hyper déplacé</span><span class="tag">C’est sexiste</span><span class="tag">C’est inacceptable</span><span class="tag">Faut pas laisser passer ça</span></p></div>
+     <div class="tile b" data-s="2"><h4>Réagir à l’offense</h4>
+       <p><span class="tag">Ça me déstabilise</span><span class="tag">Ça m’énerve</span><span class="tag">Ça me fatigue</span><span class="tag">Je me sens blasé(e)</span><span class="tag">Je l’ignore</span><span class="tag">Je ne sais pas quoi dire</span><span class="tag">J’en ai marre</span><span class="tag">Je lui rentre dedans</span></p></div>
+   </div>` });
+
+/* 15 · Situaciones (act. 26) */
+const SITUACIONES = ['Un(e) inconnu(e) vous aborde dans la rue pour engager la conversation.', 'Quelqu’un lit vos messages par-dessus votre épaule.', 'Un(e) collègue fait un commentaire sur votre physique.', 'Un(e) ami(e) critique vos choix professionnels.', 'Une personne vous insulte.', 'On vous dit : « Tu conduis bien… pour une femme ! »', 'On vous dit : « Un homme sage-femme ? Ce n’est pas un métier pour toi ! »'];
+DECK.push({ theme:'dark', trans:'wipe', label:'À vous · Comment réagissez-vous ?',
+  notes:'Minutos 63 a 72. Actividad 26, en parejas o de uno en uno. Haz clic en «Tirer une situation»: la persona nombrada reacciona con una expresión de la diapositiva anterior y otro juzga su reacción. La última situación adelanta el Rendez-vous del miércoles (Elias, sage-femme, p. 34).',
+  html:`${chrome('À vous ! · Activité 26', SEC)}
+   <div class="abs" style="left:120px;top:200px;width:1680px;text-align:center">
+     <p class="lbl">Situation</p>
+     <p class="sit" id="sit" style="margin-top:20px;color:var(--crema)">Cliquez pour tirer une situation…</p>
+     <button class="btn gold" id="tirer" style="margin-top:30px">🎲 Tirer une situation</button>
+     <p class="ex" style="margin-top:50px;font-size:38px;opacity:.85">« Moi, quand… , <b>ça m’énerve tellement que</b>… »</p>
+   </div>` });
+
+/* 16 · El verbo passer */
+DECK.push({ theme:'light', trans:'rise', label:'Le verbe passer',
+  notes:'Minutos 72 a 77. Libro p. 36. Cinco usos de «passer» con su equivalente. El más útil para reaccionar: «ça passe / ça ne passe pas» (aceptable / inaceptable).',
+  html:`${chrome('Expressions avec le verbe passer · p. 36', SEC)}
+   <div class="abs" style="left:120px;top:150px;width:1680px">
+     ${[['passer par', 'utiliser', 'Je passe par l’humour.'], ['faire passer un message', 'faire prendre conscience', 'J’ai fait passer le message.'], ['ça passe / ça ne passe pas', 'c’est acceptable ≠ inacceptable', 'Ce genre de remarque, ça ne passe pas.'], ['se faire passer pour', 'prétendre être', 'Je me fais passer pour une idiote.'], ['se passer de', 's’abstenir, se priver de', 'Je me passerais bien de ses commentaires !']]
+       .map((r, i) => `<div class="b" data-s="${i + 1}" data-fx="left" style="display:grid;grid-template-columns:560px 480px 1fr;gap:24px;align-items:baseline;padding:16px 0;border-bottom:2px solid rgba(165,130,74,.25)"><span class="h3" style="font-size:52px">${r[0]}</span><span class="p">= ${r[1]}</span><span class="ex" style="font-size:36px">${r[2]}</span></div>`).join('')}
+   </div>` });
+
+/* 17 · Soit… soit… */
+DECK.push({ theme:'dark', trans:'zoom', label:'Soit… soit…',
+  notes:'Minutos 77 a 80. Libro p. 37. «Soit… soit…» presenta una elección entre dos posibilidades; delante de verbo conjugado, de infinitivo, de nombre o de pronombre. Ejemplo del Rendez-vous de Elias: «Soit j’accouche votre femme…, soit je vous donne ma blouse». Pide que cada uno invente un dilema con «soit… soit…».',
+  html:`${chrome('Grammaire · Soit… soit… · p. 37', SEC)}
+   <div class="abs" style="left:120px;top:190px;width:1680px">
+     <h2 class="h2 a-up">Un choix entre <em>deux possibilités</em></h2>
+     <p class="ex b" data-s="1" style="margin-top:40px"><b>Soit</b> je ne disais rien, <b>soit</b> je m’énervais.</p>
+     <p class="ex b" data-s="2" style="margin-top:24px">Vous pouvez <b>soit</b> jouer avec les garçons, <b>soit</b> jouer entre vous.</p>
+     <p class="ex b" data-s="3" style="margin-top:24px">Notre bébé s’appellera <b>soit</b> Gabriel, <b>soit</b> Louna.</p>
+     <p class="lead b" data-s="4" style="margin-top:40px">À vous : un dilème de votre semaine avec <em class="i" style="color:var(--oro-claro)">soit… soit…</em></p>
+   </div>` });
+
+/* 18 · Quiz final */
+DECK.push({ theme:'light', trans:'slide', label:'Jeu · Tout ensemble',
+  notes:'Minutos 80 a 84. Repaso de todo lo de hoy en un juego. Que contesten antes de hacer clic.',
+  html:`${chrome('Jeu · Tout ensemble', SEC)}<div class="abs mq" data-mq="final" style="left:160px;top:170px;width:1600px;text-align:center"></div>` });
+
+/* 19 · Bilan y misión */
+DECK.push({ theme:'dark', trans:'zoom', label:'Bilan · Mission pour mercredi',
+  notes:'Minutos 84 a 90. Exit ticket: cada uno dice una cosa que aprendió y una reacción del día. Misión en la plataforma, con su cuenta: terminar la ficha «Tellement genré !» y la de «Bébés et jouets». Anuncia el miércoles 9: Rendez-vous con Elias, sage-femme (p. 34-35), y el método DELF para la introducción y la conclusión.',
+  html:`<canvas id="confetti" width="1920" height="1080" class="abs" style="left:0;top:0;pointer-events:none"></canvas>
+   ${chrome('Bilan', SEC)}
+   <div class="abs" style="left:120px;top:180px;width:1680px">
+     <h2 class="h2 a-up">Aujourd’hui, j’ai appris <em>à…</em></h2>
+     <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:40px">
+       <div class="tile b" data-s="1"><span class="ico">🎯</span><h4>Mission pour mercredi</h4><p>Avec votre compte : terminer les fiches « Tellement genré ! » et « Bébés et jouets ».</p></div>
+       <div class="tile b" data-s="2"><span class="ico">🩺</span><h4>Mercredi 9 décembre</h4><p>Rendez-vous avec Elias, sage-femme, et la méthode DELF : l’introduction et la conclusion.</p></div>
+     </div>
+     <p class="lead b" data-s="3" style="margin-top:40px;text-align:center"><em class="i shimmer" style="font-size:80px;font-family:var(--display)">Merci et à mercredi !</em></p>
+   </div>`,
+  step:(n)=>{ if (n===3) confeti(); } });
+
+/* ═══ JUEGOS DE ESTA CLASE ═══ */
+const MQ = {
+  effet: [
+    ['Les équipes mixtes, ça aide … déconstruire les stéréotypes.', ['à', 'de', 'pour'], 'à'],
+    ['La plateforme, ça permet … suivre nos progrès.', ['à', 'de', '—'], 'de'],
+    ['Le sport mixte, ça favorise … le respect.', ['à', 'de', '—'], '—'],
+    ['Le calendrier, ça évite … se tromper de date.', ['à', 'de', 'pour'], 'de'],
+    ['Les toilettes mixtes, j’ai une petite réserve … la question.', ['sur', 'de', 'à'], 'sur'],
+    ['Ça empêche les filles … jouer.', ['à', 'de', 'pour'], 'de']],
+  final: [
+    ['« Chut, laisse-moi t’expliquer… » C’est…', ['hyper déplacé', 'pour rire', 'une bonne intention'], 'hyper déplacé'],
+    ['J’en ai envie, mais je me contrôle : je … de répondre.', ['me retiens', 'n’ose pas', 'me passe'], 'me retiens'],
+    ['Ce genre de remarque, ça ne … pas.', ['passe', 'permet', 'retient'], 'passe'],
+    ['… je ne disais rien, … je m’énervais.', ['Soit… soit…', 'Ou… et…', 'Ni… ni…'], 'Soit… soit…'],
+    ['Il y a … stéréotypes que c’est difficile de choisir.', ['tellement de', 'tellement', 'si'], 'tellement de'],
+    ['Pourvu qu’il ne … pas malade le jour du match !', ['soit', 'est', 'sera'], 'soit'],
+    ['Je me … bien de ses commentaires !', ['passerais', 'retiendrais', 'permettrais'], 'passerais']]
+};
+function montarQuiz(q){ const D = MQ[q.dataset.mq]; q.dataset.ready = 1; let i = 0, pts = 0, resp = false;
+  const pinta = () => { const it = D[i];
+    q.innerHTML = `<div class="mono" style="font-size:26px;color:var(--oro2);letter-spacing:.16em">QUESTION ${i + 1} / ${D.length} · ${pts} ✓</div>
+      <div class="q2" style="margin:40px 0 30px">${it[0]}</div>
+      <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap">${it[1].map(o => `<button class="opt" data-r="${o}">${o}</button>`).join('')}</div>
+      <div class="fb"></div>
+      <button class="btn" data-q="next" style="margin-top:20px">${i + 1 < D.length ? 'Suivant →' : 'Terminer ✓'}</button>`;
+    q.querySelector('[data-q=next]').onclick = () => { if (i + 1 < D.length){ i++; resp = false; pinta(); }
+      else q.innerHTML = `<div style="margin-top:160px;font-family:var(--display);font-size:200px;color:var(--tinta)">${pts} / ${D.length}</div><div style="font-family:var(--display);font-style:italic;font-size:74px;color:var(--oro)">${pts >= D.length - 1 ? 'Bravo, c’est tellement bien !' : 'Bien joué : on révise sur la plateforme !'}</div>`; };
+    q.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (resp) return; resp = true; const ok = b.dataset.r === it[2]; if (ok) pts++;
+      b.classList.add(ok ? 'ok' : 'no'); if (!ok) q.querySelectorAll('.opt').forEach(x => { if (x.dataset.r === it[2]) x.classList.add('ok'); });
+      q.querySelector('.fb').innerHTML = ok ? '<span style="color:var(--sif)">Exactement !</span>' : `<span style="color:var(--chu)">Non : « ${it[2]} »</span>`;
+      speak(it[0].replace(/…/, it[2] === '—' ? '' : it[2]).replace(/^« | »/g, '')); }); };
+  pinta(); }
+
+/* ═══ 4. MOTOR: pasos, transiciones, interacciones ═══ */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const stage = $('#stage'); let cur = -1, step = 0, skipBonus = false, anim = null;
+/* partículas de fondo en las diapositivas oscuras */
+const GLIFOS = ['genre', 'tellement', 'soit', 'ça passe', 'pourvu que', 'égalité', 'respect', 'mixte', 'cliché', 'réserve'];
+function particulas(){ let h = ''; for (let i = 0; i < 9; i++){ const g = GLIFOS[(i * 3) % GLIFOS.length];
+  h += `<span class="fl" style="left:${(i * 211) % 1800}px;top:${(i * 137) % 900}px;font-size:${90 + (i * 47) % 160}px;--d:${15 + (i * 3) % 14}s;--dx:${30 + i * 9}px;--dy:${-30 - i * 12}px">${g}</span>`; } return h; }
+stage.innerHTML = DECK.map((d, i) => `<section class="slide ${d.theme}" data-i="${i}" data-trans="${d.trans}">${d.theme === 'dark' && !/class="bg"/.test(d.html) ? `<div class="bg">${particulas()}</div>` : ''}${d.html}</section>`).join('');
+const slides = $$('.slide');
+const maxStep = el => Math.max(0, ...$$('[data-s]', el).map(e => +e.dataset.s));
+DECK.forEach((d, i) => d.max = maxStep(slides[i]));
+
+function aplicar(el, n, avanzando){
+  $$('[data-s]', el).forEach(e => { const s = +e.dataset.s, u = e.dataset.until ? +e.dataset.until : 1e9;
+    const on = n >= s && n < u; e.classList.toggle('on', on); e.classList.toggle('off', n >= u); });
+}
+function render(){ const s = slides[cur]; aplicar(s, step);
+  $('#prog i').style.width = ((cur + (DECK[cur].max ? step / (DECK[cur].max + 1) : 0)) / (DECK.length - 1) * 100) + '%';
+  $('#count').textContent = String(cur + 1).padStart(2, '0') + ' / ' + DECK.length;
+  $('#notes').innerHTML = '<b>Diapositiva ' + (cur + 1) + ' · ' + DECK[cur].label + '</b>' + DECK[cur].notes;
+  history.replaceState(null, '', '#' + (cur + 1)); }
+function ir(n, st = 0){ n = Math.max(0, Math.min(DECK.length - 1, n)); if (n === cur) return;
+  const prev = slides[cur]; if (prev){ prev.classList.remove('active'); prev.classList.add('leaving'); setTimeout(() => prev.classList.remove('leaving'), 1100); detener(cur); }
+  cur = n; step = st; const s = slides[cur]; s.classList.remove('leaving');
+  /* los pasos se aplican antes de activar, para que lo ya construido no «llegue volando» al retroceder */
+  aplicar(s, step); void s.offsetWidth; s.classList.add('active'); iniciar(cur); render(); disparar(cur, step); }
+function siguiente(){ const d = DECK[cur]; if (step < d.max){ step++; render(); disparar(cur, step); return; }
+  let n = cur + 1; while (skipBonus && DECK[n] && DECK[n].bonus) n++; if (n < DECK.length) ir(n, 0); }
+function anterior(){ if (step > 0){ step--; render(); return; } let n = cur - 1; while (skipBonus && DECK[n] && DECK[n].bonus) n--; if (n >= 0) ir(n, DECK[n].max); }
+function disparar(i, n){ const d = DECK[i]; if (d.step) d.step(n); }
+function iniciar(i){ if (DECK[i].scopes) iniciarScopes(slides[i]); if (/data-mq/.test(DECK[i].html)) $$('.mq', slides[i]).forEach(q => { if (!q.dataset.ready) montarQuiz(q); }); }
+function detener(i){ if (DECK[i].scopes) detenerScopes(); }
+
+/* escala 1920×1080 al tamaño de la ventana */
+function escalar(){ const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%,-50%) scale(${k})`; }
+addEventListener('resize', escalar); escalar();
+
+/* osciloscopio: ruido sin forma para [s]; ruido + pulso regular para [z] */
+let scopeRAF = null;
+function iniciarScopes(el){ detenerScopes(); const cs = $$('canvas.scope', el); const t0 = performance.now();
+  const dibuja = t => { cs.forEach(c => { const g = c.getContext('2d'), w = c.width, h = c.height, voiced = c.dataset.scope === 'voiced', tt = (t - t0) / 1000;
+      g.clearRect(0, 0, w, h); g.lineWidth = 3; g.lineJoin = 'round'; g.strokeStyle = voiced ? '#ffd166' : '#5be3b3'; g.beginPath();
+      for (let x = 0; x <= w; x += 4){ const ruido = (Math.random() - .5) * (voiced ? 70 : 120); const pulso = voiced ? Math.sin(x * .09 - tt * 28) * 70 * (0.65 + .35 * Math.sin(tt * 3)) : 0;
+        const y = h / 2 + ruido * (voiced ? .6 : 1) + pulso; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }); scopeRAF = requestAnimationFrame(dibuja); };
+  scopeRAF = requestAnimationFrame(dibuja); }
+function detenerScopes(){ if (scopeRAF) cancelAnimationFrame(scopeRAF); scopeRAF = null; }
+
+/* confeti */
+function confeti(){ const c = $('#confetti'); if (!c) return; const g = c.getContext('2d'), P = [], col = ['#d9bd86', '#1f9d73', '#3b82c4', '#cf5b7d', '#ffd166', '#f3eee2'];
+  for (let i = 0; i < 220; i++) P.push({ x: Math.random() * 1920, y: -Math.random() * 900, vx: (Math.random() - .5) * 5, vy: 3 + Math.random() * 6, s: 10 + Math.random() * 16, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: col[i % col.length] });
+  let f = 0; const tick = () => { g.clearRect(0, 0, 1920, 1080); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); });
+    if (++f < 420) requestAnimationFrame(tick); else g.clearRect(0, 0, 1920, 1080); }; tick(); }
+
+/* cartas del juego de estereotipos: clic = voltear; sorteo de situaciones */
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-flip]'); if (c){ e.stopPropagation(); c.classList.toggle('flip'); speak(c.querySelector('.q').textContent); return; }
+  if (e.target.closest('#tirer')){ e.stopPropagation(); const s = document.getElementById('sit');
+    let k; do { k = Math.floor(Math.random() * SITUACIONES.length); } while (SITUACIONES.length > 1 && SITUACIONES[k] === s.textContent);
+    s.style.opacity = 0; setTimeout(() => { s.textContent = SITUACIONES[k]; s.style.transition = 'opacity .5s'; s.style.opacity = 1; }, 200); } }, true);
+/* clics en botones, fichas y el avance general */
+/* Pistas de audio de la Fiche 1: un clic reproduce, otro clic detiene. */
+let pista = null;
+document.addEventListener('click', e => { const b = e.target.closest('[data-audio]'); if (!b) return;
+  e.stopPropagation(); e.preventDefault();
+  if (pista && pista.dataset === b.dataset.audio && !pista.a.paused){ pista.a.pause(); b.classList.remove('say'); return; }
+  if (pista) pista.a.pause(); const a = new Audio(b.dataset.audio); a.play().catch(()=>{}); pista = { a, dataset: b.dataset.audio }; }, true);
+stage.addEventListener('click', e => {
+  const chipEl = e.target.closest('.chip'); if (chipEl){ chipEl.classList.remove('say'); void chipEl.offsetWidth; chipEl.classList.add('say'); speak(chipEl.dataset.say); return; }
+  const act = e.target.closest('[data-act]'); if (act){ const a = act.dataset.act;
+    if (a === 'hiss') hiss(1.8); else if (a === 'buzz') buzz(1.8);
+    else if (a === 'poem') speak('Siffle le serpent. Le serpent qui danse, danse et se balance, au son des cymbales, sur un air de valse que jouent les cigales.', .72);
+    else if (a === 'bee') speak('Une abeille se pose sur une belle rose et vient l’arroser. Laquelle ? La rosée !', .72);
+    else if (a === 'twister-slow') speak('Si six scies scient six cyprès, six cent six scies scient six cent six cyprès.', .6);
+    else if (a === 'twister-fast') speak('Si six scies scient six cyprès, six cent six scies scient six cent six cyprès.', 1.15);
+    const r = act.parentElement; if (a === 'buzz'){ } return; }
+  const say = e.target.closest('[data-say]'); if (say){ speak(say.dataset.say); return; }
+  if (e.target.closest('button,a,.mq,.card-v')) return;
+  siguiente(); });
+
+/* teclado, ayuda, notas, sonido */
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600); }
+function pantalla(){ if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key;
+  if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'ArrowDown'){ e.preventDefault(); siguiente(); }
+  else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp'){ e.preventDefault(); anterior(); }
+  else if (k === 'Home') ir(0); else if (k === 'End') ir(DECK.length - 1);
+  else if (/^[1-9]$/.test(k)) ir(+k - 1);
+  else if (k === 'f' || k === 'F') pantalla();
+  else if (k === 'n' || k === 'N') $('#notes').classList.toggle('on');
+  else if (k === 's' || k === 'S'){ soundOn = !soundOn; if (!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel(); $('#bSound').textContent = soundOn ? '♪ SON' : '✕ SON'; toast(soundOn ? 'Sonido activado' : 'Sonido desactivado'); }
+  else if (k === 'b' || k === 'B'){ skipBonus = !skipBonus; toast(skipBonus ? 'Bonus omitido' : 'Bonus incluido'); }
+  else if (k === '?' || k === 'h' || k === 'H') $('#help').classList.toggle('on');
+  else if (k === 'Escape'){ $('#help').classList.remove('on'); $('#notes').classList.remove('on'); } });
+$('#bSound').onclick = e => { e.stopPropagation(); soundOn = !soundOn; $('#bSound').textContent = soundOn ? '♪ SON' : '✕ SON'; if (!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel(); };
+$('#bNotes').onclick = () => $('#notes').classList.toggle('on'); $('#bFull').onclick = pantalla; $('#bHelp').onclick = () => $('#help').classList.toggle('on');
+$('#help').onclick = () => $('#help').classList.remove('on');
+/* los controles se esconden cuando se proyecta */
+let idle; const despierta = () => { document.body.classList.remove('quiet'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('quiet'), 3200); };
+['mousemove', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, despierta)); despierta();
+/* gesto táctil */
+let tx = null; addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 60){ dx < 0 ? siguiente() : anterior(); } }, { passive: true });
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+const m = /^#(\d+)$/.exec(location.hash); ir(m ? +m[1] - 1 : 0, 0);
+addEventListener('hashchange', () => { const h = /^#(\d+)$/.exec(location.hash); if (h && +h[1] - 1 !== cur) ir(+h[1] - 1, 0); });
+</script>
+</body>
+</html>
