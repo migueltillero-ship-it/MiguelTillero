@@ -190,6 +190,11 @@
 .intro-skip { position: absolute !important; top: 2.5rem !important; right: 2.5rem !important; z-index: 99999 !important; background: rgba(4,16,8,0.7) !important; border: 1px solid rgba(201,169,110,0.5) !important; color: #eef8f3 !important; font-family: 'Syne', sans-serif !important; font-size: 0.82rem !important; letter-spacing:0.1em !important; text-transform: uppercase !important; padding: 0.6rem 1.4rem !important; cursor: pointer !important; backdrop-filter: blur(10px) !important; border-radius: 30px !important; display: flex !important; align-items: center !important; gap: 0.6rem !important; transition: all 0.3s ease !important; }
 .intro-skip:hover { background: rgba(201,169,110,0.2) !important; border-color: #a5824a !important; color: #a5824a !important; transform: scale(1.05); }
 </style>
+<style>
+.insc-casilla{display:flex;gap:.6rem;align-items:flex-start;margin:1rem 0;font-size:.95rem;line-height:1.5;cursor:pointer;text-align:left}
+.insc-casilla input{margin-top:.25rem;width:1.1rem;height:1.1rem;flex:none;accent-color:var(--gold,#a5824a)}
+.insc-casilla a{color:var(--gold,#a5824a);text-decoration:underline}
+</style>
 </head>
 <body>
 <div id="page-transition" aria-hidden="true"></div>
@@ -601,6 +606,24 @@
         <small class="insc-nota" id="clave-aviso"></small>
       </div>
 
+      <!-- Consentimiento: el aviso de privacidad lo acepta quien llena el
+           formulario; si el estudiante es menor, además lo autoriza su madre,
+           padre o tutor. Son dos actos distintos y cada uno queda registrado. -->
+      <div class="insc-field" id="bloque-tutor" hidden>
+        <label for="f-tutor-nombre">Nombre de la madre, el padre o el tutor <span class="req">*</span></label>
+        <input id="f-tutor-nombre" type="text" name="tutor_nombre" autocomplete="name" placeholder="Nombre y apellido">
+        <label for="f-tutor-parentesco" style="margin-top:.8rem">Parentesco <span class="req">*</span></label>
+        <select id="f-tutor-parentesco" name="tutor_parentesco"><option value="">—</option><option>Madre</option><option>Padre</option><option>Tutor o tutora</option></select>
+        <label class="insc-casilla" for="f-autoriza-tutor">
+          <input type="checkbox" id="f-autoriza-tutor" name="autoriza_tutor" value="si">
+          <span>Soy su madre, su padre o su tutor legal y <strong>autorizo</strong> su inscripción y el tratamiento de sus datos (calificaciones, tareas, textos y grabaciones de voz para practicar) según el <a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a>.</span>
+        </label>
+      </div>
+      <label class="insc-casilla" for="f-privacidad">
+        <input type="checkbox" id="f-privacidad" name="acepta_privacidad" value="2026-12-08" required>
+        <span>He leído el <a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a> y acepto que mis datos se usen para lo que ahí se explica. <span class="req">*</span></span>
+      </label>
+
       <button type="submit" class="insc-submit">
         <i class="fa fa-paper-plane"></i>&nbsp;
         <span data-es="Enviar mi inscripción" data-fr="Envoyer mon inscription" data-en="Submit my enrollment">Enviar mi inscripción</span>
@@ -640,6 +663,7 @@
         <div class="footer-tag" data-es="Especialista FLE · Gestión cultural · Formación" data-fr="Spécialiste FLE · Gestion culturelle · Formation" data-en="FLE Specialist · Cultural Management · Training">Especialista FLE · Gestión cultural · Formación</div>
       </div>
       <p class="footer-copy">© 2026 Miguel Tillero · <span data-es="Todos los derechos reservados" data-fr="Tous droits réservés" data-en="All rights reserved">Todos los derechos reservados</span></p>
+      <p class="footer-copy"><a href="privacidad.html" style="color:inherit;border-bottom:1px solid var(--border)">Aviso de privacidad</a></p>
       <p class="footer-copy"><a href="https://migueltillero-ship-it.github.io/VendrediEntreAmis/" target="_blank" rel="noopener" style="color:inherit;border-bottom:1px solid var(--border);padding-bottom:1px;text-decoration:none;" data-es="Vendredi entre Amis · club de conversación en francés" data-fr="Vendredi entre Amis · club de conversation en français" data-en="Vendredi entre Amis · French conversation club">Vendredi entre Amis · club de conversación en francés</a></p>
       <div class="footer-langs">
         <button class="footer-lb active" onclick="setLang('es')">ES</button>
@@ -1624,6 +1648,13 @@ window.addEventListener('DOMContentLoaded', function() {
 
   /* Edad al vuelo: confirma que la fecha es la que la persona quería. Una
      fecha de nacimiento mal tecleada se nota enseguida si dice «3 años». */
+  /* Menor de 18: aparece el bloque del tutor y sus campos pasan a ser obligatorios. */
+  function marcarMenor(menor) {
+    var b = document.getElementById('bloque-tutor');
+    if (!b) return;
+    b.hidden = !menor;
+    ['f-tutor-nombre', 'f-tutor-parentesco', 'f-autoriza-tutor'].forEach(function (id) { document.getElementById(id).required = menor; });
+  }
   var inpNac = inscForm.querySelector('[name="fecha_nacimiento"]');
   var avisoEdad = document.getElementById('edad-calculada');
   if (inpNac) {
@@ -1634,6 +1665,7 @@ window.addEventListener('DOMContentLoaded', function() {
       var e = h.getFullYear() - n.getFullYear();
       if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) e--;
       avisoEdad.textContent = (e >= 0 && e < 120) ? e + ' años' : 'Revisa la fecha';
+      marcarMenor(e >= 0 && e < 18);
     });
   }
 
@@ -1776,6 +1808,18 @@ window.addEventListener('DOMContentLoaded', function() {
       alert('Por favor completa al menos tu nombre y email.');
       return;
     }
+    if (!d.acepta_privacidad) {
+      alert('Para enviar la inscripción hay que aceptar el Aviso de privacidad.');
+      return;
+    }
+    var bloqueTutor = document.getElementById('bloque-tutor');
+    var esMenor = bloqueTutor && !bloqueTutor.hidden;
+    if (esMenor && (!d.tutor_nombre || !d.tutor_parentesco || d.autoriza_tutor !== 'si')) {
+      alert('El estudiante es menor de edad: su madre, padre o tutor tiene que escribir su nombre y marcar la casilla de autorización.');
+      return;
+    }
+    d.privacidad_aceptada_en = new Date().toISOString();
+    if (esMenor) d.tutor_autorizo_en = d.privacidad_aceptada_en;
 
     var btn = inscForm.querySelector('.insc-submit');
     btn.disabled = true;
@@ -1798,6 +1842,9 @@ window.addEventListener('DOMContentLoaded', function() {
       'Horas por semana: ' + (d.horas_semana || '-') + '\n' +
       'Quiere empezar: ' + fechaLegible(d.desde_cuando) + '\n' +
       'Requerimientos de horario: ' + (d.requerimientos || '-') + '\n\n' +
+      'CONSENTIMIENTO\n' +
+      'Aviso de privacidad aceptado: sí (versión ' + d.acepta_privacidad + ')\n' +
+      (d.tutor_nombre ? 'Menor de edad. Autoriza: ' + d.tutor_nombre + ' (' + (d.tutor_parentesco || '-') + ')\n' : '') + '\n' +
       'MOTIVACIÓN\n' + (d.motivacion||'-') + '\n\n' +
       'EXPECTATIVAS\n' + (d.expectativas||'-') + '\n\n' +
       'QUÉ NO LE GUSTARÍA\n' + (d.no_gusta||'-') + '\n\n' +
@@ -1851,10 +1898,8 @@ window.addEventListener('DOMContentLoaded', function() {
         'mis datos, para que los tengas desde ya y no haya que buscarlos ' +
         'cuando toque.\n\n' +
         'DÓNDE PAGAR, CUANDO TE VENGA BIEN\n' +
-        'Transferencia en México: las cuentas están en tu espacio, entrando con tu cuenta:
-' +
-        'https://migueltillero-ship-it.github.io/MiguelTillero/pagos.html
-' +
+        'Transferencia en México: las cuentas están en tu espacio, entrando con tu cuenta:\n' +
+        'https://migueltillero-ship-it.github.io/MiguelTillero/pagos.html\n' +
         'Desde el exterior · Remitly: miguelt4540\n' +
         'https://remitly.com/pay/miguelt4540\n\n' +
         'El importe lo fijamos juntos cuando cerremos cuántas horas quieres: ' +
