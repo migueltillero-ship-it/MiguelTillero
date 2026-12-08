@@ -1121,14 +1121,15 @@ async function guardarCurso() {
         metodo_id: document.getElementById('ec-metodo').value || null
     };
     if (grupoExistente) {
-        await supabaseClient.from('grupos').update(datosGrupo).eq('id', grupoExistente.id);
+        { const { error: errG } = await supabaseClient.from('grupos').update(datosGrupo).eq('id', grupoExistente.id); if (errG) { alert('No se pudo guardar el cambio: ' + errG.message); return; } }
     } else {
-        await supabaseClient.from('grupos').insert({
+        const { error: errI } = await supabaseClient.from('grupos').insert({
             codigo: 'G-' + cursoActualId.slice(0, 8),
             curso_id: cursoActualId,
             docente_id: perfilDocente.id,
             ...datosGrupo
         });
+        if (errI) { alert('No se pudo crear el grupo: ' + errI.message); return; }
     }
 
     document.getElementById('form-editar-curso').style.display = 'none';
@@ -1189,7 +1190,7 @@ async function guardarHorario() {
     if (!hIni || !hFin) { mostrarMsg(msgEl, 'Indica la hora de inicio y la de fin.', 'error'); return; }
     if (hFin <= hIni) { mostrarMsg(msgEl, 'La hora de fin debe ser posterior a la de inicio.', 'error'); return; }
 
-    await supabaseClient.from('horarios').delete().eq('curso_id', cursoActualId);
+    { const { error: errG } = await supabaseClient.from('horarios').delete().eq('curso_id', cursoActualId); if (errG) { alert('No se pudo guardar el cambio: ' + errG.message); return; } }
     const { error } = await supabaseClient.from('horarios').insert(
         dias.map(d => ({ curso_id: cursoActualId, dia_semana: d, hora_inicio: hIni, hora_fin: hFin }))
     );
@@ -1291,13 +1292,13 @@ async function asignarGrabacion(id) {
         curso_id: cursoActualId, titulo: tituloDeFecha(g.fecha), fecha: g.fecha, enlace: g.enlace,
         codigo: g.codigo, zoom_uuid: g.zoom_uuid, origen: 'zoom' });
     if (e2) { alert('No se asignó: ' + e2.message); return; }
-    await supabaseClient.from('grabaciones_sin_asignar').delete().eq('id', id);
+    { const { error: errG } = await supabaseClient.from('grabaciones_sin_asignar').delete().eq('id', id); if (errG) { alert('No se pudo guardar el cambio: ' + errG.message); return; } }
     await Promise.all([cargarGrabacionesClase(), cargarSinAsignar()]);
 }
 
 async function descartarSinAsignar(id) {
     if (!confirm('¿Descartar esta grabación? No se publicará en ningún curso.')) return;
-    await supabaseClient.from('grabaciones_sin_asignar').delete().eq('id', id);
+    { const { error: errG } = await supabaseClient.from('grabaciones_sin_asignar').delete().eq('id', id); if (errG) { alert('No se pudo guardar el cambio: ' + errG.message); return; } }
     await cargarSinAsignar();
 }
 

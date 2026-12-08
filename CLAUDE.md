@@ -36,8 +36,10 @@ botón de copiar:
 - Sitio estático en GitHub Pages. **Se publica desde `main`**: trabajar en otra
   rama no cambia nada de lo que ve el público.
 - El repositorio es **público**. El gancho `.githooks/pre-commit` bloquea
-  enlaces de reunión de Teams (y los antiguos de Zoom) e invitaciones de grupos de WhatsApp; esos
-  datos van en la tabla `grupo_enlaces`, nunca en un archivo. El gancho solo
+  enlaces de reunión de Teams (y los antiguos de Zoom) e invitaciones de grupos de WhatsApp
+  (van en `grupo_enlaces`), CLABE y códigos de depósito (van en `datos_pago`,
+  solo visibles con sesión) y teléfonos o correos personales en SQL y notas.
+  Nada de eso se escribe en un archivo. El gancho solo
   funciona tras `git config core.hooksPath .githooks`.
 - Proyecto de Supabase en uso: `yfrdlzveleevkjqekdoq`
   («miguel-tillero-plataforma»). Hay otros tres en la cuenta, inactivos.

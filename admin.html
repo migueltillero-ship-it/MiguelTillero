@@ -778,12 +778,12 @@ async function cargarEventos() {
 }
 
 async function alternarPublicadoEvento(id, nuevoValor) {
-    await supabaseClient.from('eventos').update({ publicado: nuevoValor }).eq('id', id);
+    { const { error: errG } = await supabaseClient.from('eventos').update({ publicado: nuevoValor }).eq('id', id); if (errG) { alert('No se pudo guardar el cambio: ' + errG.message); return; } }
     await cargarEventos();
 }
 async function eliminarEvento(id) {
     if (!confirm('¿Eliminar este evento?')) return;
-    await supabaseClient.from('eventos').delete().eq('id', id);
+    { const { error: errG } = await supabaseClient.from('eventos').delete().eq('id', id); if (errG) { alert('No se pudo guardar el cambio: ' + errG.message); return; } }
     await cargarEventos();
 }
 
@@ -836,7 +836,7 @@ async function avanzarSolicitud(id) {
     if (!data) return;
     const i = orden.indexOf(data.estado);
     const siguiente = orden[Math.min(i + 1, orden.length - 1)];
-    await supabaseClient.from('solicitudes_constancia').update({ estado: siguiente }).eq('id', id);
+    { const { error: errG } = await supabaseClient.from('solicitudes_constancia').update({ estado: siguiente }).eq('id', id); if (errG) { alert('No se pudo guardar el cambio: ' + errG.message); return; } }
     await cargarConstancias();
 }
 
@@ -1544,13 +1544,13 @@ async function crearMetodo() {
 }
 
 async function toggleActivoMetodo(id, valor) {
-    await supabaseClient.from('metodos').update({ activo: valor }).eq('id', id);
+    { const { error: errG } = await supabaseClient.from('metodos').update({ activo: valor }).eq('id', id); if (errG) { alert('No se pudo guardar el cambio: ' + errG.message); return; } }
     await cargarMetodos();
 }
 
 async function eliminarMetodo(id) {
     if (!confirm('¿Eliminar este método y todas sus unidades? Los grupos que ya lo tenían asignado se quedan sin método.')) return;
-    await supabaseClient.from('metodos').delete().eq('id', id);
+    { const { error: errG } = await supabaseClient.from('metodos').delete().eq('id', id); if (errG) { alert('No se pudo guardar el cambio: ' + errG.message); return; } }
     if (metodoActualId === id) document.getElementById('detalle-metodo').style.display = 'none';
     await cargarMetodos();
 }
@@ -1597,7 +1597,7 @@ async function agregarUnidad() {
 
 async function eliminarUnidad(id) {
     if (!confirm('¿Eliminar esta unidad?')) return;
-    await supabaseClient.from('metodo_unidades').delete().eq('id', id);
+    { const { error: errG } = await supabaseClient.from('metodo_unidades').delete().eq('id', id); if (errG) { alert('No se pudo guardar el cambio: ' + errG.message); return; } }
     await cargarUnidades();
     await cargarMetodos();
 }

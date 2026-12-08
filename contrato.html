@@ -774,10 +774,12 @@ el('btn-subir').addEventListener('click', async function(){
 });
 
 el('wa-pago').addEventListener('click', async function(){
-  await supabaseClient.from('comprobantes_pago').insert({
+  const { error } = await supabaseClient.from('comprobantes_pago').insert({
     contratacion_id: contratacion.id, via:'whatsapp',
     monto: contratacion.importe_total, moneda: contratacion.moneda, estado:'recibido',
     nota:'La persona indicó que envía el comprobante por WhatsApp.' });
+  /* Si no quedó anotado, se dice: mejor que creer que el aviso llegó. */
+  if (error) alert('No se pudo anotar el aviso de pago. Mándame el comprobante por WhatsApp de todos modos y yo lo registro.');
   listarComprobantes();
 });
 
