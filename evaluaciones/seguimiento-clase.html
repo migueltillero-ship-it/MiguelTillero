@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seguimiento de la clase · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,600&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=2"></script>
+<style>
+/* ===========================================================================
+   SEGUIMIENTO DE LA CLASE (solo el profesor)
+   Lo que los alumnos hacen en la plataforma, en un solo lugar y por grupo:
+   asistencia, deberes, fichas, minutos, grabaciones, muros del avant-première,
+   autoevaluaciones de cada sesión, evaluaciones del ciclo (auto, co, profesor)
+   y peticiones de ayuda o tutoría. Las políticas de la base solo dejan leer
+   todo esto al docente; un alumno que abra la página no ve nada ajeno.
+   Para corregir deberes: seguimiento.html. Para escuchar: grabaciones.html.
+   =========================================================================== */
+:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--soft:#f3e8d2;--ko:#b4473a;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+a{color:var(--em2)}
+.hero{position:relative;color:#f4efe2;padding:26px 16px 22px;background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.hero-in{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hero h1{font-weight:300;font-size:clamp(1.9rem,5vw,2.8rem);color:#fff}
+.hero select{font:inherit;padding:.5rem .8rem;border-radius:12px;border:1px solid rgba(227,201,143,.5);background:rgba(8,42,31,.5);color:#f4efe2}
+.pill{display:inline-block;padding:.25rem .8rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;color:var(--gold2);letter-spacing:.16em;font-size:.66rem;font-weight:600;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.links a{text-decoration:none;font-weight:700;font-size:.85rem;padding:.45rem .9rem;border-radius:999px;background:#fff;border:1px solid rgba(165,130,74,.4);color:var(--fg)}
+.card{background:#fff;border:1px solid rgba(165,130,74,.38);border-radius:18px;padding:16px 18px;box-shadow:0 12px 30px rgba(20,45,32,.08);margin-top:14px}
+.kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h2{font-size:1.6rem;margin:.2rem 0 .6rem}
+.tabla{width:100%;border-collapse:collapse;font-size:.9rem}
+.tabla th,.tabla td{padding:.55rem .5rem;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.tabla th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tabla td:first-child,.tabla th:first-child{text-align:left}
+.tabla td:first-child b{font-family:var(--display);font-size:1.15rem}
+.ok{color:var(--em2);font-weight:700}.no{color:var(--ko);font-weight:700}.na{color:#9aa}
+.barra{height:6px;border-radius:3px;background:rgba(18,41,28,.1);overflow:hidden;margin-top:3px;min-width:60px}
+.barra i{display:block;height:100%;background:var(--em2)}
+.chip{display:inline-block;padding:.12rem .5rem;border-radius:999px;font-size:.75rem;font-weight:700;background:var(--soft);color:#7a5e2e;margin:1px}
+.chip.v{background:#dff1e8;color:var(--em)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.resp{font-size:.92rem;border-left:3px solid var(--gold);background:#fffaf0;padding:8px 10px;border-radius:8px;margin-top:8px;white-space:pre-line}
+.resp b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#7a5e2e}
+.esc{display:flex;align-items:center;gap:8px;font-size:.88rem;margin-top:4px}
+.esc span:first-child{flex:1}
+.muro{display:flex;flex-wrap:wrap;gap:8px}
+.post{max-width:300px;padding:8px 10px;border-radius:12px;background:#fff8e6;border:1px solid rgba(165,130,74,.3);font-size:.9rem}
+.post small{display:block;font-weight:700;color:var(--muted);font-size:.7rem;text-transform:uppercase}
+.msg{color:var(--muted)}
+.scroll{overflow-x:auto}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+  <div><span class="pill">Panel del profesor</span><h1>Seguimiento de la clase</h1></div>
+  <label>Grupo <select id="grupo"></select></label>
+</div></header>
+<main class="wrap">
+  <div class="links"><a href="seguimiento.html">📝 Corregir deberes y fichas</a><a href="grabaciones.html">🎧 Escuchar grabaciones</a><a href="../panel-docente.html">🏠 Panel docente</a></div>
+  <div id="main"><p class="msg">Cargando…</p></div>
+</main>
+<script>
+(function(){
+'use strict';
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pila = n => String(n || '?').split(' ')[0].replace(/^(.)(.*)$/, (m, a, b) => a.toUpperCase() + b.toLowerCase());
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const corta = f => f ? new Date(f + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }) : '';
+const NIV = ['Pas encore', 'Avec de l’aide', 'Presque', 'Oui'];
+const PREG = { 'plateforme-2026-12-07': 'Remue-méninges · la plateforme', 'cartes-2026-12-09': 'Avant-première 9/12 · leurs cartes', 'souhaits-2026-12-14': 'Avant-première 14/12 · souhaits 2027',
+  'mixte-2026-12-16': 'Avant-première 16/12 · équipes mixtes', 'remarques-2027-01-04': 'Avant-première 4/1 · situations', 'metiers-2027-01-06': 'Avant-première 6/1 · métiers', 'accroches-2027-01-11': 'Avant-première 11/1 · accroches' };
+if (!sb) return;
+
+(async () => {
+  const { data: gs } = await sb.from('grupos').select('id, codigo, curso_id').neq('estado', 'archivado').order('codigo');
+  const lista = (gs || []).filter(g => !/^PART-/.test(g.codigo));
+  if (!lista.length){ $('#main').innerHTML = '<div class="card">No hay grupos visibles. Entra con tu cuenta de profesor.</div>'; return; }
+  $('#grupo').innerHTML = lista.map(g => `<option value="${g.id}">${esc(g.codigo)}</option>`).join('');
+  const pre = lista.find(g => g.codigo === 'B2-OCT2026'); if (pre) $('#grupo').value = pre.id;
+  $('#grupo').onchange = () => pinta(lista.find(g => g.id === $('#grupo').value));
+  pinta(lista.find(g => g.id === $('#grupo').value));
+})();
+
+async function pinta(g){
+  $('#main').innerHTML = '<p class="msg">Cargando…</p>';
+  const { data: ins } = await sb.from('inscripciones').select('estudiante_id').eq('grupo_id', g.id).eq('estado', 'activa');
+  const ids = (ins || []).map(i => i.estudiante_id);
+  if (!ids.length){ $('#main').innerHTML = '<div class="card">Este grupo no tiene alumnos inscritos.</div>'; return; }
+  const hoy = new Date().toISOString().slice(0, 10);
+  const [pr, ses, deb, ent, grab, fich, act, ae, ev, ll, ay] = await Promise.all([
+    sb.from('profiles').select('id, nombre_completo').in('id', ids),
+    sb.from('sesiones').select('id, fecha, tema, anulada, recursos').eq('grupo_id', g.id).order('fecha'),
+    sb.from('deberes').select('id, clave, titulo, entregar_antes, asignado_el').eq('grupo_id', g.id).eq('publicado', true).order('asignado_el'),
+    sb.from('deberes_entregas').select('deber_id, estudiante_id, estado, entregado_en').in('estudiante_id', ids),
+    sb.from('grabaciones').select('estudiante_id, ejercicio, item, enviado_en, escuchado_en').in('estudiante_id', ids),
+    sb.from('fichas_avance').select('estudiante_id, ficha, bien, total').in('estudiante_id', ids),
+    sb.from('actividad_plataforma').select('estudiante_id, dia, minutos').in('estudiante_id', ids),
+    sb.from('autoevaluacion_sesion').select('sesion_id, estudiante_id, respuestas').in('estudiante_id', ids),
+    sb.from('evaluaciones_ciclo').select('autor_id, tipo, sobre_id, respuestas, ciclo').eq('grupo_id', g.id),
+    sb.from('lluvia_ideas').select('estudiante_id, pregunta, texto, creado_en').eq('grupo_id', g.id).order('creado_en'),
+    sb.from('solicitudes_ayuda').select('estudiante_id, tema, detalle, estado, creada_en').in('estudiante_id', ids).order('creada_en', { ascending: false })]);
+  const alumnos = (pr.data || []).map(p => ({ id: p.id, n: pila(p.nombre_completo) })).sort((a, b) => a.n.localeCompare(b.n));
+  const nom = id => (alumnos.find(a => a.id === id) || {}).n || '?';
+  const sesiones = ses.data || [], pasadas = sesiones.filter(s => s.fecha <= hoy && !s.anulada);
+  const { data: asis } = await sb.from('asistencia').select('sesion_id, estudiante_id, presente').in('sesion_id', sesiones.map(s => s.id));
+  const deberes = deb.data || [], vencidos = deberes.filter(d => !d.entregar_antes || d.entregar_antes <= hoy || d.asignado_el <= hoy);
+
+  // 1 · Vista general por alumno
+  const filas = alumnos.map(a => {
+    const misA = (asis || []).filter(x => x.estudiante_id === a.id), pres = misA.filter(x => x.presente).length;
+    const misE = (ent.data || []).filter(x => x.estudiante_id === a.id);
+    const fichas = new Set((fich.data || []).filter(x => x.estudiante_id === a.id).map(x => x.ficha)).size;
+    const min = (act.data || []).filter(x => x.estudiante_id === a.id).reduce((s, x) => s + (x.minutos || 0), 0);
+    const gr = (grab.data || []).filter(x => x.estudiante_id === a.id).length;
+    const aev = (ae.data || []).filter(x => x.estudiante_id === a.id).length;
+    const evs = (ev.data || []).filter(x => x.autor_id === a.id);
+    const tipos = ['auto', 'co', 'docente'].map(t => evs.some(x => x.tipo === t) ? `<span class="chip v">${t === 'docente' ? 'prof' : t} ✓</span>` : `<span class="chip">${t === 'docente' ? 'prof' : t}</span>`).join('');
+    const ideas = (ll.data || []).filter(x => x.estudiante_id === a.id).length;
+    const ayuda = (ay.data || []).filter(x => x.estudiante_id === a.id && x.estado === 'abierta').length;
+    return `<tr><td><b>${esc(a.n)}</b></td><td>${pres}/${misA.length}<div class="barra"><i style="width:${pct(pres, misA.length)}%"></i></div></td>
+      <td class="${misE.length ? 'ok' : 'no'}">${misE.length}/${vencidos.length}</td><td>${fichas}</td><td>${min} min</td><td>${gr}</td><td>${ideas}</td><td>${aev}</td><td>${tipos}</td><td class="${ayuda ? 'no' : 'na'}">${ayuda || '—'}</td></tr>`; }).join('');
+
+  // 2 · Deberes: quién entregó cada uno
+  const tablaDeb = deberes.length ? `<div class="scroll"><table class="tabla"><tr><th>Deber</th><th>Para el</th>${alumnos.map(a => `<th>${esc(a.n)}</th>`).join('')}</tr>
+    ${deberes.map(d => `<tr><td>${esc(d.titulo)}</td><td>${corta(d.entregar_antes)}</td>${alumnos.map(a => { const e = (ent.data || []).find(x => x.deber_id === d.id && x.estudiante_id === a.id);
+      return e ? `<td class="ok">✓</td>` : `<td class="${d.entregar_antes && d.entregar_antes < hoy ? 'no' : 'na'}">${d.entregar_antes && d.entregar_antes < hoy ? '✕' : '·'}</td>`; }).join('')}</tr>`).join('')}</table></div>` : '<p class="msg">Sin deberes publicados.</p>';
+
+  // 3 · Autoevaluaciones de cada sesión
+  const conAe = sesiones.filter(s => s.recursos && (s.recursos.autoeval || []).length);
+  const tablaAe = conAe.map(s => { const rs = (ae.data || []).filter(x => x.sesion_id === s.id); if (!rs.length) return '';
+    return `<details><summary>${corta(s.fecha)} · ${esc(s.tema)} (${rs.length})</summary>${s.recursos.autoeval.map((t, i) => `<div class="esc"><span>Je peux ${esc(t)}</span>${rs.map(r => `<span class="chip ${r.respuestas[i] >= 2 ? 'v' : ''}">${esc(nom(r.estudiante_id))}: ${r.respuestas[i] != null ? NIV[r.respuestas[i]] : '—'}</span>`).join('')}</div>`).join('')}
+      ${rs.filter(r => r.respuestas.com).map(r => `<div class="resp"><b>${esc(nom(r.estudiante_id))}</b>${esc(r.respuestas.com)}</div>`).join('')}</details>`; }).join('') || '<p class="msg">Todavía nadie ha guardado una autoevaluación de sesión.</p>';
+
+  // 4 · Evaluaciones del ciclo
+  const evs = ev.data || [];
+  const docs = evs.filter(x => x.tipo === 'docente'), autos = evs.filter(x => x.tipo === 'auto'), cos = evs.filter(x => x.tipo === 'co');
+  const prom = (arr, k) => { const v = arr.map(x => x.respuestas[k]).filter(n => typeof n === 'number'); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : '—'; };
+  const ESC_D = [['qualite', 'Calidad de los cursos'], ['clarte', 'Claridad'], ['interaction', 'Interacción y ambiente'], ['rythme', 'Ritmo'], ['retours', 'Correcciones y comentarios'], ['materiel', 'Material y plataforma']];
+  const cuenta = (arr, k) => { const m = {}; arr.forEach(x => { const v = x.respuestas[k]; if (v) m[v] = (m[v] || 0) + 1; }); return Object.entries(m).map(([v, n]) => `<span class="chip">${esc(v)} · ${n}</span>`).join('') || '—'; };
+  const textos = (arr, k, t) => arr.filter(x => x.respuestas[k]).map(x => `<div class="resp"><b>${esc(t)} · ${esc(nom(x.autor_id))}</b>${esc(x.respuestas[k])}</div>`).join('');
+  const bloqueEv = `<div class="grid2">
+    <div><h3 style="font-size:1.3rem">El curso y el profesor (${docs.length})</h3>${ESC_D.map(([k, t]) => `<div class="esc"><span>${t}</span><b>${prom(docs, k)}</b> / 5</div>`).join('')}
+      <div class="esc"><span>Cámaras de los alumnos apagadas</span>${cuenta(docs, 'camera_eleves')}</div>
+      <div class="esc"><span>Cámara del profesor apagada</span>${cuenta(docs, 'camera_prof')}</div>
+      <div class="esc"><span>Por qué no encienden la suya</span>${cuenta(docs, 'camera_raison')}</div>
+      ${textos(docs, 'camera_aide', 'Qué les ayudaría con la cámara')}${textos(docs, 'plu', 'Lo que les gustó')}${textos(docs, 'pistes', 'Pistas de mejora')}${textos(docs, 'libre', 'Expresión libre')}</div>
+    <div><h3 style="font-size:1.3rem">Autoevaluaciones (${autos.length})</h3>${autos.map(x => `<details><summary>${esc(nom(x.autor_id))}</summary>
+        ${['participation', 'regularite', 'oral', 'ecrit', 'comprehension', 'interaction'].map(k => `<div class="esc"><span>${k}</span><b>${x.respuestas[k] ?? '—'}</b> / 5</div>`).join('')}
+        ${['fier', 'ameliorer', 'libre'].filter(k => x.respuestas[k]).map(k => `<div class="resp"><b>${k}</b>${esc(x.respuestas[k])}</div>`).join('')}</details>`).join('') || '<p class="msg">Ninguna todavía.</p>'}
+      <h3 style="font-size:1.3rem;margin-top:14px">Coevaluaciones (${cos.length})</h3>${alumnos.map(a => { const sobre = cos.filter(x => x.sobre_id === a.id); if (!sobre.length) return '';
+        return `<details><summary>Sobre ${esc(a.n)} (${sobre.length})</summary>${['participation', 'ecoute', 'entraide'].map(k => `<div class="esc"><span>${k}</span><b>${prom(sobre, k)}</b> / 5</div>`).join('')}
+          ${sobre.filter(x => x.respuestas.conseil).map(x => `<div class="resp"><b>De ${esc(nom(x.autor_id))}</b>${esc(x.respuestas.conseil)}</div>`).join('')}</details>`; }).join('') || '<p class="msg">Ninguna todavía.</p>'}</div></div>`;
+
+  // 5 · Muros y 6 · ayuda
+  const porPreg = {}; (ll.data || []).forEach(x => (porPreg[x.pregunta] = porPreg[x.pregunta] || []).push(x));
+  const muros = Object.keys(porPreg).map(k => `<details open><summary>${esc(PREG[k] || k)} (${porPreg[k].length})</summary><div class="muro" style="margin-top:8px">${porPreg[k].map(x => `<div class="post"><small>${esc(nom(x.estudiante_id))}</small>${esc(x.texto)}</div>`).join('')}</div></details>`).join('') || '<p class="msg">Sin aportes todavía.</p>';
+  const ayuda = (ay.data || []).map(x => `<div class="resp"><b>${/^Tutorie/.test(x.tema) ? '📅 ' : '❓ '}${esc(nom(x.estudiante_id))} · ${new Date(x.creada_en).toLocaleDateString('es-MX')} · ${esc(x.estado)}</b>${esc(x.tema)}${x.detalle ? '\n' + esc(x.detalle) : ''}</div>`).join('') || '<p class="msg">Ninguna petición.</p>';
+  const grabs = (grab.data || []).slice().sort((a, b) => (b.enviado_en || '').localeCompare(a.enviado_en || '')).slice(0, 12).map(x => `<div class="esc"><span>${esc(nom(x.estudiante_id))} · ${esc(x.ejercicio)}</span><span class="chip ${x.escuchado_en ? 'v' : ''}">${x.escuchado_en ? 'escuchada' : 'por escuchar'}</span></div>`).join('') || '<p class="msg">Sin grabaciones.</p>';
+
+  $('#main').innerHTML = `
+    <section class="card"><div class="kicker">${pasadas.length} sesiones dadas · ${deberes.length} deberes publicados</div><h2>Cada alumno, de un vistazo</h2>
+      <div class="scroll"><table class="tabla"><tr><th>Alumno</th><th>Asistencia</th><th>Deberes</th><th>Fichas</th><th>Tiempo</th><th>Grabaciones</th><th>Aportes</th><th>Autoeval. sesión</th><th>Evaluaciones del ciclo</th><th>Ayuda abierta</th></tr>${filas}</table></div></section>
+    <section class="card"><div class="kicker">Para corregir, «Corregir deberes y fichas»</div><h2>Deberes</h2>${tablaDeb}</section>
+    <section class="card"><div class="kicker">Evaluaciones del ciclo anterior</div><h2>Lo que piensan del curso</h2>${bloqueEv}</section>
+    <section class="card"><div class="kicker">Clase invertida</div><h2>Autoevaluaciones de cada sesión</h2>${tablaAe}</section>
+    <div class="grid2"><section class="card"><div class="kicker">Avant-premières y remue-méninges</div><h2>Sus aportes</h2>${muros}</section>
+      <section class="card"><div class="kicker">Preguntas y tutorías</div><h2>Peticiones de ayuda</h2>${ayuda}<h2 style="margin-top:14px">Últimas grabaciones</h2>${grabs}</section></div>`;
+}
+})();
+</script>
+</body>
+</html>
