@@ -538,6 +538,7 @@ table { font-size: 1.1rem; } th { font-size: .9rem; }
                 <p class="muted" style="margin:-0.5rem 0 0.6rem;">Cada validación con la nota y el comentario del profesor.</p>
                 <p style="margin:0 0 0.5rem;"><a class="btn" href="desempeno.html" style="display:inline-block;text-decoration:none;">Mi desempeño en competencias →</a></p>
                 <p style="margin:0 0 1.3rem;"><a href="competencias.html">Ver las competencias que evaluamos en mi nivel →</a></p>
+                <div id="mis-informes"></div>
                 <div id="lista-resultados"></div>
             </section>
 
@@ -1219,6 +1220,25 @@ function pintarCabeceraCurso(curso, grupo, insc) {
 // Los enlaces de clase viven en grupo_enlaces, no en grupos: la base solo se
 // los entrega a quien tiene la inscripción activa. Si la consulta no devuelve
 // nada es porque el pago todavía no está confirmado.
+// El informe de cada ciclo cerrado (gráficos, ejercicios, lo pendiente y el
+// comentario del profesor) vive en boletin.html; aquí solo se enlaza, para que
+// el alumno no dependa de que le reenvíen el enlace por WhatsApp.
+async function pintarInformes() {
+    const caja = document.getElementById('mis-informes');
+    if (!caja) return;
+    const { data, error } = await supabaseClient.rpc('mis_boletines');
+    if (error || !data || !data.length) { caja.innerHTML = ''; return; }
+    caja.innerHTML = data.map(b => `
+        <a href="evaluaciones/boletin.html?t=${encodeURIComponent(b.token)}" target="_blank" rel="noopener"
+           style="display:flex;justify-content:space-between;align-items:center;gap:1rem;text-decoration:none;color:#fff;
+                  background:linear-gradient(135deg,#0d4b38,#0d7f57);border-radius:16px;padding:1rem 1.2rem;margin:0 0 1rem;
+                  box-shadow:0 10px 26px rgba(13,127,87,.25)">
+            <span><span style="display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#e3c98f">Informe del ciclo</span>
+                <b style="font-size:1.05rem">${esc(b.grupo === 'B2-CIERRE' ? 'Ciclo B2 de octubre a noviembre de 2026' : b.grupo)}</b>
+                <span style="display:block;font-size:.9rem;opacity:.85">Resultados por competencia, ejercicio por ejercicio, lo que sigue y el comentario del profesor</span></span>
+            <span style="font-size:1.5rem">→</span></a>`).join('');
+}
+
 async function pintarEnlacesClase(grupo, insc) {
     const caja = document.getElementById('curso-acciones');
     if (!grupo.id) { caja.innerHTML = ''; return; }
@@ -1322,6 +1342,7 @@ async function seleccionarInscripcion(inscripcionId) {
     document.getElementById('msg-constancia').style.display = 'none';
     await cargarSolicitudesConstancia(insc.id);
     await cargarGrabaciones(curso.id);
+    pintarInformes();
 
     const sesiones = sesionesRes.data || [];
     const asistenciaPorSesion = {};

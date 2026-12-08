@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atelier B2 · La plateforme et nous · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=2"></script>
+<script src="../assets/js/actividad.js?v=1"></script>
+<style>
+/* ===========================================================================
+   ATELIER B2 · «LA PLATEFORME ET NOUS» (sesión del lunes 7 de diciembre)
+   Clase en ciclos: sesión principal → 15 minutos en autonomía → vuelta.
+   Una pantalla por etapa: lluvia de ideas en vivo, tres misiones (comprender,
+   escribir, hablar), las bases y una autoevaluación. Cada misión dice qué
+   objetivo persigue, explica el punto de lengua antes de practicarlo, da la
+   tarea y lo que se espera, y guarda el resultado en la plataforma.
+   =========================================================================== */
+:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--soft:#f3e8d2;
+  --co:#0d7f57;--ce:#2e6f95;--pe:#a5824a;--po:#8c3b5a;--display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+a{color:var(--em2)}
+.hero{position:relative;overflow:hidden;color:#f4efe2;padding:30px 16px 26px;
+  background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.hero-in{max-width:980px;margin:0 auto;position:relative}
+.pill{display:inline-block;padding:.3rem .9rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;color:var(--gold2);letter-spacing:.18em;font-size:.68rem;font-weight:600;text-transform:uppercase}
+.hero h1{font-weight:300;font-size:clamp(2rem,6vw,3.2rem);margin:.5rem 0 .2rem;color:#fff}
+.hero p{margin:0;color:rgba(244,239,226,.85)}
+/* barra de etapas */
+.etapas{position:sticky;top:0;z-index:5;background:rgba(238,244,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.etapas-in{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.etapas button{flex:none;font:600 .82rem var(--sans);padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--fg);cursor:pointer}
+.etapas button.on{background:var(--em);color:#fff;border-color:var(--em)}
+.etapas button.hecho::after{content:" ✓";color:var(--em2)}
+.etapas button.on.hecho::after{color:var(--gold2)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 70px}
+.etapa{display:none;animation:entra .6s cubic-bezier(.2,.8,.2,1)}
+.etapa.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid rgba(165,130,74,.38);border-radius:20px;padding:20px;box-shadow:0 14px 40px rgba(20,45,32,.10);margin-top:14px}
+.kicker{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:.3rem 0 .4rem}
+.reloj{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;background:var(--soft);color:#7a5e2e;border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
+.reloj button{font:inherit;border:0;background:var(--em);color:#fff;border-radius:999px;padding:.15rem .7rem;cursor:pointer}
+.obj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.obj div{border-radius:14px;padding:12px 14px;background:#f7faf7;border:1px solid var(--line)}
+.obj b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--em2))}
+.rappel{border-left:4px solid var(--gold);background:#fffaf0}
+.rappel h3{font-size:1.5rem;margin-bottom:.4rem}
+.rappel table{width:100%;border-collapse:collapse;font-size:.95rem}
+.rappel td{padding:.45rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+.rappel td:first-child{font-weight:700;white-space:nowrap}
+.ex{font-family:var(--display);font-style:italic;font-size:1.15rem}
+.ko{color:#b4473a}.ok{color:var(--em2)}
+.etapa-n{display:flex;gap:12px;align-items:flex-start;margin-top:10px}
+.etapa-n .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--em);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:.4rem;font:700 .95rem var(--sans);text-decoration:none;cursor:pointer;border:0;border-radius:999px;padding:.7rem 1.2rem;color:#fff;background:linear-gradient(135deg,#0d4b38,#0d7f57);box-shadow:0 8px 22px rgba(13,127,87,.25)}
+.btn.gold{background:linear-gradient(135deg,#7a5e2e,#a5824a)}
+.btn.borde{background:#fff;color:var(--fg);border:1.5px solid rgba(165,130,74,.5);box-shadow:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* lluvia de ideas */
+.idea-form{display:flex;gap:8px;flex-wrap:wrap}
+.idea-form input{flex:1;min-width:220px;font:inherit;padding:.75rem 1rem;border-radius:14px;border:1.5px solid var(--line)}
+.starters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.starters button{font:600 .82rem var(--sans);padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(165,130,74,.4);background:var(--soft);color:#7a5e2e;cursor:pointer}
+.mur{display:flex;flex-wrap:wrap;gap:10px;min-height:120px;margin-top:14px}
+.post{max-width:300px;padding:12px 14px;border-radius:16px;background:#fff8e6;border:1px solid rgba(165,130,74,.35);box-shadow:0 6px 16px rgba(20,45,32,.08);animation:pop .5s cubic-bezier(.2,1.4,.3,1)}
+.post:nth-child(3n+2){background:#e8f4ee}.post:nth-child(3n){background:#e9f0f6}
+.post small{display:block;font-weight:700;color:var(--muted);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-4deg)}to{opacity:1;transform:none}}
+body.projo .post{font-size:1.4rem;max-width:420px}
+/* grabadora */
+.rec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.rec .grabando{background:#b4473a!important;animation:late 1s infinite}
+@keyframes late{50%{box-shadow:0 0 0 10px rgba(180,71,58,.2)}}
+.sit{font-family:var(--display);font-size:1.5rem;line-height:1.25;padding:14px 16px;border-radius:14px;background:#12332b;color:#f3eee2}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fbfcfa;margin-top:8px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--em2)}
+.msg{font-size:.9rem;color:var(--muted);margin-top:8px}
+@media(max-width:720px){.obj{grid-template-columns:1fr}.rappel td{display:block;border:0;padding:.2rem 0}.rappel tr{display:block;padding:.5rem 0;border-bottom:1px solid var(--line)}.rappel td:first-child{white-space:normal;color:#7a5e2e}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+  <span class="pill">Atelier B2 · Lundi 7 décembre</span>
+  <h1>La plateforme <em style="color:var(--gold2)">et nous</em></h1>
+  <p>Tellement genré ! · Comprendre, écrire, parler, et découvrir notre espace de travail.</p>
+</div></header>
+<nav class="etapas"><div class="etapas-in" id="etapas"></div></nav>
+<main class="wrap" id="main">
+
+<!-- 0 · LLUVIA DE IDEAS -->
+<section class="etapa" data-e="idees" data-t="① Lluvia de idées">
+  <div class="kicker">Ensemble · 8 minutes</div>
+  <h2 class="h2">À quoi va nous servir la plateforme ?</h2>
+  <p>Écrivez <b>une idée par message</b>, autant que vous voulez. Elles apparaissent en direct sur l’écran de tout le groupe. Utilisez les expressions de la leçon d’aujourd’hui : c’est déjà de la pratique !</p>
+  <div class="card">
+    <div class="starters" id="starters"></div>
+    <form class="idea-form" id="f-idee"><input id="i-idee" maxlength="280" placeholder="Ça va nous permettre de…" autocomplete="off"><button class="btn" type="submit">Envoyer ✦</button></form>
+    <div class="msg" id="m-idee"></div>
+  </div>
+  <div class="card"><div class="kicker" id="n-idees">Le mur du groupe</div><div class="mur" id="mur"></div></div>
+</section>
+
+<!-- 1 · COMPRENDRE -->
+<section class="etapa" data-e="m1" data-t="② Mission 1 · Comprendre">
+  <div class="kicker">En autonomie · 15 minutes · <span style="color:var(--co)">Compréhension orale</span> et <span style="color:var(--ce)">écrite</span></div>
+  <h2 class="h2">Mission 1 · L’égalité, au travail et dans les jeux</h2>
+  <span class="reloj" data-min="15">⏱ <span>15:00</span> <button type="button">Démarrer</button></span>
+  <div class="obj">
+    <div style="--c:var(--co)"><b>Objectif actionnel</b>Comprendre un reportage sur l’égalité femmes-hommes et en retenir les faits et les opinions.</div>
+    <div style="--c:var(--ce)"><b>Objectif linguistique</b>Le lexique des valeurs et des comportements ; exprimer un effet.</div>
+    <div style="--c:var(--pe)"><b>Objectif pragmatique</b>Distinguer un fait (« 3 % des… ») d’une opinion (« À mon avis… »).</div>
+  </div>
+  <div class="card rappel"><h3>Avant de commencer · le lexique utile</h3>
+    <table>
+      <tr><td>l’égalité / traiter d’égal à égal</td><td>ne pas faire de différence entre les personnes</td></tr>
+      <tr><td>un stéréotype de genre</td><td>une idée toute faite sur ce que « doivent » faire les femmes ou les hommes</td></tr>
+      <tr><td>la mixité ≠ la non-mixité</td><td>femmes et hommes ensemble ≠ séparés</td></tr>
+      <tr><td>un métier genré</td><td>un métier associé à un seul sexe (sage-femme, maçon…)</td></tr>
+      <tr><td>ça favorise / ça entraîne + nom</td><td><span class="ex">La mixité favorise le respect.</span></td></tr>
+      <tr><td>ça aide à / ça empêche de + infinitif</td><td><span class="ex">Les clichés empêchent les filles de choisir certains métiers.</span></td></tr>
+    </table>
+    <p class="msg">Erreur typique : « ça aide <span class="ko">de</span> » → on dit <b class="ok">ça aide à</b> ; « ça permet <span class="ko">à</span> faire » → <b class="ok">ça permet de</b> faire.</p></div>
+  <div class="card"><h3 style="font-size:1.5rem">La tâche</h3>
+    <div class="etapa-n"><span class="n">1</span><div><b>Regardez et répondez</b> à la série TV5MONDE (niveau B2 avancé) sur l’égalité femmes-hommes au travail. Écoutez une fois pour l’idée générale, une deuxième fois pour les chiffres et les exemples.
+      <div class="btns"><a class="btn" href="https://apprendre.tv5monde.com/fr/exercices/b2-avance/egalite-femmes-hommes-au-travail-la-situation-evolue" target="_blank" rel="noopener">▶ Ouvrir la vidéo TV5MONDE</a></div>
+      <p class="msg">Si la page ne s’ouvre pas, cherchez « Égalité femmes-hommes au travail » sur apprendre.tv5monde.com, niveau B2.</p></div></div>
+    <div class="etapa-n"><span class="n">2</span><div><b>Entraînez-vous</b> avec la fiche du livre, connecté(e) avec votre compte pour que je voie votre travail.
+      <div class="btns"><a class="btn borde" href="espace-b2-exercices.html#s8" target="_blank" rel="noopener">🎯 Fiche « Tellement genré ! · nommer les clichés »</a></div></div></div>
+    <div class="etapa-n"><span class="n">3</span><div><b>Rendez votre réponse</b> dans « Mes devoirs » : trois informations que vous avez retenues (un chiffre, un exemple, une opinion) et une phrase avec <i>ça aide à</i> ou <i>ça empêche de</i>.
+      <div class="btns"><a class="btn gold" href="devoirs.html" target="_blank" rel="noopener">📝 Mes devoirs · Mission 1</a></div></div></div>
+    <p class="msg"><b>Ce que j’attends :</b> 50 à 80 mots, les trois informations bien distinctes, au moins une expression d’effet correcte.</p></div>
+</section>
+
+<!-- 2 · ÉCRIRE -->
+<section class="etapa" data-e="m2" data-t="③ Mission 2 · Écrire">
+  <div class="kicker">En autonomie · 15 minutes · <span style="color:var(--pe)">Production écrite</span></div>
+  <h2 class="h2">Mission 2 · La plateforme et moi : effets et réserves</h2>
+  <span class="reloj" data-min="15">⏱ <span>15:00</span> <button type="button">Démarrer</button></span>
+  <div class="obj">
+    <div style="--c:var(--pe)"><b>Objectif actionnel</b>Donner son avis argumenté sur un outil, avec ses avantages et ses limites.</div>
+    <div style="--c:var(--ce)"><b>Objectif linguistique</b>Exprimer un effet, émettre une réserve, exprimer la retenue, <i>tellement… que</i>.</div>
+    <div style="--c:var(--co)"><b>Objectif pragmatique</b>Nuancer poliment : critiquer sans fermer la discussion.</div>
+  </div>
+  <div class="card rappel"><h3>Avant d’écrire · la grammaire et les expressions</h3>
+    <table>
+      <tr><td>Exprimer un effet</td><td>ça aide à + inf. · ça permet de + inf. · ça favorise + nom · ça évite de + inf.<br><span class="ex">Le calendrier en ligne évite de se tromper de date.</span></td></tr>
+      <tr><td>Émettre une réserve</td><td>J’ai une petite réserve sur… · Je suis plutôt réticent(e) sur… · Je tique un peu sur… (familier)<br><span class="ex">J’ai une petite réserve sur le temps que ça demande.</span></td></tr>
+      <tr><td>La retenue</td><td>Je n’ose pas + inf. (peur) · Je me retiens de + inf. (je me contrôle) · Je ne me permets pas de + inf. (respect)<br><span class="ex">En classe, je n’ose pas toujours poser mes questions.</span></td></tr>
+      <tr><td>La conséquence</td><td><b>tellement</b> + adj. / verbe <b>que</b> · <b>tellement de</b> + nom <b>que</b><br><span class="ex">Il y a tellement d’exercices que je ne sais pas par où commencer.</span></td></tr>
+      <tr><td>Organiser</td><td>D’un côté… mais d’un autre côté… · Pourtant · En définitive</td></tr>
+    </table></div>
+  <div class="card"><h3 style="font-size:1.5rem">La tâche</h3>
+    <p>Sur le forum de l’école, on vous demande : <b>« La plateforme en ligne, une bonne idée pour apprendre le français ? »</b> Écrivez votre message.</p>
+    <div class="etapa-n"><span class="n">1</span><div>Une phrase d’introduction avec votre position.</div></div>
+    <div class="etapa-n"><span class="n">2</span><div>Deux effets positifs (deux expressions différentes).</div></div>
+    <div class="etapa-n"><span class="n">3</span><div>Une réserve, et une phrase avec <i>je n’ose pas</i> ou <i>je me retiens de</i>.</div></div>
+    <div class="etapa-n"><span class="n">4</span><div>Une phrase avec <i>tellement… que</i> et une conclusion.</div></div>
+    <div class="btns"><a class="btn gold" href="devoirs.html" target="_blank" rel="noopener">📝 Mes devoirs · Mission 2</a></div>
+    <p class="msg"><b>Ce que j’attends :</b> 100 à 120 mots, en paragraphes, avec au moins quatre structures du tableau. Relisez les accords avant d’envoyer : c’est là que se perdent les points.</p></div>
+</section>
+
+<!-- 3 · PARLER -->
+<section class="etapa" data-e="m3" data-t="④ Mission 3 · Parler">
+  <div class="kicker">En autonomie · 15 minutes · <span style="color:var(--po)">Production orale</span></div>
+  <h2 class="h2">Mission 3 · Ça passe ou ça passe pas ?</h2>
+  <span class="reloj" data-min="15">⏱ <span>15:00</span> <button type="button">Démarrer</button></span>
+  <div class="obj">
+    <div style="--c:var(--po)"><b>Objectif actionnel</b>Réagir à l’oral à une remarque déplacée et juger un comportement.</div>
+    <div style="--c:var(--ce)"><b>Objectif linguistique</b>Réagir à l’offense, juger un propos, <i>soit… soit…</i>, le verbe <i>passer</i>.</div>
+    <div style="--c:var(--co)"><b>Objectif phonétique</b>L’emphase : accentuer le mot important (« C’est <b>hyper</b> déplacé ! »).</div>
+  </div>
+  <div class="card rappel"><h3>Avant de parler · ce qu’il faut savoir</h3>
+    <table>
+      <tr><td>Juger un propos</td><td>Ça va, ça passe · C’est pour rire · C’est une mauvaise blague · C’est hyper déplacé · C’est sexiste · C’est inacceptable</td></tr>
+      <tr><td>Réagir à l’offense</td><td>Ça me déstabilise · Ça m’énerve · Je l’ignore · Je ne sais pas quoi dire · J’en ai marre · Je lui rentre dedans (familier)</td></tr>
+      <tr><td>Soit… soit…</td><td>un choix entre deux possibilités : <span class="ex">Soit je ne dis rien, soit je réagis avec humour.</span></td></tr>
+      <tr><td>Passer</td><td>ça (ne) passe (pas) = c’est (in)acceptable · passer par l’humour = utiliser l’humour · faire passer un message</td></tr>
+    </table>
+    <div class="btns"><button class="btn borde" type="button" id="b-modele">🔊 Écouter un modèle</button></div></div>
+  <div class="card"><h3 style="font-size:1.5rem">La tâche</h3>
+    <p>Tirez une situation, préparez-vous 2 minutes (sans écrire de phrases complètes !), puis enregistrez-vous <b>entre 45 secondes et 1 minute 30</b> : dites ce que vous pensez de la remarque, comment vous réagiriez avec <i>soit… soit…</i>, et ce qui « passe » ou « ne passe pas » pour vous.</p>
+    <div class="sit" id="sit">Cliquez sur « Tirer une situation ».</div>
+    <div class="btns"><button class="btn borde" type="button" id="b-tirer">🎲 Tirer une situation</button></div>
+    <div class="rec"><button class="btn" type="button" id="b-grabar">🎙 Enregistrer</button><audio id="a-rec" controls style="display:none"></audio>
+      <button class="btn gold" type="button" id="b-enviar" style="display:none">✉ Envoyer au prof</button><button class="btn borde" type="button" id="b-rehacer" style="display:none">↺ Recommencer</button></div>
+    <div class="msg" id="m-rec"></div>
+    <p class="msg"><b>Ce que j’attends :</b> trois expressions du tableau, un <i>soit… soit…</i>, et l’emphase sur au moins un mot fort.</p></div>
+</section>
+
+<!-- 4 · LES BASES -->
+<section class="etapa" data-e="bases" data-t="⑤ Les bases">
+  <div class="kicker">Si vous avez fini avant · ou à la maison</div>
+  <h2 class="h2">La base de la base</h2>
+  <p>Même au niveau B2, ces fiches réparent les petites erreurs qui coûtent cher : les nombres de 60 à 99, les accents, les verbes. Faites celle qui vous pose le plus de problèmes.</p>
+  <div class="card"><div class="btns">
+    <a class="btn borde" href="espace-b2-exercices.html#rn-1" target="_blank" rel="noopener">Les voyelles, simples et composées</a>
+    <a class="btn borde" href="espace-b2-exercices.html#rn-2" target="_blank" rel="noopener">Les sons nasaux</a>
+    <a class="btn borde" href="espace-b2-exercices.html#rn-3" target="_blank" rel="noopener">Les nombres : 60, 70, 80, 90</a>
+    <a class="btn borde" href="espace-b2-exercices.html#rn-7" target="_blank" rel="noopener">Les verbes du troisième groupe</a>
+    <a class="btn borde" href="espace-b2-exercices.html#rn-8" target="_blank" rel="noopener">Du présent au passé composé</a>
+    <a class="btn borde" href="espace-b2-exercices.html#s9" target="_blank" rel="noopener">Bébés et jouets · tellement, pourvu que</a>
+  </div></div>
+</section>
+
+<!-- 5 · BILAN -->
+<section class="etapa" data-e="bilan" data-t="⑥ Bilan">
+  <div class="kicker">Ensemble · 5 minutes</div>
+  <h2 class="h2">Ce soir, je peux…</h2>
+  <div class="card check" id="check">
+    <label><input type="checkbox">… trouver dans la plateforme mon calendrier, mes devoirs, mes fiches et mes résultats.</label>
+    <label><input type="checkbox">… comprendre un reportage sur l’égalité et distinguer un fait d’une opinion.</label>
+    <label><input type="checkbox">… exprimer un effet (ça aide à, ça permet de, ça évite de) sans me tromper de préposition.</label>
+    <label><input type="checkbox">… émettre une réserve poliment et exprimer la retenue.</label>
+    <label><input type="checkbox">… réagir à une remarque déplacée et utiliser soit… soit….</label>
+  </div>
+  <div class="card"><b>Pour mercredi 9 décembre :</b> terminer les missions qui restent, puis la fiche « Bébés et jouets ». Mercredi : Rendez-vous avec Elias, sage-femme, et la méthode DELF pour l’introduction et la conclusion.
+    <div class="btns"><a class="btn" href="../panel-estudiante.html" target="_blank" rel="noopener">Mon espace · calendrier, résultats, assiduité</a></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+'use strict';
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PREGUNTA = 'plateforme-2026-12-07';
+const KEY = 'atelier-b2-0712-';
+const guarda = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch(e){} };
+const lee = (k, d) => { try { const v = localStorage.getItem(KEY + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
+
+/* ── Etapas: una pantalla cada vez; el profesor proyecta ?e=idees&projo ── */
+const etapas = $$('.etapa');
+const hechas = lee('hechas', {});
+$('#etapas').innerHTML = etapas.map(e => `<button type="button" data-ir="${e.dataset.e}">${e.dataset.t}</button>`).join('');
+function ir(id){ etapas.forEach(e => e.classList.toggle('on', e.dataset.e === id));
+  $$('[data-ir]').forEach(b => { b.classList.toggle('on', b.dataset.ir === id); b.classList.toggle('hecho', !!hechas[b.dataset.ir]); });
+  guarda('etapa', id); scrollTo({ top: 0, behavior: 'smooth' }); }
+$('#etapas').addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(b.dataset.ir); });
+const qs = new URLSearchParams(location.search);
+if (qs.has('projo')) document.body.classList.add('projo');
+ir(qs.get('e') || lee('etapa', 'idees'));
+const marcar = id => { hechas[id] = true; guarda('hechas', hechas); $$('[data-ir]').forEach(b => b.classList.toggle('hecho', !!hechas[b.dataset.ir])); };
+
+/* ── Relojes de 15 minutos ── */
+$$('.reloj').forEach(r => { let t = null, fin = 0; const s = r.querySelector('span'), b = r.querySelector('button');
+  b.onclick = () => { if (t){ clearInterval(t); t = null; b.textContent = 'Démarrer'; return; }
+    fin = Date.now() + (+r.dataset.min) * 60000; b.textContent = 'Pause';
+    t = setInterval(() => { const ms = Math.max(0, fin - Date.now()), m = Math.floor(ms / 60000), x = Math.floor(ms % 60000 / 1000);
+      s.textContent = m + ':' + String(x).padStart(2, '0'); if (!ms){ clearInterval(t); t = null; s.textContent = 'On revient !'; b.textContent = 'Démarrer'; } }, 500); }; });
+
+/* ── Lluvia de ideas en vivo ── */
+const STARTERS = ['Ça va nous permettre de…', 'Ça va nous aider à…', 'Ça évite de…', 'Ça favorise…', 'J’ai une petite réserve sur…', 'Je tique un peu sur…'];
+$('#starters').innerHTML = STARTERS.map(s => `<button type="button">${s}</button>`).join('');
+$('#starters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = $('#i-idee'); i.value = b.textContent.replace('…', ' '); i.focus(); });
+let grupo = null, vistos = new Set();
+async function buscarGrupo(){ if (!sb) return null;
+  const { data } = await sb.from('grupos').select('id').eq('codigo', 'B2-OCT2026').maybeSingle(); return data ? data.id : null; }
+async function pintarMuro(){ if (!grupo) return;
+  const { data, error } = await sb.rpc('muro_lluvia', { p_grupo: grupo, p_pregunta: PREGUNTA });
+  if (error || !data) return;
+  const mur = $('#mur');
+  data.forEach(d => { if (vistos.has(d.id)) return; vistos.add(d.id);
+    mur.insertAdjacentHTML('beforeend', `<div class="post"><small>${esc(d.nombre)}</small>${esc(d.texto)}</div>`); });
+  $('#n-idees').textContent = 'Le mur du groupe · ' + data.length + (data.length === 1 ? ' idée' : ' idées');
+  if (!data.length) mur.innerHTML = '<p class="msg">Les idées apparaîtront ici dès que quelqu’un écrit.</p>';
+  else { const p = mur.querySelector('p.msg'); if (p) p.remove(); } }
+$('#f-idee').addEventListener('submit', async e => { e.preventDefault(); const i = $('#i-idee'), t = i.value.trim(); if (t.length < 2) return;
+  if (!grupo){ $('#m-idee').textContent = 'Connectez-vous avec votre compte du groupe B2 pour participer.'; return; }
+  const { error } = await sb.from('lluvia_ideas').insert({ grupo_id: grupo, pregunta: PREGUNTA, texto: t });
+  if (error){ $('#m-idee').textContent = 'Votre idée n’a pas pu partir : ' + error.message; return; }
+  i.value = ''; $('#m-idee').textContent = 'Envoyé ✓ Une autre idée ?'; marcar('idees'); pintarMuro(); });
+buscarGrupo().then(g => { grupo = g; pintarMuro(); setInterval(pintarMuro, 4000); });
+
+/* ── Mission 3: situación, modelo y grabadora ── */
+const SIT = ['Un collègue vous dit : « Tu conduis bien… pour une femme ! »', 'En réunion, quelqu’un vous coupe : « Laisse-moi t’expliquer, c’est compliqué. »', 'Un ami se moque : « Un homme sage-femme ? Ce n’est pas un métier pour toi ! »', 'Quelqu’un lit vos messages par-dessus votre épaule.', 'Un inconnu vous aborde dans la rue pour commenter votre tenue.', 'On dit à votre petit frère : « Arrête de pleurer, tu n’es pas une fille ! »'];
+$('#b-tirer').onclick = () => { const s = $('#sit'); let k; do { k = Math.floor(Math.random() * SIT.length); } while (SIT[k] === s.textContent); s.textContent = SIT[k]; guarda('sit', SIT[k]); };
+const prev = lee('sit', null); if (prev) $('#sit').textContent = prev;
+$('#b-modele').onclick = () => { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance('Franchement, cette remarque, ça ne passe pas. C’est hyper déplacé ! Sur le moment, ça me déstabilise. Soit je ne dis rien et je l’ignore, soit je passe par l’humour pour faire passer le message. Mais je me retiens de lui rentrer dedans, parce que ça ne servirait à rien.');
+  u.lang = 'fr-FR'; u.rate = .9; const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); };
+let rec = null, trozos = [], blob = null, t0 = 0, flujo = null;
+$('#b-grabar').onclick = async () => { const b = $('#b-grabar');
+  if (rec && rec.state === 'recording'){ rec.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder){ $('#m-rec').textContent = 'Ce navigateur ne permet pas d’enregistrer. Essayez avec Chrome ou depuis votre téléphone.'; return; }
+  try { flujo = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch(e){ $('#m-rec').textContent = 'Le micro n’est pas autorisé : ' + e.message; return; }
+  trozos = []; t0 = Date.now(); rec = new MediaRecorder(flujo);
+  rec.ondataavailable = ev => { if (ev.data.size) trozos.push(ev.data); };
+  rec.onstop = () => { flujo.getTracks().forEach(t => t.stop()); blob = new Blob(trozos, { type: rec.mimeType || 'audio/webm' });
+    const a = $('#a-rec'); a.src = URL.createObjectURL(blob); a.style.display = '';
+    $('#b-enviar').style.display = ''; $('#b-rehacer').style.display = ''; b.style.display = 'none'; b.classList.remove('grabando'); b.textContent = '🎙 Enregistrer';
+    $('#m-rec').textContent = 'Écoutez-vous avant d’envoyer.'; };
+  rec.start(); b.classList.add('grabando'); b.textContent = '■ Arrêter'; $('#m-rec').textContent = 'Enregistrement en cours…'; };
+$('#b-rehacer').onclick = () => { blob = null; $('#a-rec').style.display = 'none'; $('#b-enviar').style.display = 'none'; $('#b-rehacer').style.display = 'none'; $('#b-grabar').style.display = ''; $('#m-rec').textContent = ''; };
+$('#b-enviar').onclick = async () => { if (!blob || !sb) return; const b = $('#b-enviar'); b.disabled = true; b.textContent = 'Envoi…';
+  const { data: u } = await sb.auth.getUser(); const uid = u && u.user ? u.user.id : null;
+  if (!uid){ $('#m-rec').textContent = 'Connectez-vous pour envoyer.'; b.disabled = false; b.textContent = '✉ Envoyer au prof'; return; }
+  const ruta = uid + '/b2-atelier-2026-12-07/oral-' + Date.now() + '.webm';
+  const up = await sb.storage.from('grabaciones').upload(ruta, blob, { contentType: blob.type || 'audio/webm' });
+  if (up.error){ $('#m-rec').textContent = 'L’envoi a échoué : ' + up.error.message; b.disabled = false; b.textContent = '✉ Envoyer au prof'; return; }
+  const { error } = await sb.from('grabaciones').insert({ estudiante_id: uid, ejercicio: 'b2-atelier-2026-12-07', item: $('#sit').textContent.slice(0, 200), archivo: ruta, segundos: Math.round((Date.now() - t0) / 1000) });
+  if (error){ $('#m-rec').textContent = 'Enregistré, mais pas inscrit : ' + error.message; b.disabled = false; b.textContent = '✉ Envoyer au prof'; return; }
+  b.textContent = 'Envoyé ✓'; $('#m-rec').textContent = 'Merci ! Le prof va écouter votre enregistrement et vous laisser un commentaire.'; marcar('m3'); };
+
+/* ── Autoevaluación ── */
+const ch = lee('check', []);
+$$('#check input').forEach((c, i) => { c.checked = !!ch[i]; c.onchange = () => { const v = $$('#check input').map(x => x.checked); guarda('check', v); if (v.every(Boolean)) marcar('bilan'); }; });
+$$('.etapa[data-e=m1] a, .etapa[data-e=m2] a.gold').forEach(a => a.addEventListener('click', () => marcar(a.closest('.etapa').dataset.e)));
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+})();
+</script>
+</body>
+</html>
