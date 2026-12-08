@@ -1349,7 +1349,7 @@ async function seleccionarInscripcion(inscripcionId) {
     (asistenciaRes.data || []).forEach(a => asistenciaPorSesion[a.sesion_id] = a);
 
     document.getElementById('tabla-planificacion').innerHTML = sesiones.map(s => `
-        <tr><td class="fecha-celda">${diaCorto(s.fecha)}</td><td>${esc(s.tema)}</td><td>${esc(s.contenido)}</td></tr>
+        <tr><td class="fecha-celda">${diaCorto(s.fecha)}</td><td>${esc(s.tema)}<br><a href="estudiantes/seance.html?s=${encodeURIComponent(s.id)}" target="_blank" rel="noopener" style="font-size:.85rem;font-weight:700">Ouvrir la séance →</a></td><td>${esc(s.contenido)}</td></tr>
     `).join('') || '<tr><td colspan="3" class="muted">Aún no hay sesiones planificadas.</td></tr>';
 
     let presentes = 0, registradas = 0;

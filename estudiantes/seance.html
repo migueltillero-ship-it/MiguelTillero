@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ma séance · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=2"></script>
+<script src="../assets/js/actividad.js?v=1"></script>
+<style>
+/* ===========================================================================
+   MA SÉANCE · la clase invertida, sesión por sesión
+   Cada sesión del calendario tiene su página: lo que se prepara antes, la
+   explicación teórica, lo que se hizo en clase (con la presentación), lo que
+   se hace después, una autoevaluación y la ayuda del profesor (pregunta o
+   tutoría). Así, quien no pudo conectarse tiene la clase completa.
+   El contenido vive en sesiones.recursos (jsonb); esta página solo lo dibuja.
+   =========================================================================== */
+:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--soft:#f3e8d2;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+a{color:var(--em2)}
+.hero{position:relative;color:#f4efe2;padding:30px 16px 26px;background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.hero-in{max-width:900px;margin:0 auto}
+.pill{display:inline-block;padding:.3rem .9rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;color:var(--gold2);letter-spacing:.18em;font-size:.68rem;font-weight:600;text-transform:uppercase}
+.hero h1{font-weight:300;font-size:clamp(1.9rem,6vw,3rem);margin:.5rem 0 .2rem;color:#fff}
+.hero p{margin:0;color:rgba(244,239,226,.85)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(238,244,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:900px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--fg);font-size:.82rem;font-weight:600;padding:.4rem .85rem;border-radius:999px;border:1px solid var(--line);background:#fff}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+.sec{margin-top:24px;scroll-margin-top:64px}
+.kicker{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.sec > h2{font-size:clamp(1.6rem,4.5vw,2.2rem);margin:.2rem 0 .6rem}
+.card{background:#fff;border:1px solid rgba(165,130,74,.38);border-radius:20px;padding:18px 20px;box-shadow:0 14px 40px rgba(20,45,32,.10);margin-top:12px}
+.obj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.obj div{border-radius:14px;padding:12px 14px;background:#f7faf7;border:1px solid var(--line)}
+.obj b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--em2)}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:var(--soft)}
+.item b{display:block}
+.item p{margin:.15rem 0 .4rem;color:var(--muted)}
+.theorie{font-size:1.02rem}
+.theorie table{width:100%;border-collapse:collapse;margin:.5rem 0}
+.theorie td,.theorie th{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.theorie .ex{font-family:var(--display);font-style:italic;font-size:1.12rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;font:700 .92rem var(--sans);text-decoration:none;cursor:pointer;border:0;border-radius:999px;padding:.6rem 1.1rem;color:#fff;background:linear-gradient(135deg,#0d4b38,#0d7f57);box-shadow:0 8px 22px rgba(13,127,87,.25)}
+.btn.gold{background:linear-gradient(135deg,#7a5e2e,#a5824a)}
+.btn.borde{background:#fff;color:var(--fg);border:1.5px solid rgba(165,130,74,.5);box-shadow:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ae .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ae .esc{display:flex;gap:4px;flex-wrap:wrap}
+.ae .esc button{font:600 .8rem var(--sans);padding:.35rem .7rem;border-radius:999px;border:1.5px solid rgba(165,130,74,.5);background:#fff;cursor:pointer}
+.ae .esc button.on{background:var(--em);color:#fff;border-color:var(--em)}
+textarea,input[type=text]{width:100%;font:inherit;padding:.6rem .8rem;border-radius:12px;border:1.5px solid var(--line)}
+textarea{min-height:90px}
+label.lt{display:block;font-weight:700;margin-top:10px}
+.msg{font-size:.9rem;color:var(--muted);margin-top:8px}
+.aide{background:linear-gradient(135deg,#0d4b38,#0d7f57);color:#f4efe2;border:0}
+.aide h3{color:#fff;font-size:1.5rem}
+.aide textarea,.aide input{background:rgba(255,255,255,.95)}
+.aide .msg{color:#d9efe4}
+.vide{text-align:center;padding:30px 20px}
+@media(max-width:720px){.obj{grid-template-columns:1fr}.ae .it{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in" id="hero"><span class="pill">Ma séance</span><h1>Chargement…</h1></div></header>
+<nav class="nav"><div class="nav-in">
+  <a href="#avant">① Avant le cours</a><a href="#theorie">② La théorie</a><a href="#classe">③ En classe</a><a href="#apres">④ Après le cours</a><a href="#auto">⑤ Je m’évalue</a><a href="#aide">⑥ Besoin d’aide ?</a>
+</div></nav>
+<main class="wrap" id="main"></main>
+<script>
+(function(){
+'use strict';
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Los enlaces solo pueden ir al propio sitio o a páginas https: el contenido
+// lo escribe el profesor, pero así un dato mal pegado no rompe la página.
+const enlace = h => /^https:\/\//.test(h) || /^[\w./#?=&-]+$/.test(h || '') ? h : '#';
+const ICO = { video: '🎬', audio: '🎧', lecture: '📖', fiche: '🎯', devoir: '📝', presentation: '🖥️', enregistrement: '🎙️', jeu: '🎲', lien: '🔗' };
+const NIVEAUX = ['Pas encore', 'Avec de l’aide', 'Presque', 'Oui, je sais !'];
+const fecha = f => { const d = new Date(f + 'T12:00:00'); return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
+const sid = new URLSearchParams(location.search).get('s') || '';
+const main = $('#main');
+const fallo = m => { main.innerHTML = `<div class="card vide"><h2>Séance introuvable</h2><p>${esc(m)}</p><a class="btn" href="../panel-estudiante.html">Retour à mon espace</a></div>`; };
+if (!sb) return fallo('Pas de connexion à la plateforme. Réessayez dans un instant.');
+if (!/^[0-9a-f-]{36}$/i.test(sid)) return fallo('Le lien est incomplet. Ouvrez la séance depuis votre espace, rubrique « Planificación ».');
+
+const lista = (arr) => (arr || []).map(x => `<div class="item"><span class="ic">${ICO[x.tipo] || '•'}</span><div><b>${esc(x.t)}</b>${x.d ? `<p>${esc(x.d)}</p>` : ''}${x.href ? `<a class="btn borde" href="${esc(enlace(x.href))}" target="_blank" rel="noopener">${esc(x.boton || 'Ouvrir')} →</a>` : ''}</div></div>`).join('');
+
+(async () => {
+  const { data: s, error } = await sb.from('sesiones').select('id, fecha, tema, contenido, anulada, grupo_id, recursos').eq('id', sid).maybeSingle();
+  if (error || !s) return fallo('Cette séance n’existe pas ou vous n’y avez pas accès. Vérifiez que vous êtes connecté(e) avec votre compte.');
+  const r = s.recursos || {};
+  document.title = (s.tema || 'Séance') + ' · Vive el francés';
+  $('#hero').innerHTML = `<span class="pill">Ma séance · ${esc(fecha(s.fecha))}</span><h1>${esc(s.tema || 'Séance')}</h1><p>${esc(r.resume || 'Préparez, revoyez et pratiquez : tout le cours est ici, que vous ayez pu venir ou non.')}</p>`;
+  const hoy = new Date().toISOString().slice(0, 10);
+  let teams = '';
+  if (s.fecha >= hoy && !s.anulada && s.grupo_id){ const { data: e } = await sb.from('grupo_enlaces').select('enlace_zoom').eq('grupo_id', s.grupo_id).maybeSingle(); if (e && e.enlace_zoom) teams = e.enlace_zoom; }
+
+  main.innerHTML = `
+    ${s.anulada ? '<div class="card" style="border-left:4px solid #b4473a"><b>Cette séance a été annulée.</b> Le travail prévu reste disponible ci-dessous.</div>' : ''}
+    ${r.objetivos ? `<section class="sec"><div class="kicker">Les objectifs de la séance</div><div class="card"><div class="obj">
+      ${r.objetivos.actionnel ? `<div><b>Objectif actionnel</b>${esc(r.objetivos.actionnel)}</div>` : ''}
+      ${r.objetivos.linguistique ? `<div><b>Objectif linguistique</b>${esc(r.objetivos.linguistique)}</div>` : ''}
+      ${r.objetivos.pragmatique ? `<div><b>Objectif pragmatique</b>${esc(r.objetivos.pragmatique)}</div>` : ''}</div>
+      ${r.livre ? `<p class="msg">📚 Livre : ${esc(r.livre)}</p>` : ''}</div></section>` : ''}
+
+    <section class="sec" id="avant"><div class="kicker">Classe inversée · à faire avant le cours</div><h2>① Avant le cours</h2>
+      <div class="card">${(r.avant || []).length ? lista(r.avant) : '<p class="msg">La préparation de cette séance sera publiée avant le cours.</p>'}</div></section>
+
+    <section class="sec" id="theorie"><div class="kicker">L’explication</div><h2>② La théorie</h2>
+      <div class="card theorie">${r.theorie || (s.contenido ? `<p style="white-space:pre-line">${esc(s.contenido)}</p>` : '<p class="msg">L’explication de la séance sera publiée ici.</p>')}</div></section>
+
+    <section class="sec" id="classe"><div class="kicker">Pendant le cours</div><h2>③ En classe</h2>
+      <div class="card">${teams ? `<div class="item"><span class="ic">📹</span><div><b>Rejoindre le cours en direct</b><p>Lundi et mercredi, de 19 h 00 à 20 h 30.</p><a class="btn" href="${esc(teams)}" target="_blank" rel="noopener">Entrer dans la classe →</a></div></div>` : ''}
+        ${lista(r.classe)}${!teams && !(r.classe || []).length ? '<p class="msg">La présentation et les activités du cours apparaîtront ici après la séance.</p>' : ''}</div></section>
+
+    <section class="sec" id="apres"><div class="kicker">Pour consolider</div><h2>④ Après le cours</h2>
+      <div class="card">${(r.apres || []).length ? lista(r.apres) : '<p class="msg">Les activités complémentaires seront publiées après le cours.</p>'}</div></section>
+
+    <section class="sec" id="auto"><div class="kicker">Mon bilan</div><h2>⑤ Je m’évalue</h2>
+      <div class="card ae" id="ae">${(r.autoeval || []).length ? '' : '<p class="msg">L’autoévaluation de cette séance sera publiée avec le contenu.</p>'}</div></section>
+
+    <section class="sec" id="aide"><div class="kicker">Je ne reste pas seul(e)</div><h2>⑥ Besoin d’aide ?</h2>
+      <div class="card aide"><h3>Poser une question au professeur</h3>
+        <label class="lt">Ma question<textarea id="q-texte" maxlength="1500" placeholder="Je n’ai pas compris…"></textarea></label>
+        <div class="btns"><button class="btn gold" type="button" id="q-env">Envoyer ma question</button></div><div class="msg" id="q-msg"></div></div>
+      <div class="card aide"><h3>📅 Je souhaite une tutorie</h3>
+        <p style="margin:.3rem 0 0">Un moment individuel avec le professeur, en visio, pour reprendre un point de la séance. Proposez deux moments : le professeur vous confirme le jour et l’heure.</p>
+        <label class="lt">Sur quoi ?<input type="text" id="t-sujet" maxlength="100" placeholder="Ex. : le subjonctif après pourvu que"></label>
+        <label class="lt">Mes disponibilités<input type="text" id="t-dispo" maxlength="300" placeholder="Ex. : mardi après 18 h, ou jeudi matin"></label>
+        <div class="btns"><button class="btn gold" type="button" id="t-env">Demander une tutorie</button></div><div class="msg" id="t-msg"></div></div></section>`;
+
+  // Autoevaluación de la sesión: se guarda en la plataforma
+  if ((r.autoeval || []).length){
+    const { data: prev } = await sb.from('autoevaluacion_sesion').select('respuestas').eq('sesion_id', s.id).maybeSingle();
+    const resp = (prev && prev.respuestas) || {};
+    $('#ae').innerHTML = `<p class="msg" style="margin-top:0">Après la séance, dites honnêtement où vous en êtes : ça m’aide à préparer la suite.</p>` +
+      r.autoeval.map((t, i) => `<div class="it"><span>Je peux ${esc(t)}</span><span class="esc" data-i="${i}">${NIVEAUX.map((n, k) => `<button type="button" data-v="${k}" class="${resp[i] === k ? 'on' : ''}">${n}</button>`).join('')}</span></div>`).join('') +
+      `<label class="lt">Un commentaire (facultatif)<textarea id="ae-com" maxlength="800">${esc(resp.com || '')}</textarea></label><div class="btns"><button class="btn" type="button" id="ae-env">Enregistrer mon bilan</button></div><div class="msg" id="ae-msg"></div>`;
+    $('#ae').addEventListener('click', e => { const b = e.target.closest('.esc button'); if (!b) return; b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+    $('#ae-env').onclick = async () => { const out = {}; document.querySelectorAll('#ae .esc').forEach(el => { const on = el.querySelector('.on'); if (on) out[el.dataset.i] = +on.dataset.v; });
+      const c = $('#ae-com').value.trim(); if (c) out.com = c;
+      const { data: u } = await sb.auth.getUser();
+      const { error: e } = await sb.from('autoevaluacion_sesion').upsert({ sesion_id: s.id, estudiante_id: u.user.id, respuestas: out, actualizado_en: new Date().toISOString() });
+      $('#ae-msg').textContent = e ? 'Pas encore enregistré : ' + e.message : 'Merci, c’est enregistré ✓'; };
+  }
+
+  // Ayuda: pregunta y tutoría llegan al panel del profesor como peticiones de ayuda
+  const pedir = async (tema, detalle, msg) => { const { data: u } = await sb.auth.getUser(); if (!u || !u.user){ msg.textContent = 'Connectez-vous pour envoyer.'; return false; }
+    const { error: e } = await sb.from('solicitudes_ayuda').insert({ estudiante_id: u.user.id, tema: tema.slice(0, 120), detalle: detalle.slice(0, 1500) });
+    msg.textContent = e ? 'Pas encore envoyé : ' + e.message : 'C’est envoyé ✓ Le professeur vous répond dans votre espace, rubrique « Tus peticiones ».'; return !e; };
+  $('#q-env').onclick = async () => { const t = $('#q-texte').value.trim(); if (t.length < 3) return;
+    if (await pedir('Question · ' + (s.tema || 'séance'), t + '\n\n(Séance du ' + s.fecha + ')', $('#q-msg'))) $('#q-texte').value = ''; };
+  $('#t-env').onclick = async () => { const su = $('#t-sujet').value.trim(), di = $('#t-dispo').value.trim(); if (su.length < 3){ $('#t-msg').textContent = 'Dites-moi sur quoi porte la tutorie.'; return; }
+    await pedir('Tutorie · ' + su, 'Demande de tutorie.\nSujet : ' + su + '\nDisponibilités : ' + (di || 'à convenir') + '\nSéance : ' + (s.tema || '') + ' (' + s.fecha + ')', $('#t-msg')); };
+})();
+})();
+</script>
+</body>
+</html>

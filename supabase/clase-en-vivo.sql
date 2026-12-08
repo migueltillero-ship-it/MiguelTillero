@@ -112,3 +112,23 @@ returns table(id uuid, nombre text) language sql stable security definer set sea
 $$;
 revoke all on function public.companeros_grupo(uuid) from public;
 grant execute on function public.companeros_grupo(uuid) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 5. Clase invertida: cada sesión guarda sus recursos (objetivos, antes de la
+--    clase, teoría, en clase, después, autoevaluación) y estudiantes/seance.html
+--    los dibuja. La autoevaluación de cada sesión se guarda por alumno.
+--    Las preguntas y las tutorías llegan como solicitudes_ayuda.
+-- ---------------------------------------------------------------------------
+alter table public.sesiones add column if not exists recursos jsonb;
+create table if not exists public.autoevaluacion_sesion (
+  sesion_id uuid not null references public.sesiones(id) on delete cascade,
+  estudiante_id uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  respuestas jsonb not null default '{}'::jsonb,
+  actualizado_en timestamptz not null default now(),
+  primary key (sesion_id, estudiante_id));
+alter table public.autoevaluacion_sesion enable row level security;
+drop policy if exists "autoeval sesion: cada uno la suya" on public.autoevaluacion_sesion;
+create policy "autoeval sesion: cada uno la suya" on public.autoevaluacion_sesion for all to authenticated
+  using (estudiante_id = auth.uid() or public.es_docente() or public.es_admin())
+  with check (estudiante_id = auth.uid());
+grant select, insert, update on public.autoevaluacion_sesion to authenticated;
