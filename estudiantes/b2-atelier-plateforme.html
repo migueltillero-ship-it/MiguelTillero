@@ -93,14 +93,14 @@ body.projo .post{font-size:1.4rem;max-width:420px}
 <header class="hero"><div class="hero-in">
   <span class="pill">Atelier B2 · Lundi 7 décembre</span>
   <h1>La plateforme <em style="color:var(--gold2)">et nous</em></h1>
-  <p>Tellement genré ! · Comprendre, écrire, parler, et découvrir notre espace de travail.</p>
+  <p>Tellement genré ! · Comprendre, écrire, parler et découvrir notre espace de travail.</p>
 </div></header>
 <nav class="etapas"><div class="etapas-in" id="etapas"></div></nav>
 <main class="wrap" id="main">
 
 <!-- 0 · LLUVIA DE IDEAS -->
-<section class="etapa" data-e="idees" data-t="① Lluvia de idées">
-  <div class="kicker">Ensemble · 8 minutes</div>
+<section class="etapa" data-e="idees" data-t="① Remue-méninges">
+  <div class="kicker">Remue-méninges · ensemble · 8 minutes</div>
   <h2 class="h2">À quoi va nous servir la plateforme ?</h2>
   <p>Écrivez <b>une idée par message</b>, autant que vous voulez. Elles apparaissent en direct sur l’écran de tout le groupe. Utilisez les expressions de la leçon d’aujourd’hui : c’est déjà de la pratique !</p>
   <div class="card">
@@ -222,7 +222,7 @@ body.projo .post{font-size:1.4rem;max-width:420px}
     <label><input type="checkbox">… comprendre un reportage sur l’égalité et distinguer un fait d’une opinion.</label>
     <label><input type="checkbox">… exprimer un effet (ça aide à, ça permet de, ça évite de) sans me tromper de préposition.</label>
     <label><input type="checkbox">… émettre une réserve poliment et exprimer la retenue.</label>
-    <label><input type="checkbox">… réagir à une remarque déplacée et utiliser soit… soit….</label>
+    <label><input type="checkbox">… réagir à une remarque déplacée et utiliser « soit… soit… ».</label>
   </div>
   <div class="card"><b>Pour mercredi 9 décembre :</b> terminer les missions qui restent, puis la fiche « Bébés et jouets ». Mercredi : Rendez-vous avec Elias, sage-femme, et la méthode DELF pour l’introduction et la conclusion.
     <div class="btns"><a class="btn" href="../panel-estudiante.html" target="_blank" rel="noopener">Mon espace · calendrier, résultats, assiduité</a></div></div>
@@ -310,7 +310,7 @@ $('#b-enviar').onclick = async () => { if (!blob || !sb) return; const b = $('#b
   const up = await sb.storage.from('grabaciones').upload(ruta, blob, { contentType: blob.type || 'audio/webm' });
   if (up.error){ $('#m-rec').textContent = 'L’envoi a échoué : ' + up.error.message; b.disabled = false; b.textContent = '✉ Envoyer au prof'; return; }
   const { error } = await sb.from('grabaciones').insert({ estudiante_id: uid, ejercicio: 'b2-atelier-2026-12-07', item: $('#sit').textContent.slice(0, 200), archivo: ruta, segundos: Math.round((Date.now() - t0) / 1000) });
-  if (error){ $('#m-rec').textContent = 'Enregistré, mais pas inscrit : ' + error.message; b.disabled = false; b.textContent = '✉ Envoyer au prof'; return; }
+  if (error){ $('#m-rec').textContent = 'Envoyé, mais pas enregistré sur la plateforme : ' + error.message; b.disabled = false; b.textContent = '✉ Envoyer au prof'; return; }
   b.textContent = 'Envoyé ✓'; $('#m-rec').textContent = 'Merci ! Le prof va écouter votre enregistrement et vous laisser un commentaire.'; marcar('m3'); };
 
 /* ── Autoevaluación ── */
