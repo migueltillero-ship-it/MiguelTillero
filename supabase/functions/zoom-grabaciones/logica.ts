@@ -29,8 +29,13 @@ export async function firmaValida(secreto: string, marca: string | null, firma: 
   return iguales('v0=' + await hmacHex(secreto, `v0:${marca}:${cuerpo}`), firma);
 }
 
-/** Respuesta al reto con el que Zoom comprueba que la dirección es nuestra. */
-export async function respuestaReto(secreto: string, plainToken: string) {
+/** Respuesta al reto con el que Zoom comprueba que la dirección es nuestra.
+ *  El reto llega sin firma, así que cualquiera puede mandarlo: si se firmara
+ *  cualquier texto, bastaría con pedir la firma de «v0:{marca}:{aviso falso}»
+ *  y usarla como firma válida de ese aviso. Los retos de Zoom son una cadena
+ *  corta de letras, cifras, «-» y «_»; nada con «:» ni espacios se firma. */
+export async function respuestaReto(secreto: string, plainToken: unknown) {
+  if (typeof plainToken !== 'string' || !/^[A-Za-z0-9_-]{8,64}$/.test(plainToken)) return null;
   return { plainToken, encryptedToken: await hmacHex(secreto, plainToken) };
 }
 
@@ -43,15 +48,21 @@ export interface Grabacion {
 export function leerGrabacion(evento: any): Grabacion | null {
   const o = evento?.payload?.object;
   if (!o || !o.id || !o.uuid || typeof o.share_url !== 'string') return null;
-  // Solo https: el enlace acaba en un botón que el estudiante pulsa.
-  if (!/^https:\/\//i.test(o.share_url)) return null;
+  // El número de reunión de Zoom es solo de cifras; con otra cosa (un «%», por
+  // ejemplo) la búsqueda del grupo podría casar con un enlace ajeno.
+  const idReunion = String(o.id);
+  if (!/^\d{9,12}$/.test(idReunion)) return null;
+  // Solo enlaces https de Zoom: el enlace acaba en un botón que el estudiante pulsa.
+  let url: URL;
+  try { url = new URL(o.share_url); } catch { return null; }
+  if (url.protocol !== 'https:' || !/(^|\.)zoom\.us$/i.test(url.hostname)) return null;
   const inicio = new Date(o.start_time);
   if (isNaN(inicio.getTime())) return null;
   // La fecha es la de México, no la UTC: una clase de las 19:00 es del mismo
   // día aunque en UTC ya sea el siguiente.
   const fechaMx = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City',
     year: 'numeric', month: '2-digit', day: '2-digit' }).format(inicio);
-  return { idReunion: String(o.id), uuid: String(o.uuid), tema: String(o.topic || ''),
+  return { idReunion, uuid: String(o.uuid), tema: String(o.topic || ''),
            fechaMx, enlace: o.share_url, codigo: o.password ? String(o.password).slice(0, 80) : null };
 }
 

@@ -40,20 +40,10 @@ $$;
 grant execute on function public.vea_estudiante_por_telefono(text) to anon, authenticated;
 
 -- ---------------------------------------------------------------------------
--- Estudiantes conocidos (números normalizados: solo dígitos, con "+" inicial
--- — así es como el sitio normaliza lo que la persona escribe en el carnet)
--- ---------------------------------------------------------------------------
-insert into public.vea_estudiantes (telefono, nombre) values
-  ('+593999216695', 'Ana Lucia'),
-  ('+5215533118804', 'Brendiis'),
-  ('+5215522497040', 'Siulmy'),
-  ('+5215515333929', 'Ricardo Daniel'),
-  ('+593982212934', 'Lucetty'),
-  ('+5219671292122', 'Camila'),
-  ('+12499893822', 'David'),
-  ('+5219616583142', 'Gloria'),
-  ('+17055284675', 'Jonathan'),
-  ('+593963510596', 'Maria Corina'),
-  ('+593994325547', 'Lucía'),
-  ('+12369992268', 'Maria Gloria')
-on conflict (telefono) do update set nombre = excluded.nombre;
+-- Los participantes del club se cargan desde el SQL Editor de Supabase,
+-- nunca desde este archivo: el repositorio es público y los teléfonos y
+-- nombres de los participantes no pueden quedar a la vista. Plantilla:
+--
+--   insert into public.vea_estudiantes (telefono, nombre) values
+--     ('+520000000000', 'Nombre')
+--   on conflict (telefono) do update set nombre = excluded.nombre;

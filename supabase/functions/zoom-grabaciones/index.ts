@@ -24,8 +24,9 @@ Deno.serve(async (req) => {
   try { evento = JSON.parse(cuerpo); } catch { return json({ error: 'cuerpo inválido' }, 400); }
 
   // El reto de validación lo manda Zoom al registrar la dirección.
-  if (evento?.event === 'endpoint.url_validation' && evento?.payload?.plainToken && secreto) {
-    return json(await respuestaReto(secreto, evento.payload.plainToken));
+  if (evento?.event === 'endpoint.url_validation') {
+    const r = secreto ? await respuestaReto(secreto, evento?.payload?.plainToken) : null;
+    return r ? json(r) : json({ error: 'reto no válido' }, 400);
   }
 
   const ok = await firmaValida(secreto, req.headers.get('x-zm-request-timestamp'),
@@ -39,9 +40,13 @@ Deno.serve(async (req) => {
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
   // ¿De qué grupo es esta reunión? El número va dentro del enlace de Zoom.
-  const { data: enlaces, error: e1 } = await db.from('grupo_enlaces')
+  const { data: candidatos, error: e1 } = await db.from('grupo_enlaces')
     .select('grupo_id, enlace_zoom').like('enlace_zoom', `%/j/${g.idReunion}%`);
   if (e1) return json({ error: e1.message }, 500);   // 500: que Zoom reintente
+  // El «like» es solo un primer filtro: se exige que el número termine ahí
+  // (89400565303 no debe casar con 894005653031).
+  const exacto = new RegExp(`/j/${g.idReunion}(?:[/?#]|$)`);
+  const enlaces = (candidatos ?? []).filter(r => typeof r.enlace_zoom === 'string' && exacto.test(r.enlace_zoom));
 
   let cursoId: string | null = null;
   if (enlaces && enlaces.length === 1) {

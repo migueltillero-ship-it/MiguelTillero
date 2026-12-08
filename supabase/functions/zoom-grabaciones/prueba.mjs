@@ -10,8 +10,8 @@ ok('secreto equivocado se rechaza', !(await firmaValida('otro', marca, firma, cu
 ok('sin firma se rechaza', !(await firmaValida(S, marca, null, cuerpo, ahora)));
 ok('sin secreto configurado se rechaza', !(await firmaValida('', marca, firma, cuerpo, ahora)));
 ok('aviso de hace 10 min se rechaza', !(await firmaValida(S, marca, firma, cuerpo, ahora + 10*60*1000)));
-const r = await respuestaReto(S, 'abc');
-ok('reto: HMAC correcto', r.encryptedToken === createHmac('sha256', S).update('abc').digest('hex') && r.plainToken === 'abc');
+const r = await respuestaReto(S, 'abcDEF12_-');
+ok('reto: HMAC correcto', r.encryptedToken === createHmac('sha256', S).update('abcDEF12_-').digest('hex') && r.plainToken === 'abcDEF12_-');
 const ev = { payload: { object: { id: 89400565303, uuid: 'u==', topic: 'Clase', start_time: '2026-11-10T01:30:00Z', share_url: 'https://zoom.us/rec/share/x', password: 'p4ss' } } };
 const g = leerGrabacion(ev);
 ok('fecha es la de México (UTC ya era el 10, en México aún el 9)', g && g.fechaMx === '2026-11-09');
@@ -20,4 +20,10 @@ ok('enlace no https se descarta', leerGrabacion({ payload: { object: { ...ev.pay
 ok('enlace javascript: se descarta', leerGrabacion({ payload: { object: { ...ev.payload.object, share_url: 'javascript:alert(1)' } } }) === null);
 ok('sin uuid se descarta', leerGrabacion({ payload: { object: { ...ev.payload.object, uuid: '' } } }) === null);
 ok('título legible', tituloDe('2026-11-09') === 'Clase del 9 de noviembre');
+ok('reto con «:» no se firma (no sirve de oráculo)', (await respuestaReto(S, 'v0:' + marca + ':' + cuerpo)) === null);
+ok('reto sin texto no se firma', (await respuestaReto(S, undefined)) === null);
+ok('reto de Zoom normal se firma', (await respuestaReto(S, 'qgg8vlvZRS6UYooatFL8Aw')) !== null);
+ok('enlace https ajeno a Zoom se descarta', leerGrabacion({ payload: { object: { ...ev.payload.object, share_url: 'https://evil.example/rec' } } }) === null);
+ok('subdominio de Zoom se acepta', leerGrabacion({ payload: { object: { ...ev.payload.object, share_url: 'https://us06web.zoom.us/rec/share/x' } } }) !== null);
+ok('número de reunión con «%» se descarta', leerGrabacion({ payload: { object: { ...ev.payload.object, id: '%' } } }) === null);
 process.exit(fallos ? 1 : 0);

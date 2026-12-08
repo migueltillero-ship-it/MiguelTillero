@@ -102,6 +102,8 @@ create or replace trigger trg_perfil_curso_particular
   after insert on public.profiles
   for each row execute function public.tr_perfil_curso_particular();
 
--- Quienes ya estaban en juego antes de este cambio.
-select public.crear_curso_particular(id) from prospectos
- where lower(email) in ('katepetre@hotmail.com','citizenteno@gmail.com','keytovilla@gmail.com');
+-- Para quienes ya estaban en juego antes de este cambio se ejecutó, desde el
+-- SQL Editor, crear_curso_particular(id) con sus prospectos. Sus correos no
+-- se dejan aquí: el repositorio es público.
+--   select public.crear_curso_particular(id) from prospectos
+--    where lower(email) in ('persona@ejemplo.com');

@@ -14,4 +14,16 @@ if git diff --cached -U0 --no-color | grep -E '^\+' | grep -v '^+++' \
     | grep -Eio 'zoom\.us/(j|my|s|wc/join)/[A-Za-z0-9_.-]{0,6}|[?&]pwd=[A-Za-z0-9]{0,4}|chat\.whatsapp\.com/[A-Za-z0-9]{0,4}' | sed 's/$/.../' >&2
   exit 1
 fi
+# Datos personales en los SQL y notas: teléfonos y correos de alumnos y familias
+# (el repositorio es público y muchos son menores). Se cargan desde el SQL
+# Editor o desde supabase/privado/, nunca en un archivo versionado.
+if git diff --cached -U0 --no-color -- 'supabase/*.sql' 'materiales/*.md' 'documentacion/*.md' \
+   | grep -E '^\+' | grep -v '^+++' | grep -v '520000000000' \
+   | grep -Eiq "\+?52[ -]?[0-9]{10}|'[0-9]{12,13}'|[A-Za-z0-9._%+-]+@(gmail|hotmail|outlook|yahoo|icloud|live)\.[a-z.]+"; then
+  echo "" >&2
+  echo "COMMIT BLOQUEADO: un SQL o una nota agrega un telefono o un correo personal." >&2
+  echo "Esos datos van en la base (desde el SQL Editor) o en supabase/privado/, nunca en el repositorio publico." >&2
+  echo "" >&2
+  exit 1
+fi
 exit 0
