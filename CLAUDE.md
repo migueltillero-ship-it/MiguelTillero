@@ -173,6 +173,11 @@ las páginas se muestran con los saltos de párrafo respetados y justificados.
   (cabecera de malaquita con veta y filete dorado, Cormorant Garamond y Syne,
   tonos de `assets/css/fichas-ejercicios.css`), no plantillas ajenas. Miguel
   pidió en noviembre de 2026 pasar de la identidad anterior (grafito con
-  Playfair y Lato) a esta, la misma del resto del sitio. El espacio de
-  Camila, los hubs y los paneles ya están migrados; el de Harleen (archivada)
-  conserva el estilo anterior.
+  Playfair y Lato) a esta, la misma del resto del sitio. Los hubs, los
+  paneles y el espacio B2 particular ya están migrados.
+- **Ningún dato personal en las páginas de un alumno.** El repositorio es
+  público: el HTML se lee aunque la página pida sesión. Un espacio individual
+  es una plantilla sin nombre (`estudiantes/espace-b2-particulier.html`) y sus
+  datos (sesiones, competencias, poemas, horario) van en `textos_estudiante`
+  (tipo `espace` o `poema`), que solo lee el propio alumno con su sesión y el
+  docente. Para cambiar el calendario se edita esa fila, no el archivo.

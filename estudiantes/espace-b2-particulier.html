@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <title>Espace Étudiant | Camila</title>
+    <title>Espace Étudiant · Français B2</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
@@ -183,7 +183,7 @@
 
     <header class="espace-hero">
         <a class="hero-btn hero-retour" href="../panel-estudiante.html">← Mi espacio</a>
-        <div class="sur-titre">Français B2 · Espace de Camila</div>
+        <div class="sur-titre">Français B2 · <span id="nom-eleve">Mon espace</span></div>
         <h1>Mon espace de pratique</h1>
         <p>Tout ce qu'on a vu en classe, pour le revoir à ton rythme : ton parcours, tes compétences, le futur simple, la préparation au DELF B2 et ton atelier poétique.</p>
     </header>
@@ -250,16 +250,14 @@
             </div>
             <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
                 <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Clôture du forfait</div>
-                <div class="text-3xl font-serif text-afblue">21 nov.</div>
-                <div class="text-xs text-gray-500 mt-5">Au lieu du 5 décembre : la séance du jeudi 10 septembre et la séance extraordinaire du lundi 16 novembre à 15 h avancent la fin du forfait.</div>
+                <div class="text-3xl font-serif text-afblue" id="cloture-fecha">—</div>
+                <div class="text-xs text-gray-500 mt-5" id="cloture-texto"></div>
             </div>
         </div>
 
         <div class="bg-white rounded-lg shadow-sm border border-gray-200 border-t-4 border-t-afgold p-5 mb-12 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <p class="text-sm text-gray-600">
-                <span class="font-semibold text-afblue">Horaire habituel :</span> le samedi, de 9 h à 10 h 30, en ligne par Zoom.
-                Forfait : 20 heures contractées et 2 heures de tutorat offertes, soit 22 heures en tout.
-                Début le samedi 29 août 2026.
+                <span class="font-semibold text-afblue">Horaire habituel :</span> <span id="horario-texto">entre avec ton compte pour voir ton horaire.</span>
             </p>
             <a href="../panel-estudiante.html" class="tcf-btn inline-block text-center bg-afblue text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:bg-afgold">Ouvrir mon panel (lien de la classe)</a>
         </div>
@@ -293,6 +291,9 @@
                         </thead>
                         <tbody id="tabla-sesiones"></tbody>
                     </table>
+                    <details id="ciclo-anterior" class="mt-4 text-sm" hidden><summary class="cursor-pointer font-semibold text-afblue"></summary>
+                        <table class="w-full text-left text-sm mt-2"><tbody id="tabla-sesiones-anteriores"></tbody></table>
+                    </details>
                 </div>
             </div>
 
@@ -585,10 +586,8 @@
         <p><a href="../panel-estudiante.html">Volver a mi espacio</a> &nbsp;·&nbsp; <a href="../index.html">Vive el francés · Profesor Miguel Tillero</a></p>
     </footer>
 
-    <!-- POÈMES DE CAMILA
-         Sus poemas son textos personales de una alumna menor de edad: no viven
-         en este archivo (el repositorio es público) sino en la tabla
-         textos_estudiante, que solo puede leer ella con su sesión y el docente. -->
+    <!-- Los poemas y los datos personales viven en la tabla textos_estudiante,
+         que solo puede leer la propia alumna con su sesión y el docente. -->
 
     <!-- ═══════════════════════════════════════════════════════════════
          DONNÉES
@@ -598,61 +597,29 @@
          Las horas, las sesiones y el porcentaje de arriba se calculan solos.
          ═══════════════════════════════════════════════════════════════ -->
     <script>
-        const TOTAL_HORAS = 22;   // 20 contratadas más 2 de tutoría de regalo
-
-        /* Fechas confirmadas por Miguel el 16 de noviembre de 2026, contrastadas
-           con el chat: el sábado 12 de septiembre se pasó al martes 15 (presencial),
-           la clase de la semana del viaje a Tuxtla se mantuvo el sábado 26 y el
-           jueves 10 de septiembre hubo clase en línea. El tema solo se escribe
-           cuando consta; si no, queda la mención general. */
-        const SESIONES = [
-            { n: 1,  fecha: 'Sábado 29 de agosto de 2026',        hora: '09:00 a 10:30', h: 1.5, estado: 'asistio',    tema: 'Inicio del paquete.' },
-            { n: 2,  fecha: 'Sábado 5 de septiembre de 2026',     hora: '09:00 a 10:30', h: 1.5, estado: 'asistio',    tema: 'Clase del curso.' },
-            { n: 3,  fecha: 'Jueves 10 de septiembre de 2026',    hora: '17:00 a 18:30', h: 1.5, estado: 'asistio',    tema: 'Clase en línea, por Zoom.' },
-            { n: 4,  fecha: 'Martes 15 de septiembre de 2026',    hora: '17:30 a 19:00', h: 1.5, estado: 'asistio',    tema: 'Sesión presencial en lugar del sábado 12, con material visual.' },
-            { n: 5,  fecha: 'Sábado 19 de septiembre de 2026',    hora: '09:00 a 10:30', h: 1.5, estado: 'asistio',    tema: 'Lectura y análisis de « Los amorosos », de Jaime Sabines.' },
-            { n: 6,  fecha: 'Sábado 26 de septiembre de 2026',    hora: '09:00 a 10:30', h: 1.5, estado: 'asistio',    tema: 'Clase del curso.' },
-            { n: 7,  fecha: 'Sábado 3 de octubre de 2026',        hora: '09:00 a 10:30', h: 1.5, estado: 'asistio',    tema: 'Clase del curso.' },
-            { n: 8,  fecha: 'Sábado 10 de octubre de 2026',       hora: '09:00 a 10:30', h: 1.5, estado: 'asistio',    tema: 'Trabajo con soportes visuales.' },
-            { n: 9,  fecha: 'Sábado 17 de octubre de 2026',       hora: '09:00 a 10:30', h: 1.5, estado: 'asistio',    tema: 'Clase del curso.' },
-            { n: 10, fecha: 'Sábado 24 de octubre de 2026',       hora: '09:00 a 10:30', h: 1.5, estado: 'asistio',    tema: 'Trabajo con una lámina de ejercicios.' },
-            { n: 11, fecha: 'Sábado 31 de octubre de 2026',       hora: '09:00 a 10:30', h: 1.5, estado: 'asistio',    tema: 'Cinco poemas originales en francés y práctica de comprensión oral DELF B2 (TP49), con muy buen resultado.' },
-            { n: 12, fecha: 'Sábado 7 de noviembre de 2026',      hora: '09:00 a 10:30', h: 1.5, estado: 'asistio',    tema: 'Clase del curso.' },
-            { n: 13, fecha: 'Sábado 14 de noviembre de 2026',     hora: '09:00 a 10:30', h: 1.5, estado: 'asistio',    tema: 'Método del texto argumentativo B2: los smartphones en los centros escolares.' },
-            { n: 14, fecha: 'Lunes 16 de noviembre de 2026',      hora: '15:00 a 16:30', h: 1.5, estado: 'asistio',    tema: 'Sesión extraordinaria: primer borrador del artículo de opinión, construcción de la introducción y de las primeras partes.' },
-            { n: 15, fecha: 'Sábado 21 de noviembre de 2026',     hora: '09:00 a 10:00', h: 1.0, estado: 'programada', tema: 'Sesión final de una hora y cierre del paquete.' }
-        ];
-
-        const COMPETENCES = [
-            { titre: 'Compréhension de l’oral (DELF B2)',
-              etat: 'Desempeño sobresaliente', ton: 'vert',
-              indicateurs: [
-                'Comprendre des discours étendus, des interviews et des débats.',
-                'Identifier les positions et les intentions de ceux qui parlent.'
-              ],
-              preuve: 'Entraînement officiel TP49 du 31 octobre : très bon résultat.' },
-            { titre: 'Production écrite argumentative (DELF B2)',
-              etat: 'Méthode vue le 14 novembre', ton: 'or',
-              indicateurs: [
-                'Structurer un texte de 250 mots minimum : titre, chapeau avec problématique et plan, développement nuancé, conclusion qui ouvre le débat.',
-                'Enchaîner les idées avec des connecteurs logiques variés.'
-              ],
-              preuve: 'Sujet travaillé : les smartphones dans les établissements scolaires. Atelier d’écriture dans le module 2.' },
-            { titre: 'Compétence grammaticale et morphosyntaxique',
-              etat: 'En pratique', ton: 'or',
-              indicateurs: [
-                'Conjuguer au futur simple les verbes réguliers des trois groupes.',
-                'Utiliser les dix radicaux irréguliers de haute fréquence pour exprimer projections, hypothèses et faits à venir.'
-              ],
-              preuve: 'Fiche du futur simple et série d’entraînement dans le module 1.' },
-            { titre: 'Médiation littéraire et écriture créative',
-              etat: 'Cinq poèmes présentés', ton: 'vert',
-              indicateurs: [
-                'Analyser de la poésie contemporaine en espagnol.',
-                'Écrire des poèmes originaux rimés en français : émotions complexes, métaphores sensorielles, nuances affectives.'
-              ],
-              preuve: 'Analyse de « Los amorosos » le 19 septembre ; cinq poèmes présentés le 31 octobre.' }
-        ];
+        /* Los datos personales del espacio (sesiones, competencias, frases de
+           sus poemas, horario y paquete) no viven en este archivo, que es
+           público: están en la tabla textos_estudiante (tipo «espace»), que
+           solo puede leer la propia alumna con su sesión y el docente. */
+        let TOTAL_HORAS = 0, SESIONES = [], SESIONES_ANTERIORES = [], COMPETENCES = [], CAPSULE = [], NOM_ELEVE = '';
+        async function cargarEspace() {
+            var sb = (typeof supabaseClient !== 'undefined') ? supabaseClient : null;
+            if (!sb) return false;
+            var s = null;
+            try { s = (await sb.auth.getSession()).data.session; } catch (e) {}
+            if (!s) return false;
+            var r = await sb.from('textos_estudiante').select('cuerpo').eq('tipo', 'espace').order('orden').limit(1);
+            if (r.error || !r.data || !r.data.length) return false;
+            var d = JSON.parse(r.data[0].cuerpo);
+            TOTAL_HORAS = d.total_horas; SESIONES = d.sesiones || []; SESIONES_ANTERIORES = d.sesiones_anteriores || [];
+            COMPETENCES = d.competencias || []; CAPSULE = d.capsula || []; NOM_ELEVE = d.nombre || '';
+            document.getElementById('nom-eleve').textContent = 'Espace de ' + NOM_ELEVE;
+            document.getElementById('cloture-fecha').textContent = d.cloture_fecha || '';
+            document.getElementById('cloture-texto').textContent = d.cloture_texto || '';
+            document.getElementById('horario-texto').textContent = d.horario || '';
+            if (d.ciclo_anterior) { var c = document.getElementById('ciclo-anterior'); c.hidden = false; c.querySelector('summary').textContent = d.ciclo_anterior; }
+            return true;
+        }
 
         const IRREGULIERS = [
             ['Avoir', 'aur', 'j’aurai'],
@@ -692,18 +659,6 @@
             { id: 'f20', verbe: 'lire',    texto: 'Je ___ (lire) ce texte à voix haute devant la classe.',                         resp: ['lirai'],   nota: 'Verbo en RE: lire pierde la e final, lir más ai.' }
         ];
 
-        /* Cápsula de estilo: frases tomadas de sus propios poemas. */
-        const CAPSULE = [
-            { id: 'c01', verbe: 'étouffé',  texto: 'Poème 1 : « Je suis ___, les livres sont partout dans ma classe. » (étouffé, au féminin)', resp: ['étouffée'], nota: 'Quien habla es una mujer: étouffé pasa a étouffée.' },
-            { id: 'c02', verbe: 'prêt',     texto: 'Poème 1 : « Je ferme mon livre, ___ à partir. » (prêt, au féminin)',                       resp: ['prête'],    nota: 'Prêt pasa a prête, con acento circunflejo.' },
-            { id: 'c03', verbe: 'mer',      texto: 'Poème 3 : « sous ___ mer d’ivoire, si ___ » (corrige l’article et l’adjectif : un mer, froid)', resp: ['une', 'froide'], nota: 'Mer es femenino: une mer. Y froid pasa a froide: une mer d’ivoire, si froide.' },
-            { id: 'c04', verbe: 'assoiffé', texto: 'Poème 5 : « Mon garçon, je me sens ___. » (assoiffé, au féminin)',                          resp: ['assoiffée'], nota: 'Quien habla es una mujer: assoiffé pasa a assoiffée.' },
-            { id: 'c05', verbe: 'effarant', texto: 'Poème 5 : « Ta voix est ___. » (effarant)',                                                 resp: ['effarante'], nota: 'Voix es femenino singular: effarante.' },
-            { id: 'c06', verbe: 'triste',   texto: 'Poème 2 : « Je suis l’aurore, un peu ___ et fragile. » (triste, au féminin)',                resp: ['triste'],   nota: 'Triste no cambia en femenino. Es invariable.' },
-            { id: 'c07', verbe: 'étrange',  texto: 'Poème 2 : « un doux mystère, une ___ douceur » (étrange)',                                  resp: ['étrange'],  nota: 'Étrange no cambia en femenino. Ojo con « étrangère »: significa extranjera.' },
-            { id: 'c08', verbe: 'heureux',  texto: 'Poème 4 : « Avec toi, je me sens libre et ___. » (heureux, au féminin)',                    resp: ['heureuse'], nota: 'Los adjetivos en eux hacen euse en femenino: heureuse. Libre no cambia.' },
-            { id: 'c09', verbe: 'cher',     texto: 'Poème 4 : « Ma ___ amie, mon amie de cœur. » (cher)',                                       resp: ['chère'],    nota: 'Cher pasa a chère, con acento grave.' }
-        ];
 
         /* Conectores del módulo 2. pat se compara sin acentos y con apóstrofe recto. */
         const CONNECTEURS = [
@@ -741,8 +696,18 @@
     </script>
 
     <script>
-    (function () {
+    (async function () {
         'use strict';
+        /* Las claves del navegador llevaban antes el nombre: se copian una vez
+           para no perder el borrador ni las mejores puntuaciones guardadas. */
+        try { ['futur-meilleur', 'capsule-meilleur', 'essai-brouillon'].forEach(function (k) {
+            var viejo = localStorage.getItem(['cam', 'ila-b2-'].join('') + k);
+            if (viejo !== null && localStorage.getItem('b2p-' + k) === null) localStorage.setItem('b2p-' + k, viejo);
+        }); } catch (e) {}
+        if (!(await cargarEspace())) {
+            var main = document.querySelector('main');
+            if (main) main.insertAdjacentHTML('afterbegin', '<div class="bg-white rounded-lg border border-gray-200 p-5 mb-8 text-sm text-gray-700">Ton parcours, tes compétences et tes poèmes sont privés : <a class="text-afblue font-semibold underline" href="../login.html">entre avec ton compte</a> pour les voir.</div>');
+        }
 
         /* ── Utilidades ────────────────────────────────────────── */
         function el(id) { return document.getElementById(id); }
@@ -829,7 +794,7 @@
         (function parcours() {
             var dadas = SESIONES.filter(function (s) { return s.estado === 'asistio'; });
             var horas = dadas.reduce(function (t, s) { return t + s.h; }, 0);
-            var pct = Math.round(horas * 100 / TOTAL_HORAS);
+            var pct = TOTAL_HORAS ? Math.round(horas * 100 / TOTAL_HORAS) : 0;
 
             el('stat-heures').textContent = fmtHoras(horas) + ' / ' + TOTAL_HORAS + ' h';
             el('barre-heures').firstElementChild.style.width = pct + '%';
@@ -846,8 +811,7 @@
                 ? ausentes + ' absence' + (ausentes > 1 ? 's' : '') + ' sur les séances données.'
                 : 'Présente à toutes les séances données.';
 
-            var tbody = el('tabla-sesiones');
-            SESIONES.forEach(function (s) {
+            function pintar(tbody, lista) { lista.forEach(function (s) {
                 var tr = nodo('tr', 'border-b border-gray-100 align-top');
                 var hecha = s.estado === 'asistio';
                 tr.appendChild(nodo('td', 'py-3 pr-3 font-semibold text-afblue', String(s.n)));
@@ -862,7 +826,9 @@
                 tr.appendChild(tdEstado);
                 tr.appendChild(nodo('td', 'py-3 text-gray-600', s.tema));
                 tbody.appendChild(tr);
-            });
+            }); }
+            pintar(el('tabla-sesiones'), SESIONES);
+            pintar(el('tabla-sesiones-anteriores'), SESIONES_ANTERIORES);
         })();
 
         /* ═══════════ Matriz de competencias ═══════════ */
@@ -1019,7 +985,7 @@
             });
             crearQuiz({
                 lista: 'futur-liste', score: 'futur-score', resume: 'futur-resume', boton: 'futur-nouvelle',
-                mejorKey: 'camila-b2-futur-meilleur',
+                mejorKey: 'b2p-futur-meilleur',
                 felicitation: 'Les radicaux irréguliers sont bien en place.',
                 generar: function () { return mezclar(BANQUE_FUTUR).slice(0, 10); }
             });
@@ -1028,14 +994,14 @@
         /* Módulo 3: cápsula de estilo */
         crearQuiz({
             lista: 'capsule-liste', score: 'capsule-score', resume: 'capsule-resume', boton: 'capsule-nouvelle',
-            mejorKey: 'camila-b2-capsule-meilleur',
+            mejorKey: 'b2p-capsule-meilleur',
             felicitation: 'Tes accords sont solides.',
             generar: function () { return CAPSULE.slice(); }
         });
 
         /* ═══════════ Módulo 2: atelier d'écriture ═══════════ */
         (function essai() {
-            var KEY = 'camila-b2-essai-brouillon';
+            var KEY = 'b2p-essai-brouillon';
             var area = el('essai-texte');
             var compteur = el('essai-compteur');
             var barre = el('essai-barre');
@@ -1091,7 +1057,7 @@
                 var n = contarMots(area.value);
                 return [
                     'ESSAI ARGUMENTATIF DELF B2',
-                    'Camila',
+                    NOM_ELEVE,
                     '',
                     'Sujet : Faut il interdire l’usage des smartphones dans les établissements scolaires (du collège au lycée) pour favoriser la concentration et les relations sociales ?',
                     'Nombre de mots : ' + n + ' (objectif : ' + META_MOTS + ')',
@@ -1107,7 +1073,7 @@
             });
             btnGuardar.addEventListener('click', function () { clearTimeout(saveTimer); guardar(true); });
             btnCopiar.addEventListener('click', function () { copiarTexto(resumenExportado(), btnCopiar, COPIAR_ETIQUETA); });
-            el('essai-telecharger').addEventListener('click', function () { descargarTexto(resumenExportado(), 'essai_camila_b2.txt'); });
+            el('essai-telecharger').addEventListener('click', function () { descargarTexto(resumenExportado(), 'essai_b2.txt'); });
 
             var previo = storeGet(KEY);
             if (previo) area.value = previo;
@@ -1120,7 +1086,7 @@
             var lectura = el('poeme-lecture');
             var poemas = [];
 
-            /* Los poemas se piden a la base con la sesión de Camila: sin sesión,
+            /* Los poemas se piden a la base con la sesión de la alumna: sin sesión,
                la página invita a entrar en lugar de mostrar nada. */
             async function cargar() {
                 var sb = (typeof supabaseClient !== 'undefined') ? supabaseClient : null;

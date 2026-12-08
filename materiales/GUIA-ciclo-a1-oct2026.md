@@ -135,7 +135,7 @@ copiar y un enlace directo a tu WhatsApp para mandarte el comprobante.
 > 📅 Del **martes 29 de septiembre** al **jueves 5 de noviembre**
 > 🕖 **Martes y jueves, de 19:00 a 20:00**
 > 📚 6 semanas · 12 clases en vivo
-> 💰 **$1,900 MXN** el ciclo completo
+> 💰 El costo del ciclo te lo confirmo al inscribirte
 >
 > Las **dos primeras clases son la evaluación del ciclo anterior**, tal como
 > lo acordamos: el **martes 29 la prueba colectiva** y el **jueves 1 de octubre
@@ -169,7 +169,7 @@ copiar y un enlace directo a tu WhatsApp para mandarte el comprobante.
 > **Duración:** 6 semanas, 12 clases en vivo, del 29 de septiembre al 5 de noviembre
 > **Contenido:** cierre de la *Unité 4 «Entre quatre murs»* y la *Unité 5
 > «Métro, boulot, dodo»* de Défi 1
-> **Costo:** $1,900 MXN el ciclo completo
+> **Costo:** te lo confirmo al inscribirte
 >
 > Las dos primeras sesiones son la evaluación del ciclo anterior: la prueba
 > colectiva el martes 29 y la individual el jueves 1 de octubre.

@@ -315,6 +315,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/supabase-config.js?v=1790462574"></script>
+<script src="../assets/js/datos-pago.js?v=1"></script>
 <script src="../assets/js/auth-helpers.js?v=1790462574"></script>
 <script src="../assets/js/eventos-publicos.js"></script>
 
@@ -1824,12 +1825,12 @@ let grupoActual = null;
 // Datos de pago tal y como están publicados en pagos.html.
 const METODOS_PAGO = [
     { icono: 'fa-solid fa-building-columns', titulo: 'Transferencia · Albo',
-      lineas: [['CLABE', '7211 8010 0037 9159 95'], ['Beneficiario', 'Miguel David Tillero Álvarez']] },
+      lineas: [['CLABE', '@clabe_albo'], ['Beneficiario', 'Miguel David Tillero Álvarez']] },
     { icono: 'fa-solid fa-building-columns', titulo: 'Transferencia · Nu',
-      lineas: [['CLABE', '6381 8000 0116 2530 75'], ['Beneficiario', 'Miguel David Tillero Álvarez']] },
+      lineas: [['CLABE', '@clabe_nu'], ['Beneficiario', 'Miguel David Tillero Álvarez']] },
     { icono: 'fa-solid fa-store', titulo: 'Depósito en efectivo',
       nota: 'Válido en OXXO, Walmart, Soriana, Chedraui, Kiosko y Farmacias del Ahorro.',
-      lineas: [['Código Nu', '5101 2532 3062 6677']] },
+      lineas: [['Código Nu', '@codigo_nu']] },
     { icono: 'fa-solid fa-globe', titulo: 'Desde el extranjero · Remitly',
       nota: 'Envío directo a mi Pay Tag desde cualquier país.',
       lineas: [['Pay Tag', 'remitly.com/pay/miguelt4540']] },
@@ -1882,13 +1883,14 @@ function pintarPago() {
         <div class="pago-metodo">
             <h4><i class="${m.icono}"></i>${m.titulo}</h4>
             ${(m.lineas || []).map(([et, val]) => `
-                <p>${et}:<br><span class="pago-dato">${val}</span>
-                   <button type="button" class="pago-copiar" data-copiar="${val.replace(/\s/g, '')}">Copiar</button></p>
+                <p>${et}:<br>${val.startsWith('@') ? `<span class="pago-dato" data-pago="${val.slice(1)}"></span>` : `<span class="pago-dato">${val}</span>`}
+                   ${val.startsWith('@') ? `<button type="button" class="pago-copiar" data-pago-copiar="${val.slice(1)}" hidden>Copiar</button>` : `<button type="button" class="pago-copiar" data-copiar="${val.replace(/\s/g, '')}">Copiar</button>`}</p>
             `).join('')}
             ${m.nota ? `<p>${m.nota}</p>` : ''}
         </div>
     `).join('');
 
+    if (window.rellenarDatosPago) rellenarDatosPago(document.getElementById('pago-metodos'));
     document.querySelectorAll('.pago-copiar').forEach(b => {
         b.addEventListener('click', () => copiar(b.dataset.copiar, b));
     });
