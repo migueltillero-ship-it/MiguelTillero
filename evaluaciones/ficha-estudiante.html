@@ -90,7 +90,7 @@ td{padding:.42rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
-const HOY = new Date().toISOString().slice(0, 10);
+const HOY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
 const fecha = d => new Date(d + (String(d).length === 10 ? 'T12:00:00' : '')).toLocaleDateString('es-MX', { day:'numeric', month:'short' });
 
 // Cada grupo trabaja en su espacio de ejercicios; la clave con que guarda el avance.

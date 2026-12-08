@@ -35,7 +35,7 @@
       return;
     }
 
-    var hoy = new Date().toISOString().slice(0, 10);
+    var hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
     var evento = null;
     try {
       var resp = await supabaseClient

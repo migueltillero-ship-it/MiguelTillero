@@ -725,7 +725,7 @@ async function crearEgreso() {
         concepto, monto,
         categoria: document.getElementById('eg-categoria').value.trim() || null,
         moneda: document.getElementById('eg-moneda').value || 'MXN',
-        fecha: document.getElementById('eg-fecha').value || new Date().toISOString().slice(0,10),
+        fecha: document.getElementById('eg-fecha').value || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' }),
         docente_id: document.getElementById('eg-docente').value || null,
         registrado_por: perfilAdmin.id
     });
@@ -1117,7 +1117,7 @@ async function abrirAcuerdo(id) {
     const horasPaquete = parseFloat(String(r.horas || '').replace(/[^0-9.]/g, '')) || 12;
     document.getElementById('acu-pagadas').value = horasPaquete;
     document.getElementById('acu-totales').value = horasPaquete;
-    document.getElementById('acu-inicio').value = r.desde_cuando || new Date().toISOString().slice(0, 10);
+    document.getElementById('acu-inicio').value = r.desde_cuando || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
 
     const sel = document.getElementById('acu-plan');
     const { data: planes } = await supabaseClient.from('planes_pedagogicos')

@@ -1107,7 +1107,7 @@ function pickTime(btn, valId) {
 }
 
 /* Set min date */
-const today = new Date().toISOString().split('T')[0];
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
 /* Solo las fechas que miran al futuro: una cita o el inicio de las clases.
    La fecha de nacimiento es justo lo contrario, y con esta regla el
    formulario exigía haber nacido hoy o después. */
@@ -1658,7 +1658,7 @@ window.addEventListener('DOMContentLoaded', function() {
   var inpNac = inscForm.querySelector('[name="fecha_nacimiento"]');
   var avisoEdad = document.getElementById('edad-calculada');
   if (inpNac) {
-    inpNac.max = new Date().toISOString().slice(0, 10);
+    inpNac.max = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
     inpNac.addEventListener('change', function () {
       if (!inpNac.value || !avisoEdad) { if (avisoEdad) avisoEdad.textContent = ''; return; }
       var n = new Date(inpNac.value), h = new Date();

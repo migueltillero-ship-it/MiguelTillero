@@ -659,7 +659,7 @@ async function cargarListasPasadas() {
 /* Las sesiones ya pasadas a las que todavía no se les ha pasado lista.
    Las futuras no cuentan: no es una tarea pendiente, es que no han ocurrido. */
 function listasPendientesDe(cursoId) {
-    const hoy = new Date().toISOString().slice(0, 10);
+    const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
     return todasSesiones.filter(x => x.curso_id === cursoId
                                   && x.fecha <= hoy
                                   && !sesionesConLista.has(x.id));
@@ -705,7 +705,7 @@ async function responderAyuda(id, boton) {
    bloque se pide por separado: si algo no se puede leer, el resto sigue. */
 async function cargarPorHacer() {
     const caja = document.getElementById('por-hacer');
-    const hoy = new Date().toISOString().slice(0, 10);
+    const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
     const items = [];
     const nomCurso = id => (cursos.find(c => c.id === id) || {}).nombre || 'Curso';
 
@@ -1037,7 +1037,7 @@ async function crearCurso() {
         curso_id: curso.id,
         docente_id: perfilDocente.id,
         cupo_maximo: cupoValido(cupo),
-        fecha_inicio: fechaInicio || new Date().toISOString().slice(0, 10),
+        fecha_inicio: fechaInicio || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' }),
         fecha_fin: fechaFin,
         estado: estadoGrupoDesdeCurso(estado),
         metodo_id: metodoId
@@ -1115,7 +1115,7 @@ async function guardarCurso() {
     const grupoExistente = grupoDeCurso(cursoActualId);
     const datosGrupo = {
         cupo_maximo: cupoValido(cupo),
-        fecha_inicio: fechaInicio || new Date().toISOString().slice(0, 10),
+        fecha_inicio: fechaInicio || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' }),
         fecha_fin: fechaFin,
         estado: estadoGrupoDesdeCurso(estado),
         metodo_id: document.getElementById('ec-metodo').value || null
@@ -1342,7 +1342,7 @@ async function cargarSesiones() {
     sel.innerHTML = '<option value="">Selecciona una sesión</option>' +
         sesionesActuales.map(s => {
             const hecha = sesionesConLista.has(s.id);
-            const futura = s.fecha > new Date().toISOString().slice(0, 10);
+            const futura = s.fecha > new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
             const marca = hecha ? '✓' : (futura ? '·' : '⚠');
             return `<option value="${s.id}">${marca} ${s.fecha} — ${esc(s.tema || 'Sin tema')}`
                  + `${hecha ? '' : (futura ? ' (aún no toca)' : ' — SIN PASAR')}</option>`;
