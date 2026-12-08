@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mon espace · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=2"></script>
+<style>
+/* ===========================================================================
+   MON ESPACE · el espacio digital de cada alumno particular
+   ---------------------------------------------------------------------------
+   Una sola plantilla para todos: el archivo no lleva ningún nombre ni dato
+   personal (el repositorio es público). Con la sesión del alumno se piden a
+   la base su nombre, su curso, el enlace de su clase, sus clases y horas, su
+   asistencia y los materiales (los de base, comunes a todos, y los de su
+   grupo). Para añadir un contenido basta con darlo de alta en «materiales».
+   =========================================================================== */
+:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--soft:#f3e8d2;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed;min-height:100vh}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+a{color:var(--em2)}
+.hero{position:relative;overflow:hidden;color:#f4efe2;padding:30px 16px 26px;
+  background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.in{max-width:1000px;margin:0 auto;position:relative}
+.pill{display:inline-block;padding:.3rem .9rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;color:var(--gold2);letter-spacing:.18em;font-size:.68rem;font-weight:600;text-transform:uppercase}
+.hero h1{font-weight:300;font-size:clamp(2.1rem,6vw,3.4rem);margin:.5rem 0 .2rem;color:#fff}
+.hero h1 em{color:var(--gold2)}
+.hero p{margin:0;color:rgba(244,239,226,.85)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{font:600 .92rem var(--sans);border:0;border-radius:999px;padding:.65rem 1.2rem;cursor:pointer;background:var(--gold);color:#fff;display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
+.btn.claro{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(227,201,143,.5)}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 16px 70px}
+.card{background:#fff;border:1px solid rgba(165,130,74,.38);border-radius:20px;padding:20px;box-shadow:0 14px 40px rgba(20,45,32,.10);margin-top:16px}
+.kicker{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.h2{font-size:clamp(1.7rem,4.5vw,2.3rem);margin:.3rem 0 .4rem}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.stat{border-radius:14px;padding:12px 14px;background:#f7faf7;border:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.1;color:var(--em)}
+.stat span{font-size:.82rem;color:var(--muted)}
+.barra{height:8px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em2),var(--gold));transition:width .8s}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px}
+td,th{padding:.5rem .4rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.estado{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:.1rem .6rem}
+.estado.dada{background:#e3f1ea;color:#0d6b49}.estado.prox{background:#fbf1dc;color:#7a5e2e}.estado.no{background:#f4e3e0;color:#9a3b2e}
+.etapas{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
+.etapa{display:block;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:14px;background:#fbfdfb;transition:.2s}
+.etapa:hover{transform:translateY(-2px);border-color:var(--gold)}
+.etapa i{font-style:normal;font-family:var(--display);font-size:2rem;color:var(--gold);line-height:1}
+.etapa b{display:block;font-family:var(--display);font-size:1.25rem;line-height:1.15;margin-top:4px}
+.etapa span{font-size:.8rem;color:var(--muted)}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+.mat{display:block;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-left:4px solid var(--em2);border-radius:14px;padding:14px 16px;background:#fff;transition:.2s}
+.mat:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,45,32,.12)}
+.mat .tipo{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.mat b{display:block;font-family:var(--display);font-size:1.3rem;line-height:1.15;margin:.2rem 0}
+.mat p{margin:0;font-size:.86rem;color:var(--muted)}
+.mat.refuerzo{border-left-color:var(--gold)}.mat.evaluacion{border-left-color:#2e6f95}
+.aviso{color:var(--muted);font-size:.95rem}
+@media (max-width:620px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <span class="pill" id="curso">Mon espace</span>
+  <h1>Bonjour, <em id="nombre">…</em></h1>
+  <p>Tout ce qu’on voit en classe, pour le revoir à ton rythme.</p>
+  <div class="acciones">
+    <a class="btn" id="b-clase" href="#" target="_blank" rel="noopener" hidden>▶ Entrar a la clase</a>
+    <a class="btn claro" href="../contrato.html">Mi acuerdo</a>
+    <a class="btn claro" href="../pagos.html">Pagos</a>
+    <a class="btn claro" href="../panel-estudiante.html">Mi panel</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="kicker">Mon parcours</div>
+    <h2 class="h2">Tus clases</h2>
+    <div class="stats">
+      <div class="stat"><b id="st-horas">—</b><span>horas de clase dadas</span><div class="barra"><i id="st-barra"></i></div></div>
+      <div class="stat"><b id="st-prox">—</b><span id="st-prox-txt">próxima clase</span></div>
+      <div class="stat"><b id="st-asist">—</b><span>asistencia</span></div>
+    </div>
+    <table><thead><tr><th>Fecha</th><th>Horario</th><th>Estado</th></tr></thead><tbody id="tabla"></tbody></table>
+    <p class="aviso" id="sin-clases" hidden>Tus clases aparecerán aquí en cuanto quede listo tu acuerdo.</p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Module 1 · Les bases du français</div>
+    <h2 class="h2">Le parcours des sons</h2>
+    <p class="aviso">La presentación de clase, etapa por etapa. Cada tarjeta te lleva directo a su parte para repasarla.</p>
+    <div class="etapas" lang="fr">
+      <a class="etapa" href="parcours-des-sons.html#3" target="_blank" rel="noopener"><i>1</i><b>Les voyelles</b><span>une par une · u / ou</span></a>
+      <a class="etapa" href="parcours-des-sons.html#6" target="_blank" rel="noopener"><i>2</i><b>Les composées</b><span>ai · au · eau · ou · oi</span></a>
+      <a class="etapa" href="parcours-des-sons.html#9" target="_blank" rel="noopener"><i>3</i><b>Les nasales</b><span>an · on · in · un</span></a>
+      <a class="etapa" href="parcours-des-sons.html#18" target="_blank" rel="noopener"><i>4</i><b>La S qui siffle</b><span>[s] · le serpent</span></a>
+      <a class="etapa" href="parcours-des-sons.html#23" target="_blank" rel="noopener"><i>5</i><b>La S qui vibre</b><span>[z] · l’abeille</span></a>
+      <a class="etapa" href="parcours-des-sons.html#29" target="_blank" rel="noopener"><i>6</i><b>Chut !</b><span>[ʃ] · [ʒ]</span></a>
+      <a class="etapa" href="parcours-des-sons.html#34" target="_blank" rel="noopener"><i>7</i><b>Le rythme</b><span>accent · syllabes</span></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Tes contenus</div>
+    <h2 class="h2">Para estudiar y practicar</h2>
+    <div class="mats" id="mats"></div>
+    <p class="aviso" id="sin-mats" hidden>Entra con tu cuenta para ver tus materiales.</p>
+  </section>
+</main>
+
+<script>
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+/* Solo enlaces http(s) o rutas del propio sitio: nada de «javascript:». */
+const urlSegura = u => /^(https?:\/\/|\.{0,2}\/|[a-z0-9_-]+\.html)/i.test(String(u || '').trim()) ? u : '#';
+const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fecha = f => { const [a, m, d] = f.split('-').map(Number); const x = new Date(a, m - 1, d); return DIAS[x.getDay()] + ' ' + d + ' de ' + MESES[m - 1]; };
+const hora = h => String(h || '').slice(0, 5);
+const fmtH = h => (Math.round(h * 10) / 10).toString().replace('.', ',') + ' h';
+const TIPO = { material: 'Material', refuerzo: 'Práctica', evaluacion: 'Evaluación' };
+
+(async () => {
+  if (!sb) return;
+  const { data: s } = await sb.auth.getSession(); if (!s || !s.session) { $('#sin-mats').hidden = false; return; }
+  const uid = s.session.user.id;
+
+  const { data: perfil } = await sb.from('profiles').select('nombre_completo').eq('id', uid).maybeSingle();
+  $('#nombre').textContent = ((perfil && perfil.nombre_completo) || '').split(' ')[0] || 'bienvenue';
+
+  /* Grupo y curso de su inscripción más reciente */
+  const { data: insc } = await sb.from('inscripciones').select('grupo_id, curso_id, estado, cursos(nombre)').eq('estudiante_id', uid).order('created_at', { ascending: false }).limit(1);
+  const ins = insc && insc[0];
+  if (ins && ins.cursos) $('#curso').textContent = ins.cursos.nombre;
+
+  if (ins && ins.grupo_id) {
+    const { data: e } = await sb.from('grupo_enlaces').select('enlace_zoom').eq('grupo_id', ins.grupo_id).maybeSingle();
+    if (e && e.enlace_zoom) { const b = $('#b-clase'); b.href = urlSegura(e.enlace_zoom); b.hidden = false; }
+  }
+
+  /* Clases del acuerdo más reciente: horas dadas, próxima y calendario */
+  const { data: cs } = await sb.from('contrataciones').select('id, horas_totales').eq('estudiante_id', uid).neq('estado', 'cancelada').order('fecha_inicio', { ascending: false }).limit(1);
+  const contr = cs && cs[0];
+  const { data: clases } = contr ? await sb.from('clases').select('fecha, hora_inicio, hora_fin, estado').eq('contratacion_id', contr.id).order('fecha') : { data: [] };
+  const lista = (clases || []).filter(c => c.estado !== 'cancelada');
+  if (!lista.length) $('#sin-clases').hidden = false;
+  const horasDe = c => { const [h1, m1] = hora(c.hora_inicio).split(':').map(Number), [h2, m2] = hora(c.hora_fin).split(':').map(Number); return (h2 * 60 + m2 - h1 * 60 - m1) / 60; };
+  const dadas = lista.filter(c => c.estado === 'impartida');
+  const horas = dadas.reduce((t, c) => t + horasDe(c), 0);
+  const total = contr ? Number(contr.horas_totales) : 0;
+  $('#st-horas').textContent = fmtH(horas) + (total ? ' / ' + fmtH(total) : '');
+  $('#st-barra').style.width = total ? Math.min(100, horas * 100 / total) + '%' : '0%';
+  const prox = lista.find(c => c.estado !== 'impartida' && c.fecha >= hoy);
+  if (prox) { $('#st-prox').textContent = hora(prox.hora_inicio); $('#st-prox-txt').textContent = 'próxima clase: ' + fecha(prox.fecha); }
+  else $('#st-prox-txt').textContent = 'sin clases pendientes';
+  $('#tabla').innerHTML = lista.map(c => {
+    const est = c.estado === 'impartida' ? '<span class="estado dada">Dada</span>' : (c.fecha >= hoy ? '<span class="estado prox">Programada</span>' : '<span class="estado no">Por confirmar</span>');
+    return `<tr><td>${esc(fecha(c.fecha))}</td><td>${esc(hora(c.hora_inicio))} a ${esc(hora(c.hora_fin))}</td><td>${est}</td></tr>`;
+  }).join('');
+
+  /* Asistencia sobre las sesiones de su grupo ya registradas */
+  const { data: as } = await sb.from('asistencia').select('presente').eq('estudiante_id', uid);
+  const reg = as || []; const pres = reg.filter(a => a.presente).length;
+  $('#st-asist').textContent = reg.length ? Math.round(pres * 100 / reg.length) + ' %' : '—';
+
+  /* Materiales: los de base (sin grupo) y los de su grupo, sin repetir */
+  const peticiones = [sb.from('materiales').select('*').is('grupo_id', null).order('orden')];
+  if (ins && ins.grupo_id) peticiones.push(sb.from('materiales').select('*').eq('grupo_id', ins.grupo_id).order('orden'));
+  const res = await Promise.all(peticiones);
+  const vistos = new Set(), mats = [];
+  res.forEach(r => (r.data || []).forEach(m => { if (vistos.has(m.url)) return; vistos.add(m.url); mats.push(m); }));
+  if (!mats.length) { $('#sin-mats').hidden = false; return; }
+  $('#mats').innerHTML = mats.map(m => `<a class="mat ${esc(m.categoria)}" href="${esc(urlSegura(m.url))}" target="_blank" rel="noopener">
+      <span class="tipo">${esc(TIPO[m.categoria] || m.categoria)}${m.unidad ? ' · ' + esc(m.unidad) : ''}</span>
+      <b>${esc(m.titulo)}</b>${m.descripcion ? `<p>${esc(m.descripcion)}</p>` : ''}</a>`).join('');
+})();
+</script>
+</body>
+</html>

@@ -183,3 +183,9 @@ las páginas se muestran con los saltos de párrafo respetados y justificados.
   datos (sesiones, competencias, poemas, horario) van en `textos_estudiante`
   (tipo `espace` o `poema`), que solo lee el propio alumno con su sesión y el
   docente. Para cambiar el calendario se edita esa fila, no el archivo.
+- **El espacio digital de cada alumno particular** es `estudiantes/mon-espace.html`
+  (el enlace que se le manda): con su sesión muestra su nombre, su curso, el
+  botón de la clase, sus clases y horas, su asistencia y los materiales. Los
+  contenidos de base del Módulo 1 van en `materiales` **sin grupo**, para que
+  los vean todos; lo propio de un alumno, con su `grupo_id`. La presentación de
+  clase del Módulo 1 es `estudiantes/parcours-des-sons.html`.
