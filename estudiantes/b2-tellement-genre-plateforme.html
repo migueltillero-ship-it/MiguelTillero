@@ -220,7 +220,11 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .card-v .vf{font-family:var(--mono);font-size:22px;letter-spacing:.1em;color:var(--oro2)}
 .card-v .q{font-family:var(--display);font-size:40px;line-height:1.1;color:var(--tinta)}
 .card-v.flip{transform:rotate(-3deg) scale(1.04);background:#12332b}
-.card-v.flip .q{color:var(--crema)}.card-v.flip .vf{color:var(--oro-claro)}
+.card-v.flip .q{color:var(--crema);font-size:30px}.card-v.flip .vf{color:var(--oro-claro)}
+.card-v .r{display:none;font-size:21px;line-height:1.35;color:#d9efe4}
+.card-v .r b{display:block;font-family:var(--mono);letter-spacing:.12em;color:#ffd166;margin-bottom:4px}
+.card-v.flip .r{display:block;animation:aFade .6s ease both}
+.card-v{height:360px}
 .agenda li{list-style:none;display:grid;grid-template-columns:90px 1fr auto;align-items:baseline;gap:20px;padding:16px 0;border-bottom:2px solid rgba(165,130,74,.25)}
 .agenda .n{font-family:var(--display);font-size:64px;color:var(--oro);line-height:1}
 .agenda .t{font-family:var(--display);font-size:54px;line-height:1.1}
@@ -280,12 +284,20 @@ DECK.push({ theme:'dark', trans:'circle', label:'L’atelier en autonomie',
    </div>` });
 
 /* 3 · Rappel: el juego de los estereotipos */
-const CARTAS = ['Les femmes font mieux le ménage.', 'Les hommes ne peuvent faire qu’une chose à la fois.', 'Les hommes conduisent mieux.', 'Les hommes sont impulsifs.', 'Les femmes sont bavardes.', 'Les hommes sont insensibles.', 'Les femmes ont moins de force.', 'Les hommes ont plus d’ambitions.'];
+const CARTAS = [
+  ['Les femmes font mieux le ménage.', 'Cliché : c’est une question d’habitude et d’éducation, pas de sexe.'],
+  ['Les hommes ne peuvent faire qu’une chose à la fois.', 'Cliché : savoir faire plusieurs choses à la fois, ça s’apprend.'],
+  ['Les hommes conduisent mieux.', 'Cliché : conduire bien dépend de l’expérience et de la prudence.'],
+  ['Les hommes sont impulsifs.', 'Cliché : l’impulsivité est un trait de personnalité, pas de genre.'],
+  ['Les femmes sont bavardes.', 'Cliché : chacun parle plus ou moins selon son caractère et la situation.'],
+  ['Les hommes sont insensibles.', 'Cliché : on apprend souvent aux garçons à cacher leurs émotions.'],
+  ['Les femmes ont moins de force.', 'À nuancer : en moyenne, oui, mais ça varie énormément d’une personne à l’autre.'],
+  ['Les hommes ont plus d’ambitions.', 'Cliché : c’est la carte remise en question par l’étude de la chronique radio (p. 27).']];
 DECK.push({ theme:'light', trans:'zoom', label:'Rappel · Vrai ou faux ?',
   notes:'Minutos 3 a 8. Repaso de la unidad 2 (libro p. 26). Clic en una carta para voltearla y pide a alguien que reaccione con una expresión: «N’importe quoi !», «C’est tellement cliché !», «Ça dépend…», «Je suis plutôt d’accord». Insiste en que justifiquen. La carta «Les hommes ont plus d’ambitions» sirve de puente con el documento de TV5Monde de la sesión pasada (la cosmética africana y la ambición): pregunta qué recuerdan del video.',
   html:`${chrome('On se rappelle · Le jeu des stéréotypes', SEC)}
    <div class="abs" style="left:120px;top:150px;width:1680px;display:flex;flex-wrap:wrap;gap:26px;justify-content:center">
-     ${CARTAS.map((c, i) => `<div class="card-v b" data-s="1" data-fx="pop" data-flip style="transition-delay:${i * 60}ms"><span class="vf">VRAI OU FAUX ? · ${i + 1}</span><span class="q">${c}</span></div>`).join('')}
+     ${CARTAS.map((c, i) => `<div class="card-v b" data-s="1" data-fx="pop" data-flip style="transition-delay:${i * 60}ms"><span class="vf">VRAI OU FAUX ? · ${i + 1}</span><span class="q">${c[0]}</span><span class="r"><b>${i === 6 ? 'À NUANCER' : 'FAUX'}</b> · ${c[1]}</span></div>`).join('')}
    </div>
    <div class="abs b" data-s="2" style="left:120px;bottom:130px;width:1680px;text-align:center">
      <span class="tag">N’importe quoi !</span><span class="tag">C’est tellement cliché !</span><span class="tag">Ça dépend…</span><span class="tag">Je suis plutôt d’accord</span></div>` });
@@ -560,7 +572,7 @@ function confeti(){ const c = $('#confetti'); if (!c) return; const g = c.getCon
 
 /* cartas del juego de estereotipos: clic = voltear; sorteo de situaciones */
 document.addEventListener('click', e => {
-  const c = e.target.closest('[data-flip]'); if (c){ e.stopPropagation(); c.classList.toggle('flip'); speak(c.querySelector('.q').textContent); return; }
+  const c = e.target.closest('[data-flip]'); if (c){ e.stopPropagation(); c.classList.toggle('flip'); if (c.classList.contains('flip')) speak(c.querySelector('.q').textContent); return; }
   if (e.target.closest('#tirer')){ e.stopPropagation(); const s = document.getElementById('sit');
     let k; do { k = Math.floor(Math.random() * SITUACIONES.length); } while (SITUACIONES.length > 1 && SITUACIONES[k] === s.textContent);
     s.style.opacity = 0; setTimeout(() => { s.textContent = SITUACIONES[k]; s.style.transition = 'opacity .5s'; s.style.opacity = 1; }, 200); } }, true);
