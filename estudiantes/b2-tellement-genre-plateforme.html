@@ -164,6 +164,8 @@ canvas.scope{display:block;width:100%;height:100%}
 @media print{#tools,#ui,#count{display:none}}
 @media (prefers-reduced-motion:reduce){.fl,.shimmer,.hz.buzz,.hs.sss{animation:none!important}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
 </head>
 <body>
 <div id="viewport"><div id="stage"></div></div>
@@ -608,6 +610,34 @@ addEventListener('touchend', e => { if (tx === null) return; const dx = e.change
 if ('speechSynthesis' in window) speechSynthesis.getVoices();
 const m = /^#(\d+)$/.exec(location.hash); ir(m ? +m[1] - 1 : 0, 0);
 addEventListener('hashchange', () => { const h = /^#(\d+)$/.exec(location.hash); if (h && +h[1] - 1 !== cur) ir(+h[1] - 1, 0); });
+</script>
+<script>
+/* ═══ 5. SEGUIR LA PRESENTACIÓN EN VIVO ═══
+   ?presenter : el profesor (con su cuenta) publica en qué diapositiva y paso va.
+   ?suivre    : el alumno (con su cuenta) ve la misma diapositiva, sin tocar nada.
+   Sin parámetro, la presentación funciona como siempre, sin conexión. */
+(function(){
+  const q = new URLSearchParams(location.search);
+  const modo = q.has('presenter') ? 'pres' : q.has('suivre') ? 'seg' : null;
+  if (!modo || typeof supabaseClient === 'undefined' || !supabaseClient) return;
+  const sb = supabaseClient, CLAVE = 'b2-tellement-genre-2';
+  if (modo === 'pres'){
+    let t = null; const base = render;
+    render = function(){ base(); clearTimeout(t); t = setTimeout(() => {
+      sb.from('presentacion_estado').update({ diapositiva: cur, paso: step, actualizado_en: new Date().toISOString() }).eq('clave', CLAVE)
+        .then(({ error }) => { if (error) toast('Synchro : ' + error.message); }); }, 150); };
+    render(); toast('Mode présentateur : les élèves vous suivent');
+    return;
+  }
+  let ultimo = '';
+  const sigue = async () => {
+    const { data } = await sb.from('presentacion_estado').select('diapositiva, paso').eq('clave', CLAVE).maybeSingle();
+    if (!data){ toast('Connectez-vous à votre espace pour suivre le cours'); return; }
+    const k = data.diapositiva + ':' + data.paso; if (k === ultimo) return; ultimo = k;
+    if (data.diapositiva !== cur) ir(data.diapositiva, data.paso);
+    else if (data.paso !== step){ step = data.paso; render(); disparar(cur, step); } };
+  sigue(); setInterval(sigue, 1500); toast('Vous suivez la présentation du prof');
+})();
 </script>
 </body>
 </html>
