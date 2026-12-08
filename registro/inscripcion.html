@@ -1901,6 +1901,9 @@ function pintarPago() {
    ve después de haber enviado la inscripción. Antes de ese primer contacto
    no se publica ninguna cantidad. Si un grupo es gratuito sí se dice, que
    eso no es un costo y además conviene saberlo de antemano. */
+// Los nombres de curso vienen de la base: se escapan antes de meterlos en el HTML.
+function escR(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
 function costoTexto(g) {
     if (g.costo === null || g.costo === undefined) return '';
     return Number(g.costo) > 0 ? '' : 'Gratuito';
@@ -1911,9 +1914,9 @@ function mostrarGrupoFijo(g) {
     campoCurso.innerHTML = `
         <label>Te vas a inscribir en</label>
         <div style="padding:0.95rem 1.1rem; border:1px solid var(--border); border-radius:10px; background:rgba(43,69,53,0.05);">
-            <strong style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--accent-green);">${g.curso_nombre}</strong>
-            ${g.curso_nivel ? `<span style="margin-left:0.5rem; font-family:'Syne', sans-serif; font-size:0.87rem; color:var(--primary-color);">${g.curso_nivel}</span>` : ''}
-            ${g.fecha_inicio ? `<div style="font-size:0.98rem; color:var(--text-light); margin-top:0.3rem;">Del ${g.fecha_inicio} al ${g.fecha_fin || '—'}</div>` : ''}
+            <strong style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--accent-green);">${escR(g.curso_nombre)}</strong>
+            ${g.curso_nivel ? `<span style="margin-left:0.5rem; font-family:'Syne', sans-serif; font-size:0.87rem; color:var(--primary-color);">${escR(g.curso_nivel)}</span>` : ''}
+            ${g.fecha_inicio ? `<div style="font-size:0.98rem; color:var(--text-light); margin-top:0.3rem;">Del ${escR(g.fecha_inicio)} al ${escR(g.fecha_fin || "—")}</div>` : ''}
             <div style="font-size:0.98rem; color:var(--text-light); margin-top:0.3rem;">
                 ${g.cupo_disponible} cupo${g.cupo_disponible === 1 ? '' : 's'} disponible${g.cupo_disponible === 1 ? '' : 's'}${costoTexto(g) ? ' · ' + costoTexto(g) : ''}
             </div>
@@ -1978,7 +1981,7 @@ if (!supabaseConfigurado) {
             return;
         }
         selectCurso.innerHTML = '<option value="">Aún no elijo — quiero crear mi cuenta y que me asignen un grupo</option>' +
-            disponibles.map(g => `<option value="${g.id}" data-curso="${g.curso_id}">${g.curso_nombre}${g.curso_nivel ? ' — ' + g.curso_nivel : ''} (${g.cupo_disponible} cupo${g.cupo_disponible === 1 ? '' : 's'}${costoTexto(g) ? ' · ' + costoTexto(g) : ''})</option>`).join('');
+            disponibles.map(g => `<option value="${g.id}" data-curso="${g.curso_id}">${escR(g.curso_nombre)}${g.curso_nivel ? ' — ' + escR(g.curso_nivel) : ''} (${g.cupo_disponible} cupo${g.cupo_disponible === 1 ? '' : 's'}${costoTexto(g) ? ' · ' + costoTexto(g) : ''})</option>`).join('');
 
         // Al elegir del desplegable, guardamos el grupo para el paso de pago.
         selectCurso.addEventListener('change', () => {

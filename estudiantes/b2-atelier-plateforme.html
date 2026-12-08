@@ -445,7 +445,7 @@ $('#b-rehacer').onclick = () => { blob = null; $('#a-rec').style.display = 'none
 $('#b-enviar').onclick = async () => { if (!blob || !sb) return; const b = $('#b-enviar'); b.disabled = true; b.textContent = 'Envoi…';
   const { data: u } = await sb.auth.getUser(); const uid = u && u.user ? u.user.id : null;
   if (!uid){ $('#m-rec').textContent = 'Connectez-vous pour envoyer.'; b.disabled = false; b.textContent = '✉ Envoyer au prof'; return; }
-  const ruta = uid + '/b2-atelier-2026-12-07/oral-' + Date.now() + '.webm';
+  const ruta = uid + '/b2-atelier-2026-12-07/oral-' + Date.now() + (/mp4|aac/.test(blob.type) ? '.m4a' : /ogg/.test(blob.type) ? '.ogg' : '.webm');  // iPhone graba en mp4
   const up = await sb.storage.from('grabaciones').upload(ruta, blob, { contentType: blob.type || 'audio/webm' });
   if (up.error){ $('#m-rec').textContent = 'L’envoi a échoué : ' + up.error.message; b.disabled = false; b.textContent = '✉ Envoyer au prof'; return; }
   const { error } = await sb.from('grabaciones').insert({ estudiante_id: uid, ejercicio: 'b2-atelier-2026-12-07', item: $('#sit').textContent.slice(0, 200), archivo: ruta, segundos: Math.round((Date.now() - t0) / 1000) });

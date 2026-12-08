@@ -270,13 +270,17 @@ function renderCarnet(){
     const idxReal = lista.indexOf(item);
     const div = document.createElement('div');
     div.className = 'entry';
+    // Se arma con textContent: lo que alguien escribe en su carnet nunca se
+    // interpreta como HTML (un «<img onerror>» quedaría como texto).
     div.innerHTML = `
       <div>
-        <div class="vocab-fr">${item.texto}</div>
-        <div class="vocab-es">${item.tipo} · ${item.fecha}</div>
+        <div class="vocab-fr"></div>
+        <div class="vocab-es"></div>
       </div>
       <button class="del" aria-label="Supprimer">✕</button>
     `;
+    div.querySelector('.vocab-fr').textContent = item.texto || '';
+    div.querySelector('.vocab-es').textContent = (item.tipo || '') + ' · ' + (item.fecha || '');
     div.querySelector('.del').addEventListener('click', () => {
       const actual = leerCarnet();
       actual.splice(idxReal, 1);

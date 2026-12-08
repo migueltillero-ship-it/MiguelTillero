@@ -298,7 +298,7 @@ function engancharGrabacion(c){
     c.enviar.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Enviando…';
     const segundos = Math.round((Date.now() - empezado) / 100) / 10;
     const limpio = c.par.replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
-    const ruta = perfil.id + '/' + c.serie.id + '/' + limpio + '-' + Date.now() + '.webm';
+    const ruta = perfil.id + '/' + c.serie.id + '/' + limpio + '-' + Date.now() + (/mp4|aac/.test(blob.type) ? '.m4a' : /ogg/.test(blob.type) ? '.ogg' : '.webm');  // iPhone graba en mp4
     const { error: errSubida } = await supabaseClient.storage
       .from('grabaciones').upload(ruta, blob, { contentType: blob.type || 'audio/webm' });
     if (errSubida){
