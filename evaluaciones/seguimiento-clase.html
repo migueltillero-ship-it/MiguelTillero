@@ -102,7 +102,8 @@ async function pinta(g){
   const { data: ins } = await sb.from('inscripciones').select('estudiante_id').eq('grupo_id', g.id).eq('estado', 'activa');
   const ids = (ins || []).map(i => i.estudiante_id);
   if (!ids.length){ $('#main').innerHTML = '<div class="card">Este grupo no tiene alumnos inscritos.</div>'; return; }
-  const hoy = new Date().toISOString().slice(0, 10);
+  // La fecha de hoy en México: en UTC ya es «mañana» durante la clase de la noche.
+  const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
   const [pr, ses, deb, ent, grab, fich, act, ae, ev, ll, ay] = await Promise.all([
     sb.from('profiles').select('id, nombre_completo').in('id', ids),
     sb.from('sesiones').select('id, fecha, tema, anulada, recursos').eq('grupo_id', g.id).order('fecha'),

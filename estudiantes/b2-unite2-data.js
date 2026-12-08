@@ -22,7 +22,7 @@ window.UNITE2 = {
     duoAide: 'Touchez chaque carte : vous découvrez le verbe ou la structure qui va avec.',
     quiz: [['Pourvu que ce … une fille !', ['soit', 'est', 'sera'], 'soit', 'pourvu que + subjonctif : être → que ce soit.'],
       ['J’ai hâte … voir le bébé.', ['de', 'à', 'que'], 'de', 'avoir hâte de + infinitif.'],
-      ['On a hâte que le bébé … .', ['naisse', 'naît', 'naîtra'], 'naisse', 'avoir hâte que + subjonctif : naître → qu’il naisse.'],
+      ['On a hâte que le bébé … !', ['naisse', 'naît', 'naîtra'], 'naisse', 'avoir hâte que + subjonctif : naître → qu’il naisse.'],
       ['Il y a … vêtements roses qu’on ne trouve rien de mixte.', ['tellement de', 'tellement', 'si'], 'tellement de', 'tellement de + nom … que : la quantité et la conséquence.'],
       ['Elle est enceinte : elle … un enfant.', ['attend', 'espère', 'porte'], 'attend', 'attendre un enfant = être enceinte.']],
     vote: { titre: ['Et vous', 'voudriez-vous savoir ?'], aide: 'Votez pour chaque question. Lundi, vous expliquerez votre choix.',

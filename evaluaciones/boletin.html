@@ -233,7 +233,9 @@ supabaseClient.rpc('ver_boletin', { p_token: token }).then(({ data, error }) => 
   if(inf && Array.isArray(inf.competencias)){
     inf.competencias.forEach(c => { if(num(c.p) == null){ completo = false; return; } suma += Number(c.p); max += Number(c.m); });
   } else { notas.forEach(n => { suma += Number(n.nota); max += Number(n.maxima); }); }
-  const global = max ? pct(suma, max) : null;
+  // Sin informe, el global solo tiene sentido con dos pruebas o más: con una
+  // sola, «70 % global» sería en realidad la nota de esa única prueba.
+  const global = max && (inf || notas.length > 1) ? pct(suma, max) : null;
 
   const hero = `
     <header class="hero"><div class="hero-in">

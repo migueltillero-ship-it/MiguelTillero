@@ -105,7 +105,8 @@ const lista = (arr) => (arr || []).map(x => `<div class="item"><span class="ic">
   const r = s.recursos || {};
   document.title = (s.tema || 'Séance') + ' · Vive el francés';
   $('#hero').innerHTML = `<span class="pill">Ma séance · ${esc(fecha(s.fecha))}</span><h1>${esc(s.tema || 'Séance')}</h1><p>${esc(r.resume || 'Préparez, revoyez et pratiquez : tout le cours est ici, que vous ayez pu venir ou non.')}</p>`;
-  const hoy = new Date().toISOString().slice(0, 10);
+  // La fecha de hoy en México: en UTC ya es «mañana» durante la clase de la noche.
+  const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
   let teams = '';
   if (s.fecha >= hoy && !s.anulada && s.grupo_id){ const { data: e } = await sb.from('grupo_enlaces').select('enlace_zoom').eq('grupo_id', s.grupo_id).maybeSingle(); if (e && e.enlace_zoom) teams = e.enlace_zoom; }
 
