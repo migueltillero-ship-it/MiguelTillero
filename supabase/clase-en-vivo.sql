@@ -133,3 +133,13 @@ create policy "autoeval sesion: cada uno la suya" on public.autoevaluacion_sesio
   using (estudiante_id = auth.uid() or public.es_docente() or public.es_admin())
   with check (estudiante_id = auth.uid());
 grant select, insert, update on public.autoevaluacion_sesion to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 6. Supabase da EXECUTE a «anon» en las funciones nuevas: se retira en las
+--    que solo tienen sentido con sesión (por dentro ya filtran por auth.uid()).
+--    ver_boletin sigue abierta a propósito: es la que abre el informe por enlace.
+-- ---------------------------------------------------------------------------
+revoke execute on function public.muro_lluvia(uuid,text) from anon;
+revoke execute on function public.companeros_grupo(uuid) from anon;
+revoke execute on function public.guardar_evaluacion_ciclo(uuid,text,text,uuid,jsonb) from anon;
+revoke execute on function public.mis_boletines() from anon;
