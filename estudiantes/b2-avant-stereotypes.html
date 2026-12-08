@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Avant-première · Le jeu des stéréotypes · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=2"></script>
+<script src="../assets/js/actividad.js?v=1"></script>
+<style>
+/* ===========================================================================
+   AVANT-PREMIÈRE · la clase invertida de la sesión del miércoles 9 de diciembre
+   Quince minutos antes de la clase: qué es un estereotipo, el léxico de los
+   valores con tarjetas que se voltean, un juego corregido, el voto de las
+   diez cartas del libro y la carta propia de cada alumno, que se guarda en
+   la plataforma y se proyecta en clase. Una pantalla por paso.
+   =========================================================================== */
+:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--soft:#f3e8d2;--rosa:#cf5b7d;--azul:#3b82c4;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;background:#082a1f;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0}
+.paso{min-height:100vh;display:none;flex-direction:column;justify-content:center;padding:40px 18px 110px;position:relative;overflow:hidden}
+.paso.on{display:flex;animation:entra .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.oscuro{background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),radial-gradient(ellipse 70% 80% at 10% 100%,rgba(13,127,87,.40) 0%,transparent 65%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%);color:#f4efe2}
+.claro{background:radial-gradient(ellipse 90% 70% at 50% 0%,#eef6f1 0%,#d6ebe0 50%,#bcdccd 100%)}
+.in{max-width:900px;width:100%;margin:0 auto;position:relative;z-index:1}
+.kicker{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.oscuro .kicker{color:var(--gold2)}
+.big{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:300;margin:.4rem 0 .6rem}
+.big em{color:var(--gold2);font-style:italic}
+.claro .big em{color:var(--gold)}
+.lead{font-size:clamp(1.05rem,2.6vw,1.3rem);opacity:.92;max-width:720px}
+.flotan span{position:absolute;font-family:var(--display);font-style:italic;color:#fff;opacity:.07;white-space:nowrap;animation:flota 18s ease-in-out infinite alternate}
+@keyframes flota{to{transform:translate(40px,-50px) rotate(4deg)}}
+.prof{display:flex;gap:14px;align-items:flex-start;margin:18px 0;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(227,201,143,.35)}
+.claro .prof{background:linear-gradient(135deg,#0d4b38,#0d7f57);color:#f4efe2;border:0}
+.prof .av{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 1.3rem var(--display);background:var(--gold2);color:#0d3b2e}
+.prof b{display:block;color:var(--gold2);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
+.prof p{margin:.2rem 0 .5rem}
+.voix{font:600 .8rem var(--sans);border:1px solid rgba(227,201,143,.6);background:transparent;color:var(--gold2);border-radius:999px;padding:.3rem .8rem;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:.4rem;font:700 1rem var(--sans);text-decoration:none;cursor:pointer;border:0;border-radius:999px;padding:.8rem 1.4rem;color:#fff;background:linear-gradient(135deg,#0d4b38,#0d7f57);box-shadow:0 10px 26px rgba(13,127,87,.3)}
+.oscuro .btn{background:linear-gradient(135deg,#7a5e2e,#a5824a)}
+.btn.borde{background:transparent;color:inherit;border:1.5px solid rgba(165,130,74,.6);box-shadow:none}
+.card{background:#fff;border:1px solid rgba(165,130,74,.38);border-radius:22px;padding:20px;box-shadow:0 16px 40px rgba(20,45,32,.12);color:var(--fg)}
+.duo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.duo button{min-height:110px;border-radius:18px;border:1px solid rgba(165,130,74,.4);background:#fff;cursor:pointer;font:inherit;padding:12px;transition:transform .35s,background .35s;box-shadow:0 8px 20px rgba(20,45,32,.08)}
+.duo button b{display:block;font-family:var(--display);font-size:1.45rem;font-weight:600}
+.duo button small{display:block;color:var(--muted)}
+.duo button.vu{background:#12332b;color:#f3eee2;transform:rotate(-1.5deg)}
+.duo button.vu small{color:var(--gold2)}
+.cartas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.carta{color:var(--fg);border-radius:18px;background:#fff;padding:12px;box-shadow:0 10px 24px rgba(20,45,32,.1);display:flex;flex-direction:column;gap:8px}
+.carta .n{font-size:.7rem;letter-spacing:.12em;color:var(--gold);font-weight:700}
+.carta .q{font-family:var(--display);font-size:1.1rem;line-height:1.15;flex:1}
+.carta .v{display:flex;gap:4px}
+.carta .v button{flex:1;font:700 .7rem var(--sans);padding:.35rem 0;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.carta .v button.on{background:var(--em);color:#fff;border-color:var(--em)}
+.q2{font-family:var(--display);font-size:1.6rem;line-height:1.25;margin:6px 0 14px}
+.opt{font:600 1rem var(--sans);padding:.6rem 1.1rem;border-radius:14px;border:2px solid rgba(31,107,85,.35);background:#fff;color:#1f6b55;cursor:pointer;margin:0 6px 6px 0}
+.opt.ok{background:var(--em2);color:#fff;border-color:var(--em2)}.opt.no{opacity:.45}
+.fb{min-height:1.6em;font-family:var(--display);font-style:italic;font-size:1.2rem;margin-top:6px}
+.ok-t{color:var(--em2)}.ko-t{color:#b4473a}
+.form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.form input{flex:1;min-width:220px;font:inherit;padding:.8rem 1rem;border-radius:14px;border:1.5px solid var(--line)}
+.mur{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.post{max-width:280px;padding:12px 14px;border-radius:16px;background:#fff8e6;border:1px solid rgba(165,130,74,.35);color:var(--fg);animation:pop .5s cubic-bezier(.2,1.4,.3,1)}
+.post:nth-child(3n+2){background:#e8f4ee}.post:nth-child(3n){background:#fbe9ef}
+.post small{display:block;font-weight:700;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-4deg)}to{opacity:1;transform:none}}
+.msg{font-size:.92rem;opacity:.8;margin-top:8px}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(8,42,31,.92);backdrop-filter:blur(8px);display:flex;align-items:center;gap:12px;padding:10px 16px;color:#f4efe2}
+.barra .prog{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.barra .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a5824a,#e3c98f);transition:width .5s}
+.barra button{font:700 .9rem var(--sans);border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;background:var(--gold2);color:#0d3b2e}
+.barra button.ghost{background:transparent;color:var(--gold2);border:1px solid rgba(227,201,143,.5)}
+.barra span{font-size:.8rem;opacity:.8;white-space:nowrap}
+@media(max-width:760px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.cartas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.paso.on,.flotan span,.post{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="paso oscuro" data-p="0">
+  <div class="flotan"><span style="left:4%;top:12%;font-size:7rem">rose</span><span style="right:6%;top:20%;font-size:6rem">bleu</span><span style="left:30%;bottom:16%;font-size:8rem">cliché</span><span style="right:12%;bottom:30%;font-size:5rem">égalité</span></div>
+  <div class="in">
+    <div class="kicker">Avant-première · Mercredi 9 décembre · 15 minutes</div>
+    <h1 class="big">Tellement <em>genré</em> !</h1>
+    <p class="lead">Mercredi, nous ouvrons l’unité 2 avec un jeu : le jeu des stéréotypes de genre. Préparez-vous ici, à votre rythme : vous arriverez en cours avec vos idées… et votre propre carte de jeu.</p>
+    <div class="prof"><span class="av">M</span><div><b>Miguel, votre professeur</b><p>Bonjour à tous ! Avant notre cours de mercredi, je vous propose ce petit parcours de quinze minutes. Découvrez le thème, le vocabulaire, votez pour les cartes du jeu, et surtout, créez votre propre carte : je la projetterai en classe et nous en discuterons ensemble.</p><button type="button" class="voix">🔊 Écouter</button></div></div>
+    <button class="btn" type="button" data-next>Commencer →</button>
+  </div>
+</section>
+
+<section class="paso claro" data-p="1">
+  <div class="in">
+    <div class="kicker">1 · Le thème</div>
+    <h2 class="big">C’est quoi, un <em>stéréotype</em> ?</h2>
+    <div class="card"><p style="margin-top:0;font-size:1.1rem">Un <b>stéréotype</b> est une idée toute faite, simplifiée, qu’on applique à tout un groupe de personnes. Un <b>stéréotype de genre</b> dit ce que « devraient » être ou faire les femmes et les hommes.</p>
+      <p style="font-family:var(--display);font-style:italic;font-size:1.3rem;margin:.4rem 0">« Les filles aiment le rose. » · « Les garçons ne pleurent pas. »</p>
+      <p>Le problème ? Ces idées <b>limitent</b> nos choix : nos jeux, nos études, nos métiers. On dit aussi <b>un cliché</b>. Quand une chose est associée à un seul sexe, on dit qu’elle est <b>genrée</b>.</p>
+      <button type="button" class="btn borde voix-txt" style="color:var(--fg)">🔊 Écouter l’explication</button></div>
+  </div>
+</section>
+
+<section class="paso claro" data-p="2">
+  <div class="in">
+    <div class="kicker">2 · Le vocabulaire</div>
+    <h2 class="big">Des <em>valeurs</em> et des comportements</h2>
+    <p class="lead">Touchez chaque carte : le nom devient adjectif. Écoutez la prononciation et répétez à voix haute.</p>
+    <div class="duo" id="duo"></div>
+  </div>
+</section>
+
+<section class="paso claro" data-p="3">
+  <div class="in">
+    <div class="kicker">3 · Petit jeu · la correction est immédiate</div>
+    <h2 class="big">Vous avez <em>compris</em> ?</h2>
+    <div class="card" id="quiz"></div>
+  </div>
+</section>
+
+<section class="paso oscuro" data-p="4">
+  <div class="in">
+    <div class="kicker">4 · Les cartes du jeu (livre p. 26)</div>
+    <h2 class="big">Vrai, faux… ou <em>ça dépend</em> ?</h2>
+    <p class="lead">Votez pour chaque carte. Mercredi, vous devrez justifier votre réponse. Préparez une phrase pour défendre votre vote !</p>
+    <div class="cartas" id="cartas"></div>
+  </div>
+</section>
+
+<section class="paso oscuro" data-p="5">
+  <div class="in">
+    <div class="kicker">5 · À vous · votre carte</div>
+    <h2 class="big">Créez <em>votre</em> carte</h2>
+    <p class="lead">Écrivez un stéréotype de genre que vous avez déjà entendu, dans votre famille, au travail, dans la rue… Elle apparaîtra sur le mur du groupe, et nous jouerons avec mercredi.</p>
+    <div class="card"><form class="form" id="f-carte"><input id="i-carte" maxlength="200" placeholder="Ex. : Les hommes ne savent pas s’occuper des enfants." autocomplete="off"><button class="btn" type="submit">Ajouter ma carte ✦</button></form>
+      <div class="msg" id="m-carte" style="color:var(--muted)"></div></div>
+    <div class="mur" id="mur"></div>
+  </div>
+</section>
+
+<section class="paso oscuro" data-p="6">
+  <div class="in">
+    <div class="kicker">C’est prêt !</div>
+    <h2 class="big">Rendez-vous <em>mercredi</em> à 19 h</h2>
+    <p class="lead">Vous connaissez le thème, le vocabulaire, et vous avez votre carte. Mercredi : on joue, on réagit, et on écoute une chronique radio sur ce que disent les études.</p>
+    <div class="prof"><span class="av">M</span><div><b>Miguel, votre professeur</b><p>Bravo et merci ! Vous avez fait la moitié du chemin. Si vous voulez aller plus loin, la fiche « nommer les clichés » vous attend sur la plateforme. À mercredi !</p><button type="button" class="voix">🔊 Écouter</button></div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn" href="espace-b2-exercices.html#s8" target="_blank" rel="noopener">🎯 La fiche « nommer les clichés »</a>
+      <a class="btn borde" id="l-seance" href="../panel-estudiante.html" target="_blank" rel="noopener">📅 La page de la séance</a>
+    </div>
+  </div>
+</section>
+
+<div class="barra"><button type="button" class="ghost" id="b-prev">←</button><div class="prog"><i id="prog"></i></div><span id="cuenta"></span><button type="button" id="b-next">Suivant →</button></div>
+
+<script>
+(function(){
+'use strict';
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'avant-b2-0912-';
+const guarda = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch(e){} };
+const lee = (k, d) => { try { const v = localStorage.getItem(KEY + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
+const habla = (t, r) => { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = r || .95;
+  const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); };
+
+/* Pasos: una pantalla a la vez, con barra de progreso y memoria */
+const pasos = $$('.paso'); let cur = Math.min(lee('paso', 0), pasos.length - 1);
+function ir(n){ cur = Math.max(0, Math.min(pasos.length - 1, n)); pasos.forEach((p, i) => p.classList.toggle('on', i === cur));
+  $('#prog').style.width = Math.round(cur / (pasos.length - 1) * 100) + '%'; $('#cuenta').textContent = (cur + 1) + ' / ' + pasos.length;
+  $('#b-prev').style.visibility = cur ? 'visible' : 'hidden'; $('#b-next').style.display = cur < pasos.length - 1 ? '' : 'none';
+  guarda('paso', cur); scrollTo(0, 0); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+$('#b-next').onclick = () => ir(cur + 1); $('#b-prev').onclick = () => ir(cur - 1);
+$$('[data-next]').forEach(b => b.onclick = () => ir(cur + 1));
+addEventListener('keydown', e => { if (e.target.closest('input')) return; if (e.key === 'ArrowRight') ir(cur + 1); if (e.key === 'ArrowLeft') ir(cur - 1); });
+document.addEventListener('click', e => { const b = e.target.closest('.voix'); if (b) habla(b.parentElement.querySelector('p').textContent); });
+$('.voix-txt').onclick = () => habla('Un stéréotype est une idée toute faite, simplifiée, qu’on applique à tout un groupe de personnes. Un stéréotype de genre dit ce que devraient être ou faire les femmes et les hommes. Par exemple : les filles aiment le rose. Les garçons ne pleurent pas. Ces idées limitent nos choix : nos jeux, nos études, nos métiers.');
+ir(cur);
+
+/* Vocabulario: el nombre se voltea y se vuelve adjetivo */
+const DUO = [['l’égalité', 'égal / égale'], ['le respect', 'respectueux / respectueuse'], ['l’ambition', 'ambitieux / ambitieuse'], ['l’agressivité', 'agressif / agressive'],
+  ['l’insensibilité', 'insensible'], ['l’impulsivité', 'impulsif / impulsive'], ['la galanterie', 'galant / galante'], ['la sensibilité', 'sensible']];
+$('#duo').innerHTML = DUO.map(d => `<button type="button"><b>${d[0]}</b><small>nom · touchez</small></button>`).join('');
+$$('#duo button').forEach((b, i) => b.onclick = () => { const vu = b.classList.toggle('vu'); const d = DUO[i];
+  b.innerHTML = vu ? `<b>${d[1]}</b><small>adjectif</small>` : `<b>${d[0]}</b><small>nom · touchez</small>`; habla(vu ? d[1].replace(' / ', ', ') : d[0]); });
+
+/* Juego con corrección inmediata */
+const Q = [['Une idée toute faite sur un groupe de personnes, c’est…', ['un stéréotype', 'une valeur', 'une ambition'], 'un stéréotype', 'on dit aussi « un cliché ».'],
+  ['Une personne qui a de l’ambition est…', ['ambitieuse', 'ambitionnelle', 'ambitive'], 'ambitieuse', 'l’ambition → ambitieux, ambitieuse.'],
+  ['Traiter quelqu’un d’égal … égal.', ['à', 'de', 'avec'], 'à', 'traiter quelqu’un d’égal à égal.'],
+  ['« Les hommes sont insensibles. » Pour réagir, on peut dire :', ['C’est tellement cliché !', 'C’est tellement délicieux !', 'C’est tellement loin !'], 'C’est tellement cliché !', 'et aussi « N’importe quoi ! » ou « Ça dépend… ».'],
+  ['Une chose associée à un seul sexe est…', ['genrée', 'générale', 'généreuse'], 'genrée', 'un jouet genré, un métier genré.']];
+let qi = 0, pts = 0, resp = false;
+function pintaQ(){ const it = Q[qi];
+  $('#quiz').innerHTML = `<div class="kicker">Question ${qi + 1} / ${Q.length} · ${pts} ✓</div><div class="q2">${it[0]}</div><div>${it[1].map(o => `<button type="button" class="opt" data-r="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb"></div>
+    <button type="button" class="btn" data-qn style="margin-top:8px">${qi + 1 < Q.length ? 'Question suivante →' : 'Voir mon score'}</button>`;
+  $('#quiz [data-qn]').onclick = () => { if (qi + 1 < Q.length){ qi++; resp = false; pintaQ(); }
+    else { $('#quiz').innerHTML = `<div class="q2">${pts} / ${Q.length} · ${pts >= Q.length - 1 ? 'Bravo, vous êtes prêt(e) pour mercredi !' : 'Bien ! Revoyez le vocabulaire et recommencez.'}</div><button type="button" class="btn borde" style="color:var(--fg)" id="q-re">↺ Recommencer</button>`;
+      $('#q-re').onclick = () => { qi = 0; pts = 0; resp = false; pintaQ(); }; } };
+  $$('#quiz .opt').forEach(b => b.onclick = () => { if (resp) return; resp = true; const ok = b.dataset.r === it[2]; if (ok) pts++;
+    b.classList.add(ok ? 'ok' : 'no'); if (!ok) $$('#quiz .opt').forEach(x => { if (x.dataset.r === it[2]) x.classList.add('ok'); });
+    $('#quiz .fb').innerHTML = (ok ? '<span class="ok-t">Exactement ! </span>' : `<span class="ko-t">Non : « ${esc(it[2])} ». </span>`) + it[3].charAt(0).toUpperCase() + it[3].slice(1); }); }
+pintaQ();
+
+/* Las diez cartas del libro: el voto de cada uno queda en su navegador */
+const CARTAS = ['Les femmes font mieux le ménage.', 'Les hommes ne peuvent faire qu’une chose à la fois.', 'Les hommes conduisent mieux.', 'Les hommes sont impulsifs.', 'Les femmes sont bavardes.',
+  'Les hommes sont insensibles.', 'Les femmes ont moins de force.', 'Les femmes passent plus de temps dans la salle de bain.', 'Les hommes ont plus d’ambitions.', 'Les femmes n’ont pas le sens de l’orientation.'];
+const votos = lee('votos', {});
+$('#cartas').innerHTML = CARTAS.map((c, i) => `<div class="carta"><span class="n">VRAI OU FAUX ? · ${i + 1}</span><span class="q">${c}</span><span class="v" data-i="${i}">${['Vrai', 'Faux', 'Ça dépend'].map(v => `<button type="button" class="${votos[i] === v ? 'on' : ''}">${v}</button>`).join('')}</span></div>`).join('');
+$('#cartas').addEventListener('click', e => { const b = e.target.closest('.v button'); if (!b) return; const i = b.parentElement.dataset.i;
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); votos[i] = b.textContent; guarda('votos', votos); });
+
+/* La carta propia: se guarda en la plataforma y se proyecta en clase */
+const PREG = 'cartes-2026-12-09'; let grupo = null; const vistos = new Set();
+async function muro(){ if (!grupo) return; const { data } = await sb.rpc('muro_lluvia', { p_grupo: grupo, p_pregunta: PREG }); if (!data) return;
+  data.forEach(d => { if (vistos.has(d.id)) return; vistos.add(d.id); $('#mur').insertAdjacentHTML('beforeend', `<div class="post"><small>${esc(d.nombre)}</small>${esc(d.texto)}</div>`); }); }
+$('#f-carte').addEventListener('submit', async e => { e.preventDefault(); const t = $('#i-carte').value.trim(); if (t.length < 4) return;
+  if (!grupo){ $('#m-carte').textContent = 'Connectez-vous avec votre compte du groupe B2 pour ajouter votre carte.'; return; }
+  const { error } = await sb.from('lluvia_ideas').insert({ grupo_id: grupo, pregunta: PREG, texto: t });
+  $('#m-carte').textContent = error ? 'Votre carte n’a pas pu partir : ' + error.message : 'Votre carte est sur le mur ✓ Vous pouvez en ajouter une autre.';
+  if (!error){ $('#i-carte').value = ''; muro(); } });
+if (sb) (async () => { const { data: g } = await sb.from('grupos').select('id').eq('codigo', 'B2-OCT2026').maybeSingle(); grupo = g ? g.id : null; muro(); setInterval(muro, 5000);
+  const { data: s } = await sb.from('sesiones').select('id').eq('fecha', '2026-12-09').eq('grupo_id', grupo).maybeSingle(); if (s) $('#l-seance').href = 'seance.html?s=' + s.id; })();
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+})();
+</script>
+</body>
+</html>
