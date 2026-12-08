@@ -66,3 +66,49 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.mis_boletines() from public;
 grant execute on function public.mis_boletines() to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 4. Evaluaciones del ciclo: autoevaluación, coevaluación y evaluación del
+--    profesor. Cada alumno ve solo las suyas; el docente, todas. La de un
+--    compañero nunca la ve el compañero evaluado.
+-- ---------------------------------------------------------------------------
+create table if not exists public.evaluaciones_ciclo (
+  id uuid primary key default gen_random_uuid(),
+  grupo_id uuid not null references public.grupos(id) on delete cascade,
+  ciclo text not null,
+  autor_id uuid not null references public.profiles(id) on delete cascade,
+  tipo text not null check (tipo in ('auto','co','docente')),
+  sobre_id uuid references public.profiles(id) on delete cascade,
+  respuestas jsonb not null default '{}'::jsonb,
+  creado_en timestamptz not null default now(),
+  actualizado_en timestamptz not null default now());
+create unique index if not exists evaluaciones_ciclo_unica on public.evaluaciones_ciclo (autor_id, ciclo, tipo, coalesce(sobre_id, '00000000-0000-0000-0000-000000000000'::uuid));
+alter table public.evaluaciones_ciclo enable row level security;
+drop policy if exists "evaluaciones: cada uno ve las suyas, el docente todas" on public.evaluaciones_ciclo;
+create policy "evaluaciones: cada uno ve las suyas, el docente todas" on public.evaluaciones_ciclo for select
+  using (autor_id = auth.uid() or es_admin() or es_docente_del_grupo(grupo_id));
+
+create or replace function public.guardar_evaluacion_ciclo(p_grupo uuid, p_ciclo text, p_tipo text, p_sobre uuid, p_respuestas jsonb)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or not esta_inscrito_en_grupo(p_grupo) then raise exception 'No inscrito en este grupo'; end if;
+  if p_tipo = 'co' and (p_sobre is null or p_sobre = auth.uid()
+     or not exists (select 1 from inscripciones i where i.grupo_id = p_grupo and i.estudiante_id = p_sobre)) then
+    raise exception 'Compañero no válido'; end if;
+  insert into evaluaciones_ciclo (grupo_id, ciclo, autor_id, tipo, sobre_id, respuestas)
+  values (p_grupo, p_ciclo, auth.uid(), p_tipo, case when p_tipo = 'co' then p_sobre end, p_respuestas)
+  on conflict (autor_id, ciclo, tipo, coalesce(sobre_id, '00000000-0000-0000-0000-000000000000'::uuid))
+  do update set respuestas = excluded.respuestas, actualizado_en = now();
+end $$;
+revoke all on function public.guardar_evaluacion_ciclo(uuid,text,text,uuid,jsonb) from public;
+grant execute on function public.guardar_evaluacion_ciclo(uuid,text,text,uuid,jsonb) to authenticated;
+
+create or replace function public.companeros_grupo(p_grupo uuid)
+returns table(id uuid, nombre text) language sql stable security definer set search_path = public as $$
+  select p.id, split_part(initcap(lower(p.nombre_completo)), ' ', 1)
+  from inscripciones i join profiles p on p.id = i.estudiante_id
+  where i.grupo_id = p_grupo and i.estado = 'activa' and p.id <> auth.uid() and esta_inscrito_en_grupo(p_grupo)
+  order by 2;
+$$;
+revoke all on function public.companeros_grupo(uuid) from public;
+grant execute on function public.companeros_grupo(uuid) to authenticated;
