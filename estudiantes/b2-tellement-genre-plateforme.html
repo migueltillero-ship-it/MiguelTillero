@@ -638,7 +638,7 @@ addEventListener('hashchange', () => { const h = /^#(\d+)$/.exec(location.hash);
     render = function(){ base(); clearTimeout(t); t = setTimeout(() => {
       sb.from('presentacion_estado').update({ diapositiva: cur, paso: step, actualizado_en: new Date().toISOString() }).eq('clave', CLAVE)
         .then(({ error }) => { if (error) toast('Synchro : ' + error.message); }); }, 150); };
-    render(); toast('Mode présentateur : les élèves vous suivent');
+    if (cur >= 0) render(); toast('Mode présentateur : les élèves vous suivent');
     return;
   }
   let ultimo = '';
