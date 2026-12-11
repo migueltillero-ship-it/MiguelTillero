@@ -341,6 +341,7 @@ function pintaRutina(w){
       }
     } catch(e){}
     $('#estado').textContent = ok ? '¡Enviado! Tu profesor lo va a leer y corregir.' : 'Quedó guardado en tu avance; si no aparece, mándaselo por WhatsApp.';
+    if (!ok && sb){ try { const { data: s2 } = await sb.auth.getSession(); if (!s2 || !s2.session) $('#estado').textContent = 'No has iniciado sesión: tu texto quedó guardado en este navegador. Recarga la página, inicia sesión y vuelve a enviarlo.'; } catch(e){} }
   };
 }
 
@@ -357,7 +358,22 @@ function pintaBalance(w){
   $('#b-ini').onclick = () => ir('inicio');
 }
 
-pintaChips(); pinta();
+/* Lo resuelto sin sesión (o con la sesión caída) se queda en el navegador y no
+   llega al profesor. Al volver con sesión, se suben esos resultados solos. */
+async function revisaSesion(){
+  let s = null;
+  if (sb) try { s = (await sb.auth.getSession()).data.session; } catch(e){}
+  if (!s) return;
+  const borrador = lee('rutina', '');
+  for (const id of Object.keys(R)){
+    const r = R[id]; if (!r) continue;
+    try { await sb.from('fichas_avance').upsert({ estudiante_id: s.user.id, clave: CLAVE, ficha: 'present', ejercicio: id, bien: r.bien, total: r.total,
+      texto: id === 'routine' && borrador ? String(borrador).slice(0, 4000) : null, actualizado: new Date().toISOString() },
+      { onConflict: 'estudiante_id,clave,ficha,ejercicio' }); } catch(e){}
+  }
+}
+
+pintaChips(); pinta(); revisaSesion();
 </script>
 </body>
 </html>
