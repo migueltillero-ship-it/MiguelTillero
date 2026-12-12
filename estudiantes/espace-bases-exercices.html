@@ -75,5 +75,13 @@
 <script src="../assets/js/exigir-sesion.js?v=2"></script>
 <script src="../assets/js/actividad.js?v=1"></script>
 <script src="../assets/js/fichas-sync.js?v=1"></script>
+<!-- Enlace directo a una ficha (#rn-5): para mandar al alumno justo a la lección
+     de la clase, sin que tenga que buscarla en el menú. -->
+<script>
+window.addEventListener('load', function(){
+  var m = /^#(rn-\d+)$/.exec(location.hash);
+  if (m && FICHAS.some(function(f){ return f.id === m[1]; })) abrirFicha(m[1]);
+});
+</script>
 </body>
 </html>
