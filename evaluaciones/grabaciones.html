@@ -38,18 +38,29 @@ header a{color:var(--gold2);text-decoration:none;font-weight:600}
 .filtros{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
 .chip{padding:.4rem .9rem;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:600}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.alumno{margin:1.6rem 0 .4rem;font-size:1.5rem}
-.ejer{margin:.9rem 0 .3rem;color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
-.g{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin:.5rem 0;display:grid;gap:.6rem}
-.g.nueva{border-color:var(--gold);box-shadow:0 0 0 3px rgba(165,130,74,.14)}
-.g .cab{display:flex;gap:.7rem;align-items:baseline;flex-wrap:wrap}
-.g .par{font-family:var(--display);font-size:1.7rem;font-weight:700}
-.g .cuando{color:var(--muted);font-size:.85rem}
-.g .estado{margin-left:auto;font-size:.8rem;font-weight:700;color:var(--gold)}
-.g .estado.ok{color:var(--green)}
-.g audio{width:100%}
-.g textarea{width:100%;padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;resize:vertical;min-height:3.4rem}
-.g .acc{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.alumno{margin:1.8rem 0 .2rem;font-size:1.6rem}
+.grupo{background:#fff;border:1.5px solid var(--line);border-radius:16px;margin:.7rem 0;overflow:hidden}
+.grupo-cab{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:.75rem 1rem;border-bottom:1.5px solid var(--line);background:#f7faf7}
+.grupo-cab .ejer{color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+.grupo-cab .cuenta{color:var(--muted);font-size:.85rem}
+.grupo-cab .sp{flex:1}
+.btn.todo{background:var(--green)}
+.fila{display:grid;grid-template-columns:minmax(110px,170px) minmax(180px,1fr) auto;gap:.5rem .8rem;align-items:center;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
+.fila .par{font-family:var(--display);font-size:1.45rem;font-weight:700;line-height:1.05}
+.fila .par small{display:block;font-family:var(--sans);font-size:.72rem;font-weight:400;color:var(--muted)}
+.fila audio{width:100%;height:36px}
+.val{display:flex;gap:.35rem}
+.val button{padding:.45rem .8rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.85rem;white-space:nowrap}
+.val button.bien.on{background:var(--green);border-color:var(--green);color:#fff}
+.val button.repetir.on{background:var(--red);border-color:var(--red);color:#fff}
+.fila input.com{grid-column:1/-1;width:100%;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfb}
+.fila input.com:focus{outline:none;border-color:var(--gold);background:#fff}
+.fila .guardado{grid-column:1/-1;font-size:.75rem;color:var(--green);min-height:1em;margin-top:-.3rem}
+.fila.bien{background:rgba(13,127,87,.05)}.fila.repetir{background:rgba(180,67,47,.05)}
+details.hechas>summary{cursor:pointer;padding:.6rem 1rem;color:var(--muted);font-weight:600;list-style:none;border-top:1.5px solid var(--line)}
+details.hechas>summary::before{content:'▸ '}details.hechas[open]>summary::before{content:'▾ '}
+@media(max-width:620px){.fila{grid-template-columns:1fr auto}.fila audio{grid-column:1/-1;grid-row:2}}
 .vacio{padding:2.5rem 0;text-align:center;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-weight:600;z-index:9}
 </style>
@@ -74,7 +85,7 @@ header a{color:var(--gold2);text-decoration:none;font-weight:600}
 <main id="app" class="hidden"><div class="wrap">
   <div class="intro">
     <h2>Lo que se han grabado</h2>
-    <p class="hint">La pronunciación no se corrige leyendo: hay que oírla. Escucha, escribe qué le devuelves, y al guardar queda marcada como escuchada. Lo que aún no has oído va primero.</p>
+    <p class="hint">Escucha y corrige con un clic: <b>Bien</b> o <b>A repetir</b>. Si quieres decirle algo, escríbelo debajo mientras suena el audio: se guarda solo. Con «Todo bien» corriges de una vez todas las pendientes de un ejercicio. Lo ya corregido queda plegado al final de cada ejercicio.</p>
   </div>
   <div class="filtros" id="filtros"></div>
   <div id="lista"></div>
@@ -122,59 +133,105 @@ async function boot(){
 function pintarFiltros(){
   const nuevas = todas.filter(g => !g.escuchado_en).length;
   $('#filtros').innerHTML =
-    `<button class="chip ${solo === 'sin-oir' ? 'on' : ''}" data-f="sin-oir">Sin escuchar · ${nuevas}</button>` +
+    `<button class="chip ${solo === 'sin-oir' ? 'on' : ''}" data-f="sin-oir">Pendientes · ${nuevas}</button>` +
     `<button class="chip ${solo === 'todas' ? 'on' : ''}" data-f="todas">Todas · ${todas.length}</button>`;
   $('#filtros').querySelectorAll('.chip').forEach(b => b.onclick = () => { solo = b.dataset.f; pintar(); });
 }
 
-async function pintar(){
+/* Lo que lee el alumno si el docente solo pulsa el botón, sin escribir nada. */
+const NOMBRE_EJ = { 'pays-europe': 'Les pays d’Europe' };
+const TEXTO = { bien: 'Très bien !', repetir: 'À refaire : réécoute le modèle et enregistre-toi de nouveau.' };
+const estadoDe = g => g.valoracion || (g.escuchado_en ? 'bien' : '');
+
+function fila(g){
+  const v = estadoDe(g);
+  return `<div class="fila ${v}" data-id="${g.id}" data-archivo="${esc(g.archivo)}">
+    <div class="par">${esc(g.item)}<small>${esc(cuando(g.enviado_en))}${g.segundos ? ' · ' + Math.round(g.segundos) + ' s' : ''}</small></div>
+    <audio controls preload="none"></audio>
+    <div class="val"><button type="button" class="bien ${v === 'bien' ? 'on' : ''}" data-v="bien">✓ Bien</button><button type="button" class="repetir ${v === 'repetir' ? 'on' : ''}" data-v="repetir">↻ A repetir</button></div>
+    <input class="com" type="text" placeholder="Comentario para el alumno (opcional, se guarda solo)" value="${esc(g.comentario && g.comentario !== TEXTO.bien && g.comentario !== TEXTO.repetir ? g.comentario : '')}">
+    <div class="guardado"></div>
+  </div>`;
+}
+
+function pintar(){
   pintarFiltros();
-  const ver = solo === 'sin-oir' ? todas.filter(g => !g.escuchado_en) : todas;
-  if(!ver.length){
-    $('#lista').innerHTML = `<p class="vacio">${todas.length ? 'No te queda nada por escuchar. 🎧' : 'Todavía nadie se ha grabado.'}</p>`;
-    return;
-  }
-  // Agrupado por persona y ejercicio, que es como se escucha: todos los
-  // intentos de «bé / bè» seguidos, para oír cómo cambian.
+  if(!todas.length){ $('#lista').innerHTML = '<p class="vacio">Todavía nadie se ha grabado.</p>'; return; }
+  // Agrupado por persona y ejercicio, que es como se escucha.
   const por = {};
-  ver.forEach(g => { (por[g.estudiante_id] = por[g.estudiante_id] || {})[g.ejercicio] =
-                       ((por[g.estudiante_id] || {})[g.ejercicio] || []).concat(g); });
+  todas.forEach(g => { const a = por[g.estudiante_id] = por[g.estudiante_id] || {}; (a[g.ejercicio] = a[g.ejercicio] || []).push(g); });
   let html = '';
   for(const id of Object.keys(por)){
-    html += `<h3 class="alumno">${esc(nombres[id] || 'Estudiante')}</h3>`;
+    let bloque = '';
     for(const ej of Object.keys(por[id])){
-      html += `<div class="ejer">${esc(ej)}</div>`;
-      html += por[id][ej].map(g => `<div class="g ${g.escuchado_en ? '' : 'nueva'}" data-id="${g.id}" data-archivo="${esc(g.archivo)}">
-        <div class="cab"><span class="par">${esc(g.item)}</span><span class="cuando">${esc(cuando(g.enviado_en))}${g.segundos ? ' · ' + Math.round(g.segundos) + ' s' : ''}</span>
-          <span class="estado ${g.escuchado_en ? 'ok' : ''}">${g.escuchado_en ? 'Escuchada' : 'Nueva'}</span></div>
-        <audio controls preload="none"></audio>
-        <textarea placeholder="Lo que le devuelves: qué sonó bien, qué ajustar…">${esc(g.comentario || '')}</textarea>
-        <div class="acc"><button class="btn guardar">Guardar y marcar escuchada</button></div>
-      </div>`).join('');
+      const lista = por[id][ej].slice().sort((a, b) => new Date(a.enviado_en) - new Date(b.enviado_en));
+      const pend = lista.filter(g => !g.escuchado_en), hechas = lista.filter(g => g.escuchado_en);
+      if(solo === 'sin-oir' && !pend.length) continue;
+      bloque += `<section class="grupo" data-al="${id}" data-ej="${esc(ej)}">
+        <div class="grupo-cab"><span class="ejer">${esc(NOMBRE_EJ[ej] || ej)}</span><span class="cuenta">${pend.length} pendientes · ${hechas.length} corregidas</span><span class="sp"></span>
+          ${pend.length ? `<button type="button" class="btn todo">✓ Todo bien (${pend.length})</button>` : ''}</div>
+        ${pend.map(fila).join('')}
+        ${hechas.length ? `<details class="hechas"><summary>Corregidas · ${hechas.length}</summary>${hechas.map(fila).join('')}</details>` : ''}
+      </section>`;
     }
+    if(bloque) html += `<h3 class="alumno">${esc(nombres[id] || 'Estudiante')}</h3>` + bloque;
   }
-  $('#lista').innerHTML = html;
-  // El almacén es privado: cada audio se pide con un enlace firmado y de vida corta.
-  $('#lista').querySelectorAll('.g').forEach(async el => {
-    const { data } = await sb.storage.from('grabaciones').createSignedUrl(el.dataset.archivo, 3600);
-    if(data) el.querySelector('audio').src = data.signedUrl;
-    else el.querySelector('audio').replaceWith(Object.assign(document.createElement('p'), { className:'hint', textContent:'No se pudo cargar el audio.' }));
+  $('#lista').innerHTML = html || '<p class="vacio">No te queda nada por corregir.</p>';
+  conectar();
+}
+
+// El almacén es privado: cada audio se pide con un enlace firmado al ir a oírlo.
+async function cargarAudio(el){
+  const au = el.querySelector('audio'); if(au.dataset.ok) return; au.dataset.ok = 1;
+  const { data } = await sb.storage.from('grabaciones').createSignedUrl(el.dataset.archivo, 3600);
+  if(data) au.src = data.signedUrl;
+  else au.replaceWith(Object.assign(document.createElement('p'), { className:'hint', textContent:'No se pudo cargar el audio.' }));
+}
+
+async function guardar(g, cambios, el){
+  const { error } = await sb.from('grabaciones').update(cambios).eq('id', g.id);
+  if(error){ toast('No se guardó: ' + error.message); return false; }
+  Object.assign(g, cambios);
+  if(el) el.querySelector('.guardado').textContent = 'Guardado';
+  avisarAlumno(g);
+  return true;
+}
+
+function valorar(g, v, el){
+  const propio = el ? el.querySelector('.com').value.trim() : '';
+  return guardar(g, { valoracion: v, escuchado_en: g.escuchado_en || new Date().toISOString(), comentario: propio || TEXTO[v] }, el);
+}
+
+function conectar(){
+  const lista = $('#lista');
+  lista.querySelectorAll('.fila').forEach(el => {
+    const g = todas.find(x => x.id === el.dataset.id);
+    cargarAudio(el);
+    el.querySelectorAll('.val button').forEach(b => b.onclick = async () => {
+      if(await valorar(g, b.dataset.v, el)){
+        el.classList.remove('bien', 'repetir'); el.classList.add(b.dataset.v);
+        el.querySelectorAll('.val button').forEach(x => x.classList.toggle('on', x === b));
+        pintarFiltros();
+      }
+    });
+    // El comentario se guarda solo, al dejar de escribir.
+    const inp = el.querySelector('.com'); let h;
+    inp.addEventListener('input', () => { el.querySelector('.guardado').textContent = '…'; clearTimeout(h);
+      h = setTimeout(() => { const v = estadoDe(g) || 'bien';
+        guardar(g, { comentario: inp.value.trim() || TEXTO[v], valoracion: v, escuchado_en: g.escuchado_en || new Date().toISOString() }, el)
+          .then(ok => { if(ok){ el.classList.remove('bien', 'repetir'); el.classList.add(v); el.querySelector(`.val .${v}`).classList.add('on'); pintarFiltros(); } }); }, 900); });
   });
-  $('#lista').querySelectorAll('.guardar').forEach(b => b.onclick = async () => {
-    const el = b.closest('.g'), id = el.dataset.id;
+  lista.querySelectorAll('.btn.todo').forEach(b => b.onclick = async () => {
+    const sec = b.closest('.grupo');
+    const pend = todas.filter(g => g.estudiante_id === sec.dataset.al && g.ejercicio === sec.dataset.ej && !g.escuchado_en);
     b.disabled = true;
-    const { error } = await sb.from('grabaciones').update({
-      comentario: el.querySelector('textarea').value.trim() || null,
-      escuchado_en: new Date().toISOString()
-    }).eq('id', id);
-    b.disabled = false;
-    if(error) return toast('No se guardó: ' + error.message);
-    const g = todas.find(x => x.id === id);
-    g.comentario = el.querySelector('textarea').value.trim() || null; g.escuchado_en = new Date().toISOString();
-    toast('Guardado'); pintarFiltros();
-    avisarAlumno(g);
-    el.classList.remove('nueva');
-    const est = el.querySelector('.estado'); est.textContent = 'Escuchada'; est.classList.add('ok');
+    const ahora = new Date().toISOString();
+    const { error } = await sb.from('grabaciones').update({ valoracion: 'bien', escuchado_en: ahora, comentario: TEXTO.bien })
+      .in('id', pend.map(g => g.id)).is('escuchado_en', null);
+    if(error){ b.disabled = false; return toast('No se guardó: ' + error.message); }
+    pend.forEach(g => Object.assign(g, { valoracion: 'bien', escuchado_en: ahora, comentario: TEXTO.bien }));
+    if(pend[0]) avisarAlumno(pend[0]);
+    toast(pend.length + ' grabaciones marcadas como bien'); pintar();
   });
 }
 
@@ -188,6 +245,8 @@ async function avisarAlumno(g){
   if(ya && ya.length) return;
   const hasta = new Date(Date.now() + 7 * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
   const pagina = g.ejercicio === 'pays-europe' ? ' Ábrelas en «Les pays d’Europe» para ver su comentario debajo de cada país.' : ' Encontrarás su comentario junto a cada grabación.';
+  /* El aviso se manda en cuanto hay una corrección; los comentarios que se
+     escriban después el mismo día ya los verá al abrir sus grabaciones. */
   await sb.from('avisos').insert({ estudiante_id: g.estudiante_id, titulo: TIT, mensaje: 'Ya escuchó y comentó tus grabaciones.' + pagina, tipo: 'aviso', desde: hoy, hasta });
 }
 

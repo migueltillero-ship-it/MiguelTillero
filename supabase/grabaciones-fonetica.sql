@@ -78,3 +78,9 @@ create policy "grabaciones: borrar la propia"
   on storage.objects for delete to authenticated
   using (bucket_id = 'grabaciones'
          and ((storage.foldername(name))[1] = auth.uid()::text or public.es_docente()));
+
+-- Diciembre de 2026: valoración rápida del docente («bien» o «a repetir»),
+-- para corregir con un clic desde evaluaciones/grabaciones.html. El comentario
+-- sigue siendo lo que lee el alumno; la valoración ordena la vista del docente.
+alter table public.grabaciones add column if not exists valoracion text check (valoracion in ('bien','repetir'));
+notify pgrst, 'reload schema';
