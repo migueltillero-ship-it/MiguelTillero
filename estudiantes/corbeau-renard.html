@@ -42,6 +42,12 @@ h1 em{font-style:italic; color:var(--gold2);}
   color:var(--gold2); margin:0 0 0.3rem;}
 .pie{color:var(--muted); font-size:0.95rem; margin:0 0 1.4rem;}
 
+/* La ilustración de la fábula: abre la actividad y marca el tono */
+.ilustracion{margin:1.2rem 0 1.6rem;}
+.ilustracion svg{display:block; width:100%; height:auto; border-radius:var(--r-md);
+  box-shadow:0 18px 46px rgba(20,45,32,0.14);}
+.ilustracion figcaption{font-size:0.8rem; color:var(--muted); margin-top:0.5rem; text-align:right;}
+
 /* La carta de felicitación: lo primero que ve */
 .carta{background:linear-gradient(135deg, rgba(165,130,74,0.12), rgba(13,127,87,0.08));
   border:1px solid var(--border); border-radius:var(--r-md); padding:clamp(1.2rem,4vw,2rem);
@@ -118,9 +124,137 @@ audio{height:40px; max-width:190px;}
     <p class="eyebrow">Fonética en acción · Jean de La Fontaine</p>
     <h1>Le Corbeau <em>et le Renard</em></h1>
 
-    <!-- Mensaje de Miguel. Revísalo y ajústalo a tu gusto antes de publicar. -->
+    <figure class="ilustracion">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="t-ilus">
+        <title id="t-ilus">El cuervo, posado en una rama con un queso en el pico, y el zorro que lo mira desde abajo</title>
+        <defs>
+          <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6efdc"/>
+            <stop offset="1" stop-color="#d9eadf"/>
+          </linearGradient>
+          <radialGradient id="sol" cx="0.22" cy="0.28" r="0.35">
+            <stop offset="0" stop-color="#f3dfa8" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#f3dfa8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="zorroG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d9772f"/>
+            <stop offset="1" stop-color="#b4541f"/>
+          </linearGradient>
+          <clipPath id="marco"><rect width="800" height="420" rx="22"/></clipPath>
+        </defs>
+        <g clip-path="url(#marco)">
+          <rect width="800" height="420" fill="url(#cielo)"/>
+          <rect width="800" height="420" fill="url(#sol)"/>
+          <!-- colinas lejanas -->
+          <path d="M0 300 C120 250 220 270 330 285 S560 250 800 275 V420 H0Z" fill="#b8d9ca"/>
+          <path d="M0 330 C140 300 260 315 400 325 S650 300 800 318 V420 H0Z" fill="#8fbfa8"/>
+          <!-- arbolitos del fondo -->
+          <g fill="#6fa78c">
+            <path d="M70 300 l18 -60 l18 60z"/><path d="M112 306 l14 -46 l14 46z"/>
+            <path d="M380 318 l16 -52 l16 52z"/><path d="M412 322 l12 -38 l12 38z"/>
+          </g>
+          <!-- suelo -->
+          <path d="M0 360 C150 345 300 352 450 356 S700 348 800 352 V420 H0Z" fill="#2f6b4f"/>
+          <path d="M0 380 C200 370 420 378 800 372 V420 H0Z" fill="#1f5139"/>
+          <!-- hierbas -->
+          <g stroke="#3e8a63" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M40 372 q4 -16 0 -26"/><path d="M48 372 q6 -14 10 -20"/>
+            <path d="M320 368 q-4 -14 -2 -24"/><path d="M328 368 q6 -12 12 -16"/>
+            <path d="M520 366 q2 -16 -2 -24"/><path d="M760 368 q-6 -14 -4 -22"/>
+          </g>
+      
+          <!-- el árbol -->
+          <path d="M640 420 C632 340 628 250 636 170 C640 130 652 90 668 40 L700 40 C690 100 682 150 684 200 C688 270 700 350 712 420Z" fill="#6b4a2b"/>
+          <path d="M652 420 C646 340 644 260 650 190" stroke="#4f351e" stroke-width="4" fill="none" opacity="0.6"/>
+          <!-- la rama -->
+          <path d="M646 196 C590 188 520 176 440 172 C430 171 426 178 436 182 C520 190 586 202 644 214Z" fill="#6b4a2b"/>
+          <path d="M520 180 C505 166 495 160 478 156" stroke="#6b4a2b" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <!-- follaje -->
+          <g fill="#1f5139">
+            <circle cx="700" cy="40" r="70"/><circle cx="600" cy="20" r="60"/><circle cx="770" cy="110" r="60"/>
+            <circle cx="520" cy="10" r="50"/>
+          </g>
+          <g fill="#2f6b4f">
+            <circle cx="650" cy="60" r="48"/><circle cx="740" cy="70" r="44"/><circle cx="560" cy="40" r="36"/>
+          </g>
+          <g fill="#3e8a63">
+            <circle cx="626" cy="84" r="26"/><circle cx="700" cy="96" r="30"/><circle cx="480" cy="40" r="26"/>
+          </g>
+          <!-- hojitas en la rama -->
+          <g fill="#3e8a63">
+            <ellipse cx="474" cy="152" rx="12" ry="6" transform="rotate(-30 474 152)"/>
+            <ellipse cx="486" cy="148" rx="11" ry="5" transform="rotate(20 486 148)"/>
+          </g>
+      
+          <!-- el cuervo, posado y orgulloso -->
+          <g transform="translate(548 128)">
+            <!-- cola -->
+            <path d="M22 30 L70 58 L64 64 L18 40Z" fill="#141414"/>
+            <!-- cuerpo -->
+            <ellipse cx="0" cy="18" rx="34" ry="26" fill="#1c1c1c"/>
+            <!-- ala -->
+            <path d="M-8 6 C14 2 36 16 44 40 C24 36 4 30 -12 22Z" fill="#0d0d0d"/>
+            <path d="M2 14 C18 16 30 24 38 36" stroke="#3a3a46" stroke-width="2" fill="none"/>
+            <!-- cabeza -->
+            <circle cx="-30" cy="-6" r="18" fill="#1c1c1c"/>
+            <!-- pico -->
+            <path d="M-46 -10 L-70 -4 L-46 0Z" fill="#3b3b3b"/>
+            <!-- ojo -->
+            <circle cx="-34" cy="-10" r="3.6" fill="#f6efdc"/>
+            <circle cx="-35" cy="-10" r="1.8" fill="#0d0d0d"/>
+            <!-- brillo de plumaje -->
+            <path d="M-22 -18 C-12 -14 -6 -6 -4 4" stroke="#4a4a5a" stroke-width="2" fill="none" opacity="0.8"/>
+            <!-- patas sobre la rama -->
+            <path d="M-6 42 L-8 50 M8 42 L10 50" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
+            <!-- el queso -->
+            <g transform="translate(-56 2) scale(1.45) translate(56 -2)">
+              <path d="M-66 -6 L-44 -2 L-58 14Z" fill="#e9b949" stroke="#b88a24" stroke-width="1.2" stroke-linejoin="round"/>
+              <circle cx="-56" cy="2" r="2.2" fill="#c99a2e"/>
+              <circle cx="-51" cy="5" r="1.5" fill="#c99a2e"/>
+            </g>
+          </g>
+      
+          <!-- el zorro, sentado, con el hocico hacia el cuervo -->
+          <g transform="translate(250 300)">
+            <!-- cola, detrás y a la izquierda -->
+            <path d="M-10 54 C-60 66 -100 44 -104 14 C-106 -8 -88 -14 -84 0 C-80 22 -54 36 -14 36Z" fill="url(#zorroG)"/>
+            <path d="M-104 14 C-106 -8 -88 -14 -84 0 C-92 -2 -100 4 -104 14Z" fill="#f6efdc"/>
+            <!-- cuerpo sentado -->
+            <path d="M-28 60 C-36 22 -24 -10 4 -26 C30 -36 50 -8 50 22 C50 44 46 56 40 60Z" fill="url(#zorroG)"/>
+            <!-- pecho blanco, del lado del cuervo -->
+            <path d="M18 56 C10 28 14 0 30 -14 C44 2 48 28 42 56Z" fill="#f6efdc"/>
+            <!-- patas delanteras -->
+            <rect x="20" y="22" width="10" height="40" rx="5" fill="#9c4719"/>
+            <rect x="34" y="22" width="10" height="40" rx="5" fill="#b4541f"/>
+            <ellipse cx="25" cy="61" rx="7" ry="4" fill="#2a1a10"/>
+            <ellipse cx="40" cy="61" rx="7" ry="4" fill="#2a1a10"/>
+            <!-- cabeza de perfil, alzada -->
+            <g transform="translate(26 -38) rotate(-30)">
+              <path d="M-18 -16 L-24 -46 L-4 -24Z" fill="#9c4719"/>
+              <path d="M-24 2 C-26 -16 -10 -26 6 -24 C18 -22 30 -12 48 -4 C50 -2 50 2 48 4 C38 10 24 16 6 16 C-12 18 -24 12 -24 2Z" fill="url(#zorroG)"/>
+              <path d="M-8 -20 L-2 -52 L14 -22Z" fill="#c8622a"/>
+              <path d="M-4 -24 L-1 -42 L8 -24Z" fill="#2a1a10"/>
+              <path d="M2 12 C16 14 32 10 46 4 C38 12 22 18 4 18 C-4 18 -10 16 -14 12 C-8 12 -4 12 2 12Z" fill="#f6efdc"/>
+              <path d="M8 -8 q5 -5 10 0" stroke="#2a1a10" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <circle cx="48" cy="0" r="4" fill="#2a1a10"/>
+              <path d="M30 8 q5 2 10 -1" stroke="#2a1a10" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+      
+          <!-- palabras del zorro, en el aire -->
+          <g font-family="Cormorant Garamond, Georgia, serif" font-style="italic" fill="#86673a">
+            <text x="60" y="96" font-size="28">« Hé ! bonjour,</text>
+            <text x="84" y="130" font-size="28">Monsieur du Corbeau… »</text>
+          </g>
+          <path d="M200 146 C230 170 262 200 282 232" stroke="#a5824a" stroke-width="1.6" fill="none" stroke-dasharray="4 6" stroke-linecap="round"/>
+        </g>
+        <rect x="1" y="1" width="798" height="418" rx="21" fill="none" stroke="#a5824a" stroke-opacity="0.55" stroke-width="2"/>
+      </svg>
+      <figcaption>Ilustración original para esta actividad, a partir de la fábula de La Fontaine.</figcaption>
+    </figure>
+
     <div class="carta">
-      <p>Evelyn, lo que hiciste con esta fábula merece quedar guardado. Al principio te prometí que, si sabías pronunciar las cinco vocales del español, podrías pronunciar lo que quisieras en francés. Leíste un texto del siglo XVII, que muchos franceses se saben de memoria, y lo leíste bien: con sus liaisons, su ritmo, sus acentos y su entonación, sin conocer todavía cada palabra.</p>
+      <p><span id="saludo-nombre"></span>Lo que hiciste con esta fábula merece quedar guardado. Al principio te prometí que, si sabías pronunciar las cinco vocales del español, podrías pronunciar lo que quisieras en francés. Leíste un texto del siglo XVII, que muchos franceses se saben de memoria, y lo leíste bien: con sus liaisons, su ritmo, sus acentos y su entonación, sin conocer todavía cada palabra.</p>
       <p>Eso no fue suerte. Fue el resultado de las reglas que aprendiste y del trabajo que hiciste. Felicidades.</p>
       <p>Ahora te propongo un último paso: grabarte recitándola, para que tú misma escuches hasta dónde has llegado.</p>
       <p class="firma">Miguel</p>
@@ -219,6 +353,8 @@ async function iniciar(){
   if (!contexto) return;
   perfil = contexto.perfil;
   el('quien').textContent = perfil.nombre_completo || '';
+  const nombrePila = (perfil.nombre_completo || '').trim().split(/\s+/)[0];
+  if (nombrePila) { el('saludo-nombre').textContent = nombrePila + ', '; el('saludo-nombre').nextSibling.textContent = el('saludo-nombre').nextSibling.textContent.replace(/^Lo/, 'lo'); }
 
   const { data } = await supabaseClient.from('grabaciones')
     .select('*').eq('ejercicio', EJERCICIO).order('enviado_en', { ascending: false });
