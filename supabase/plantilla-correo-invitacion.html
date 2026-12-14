@@ -1,0 +1,29 @@
+<!--
+  Plantilla del correo «Invite user» de Supabase.
+  Dónde se pega: Authentication → Emails → Invite user
+    https://supabase.com/dashboard/project/yfrdlzveleevkjqekdoq/auth/templates
+  Asunto (Subject):  Tu espacio de francés te espera
+  Cuerpo (Message body): todo lo que va debajo de este comentario.
+
+  {{ .ConfirmationURL }} es el enlace para elegir la contraseña; Supabase lo
+  rellena solo. {{ .Data.nombre_completo }} es el nombre que dejó en la ficha.
+  Colores del sistema Atelier Privé (assets/css/atelier-tokens.css).
+-->
+<div style="background:#F6F2EA;padding:32px 16px;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#12211B;">
+  <div style="max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:14px;overflow:hidden;border:1px solid #E6DCC8;">
+    <div style="background:#061A13;padding:26px 28px;border-bottom:2px solid #C9A96E;">
+      <p style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;color:#F6F2EA;">Atelier Privé de Français</p>
+      <p style="margin:6px 0 0;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#C9A96E;">Miguel Tillero</p>
+    </div>
+    <div style="padding:28px;font-size:15px;line-height:1.65;">
+      <p style="margin:0 0 14px;">Hola{{ if .Data.nombre_completo }} {{ .Data.nombre_completo }}{{ end }}:</p>
+      <p style="margin:0 0 14px;">¡Qué gusto empezar juntos! Ya tienes tu espacio en mi plataforma. Ahí vas a encontrar tus clases, tus materiales y todo lo que vayamos trabajando.</p>
+      <p style="margin:0 0 22px;">Solo falta que elijas tu contraseña:</p>
+      <p style="margin:0 0 26px;text-align:center;">
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#0B2B20;color:#F6F2EA;text-decoration:none;padding:13px 26px;border-radius:999px;border:1px solid #C9A96E;font-weight:600;">Crear mi contraseña</a>
+      </p>
+      <p style="margin:0 0 14px;color:#4A5A52;font-size:13px;">El enlace vale por un tiempo. Si ya caducó cuando lo abras, escríbeme y te mando otro.</p>
+      <p style="margin:0;">À très bientôt,<br><span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;color:#7D5F2F;">Miguel</span></p>
+    </div>
+  </div>
+</div>

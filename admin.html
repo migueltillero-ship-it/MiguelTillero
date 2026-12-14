@@ -334,6 +334,27 @@ details.form-toggle > summary { cursor:pointer; font-family:'Syne', sans-serif; 
                 <p class="muted" style="margin:0.4rem 0 1rem;">Las solicitudes de inscripción, cita y clase de prueba del sitio público. Se guardan aquí antes de intentar el correo, así que siguen estando aunque el envío falle.</p>
                 <div id="msg-prospectos" class="msg"></div>
 
+                <!-- Aprobar a alguien de la ficha exprés e invitarle a crear su
+                     contraseña. Aparece al pulsar «Aprobar e invitar» en una
+                     fila, o desde «Crear acuerdo» cuando aún no tiene cuenta. -->
+                <div id="panel-invitacion" class="panel" style="display:none; margin:1rem 0; background:rgba(13,127,87,0.05);">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+                    <h3 style="margin:0;" id="inv-titulo"></h3>
+                    <button class="btn pequeno secundario" onclick="cerrarInvitacion()">Cerrar</button>
+                  </div>
+                  <p class="muted" style="margin:0.6rem 0 1rem;">Le llega un correo para elegir su contraseña. Su cuenta de estudiante
+                    queda creada en ese momento y, al entrar, ve su espacio. No tiene que volver a llenar Inscríbete.</p>
+                  <div class="form-grid">
+                    <div class="form-field"><label for="inv-email">Correo al que va la invitación *</label>
+                      <input id="inv-email" type="email" placeholder="nombre@correo.com" autocomplete="off"></div>
+                  </div>
+                  <p id="inv-nota" class="muted" style="margin:0.2rem 0 0;"></p>
+                  <div id="inv-msg" class="msg"></div>
+                  <p style="margin-top:1rem;">
+                    <button class="btn" id="inv-enviar" onclick="enviarInvitacion()"><i class="fa-solid fa-envelope-circle-check"></i> <span id="inv-boton">Aprobar y enviar invitación</span></button>
+                  </p>
+                </div>
+
                 <!-- Formulario para convertir un prospecto en alumno. Aparece
                      solo al pulsar «Crear acuerdo» en una fila. -->
                 <div id="panel-acuerdo" class="panel" style="display:none; margin:1rem 0; background:rgba(165,130,74,0.06);">
@@ -926,9 +947,15 @@ async function cargarProspectos() {
                 return `<div style="margin:0.35rem 0;"><strong>${esc(CAMPO_PROSPECTO[k] || k)}:</strong> ${esc(v)}</div>`;
             }).join('');
 
+        /* La ficha exprés no crea cuenta: aprobarla es invitar a la persona
+           a elegir su contraseña (función invitar-prospecto). */
+        const expres = r.formulario === 'ficha-expres';
         const botones = [
             `<button class="btn pequeno secundario" onclick="alternarDetalleProspecto('${p.id}')">Ver respuestas</button>`
         ];
+        if (expres && p.estado === 'validado' && !p.contratacion_id) {
+            botones.push(`<button class="btn pequeno secundario" onclick="abrirInvitacion('${p.id}')">${p.invitado_en ? 'Reenviar invitación' : 'Invitar a crear su cuenta'}</button>`);
+        }
         if (p.estado !== 'descartado' && p.estado !== 'pagado') {
             botones.push(`<button class="btn pequeno" onclick="abrirPropuesta('${p.id}')">Crear propuesta</button>`);
         }
@@ -940,8 +967,11 @@ async function cargarProspectos() {
                gesto: así no queda registrado que se envió algo que no se envió. */
             const fn = et.siguiente === 'contrato'
                 ? `avisarYEnviarContrato('${p.id}')`
-                : `moverProspecto('${p.id}', '${et.siguiente}')`;
-            botones.push(`<button class="btn pequeno" onclick="${fn}">${esc(et.accion)}</button>`);
+                : (expres && p.estado === 'nuevo')
+                    ? `abrirInvitacion('${p.id}')`
+                    : `moverProspecto('${p.id}', '${et.siguiente}')`;
+            const rotulo = (expres && p.estado === 'nuevo') ? 'Aprobar e invitar' : et.accion;
+            botones.push(`<button class="btn pequeno" onclick="${fn}">${esc(rotulo)}</button>`);
         }
         if (p.estado !== 'descartado' && p.estado !== 'pagado') {
             botones.push(`<button class="btn pequeno secundario" onclick="moverProspecto('${p.id}', 'descartado')">Descartar</button>`);
@@ -955,10 +985,11 @@ async function cargarProspectos() {
                 ${dias > 2 && !['pagado','descartado'].includes(p.estado)
                   ? `<br><small class="muted">hace ${dias} días</small>` : ''}</td>
             <td><span class="badge ${et.clase}">${esc(et.rotulo)}</span><br>
-                <small class="muted">${esc(ORIGEN_PROSPECTO[p.origen] || p.origen)}</small></td>
-            <td>${esc(p.nombre)}</td>
+                <small class="muted">${esc(expres ? 'Ficha exprés' : (ORIGEN_PROSPECTO[p.origen] || p.origen))}</small></td>
+            <td>${esc(p.nombre)}
+                ${p.invitado_en ? `<br><small class="muted"><i class="fa-solid fa-envelope-circle-check"></i> Invitación enviada el ${esc(new Date(p.invitado_en).toLocaleDateString('es-MX'))}</small>` : ''}</td>
             <td>
-                <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>
+                ${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '<span class="muted">Sin correo</span>'}
                 ${tel ? `<br><a href="https://wa.me/${esc(tel)}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> ${esc(p.telefono)}</a>` : ''}
             </td>
             <td>${esc(p.ciudad) || '—'}</td>
@@ -1064,6 +1095,104 @@ async function avisarYEnviarContrato(id) {
     await moverProspecto(id, 'contrato');
 }
 
+/* ── Aprobar e invitar (ficha exprés) ──────────────────────────────
+   La ficha exprés deja nombre, «WhatsApp o correo» y lo acordado, sin
+   contraseña. Al aprobarla, la función del servidor invitar-prospecto crea
+   la cuenta de estudiante y le manda el correo para elegir su contraseña.
+   La clave de servicio vive solo en esa función: aquí se llama con la
+   sesión de Miguel, y la función comprueba que sea docente o admin. */
+let invProspecto = null;
+
+async function abrirInvitacion(id) {
+    const { data: p, error } = await supabaseClient.from('prospectos').select('*').eq('id', id).single();
+    if (error || !p) { mostrarMsg(document.getElementById('msg-prospectos'), 'No pude abrir esa solicitud.', 'error'); return; }
+    invProspecto = p;
+    const panel = document.getElementById('panel-invitacion');
+    panel.style.display = 'block';
+    document.getElementById('inv-titulo').textContent = 'Invitación para ' + (p.nombre || '');
+    const correo = /@/.test(p.email || '') ? p.email : '';
+    document.getElementById('inv-email').value = correo;
+    const r = p.respuestas || {};
+    const nota = document.getElementById('inv-nota');
+    nota.textContent = correo ? '' : 'Dejó solo su WhatsApp' + (p.telefono ? ' (' + p.telefono + ')' : '') +
+        '. Pídele su correo y escríbelo aquí.';
+    if (r.acuerdo) nota.textContent += (nota.textContent ? ' ' : '') + 'Lo acordado: ' + r.acuerdo;
+    document.getElementById('inv-boton').textContent = p.estado === 'nuevo'
+        ? 'Aprobar y enviar invitación'
+        : (p.invitado_en ? 'Reenviar invitación' : 'Enviar invitación');
+    document.getElementById('inv-msg').style.display = 'none';
+    document.getElementById('inv-enviar').disabled = false;
+    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function cerrarInvitacion() {
+    document.getElementById('panel-invitacion').style.display = 'none';
+    invProspecto = null;
+}
+
+/* Lee el motivo que devolvió la función, venga como venga el error. */
+async function motivoDeLaFuncion(error) {
+    try {
+        if (error && error.context && typeof error.context.json === 'function') {
+            const cuerpo = await error.context.json();
+            return cuerpo && cuerpo.error;
+        }
+    } catch (e) {}
+    return null;
+}
+
+async function enviarInvitacion() {
+    if (!invProspecto) return;
+    const msg = document.getElementById('inv-msg');
+    const btn = document.getElementById('inv-enviar');
+    const email = document.getElementById('inv-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        mostrarMsg(msg, 'Escribe un correo válido para mandarle la invitación.', 'error');
+        return;
+    }
+    btn.disabled = true;
+    mostrarMsg(msg, 'Enviando…', 'ok');
+
+    const { data, error } = await supabaseClient.functions.invoke('invitar-prospecto', {
+        body: { prospecto: invProspecto.id, email: email }
+    });
+
+    if (error) {
+        const motivo = await motivoDeLaFuncion(error);
+        const textos = {
+            sin_sesion: 'Tu sesión caducó. Vuelve a entrar al panel e inténtalo otra vez.',
+            solo_docente: 'Solo una cuenta de docente o admin puede mandar invitaciones.',
+            falta_correo: 'Falta el correo de la persona.',
+            correo_invalido: 'Ese correo no parece válido.',
+            descartado: 'Esta solicitud está descartada. Reábrela primero si quieres invitarla.',
+            limite_de_correos: 'Supabase llegó a su límite de correos por hora. Inténtalo un poco más tarde.',
+            no_salio: 'Supabase no pudo mandar el correo. Revisa que el correo esté bien escrito.'
+        };
+        mostrarMsg(msg, textos[motivo] || ('La invitación todavía no está activa o no respondió. ' +
+            'Si aún no publicaste la función invitar-prospecto, ese es el paso que falta.'), 'error');
+        btn.disabled = false;
+        return;
+    }
+
+    const nombre = (invProspecto.nombre || '').split(' ')[0];
+    const caja = document.getElementById('msg-prospectos');
+    if (data && data.resultado === 'ya_tenia_cuenta') {
+        mostrarMsg(caja, 'Aprobado. ' + email + ' ya tenía cuenta, así que no hizo falta invitar: ' +
+            'entra con su contraseña de siempre. Si nunca llegó a elegirla, puede pedir una desde ' +
+            '«¿Olvidaste tu contraseña?» en la página de entrada.', 'ok');
+    } else {
+        mostrarMsg(caja, 'Listo. ' + (nombre || 'La persona') + ' recibe en ' + email +
+            ' el correo para elegir su contraseña, y su cuenta de estudiante ya está creada. ' +
+            'Ahora ya puedes crearle el acuerdo.', 'ok');
+    }
+    if (data && (data.prospecto_al_dia === false || data.falta_sql)) {
+        mostrarMsg(caja, caja.textContent + ' (No pude anotarlo en la solicitud: revisa que se haya ' +
+            'ejecutado supabase/2026-12-14-invitacion-prospectos.sql.)', 'error');
+    }
+    cerrarInvitacion();
+    await cargarProspectos();
+}
+
 /* ── Convertir un prospecto en alumno ──────────────────────────────
    Un prospecto no es un usuario: quien llena el formulario público no crea
    cuenta. Por eso lo primero que hace esta pantalla es mirar si ya se
@@ -1096,12 +1225,19 @@ async function abrirAcuerdo(id) {
         avisoCuenta.appendChild(document.createTextNode(
             'Todavía no tiene cuenta con el correo ' + p.email + '. Sin cuenta no puede entrar a ver ni firmar su acuerdo. ' +
             'Pídele que se registre con ese mismo correo y vuelve aquí.'));
+        /* Lo más cómodo para la persona: que le llegue el correo para elegir
+           su contraseña, sin llenar ningún formulario más. */
+        const inv = document.createElement('button');
+        inv.className = 'btn pequeno'; inv.style.marginTop = '0.8rem'; inv.style.marginRight = '0.5rem';
+        inv.textContent = 'Mandarle la invitación por correo';
+        inv.onclick = () => { cerrarAcuerdo(); abrirInvitacion(p.id); };
+        avisoCuenta.appendChild(document.createElement('br'));
+        avisoCuenta.appendChild(inv);
         if (tel) {
             const a = document.createElement('a');
-            a.className = 'btn pequeno'; a.style.marginTop = '0.8rem'; a.target = '_blank'; a.rel = 'noopener';
+            a.className = 'btn pequeno secundario'; a.style.marginTop = '0.8rem'; a.target = '_blank'; a.rel = 'noopener';
             a.href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(texto);
             a.textContent = 'Pedirle que cree su cuenta (WhatsApp)';
-            avisoCuenta.appendChild(document.createElement('br'));
             avisoCuenta.appendChild(a);
         }
         return;
