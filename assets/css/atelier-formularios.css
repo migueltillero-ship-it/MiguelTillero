@@ -233,3 +233,32 @@
    es .at-bloque-cab). */
 fieldset.at-bloque { min-width: 0; margin: 0 0 1.4rem; }
 .at-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ── Opciones de una sola respuesta (paso «Contacto previo») ──
+   sitio.css y fondos.css dan a todo «.insc-field input» la piel de un campo
+   de texto (ancho completo, borde, relleno, sin apariencia nativa) y a todo
+   «.insc-field label» la de una etiqueta en mayúsculas. Aquí el círculo
+   vuelve a ser un círculo y cada opción es una fila táctil en marfil. */
+.insc-field .radio-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.insc-field label.radio-opt {
+  display: flex; align-items: center; gap: .7rem; flex: 1 1 220px;
+  margin: 0; padding: .6rem .95rem; min-height: var(--at-tap-min);
+  text-transform: none; letter-spacing: normal; font-size: 1rem; font-weight: 500;
+  color: var(--at-ink); background: #fff; cursor: pointer;
+  border: 1px solid var(--at-gold-line); border-radius: var(--at-radius-sm);
+}
+.insc-field label.radio-opt span { color: inherit; font: inherit; letter-spacing: inherit; text-transform: none; }
+.insc-field .radio-opt input[type="radio"] {
+  -webkit-appearance: auto; appearance: auto; flex: 0 0 auto;
+  width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0;
+  border: 0; border-radius: 50%; background: none; box-shadow: none;
+  accent-color: var(--at-gold-ink);
+}
+.insc-field .radio-opt:has(input:checked) { border-color: var(--at-gold-ink); background: rgba(201,169,110,.12); }
+.insc-field .radio-opt:has(input:focus-visible) { outline: 2px solid var(--at-gold-ink); outline-offset: 2px; }
+
+/* En móvil el botón flotante de WhatsApp queda sobre el botón «Siguiente»
+   y «Enviar»: la fila de navegación deja libre la columna del botón. */
+@media (max-width: 760px) {
+  .wz-nav { padding-right: 4.2rem; }
+}
