@@ -24,9 +24,8 @@ del anterior por una coma:
 ```
 
 - **`archivo`** es obligatorio: la ruta tal como se ve desde la raíz del
-  sitio. Los videos que ya estaban en la raíz se escriben sin carpeta
-  (`profesor-miguel-tillero.mp4`); los nuevos van con la suya
-  (`assets/videos/nombre.mp4`).
+  sitio. Todos los videos viven en esta carpeta, así que se escriben con
+  ella (`assets/videos/nombre.mp4`).
 - **`poster`** es la imagen que se ve antes de darle play. Si la omites,
   el recuadro queda en negro hasta que el video arranca. Lo que mejor
   funciona es un fotograma del propio video, guardado en
