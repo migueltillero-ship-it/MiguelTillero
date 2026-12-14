@@ -64,7 +64,8 @@ botón de copiar:
   y `crear_contrato` lo redacta sin cláusulas de precio ni de pago. Al
   becado no se le hace propuesta. No se le dice que es una beca.
 - **Cómo se llama a cada alumno:** `profiles.nombre_preferido` manda sobre el
-  primer nombre en saludos y mensajes (Ángel, no José).
+  primer nombre en saludos y mensajes (p. ej. «José Ángel» cuando la persona
+  usa los dos nombres). Se pone el nombre con el que se presenta, no un acortado.
 
 ## Al escribir a las familias
 
