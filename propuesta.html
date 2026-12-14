@@ -326,7 +326,7 @@ textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 4px var(
     <section class="bloque rv">
       <p class="eyebrow">La propuesta</p>
       <h2>Cotización</h2>
-      <p class="pie">Tarifa preferencial, con horas de regalo por el paquete.</p>
+      <p class="pie" id="pie-cotizacion">Tarifa preferencial, con horas de regalo por el paquete.</p>
       <div class="cotiza">
         <div class="anillo" id="anillo" role="img" aria-label="Horas del paquete y horas de regalo">
           <svg viewBox="0 0 120 120">
@@ -588,6 +588,7 @@ function pintar(){
   if (regalo > 0) cifra('De regalo', '+' + horas(regalo) + ' h', 'regalo', regalo, 'mas-h');
   cifra('Inversión del paquete', dinero(Number(p.tarifa) * paquete, p.moneda), 'total dinero',
         Number(p.tarifa) * paquete, 'dinero');
+  el('pie-cotizacion').textContent = regalo > 0 ? 'Tarifa preferencial, con horas de regalo por el paquete.' : 'Tarifa preferencial.';
   el('anillo-total').dataset.cuenta = total;
   el('anillo-total').textContent = horas(total);
 

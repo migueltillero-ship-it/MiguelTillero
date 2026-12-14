@@ -68,6 +68,31 @@ th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu
 .mat p{margin:0;font-size:.86rem;color:var(--muted)}
 .mat.refuerzo{border-left-color:var(--gold)}.mat.evaluacion{border-left-color:#2e6f95}
 .aviso{color:var(--muted);font-size:.95rem}
+/* Bienvenida y primeros pasos */
+.bv{border-color:var(--gold);background:linear-gradient(180deg,#fffdf7,#fff)}
+.bv-texto p{margin:.5rem 0;text-align:justify}
+.pasos{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.paso{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff}
+.paso .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:1.4rem;font-weight:600;background:#f3efe4;color:var(--gold)}
+.paso.hecho .n{background:var(--em2);color:#fff}
+.paso b{display:block;font-family:var(--display);font-size:1.3rem;line-height:1.15}
+.paso span{font-size:.88rem;color:var(--muted)}
+.paso .btn{padding:.5rem 1rem;font-size:.85rem}
+.paso .ok{font-size:.78rem;font-weight:700;color:var(--em2);white-space:nowrap}
+.paso.bloq .btn{opacity:.45;pointer-events:none}
+.perfil{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.perfil label{font-size:.78rem;font-weight:700;color:var(--muted);display:grid;gap:4px}
+.perfil input,.perfil select{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px}
+.perfil .todo{grid-column:1/-1}
+.perfil .rep{grid-column:1/-1;display:none;grid-template-columns:1fr 1fr;gap:10px}
+.perfil .rep.on{display:grid}
+.plan-b{border-left:4px solid var(--gold);padding:10px 14px;margin:12px 0;background:#fbfdfb;border-radius:0 14px 14px 0}
+.plan-b h3{font-size:1.4rem}.plan-b small{color:var(--muted);font-weight:700;letter-spacing:.06em}
+.plan-b ul{margin:.4rem 0;padding-left:1.1rem;font-size:.92rem}
+.plan-b .rec{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.plan-b .rec a{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;text-decoration:none;background:#fff}
+.plan-b .ev{font-size:.85rem;color:#2e6f95;font-weight:600}
+@media (max-width:620px){.paso{grid-template-columns:40px 1fr}.paso>.acc{grid-column:1/-1}.perfil,.perfil .rep.on{grid-template-columns:1fr}}
 @media (max-width:620px){.stats{grid-template-columns:1fr}}
 </style>
 </head>
@@ -85,6 +110,13 @@ th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu
 </div></header>
 
 <main class="wrap">
+  <section class="card bv" id="bienvenida" hidden>
+    <div class="kicker">Bienvenue</div>
+    <h2 class="h2">Bienvenido a <em>tu espacio</em></h2>
+    <div class="bv-texto" id="bv-texto"></div>
+    <ol class="pasos" id="pasos"></ol>
+  </section>
+
   <section class="card">
     <div class="kicker">Mon parcours</div>
     <h2 class="h2">Tus clases</h2>
@@ -95,6 +127,12 @@ th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu
     </div>
     <table><thead><tr><th>Fecha</th><th>Horario</th><th>Estado</th></tr></thead><tbody id="tabla"></tbody></table>
     <p class="aviso" id="sin-clases" hidden>Tus clases aparecerán aquí en cuanto quede listo tu acuerdo.</p>
+  </section>
+
+  <section class="card" id="plan" hidden>
+    <div class="kicker">Ta progression</div>
+    <h2 class="h2" id="plan-titulo">Tu plan</h2>
+    <div id="plan-cuerpo"></div>
   </section>
 
   <section class="card">
@@ -134,12 +172,104 @@ const hora = h => String(h || '').slice(0, 5);
 const fmtH = h => (Math.round(h * 10) / 10).toString().replace('.', ',') + ' h';
 const TIPO = { material: 'Material', refuerzo: 'Práctica', evaluacion: 'Evaluación' };
 
+/* ── Bienvenida con pasos ──────────────────────────────────────────────────
+   Aparece cuando el grupo del alumno tiene un mensaje de bienvenida. Cada paso
+   mira en la base si ya está hecho, para que el alumno sepa siempre qué sigue:
+   su primera clase, su perfil, su propuesta (horario y presupuesto) y su
+   acuerdo. */
+async function pintarBienvenida(uid, correo, perfil, ins, contr){
+  if (!ins || !ins.grupo_id) return;
+  const { data: g } = await sb.from('grupos').select('mensaje_bienvenida').eq('id', ins.grupo_id).maybeSingle();
+  if (!g || !g.mensaje_bienvenida) return;
+  $('#bv-texto').innerHTML = g.mensaje_bienvenida.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('');
+  const [{ data: as }, { data: pr }, ct] = await Promise.all([
+    sb.from('asistencia').select('presente').eq('estudiante_id', uid).eq('presente', true).limit(1),
+    sb.from('propuestas').select('estado').eq('estudiante_id', uid).neq('estado', 'descartada').order('creado_en', { ascending: false }).limit(1),
+    contr ? sb.from('contratos').select('aceptado_en, reglamento_aceptado_en').eq('contratacion_id', contr.id).limit(1) : Promise.resolve({ data: [] })
+  ]);
+  const prop = pr && pr[0], k = ct.data && ct.data[0];
+  const perfilOk = String(perfil.nombre_completo || '').trim().split(/\s+/).length >= 2 && String(perfil.telefono || '').replace(/\D/g, '').length >= 8;
+  const pasos = [
+    { t: 'Tu primera clase', d: 'Las presentaciones y la práctica de cada clase están aquí abajo, para repasar a tu ritmo.', ok: !!(as && as.length) },
+    { t: 'Completa tu perfil', d: 'Tu nombre completo y tu teléfono. Si eres menor de edad o quieres que un familiar siga tu avance, añade a tu representante.', ok: perfilOk, perfil: true },
+    { t: 'Tu horario y tu presupuesto', d: prop ? 'Revisa la propuesta: marca el horario que te acomoda o cuéntame si prefieres otro, y valídala.' : 'Muy pronto verás aquí tu propuesta de horario y presupuesto.', ok: prop && prop.estado === 'aceptada', href: prop ? '../propuesta.html' : '', btn: 'Ver mi propuesta' },
+    { t: 'Firmamos tu acuerdo', d: k ? 'Acepta tu acuerdo de aprendizaje y confirma la lectura del reglamento.' : 'Cuando valides la propuesta, preparo tu acuerdo y lo firmamos aquí.', ok: !!(k && k.aceptado_en && k.reglamento_aceptado_en), href: k ? '../contrato.html' : '', btn: 'Ver mi acuerdo' }
+  ];
+  const ol = $('#pasos');
+  ol.innerHTML = pasos.map((p, i) => `<li class="paso ${p.ok ? 'hecho' : ''} ${!p.ok && !p.href && !p.perfil && i > 0 ? 'bloq' : ''}">
+      <span class="n">${p.ok ? '✓' : i + 1}</span>
+      <div><b>${esc(p.t)}</b><span>${esc(p.d)}</span></div>
+      <div class="acc">${p.ok ? '<span class="ok">Hecho</span>' : p.perfil ? '<button class="btn" type="button" id="b-perfil">Completar</button>' : p.href ? `<a class="btn" href="${p.href}">${esc(p.btn)}</a>` : ''}</div>
+      ${p.perfil ? formPerfil(correo, perfil) : ''}</li>`).join('');
+  $('#bienvenida').hidden = false;
+  conectarPerfil(perfil);
+}
+
+function formPerfil(correo, p){
+  const fija = !!p.representante_email;  // un representante ya puesto solo lo cambia el profesor
+  const v = x => esc(x || '');
+  return `<form class="perfil" id="f-perfil" hidden>
+    <label>Nombre completo<input name="nombre" required autocomplete="name" value="${v(p.nombre_completo && p.nombre_completo.trim().split(/\s+/).length > 1 ? p.nombre_completo : '')}" placeholder="Nombre y apellidos"></label>
+    <label>Teléfono (WhatsApp)<input name="telefono" required type="tel" autocomplete="tel" value="${v(p.telefono)}" placeholder="+52 …"></label>
+    <label class="todo">Correo<input value="${v(correo)}" disabled></label>
+    <label class="todo" style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="c-rep" ${fija || p.representante_nombre ? 'checked' : ''} ${fija ? 'disabled' : ''} style="width:auto"> Quiero añadir a un representante (obligatorio si soy menor de edad)</label>
+    <div class="rep ${fija || p.representante_nombre ? 'on' : ''}" id="rep">
+      <label>Nombre del representante<input name="rep_nombre" value="${v(p.representante_nombre)}" ${fija ? 'disabled' : ''}></label>
+      <label>Parentesco<select name="rep_parentesco" ${fija ? 'disabled' : ''}>${['', 'Madre', 'Padre', 'Tutor o tutora', 'Pareja', 'Otro'].map(o => `<option ${o === p.representante_parentesco ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
+      <label>Teléfono del representante<input name="rep_telefono" type="tel" value="${v(p.representante_telefono)}" ${fija ? 'disabled' : ''}></label>
+      <label>Correo del representante<input name="rep_email" type="email" value="${v(p.representante_email)}" ${fija ? 'disabled' : ''}></label>
+    </div>
+    <div class="todo" style="display:flex;gap:10px;align-items:center"><button class="btn" type="submit">Guardar mi perfil</button><span id="perfil-estado" class="aviso"></span></div>
+  </form>`;
+}
+
+function conectarPerfil(p){
+  const b = $('#b-perfil'), f = $('#f-perfil'); if (!f) return;
+  if (b) b.onclick = () => { f.hidden = !f.hidden; if (!f.hidden) f.querySelector('input').focus(); };
+  const c = $('#c-rep'); if (c) c.onchange = () => $('#rep').classList.toggle('on', c.checked);
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f)), est = $('#perfil-estado');
+    if (String(d.nombre || '').trim().split(/\s+/).length < 2) { est.textContent = 'Escribe tu nombre y al menos un apellido.'; return; }
+    if (String(d.telefono || '').replace(/\D/g, '').length < 8) { est.textContent = 'Revisa tu teléfono.'; return; }
+    const cambios = { nombre_completo: d.nombre.trim(), telefono: d.telefono.trim() };
+    if (!p.representante_email && c && c.checked) {
+      if (!d.rep_nombre || !/^\S+@\S+\.\S+$/.test(d.rep_email || '')) { est.textContent = 'Completa el nombre y el correo de tu representante.'; return; }
+      Object.assign(cambios, { representante_nombre: d.rep_nombre.trim(), representante_parentesco: d.rep_parentesco || null,
+        representante_telefono: (d.rep_telefono || '').trim() || null, representante_email: d.rep_email.trim().toLowerCase() });
+    }
+    est.textContent = 'Guardando…';
+    const { data: s } = await sb.auth.getSession();
+    const { error } = await sb.from('profiles').update(cambios).eq('id', s.session.user.id);
+    if (error) { est.textContent = 'No se pudo guardar: ' + error.message; return; }
+    est.textContent = '¡Listo! Tu perfil quedó guardado.';
+    setTimeout(() => location.reload(), 900);
+  };
+}
+
+/* ── Plan del alumno: bloques, recursos y evaluaciones (textos_estudiante tipo «plan») */
+async function pintarPlan(uid){
+  const { data } = await sb.from('textos_estudiante').select('titulo, cuerpo').eq('tipo', 'plan').order('orden').limit(1);
+  const t = data && data[0]; if (!t) return;
+  let d; try { d = JSON.parse(t.cuerpo); } catch(e) { return; }
+  $('#plan-titulo').textContent = t.titulo || 'Tu plan';
+  $('#plan-cuerpo').innerHTML =
+    (d.intro ? `<p>${esc(d.intro)}</p>` : '') +
+    (d.metodo ? `<ul>${d.metodo.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : '') +
+    (d.bloques || []).map(b => `<div class="plan-b"><small>${esc(b.clases || '')}</small><h3>${esc(b.titulo)}</h3>
+      <ul>${(b.contenidos || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+      ${b.recursos && b.recursos.length ? `<div class="rec">${b.recursos.map(r => `<a href="${esc(urlSegura(r.u))}" target="_blank" rel="noopener">${esc(r.t)}</a>`).join('')}</div>` : ''}
+      ${b.evaluacion ? `<p class="ev">${esc(b.evaluacion)}</p>` : ''}</div>`).join('') +
+    (d.despues ? `<p class="aviso">${esc(d.despues)}</p>` : '');
+  $('#plan').hidden = false;
+}
+
 (async () => {
   if (!sb) return;
   const { data: s } = await sb.auth.getSession(); if (!s || !s.session) { $('#sin-mats').hidden = false; return; }
   const uid = s.session.user.id;
 
-  const { data: perfil } = await sb.from('profiles').select('nombre_completo').eq('id', uid).maybeSingle();
+  const { data: perfil } = await sb.from('profiles').select('nombre_completo, telefono, representante_nombre, representante_parentesco, representante_telefono, representante_email').eq('id', uid).maybeSingle();
   $('#nombre').textContent = ((perfil && perfil.nombre_completo) || '').split(' ')[0] || 'bienvenue';
 
   /* Grupo y curso de su inscripción más reciente */
@@ -171,6 +301,9 @@ const TIPO = { material: 'Material', refuerzo: 'Práctica', evaluacion: 'Evaluac
     const est = c.estado === 'impartida' ? '<span class="estado dada">Dada</span>' : (c.fecha >= hoy ? '<span class="estado prox">Programada</span>' : '<span class="estado no">Por confirmar</span>');
     return `<tr><td>${esc(fecha(c.fecha))}</td><td>${esc(hora(c.hora_inicio))} a ${esc(hora(c.hora_fin))}</td><td>${est}</td></tr>`;
   }).join('');
+
+  pintarBienvenida(uid, s.session.user.email, perfil || {}, ins, contr);
+  pintarPlan(uid);
 
   /* Asistencia sobre las sesiones de su grupo ya registradas */
   const { data: as } = await sb.from('asistencia').select('presente').eq('estudiante_id', uid);

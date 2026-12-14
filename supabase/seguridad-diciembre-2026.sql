@@ -65,3 +65,21 @@ begin
   return new;
 end;
 $$;
+
+-- 14/12/2026 · El alumno puede AÑADIR a su representante desde su espacio
+-- (estudiantes/mon-espace.html, paso «Completa tu perfil») cuando todavía no
+-- tiene uno. Cambiar o quitar uno ya puesto sigue siendo cosa del profesor,
+-- para que un menor no pueda desvincular a su familia.
+create or replace function public.proteger_rol()
+returns trigger language plpgsql security definer set search_path to 'public' as $f$
+begin
+  if new.role is distinct from old.role and auth.uid() is not null then
+    raise exception 'No puedes cambiar tu propio rol';
+  end if;
+  if auth.uid() is not null and not (public.es_admin() or public.es_docente())
+     and ((old.representante_email is not null and new.representante_email is distinct from old.representante_email)
+       or (old.representante_parentesco is not null and new.representante_parentesco is distinct from old.representante_parentesco)) then
+    raise exception 'El correo de tu representante lo cambia tu profesor';
+  end if;
+  return new;
+end $f$;
