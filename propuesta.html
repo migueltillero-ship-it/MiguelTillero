@@ -567,7 +567,9 @@ async function iniciar(){
   el('navpasos').classList.remove('oculto');
   preparar();
   /* Que Miguel sepa si la abrió. No avisa a nadie: queda en la base. */
-  if (!propuesta.visto_en) supabaseClient.rpc('marcar_propuesta_vista', { p_propuesta: propuesta.id });
+  // La consulta de Supabase no sale hasta que alguien la espera: sin .then()
+  // nunca se enviaba, y ninguna propuesta quedaba marcada como vista.
+  if (!propuesta.visto_en) supabaseClient.rpc('marcar_propuesta_vista', { p_propuesta: propuesta.id }).then(function(){}, function(){});
 
   /* Si ya aceptó, va directo a su confirmación con los datos de pago. */
   if (propuesta.estado === 'aceptada'){ irPaso(6, true); mostrarAceptada(); recordarEleccion(); }
