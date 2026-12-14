@@ -1503,8 +1503,10 @@ body.intro-active > *:not(#video-intro):not(#cursor-dot):not(#cursor-ring) { vis
 #back-top.show { opacity: 1; pointer-events: auto; }
 #back-top:hover { background: rgba(201,169,110,0.15); border-color: var(--gold); transform: translateY(-3px); }
 /* ── BOTÓN FLOTANTE "VENDREDI ENTRE AMIS" ──
-   A propósito NO sigue la paleta esmeralda/dorada del resto del sitio:
-   debe saltar a la vista como invitación aparte al club de conversación. */
+   Antes iba en degradado rosa-naranja-morado para saltar a la vista. Con el
+   sistema Atelier (diciembre de 2026) pasa a esmeralda con filete dorado: se
+   distingue por su posición fija y por la taza, sin romper la paleta.
+   Los colores nuevos van en la capa Atelier, al final de este archivo. */
 #vendredi-fab {
   position: fixed; top: 50%; right: 0; transform: translateY(-50%);
   z-index: 950;
@@ -2592,3 +2594,14 @@ body::after { opacity: 0.35; }
 }
 .vc-frame::before, .video-wrapper::before { background: linear-gradient(90deg, transparent, var(--at-gold), transparent); opacity: .5; }
 .play-circle { box-shadow: none; }
+
+/* Pestaña del club de conversación: esmeralda hondo, taza en marfil, filete dorado. */
+#vendredi-fab {
+  background: var(--at-emerald-800);
+  color: var(--at-ivory) !important;
+  border: 1px solid rgba(201,169,110,0.55); border-right: 0;
+  box-shadow: 0 10px 26px rgba(6,26,19,0.28);
+  animation: none;
+}
+#vendredi-fab i { color: var(--at-ivory); }
+#vendredi-fab:hover, #vendredi-fab:focus-visible { background: var(--at-emerald-900); border-color: var(--at-gold); }
