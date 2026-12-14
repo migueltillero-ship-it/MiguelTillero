@@ -69,6 +69,13 @@ th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu
 .mat p{margin:0;font-size:.86rem;color:var(--muted)}
 .mat.refuerzo{border-left-color:var(--gold)}.mat.evaluacion{border-left-color:#2e6f95}
 .aviso{color:var(--muted);font-size:.95rem}
+/* Bandeja de avisos: pagos registrados, grabaciones escuchadas, recordatorios */
+.avisos{border-color:var(--gold)}
+.avisos article{border-top:1px solid var(--line);padding:12px 0 4px}
+.avisos article:first-of-type{border-top:0}
+.avisos article b{display:block;font-family:var(--display);font-size:1.3rem;line-height:1.2}
+.avisos article p{margin:.25rem 0 0;font-size:.93rem;color:var(--fg);text-align:justify}
+.avisos article small{color:var(--muted);font-size:.75rem}
 /* Bienvenida y primeros pasos */
 .bv{border-color:var(--gold);background:linear-gradient(180deg,#fffdf7,#fff)}
 .bv-texto p{margin:.5rem 0;text-align:justify}
@@ -111,6 +118,12 @@ th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu
 </div></header>
 
 <main class="wrap">
+  <section class="card avisos" id="avisos" hidden>
+    <div class="kicker">Notifications</div>
+    <h2 class="h2">Tus avisos</h2>
+    <div id="avisos-lista"></div>
+  </section>
+
   <section class="card bv" id="bienvenida" hidden>
     <div class="kicker">Bienvenue</div>
     <h2 class="h2">Bienvenido a <em>tu espacio</em></h2>
@@ -178,6 +191,16 @@ const TIPO = { material: 'Material', refuerzo: 'Práctica', evaluacion: 'Evaluac
    mira en la base si ya está hecho, para que el alumno sepa siempre qué sigue:
    su primera clase, su perfil, su propuesta (horario y presupuesto) y su
    acuerdo. */
+/* Avisos vigentes del alumno (la base solo devuelve los suyos). */
+async function pintarAvisos(){
+  const { data } = await sb.from('avisos').select('titulo, mensaje, desde, hasta, creado_en').order('creado_en', { ascending: false }).limit(6);
+  const vigentes = (data || []).filter(a => (!a.desde || a.desde <= hoy) && (!a.hasta || a.hasta >= hoy));
+  if (!vigentes.length) return;
+  $('#avisos-lista').innerHTML = vigentes.map(a => `<article><b>${esc(a.titulo)}</b><p>${esc(a.mensaje)}</p>
+    <small>${esc(fecha(String(a.desde || a.creado_en).slice(0, 10)))}</small></article>`).join('');
+  $('#avisos').hidden = false;
+}
+
 async function pintarBienvenida(uid, correo, perfil, ins, contr){
   if (!ins || !ins.grupo_id) return;
   const { data: g } = await sb.from('grupos').select('mensaje_bienvenida').eq('id', ins.grupo_id).maybeSingle();
@@ -303,6 +326,7 @@ async function pintarPlan(uid){
     return `<tr><td>${esc(fecha(c.fecha))}</td><td>${esc(hora(c.hora_inicio))} a ${esc(hora(c.hora_fin))}</td><td>${est}</td></tr>`;
   }).join('');
 
+  pintarAvisos();
   pintarBienvenida(uid, s.session.user.email, perfil || {}, ins, contr);
   pintarPlan(uid);
 
