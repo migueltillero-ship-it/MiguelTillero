@@ -50,6 +50,12 @@ botón de copiar:
 
 ## Sistema visual «Atelier Privé de Français»
 
+### Sistema visual Atelier Privé
+
+- Fuente única de verdad visual: `assets/css/atelier-tokens.css` (terciopelo esmeralda `#061A13`/`#0B2B20`, marfil `#F6F2EA`, oro champán `#C9A96E`, tinta oro sobre claro `#7D5F2F`, Cormorant Garamond + Plus Jakarta Sans, contornos redondeados).
+- En `index.html` se conservan la distribución original del Hero, la fotografía personal de Miguel y Vanta.NET en esmeralda `#164232` sobre marfil `#F6F2EA` al 38 %.
+- Prohibido reintroducir la paleta menta antigua (`#cfe6d9`), el lenguaje HUD (`.bracket`, `--scan`) o la cortinilla de vídeo `#page-transition`.
+
 - **Fuente única de verdad: `assets/css/atelier-tokens.css`** (colores, tipos,
   radios). Un color nuevo se añade ahí, no suelto en una página. Viene de
   `propuesta.html`, la primera página hecha con este sistema.
@@ -62,7 +68,7 @@ botón de copiar:
 - Retirado en la fase 1 (diciembre de 2026): la cortinilla de vídeo
   `#page-transition`, el lenguaje HUD y Syne en las páginas públicas.
   **Vanta.NET vuelve solo en `index.html`**, a pedido de Miguel: red fina en
-  esmeralda `#1D4D3B` sobre marfil, poca densidad y el lienzo al 40 %. En el
+  esmeralda `#164232` sobre marfil, poca densidad y el lienzo al 38 %. En el
   resto de páginas sigue apagado (`arrancarVanta` sale al empezar).
 
 ## Decisiones del negocio
