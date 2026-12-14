@@ -188,8 +188,9 @@ function pedirCredencialesEnPagina(rolRequerido, detalle) {
     async function entrar() {
       btn.disabled = true;
       msg.style.display = 'none';
-      var email = (document.getElementById('lp-email').value || '').trim();
-      var clave = document.getElementById('lp-pass').value;
+      // El móvil añade espacios o mayúsculas al autocompletar: se limpian.
+      var email = (document.getElementById('lp-email').value || '').trim().toLowerCase();
+      var clave = (document.getElementById('lp-pass').value || '').trim();
       try {
         var r = await supabaseClient.auth.signInWithPassword({ email: email, password: clave });
         if (r.error) { aviso('Correo o contraseña incorrectos.'); btn.disabled = false; return; }

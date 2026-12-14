@@ -68,8 +68,10 @@
       btn.disabled = true; msg.style.display = 'none';
       try {
         var r = await sb.auth.signInWithPassword({
-          email: document.getElementById('mt-c-email').value.trim(),
-          password: document.getElementById('mt-c-pass').value
+          // En el móvil el autocompletado deja a veces un espacio al final o una
+          // mayúscula inicial en el correo: se limpian antes de enviar.
+          email: document.getElementById('mt-c-email').value.trim().toLowerCase(),
+          password: document.getElementById('mt-c-pass').value.trim()
         });
         if (r.error || !r.data || !r.data.session) { aviso('Correo o contraseña incorrectos.'); btn.disabled = false; return; }
       } catch (err) { aviso('No pudimos conectar. Revisa tu conexión e inténtalo de nuevo.'); btn.disabled = false; return; }
