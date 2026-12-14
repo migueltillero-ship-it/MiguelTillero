@@ -19,6 +19,9 @@
 <link rel="stylesheet" href="assets/css/ajustes.css?v=atelier1">
 <link rel="stylesheet" href="assets/css/inicio.css?v=atelier1">
 <style>
+/* Fondo 3D solo en el inicio (decisión de Miguel tras la fase 1): sutil, sobre marfil. */
+#vanta-bg { opacity: 0.4; }
+#vanta-bg canvas { display: block !important; }
 .services-grid {
   /* Atelier: tarjetas separadas, redondeadas y con filete dorado, en vez
      de la rejilla de celdas cuadradas pegadas (lenguaje HUD). */
@@ -811,7 +814,7 @@ html.intro-pendiente .banda-foto::before, html.intro-pendiente .banda-foto::afte
 <div id="cursor-dot"></div>
 <div id="cursor-ring"></div>
 <script>
-/* ── VANTA 3D — FONDO OSCURO FUTURISTA ──── */
+/* ── VANTA 3D — red fina en esmeralda sobre marfil (Atelier) ──── */
 function initVanta() {
   if (typeof VANTA === 'undefined' || typeof THREE === 'undefined') {
     /* CDN aún no cargó → reintentar o usar fallback */
@@ -821,16 +824,19 @@ function initVanta() {
     /* En móvil la red se dibuja más ligera para no saturar la pantalla;
        los paneles blancos casi opacos protegen la legibilidad del texto */
     var vMobile = window.innerWidth < 768;
+    /* Atelier: la red queda como una trama fina sobre el marfil, en esmeralda
+       hondo y con poca densidad; la opacidad del lienzo (0.4, en el <style> de
+       esta página) la deja detrás del texto sin restarle contraste. */
     VANTA.NET({
       el: '#vanta-bg',
       THREE: window.THREE,
       mouseControls: true, touchControls: true, gyroControls: false,
       minHeight: 200, minWidth: 200, scale: 1.0, scaleMobile: 0.6,
-      color: 0xa5824a,        /* dorado profundo: contraste sobre claro */
-      backgroundColor: 0xbcdcc9, /* verde esmeralda translúcido */
-      points: vMobile ? 5 : 8,
-      maxDistance: vMobile ? 17 : 21,
-      spacing: vMobile ? 25 : 21,
+      color: 0x1d4d3b,           /* esmeralda: líneas y nodos */
+      backgroundColor: 0xf6f2ea, /* marfil del sistema Atelier */
+      points: vMobile ? 4 : 6,
+      maxDistance: vMobile ? 16 : 20,
+      spacing: vMobile ? 26 : 22,
       showDots: true
     });
     return true;
@@ -862,7 +868,6 @@ function cargarScriptVanta(src, listo) {
   document.head.appendChild(s);          /* si falla, queda el degradado del CSS */
 }
 window.arrancarVanta = function () {
-  return;   /* Atelier, fase 1: fondo 3D (Vanta.NET) retirado; queda el fondo de terciopelo esmeralda */
   if (vantaArrancado || !fondo3DPermitido()) return;
   vantaArrancado = true;
   cargarScriptVanta('https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js', function () {

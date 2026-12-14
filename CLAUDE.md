@@ -59,8 +59,11 @@ botón de copiar:
   pasa AA); dentro de zonas oscuras `--gold` vuelve al champán.
 - `sitio.css` conserva sus variables antiguas (`--void`, `--white`…) pero
   apuntan a los tokens; la capa «Atelier» va al final de `sitio.css`.
-- Retirado en la fase 1 (diciembre de 2026): Vanta.NET, la cortinilla de
-  vídeo `#page-transition`, el lenguaje HUD y Syne en las páginas públicas.
+- Retirado en la fase 1 (diciembre de 2026): la cortinilla de vídeo
+  `#page-transition`, el lenguaje HUD y Syne en las páginas públicas.
+  **Vanta.NET vuelve solo en `index.html`**, a pedido de Miguel: red fina en
+  esmeralda `#1D4D3B` sobre marfil, poca densidad y el lienzo al 40 %. En el
+  resto de páginas sigue apagado (`arrancarVanta` sale al empezar).
 
 ## Decisiones del negocio
 
