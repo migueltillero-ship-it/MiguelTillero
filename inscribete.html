@@ -1,6 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
 <head>
+<script>/* Con ?prueba se va directo al formulario de la clase de prueba: sin video de bienvenida. */ try { if (/[?&]prueba\b/.test(location.search)) sessionStorage.setItem('introVisto', 'true'); } catch (e) {}</script>
 <meta charset="UTF-8">
 <script>
 /* La cortinilla pide su vídeo antes que nada (aquí, antes de las hojas de estilo) para que
@@ -2369,6 +2370,10 @@ window.addEventListener('DOMContentLoaded', function() {
 <!-- CURSOR PERSONALIZADO -->
 
 <script src="assets/js/wizard.js?v=1"></script>
+<!-- Enlace directo a la clase de prueba (inscribete.html?prueba): para mandárselo
+     a un prospecto. Este formulario, a diferencia del de la portada, guarda la
+     solicitud en «prospectos» antes de enviar el correo. -->
+<script>window.addEventListener('load', function(){ if (/[?&]prueba\b/.test(location.search) && typeof openModal === 'function') openModal('modal-clase'); });</script>
 </body>
 </html>
 
