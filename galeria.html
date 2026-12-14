@@ -9,7 +9,7 @@
   var c = 0; try { c = parseInt(sessionStorage.getItem('mt-transicion-contador') || '0', 10) || 0; } catch (e) {}
   return;   /* Atelier, fase 1: sin cortinilla no se descarga su vídeo */
   var v = document.createElement('video');
-  v.preload = 'auto'; v.muted = true; v.src = 'transicion-corta.mp4';
+  v.preload = 'auto'; v.muted = true; v.src = 'assets/videos/transicion-corta.mp4';
   window.__vidTransicion = v;
 })();
 </script>
@@ -218,7 +218,7 @@
   var vid = window.__vidTransicion || document.createElement('video');
   vid.id = 'page-transition-video';
   vid.preload = 'auto';
-  if (!vid.getAttribute('src')) vid.src = 'transicion-corta.mp4';
+  if (!vid.getAttribute('src')) vid.src = 'assets/videos/transicion-corta.mp4';
   vid.muted = true; vid.playsInline = true;
   vid.setAttribute('muted', ''); vid.setAttribute('playsinline', '');
   overlay.appendChild(vid);
@@ -257,7 +257,7 @@
   <span class="vf-text" data-es="Vendredi entre Amis" data-fr="Vendredi entre Amis" data-en="Vendredi entre Amis">Vendredi entre Amis</span>
 </a>
 <audio id="bg-audio" preload="none">
-  <source src="Une_Promenade_en_Soleil.mp3" type="audio/mpeg">
+  <source src="assets/videos/Une_Promenade_en_Soleil.mp3" type="audio/mpeg">
 </audio>
 <script src="assets/js/musica-fondo.js?v=1790900000"></script>
 
