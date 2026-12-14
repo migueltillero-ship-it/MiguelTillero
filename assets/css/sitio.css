@@ -372,7 +372,7 @@ body::after {
    SECTIONS
 ════════════════════════════════════════════════ */
 section { padding: 6rem 0; }
-section.alt { background: rgba(13,89,58,0.05); }
+section.alt { background: rgba(201,169,110,0.07); }
 .sec-head { margin-bottom: 4rem; }
 /* ════════════════════════════════════════════════
    STATS ROW
@@ -651,7 +651,7 @@ section.alt { background: rgba(13,89,58,0.05); }
 /* ════════════════════════════════════════════════
    CONTACT SECTION
 ════════════════════════════════════════════════ */
-#contact { background: rgba(13,89,58,0.05); }
+#contact { background: rgba(201,169,110,0.07); }
 .contact-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 4rem; align-items: start; }
 /* Form futurista */
 .form-field { margin-bottom: 1.4rem; }
@@ -724,7 +724,7 @@ section.alt { background: rgba(13,89,58,0.05); }
 }
 .modal-overlay.open { display: flex; }
 .modal-box {
-  background: linear-gradient(145deg, #ffffff, rgba(13,89,58,0.08));
+  background: linear-gradient(145deg, var(--at-paper), rgba(201,169,110,0.08));
   border: 1px solid var(--border);
   max-width: 580px; width: 100%; max-height: 90vh; overflow-y: auto;
   padding: 2.5rem; position: relative;
@@ -772,7 +772,7 @@ section.alt { background: rgba(13,89,58,0.05); }
 #footer {
   padding: 3rem 0;
   border-top: 1px solid var(--border);
-  background: linear-gradient(180deg, var(--void) 0%, #dfeadd 100%);
+  background: linear-gradient(180deg, var(--void) 0%, var(--at-ivory-soft) 100%);
 }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
 .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.34rem; font-weight: 300; color: var(--white); }
@@ -902,7 +902,7 @@ a, button, .svc-card, .g-item, .time-slot, .lang-pill, .stat-cell { cursor: poin
   -webkit-backdrop-filter: blur(16px);
   padding: 2rem 2rem 2rem 2rem;
   border-left: 2px solid rgba(201,169,110,0.25);
-  box-shadow: 0 4px 32px rgba(30,60,40,0.10), inset 0 0 60px rgba(13,89,58,0.05);
+  box-shadow: 0 4px 32px rgba(30,60,40,0.10), inset 0 0 60px rgba(201,169,110,0.05);
 }
 /* Hero name + tagline glass pill */
 .hero-content > .hero-tagline {
@@ -912,7 +912,7 @@ a, button, .svc-card, .g-item, .time-slot, .lang-pill, .stat-cell { cursor: poin
   padding: 1rem 1.4rem;
   border-left: 2px solid var(--gold);
   border-radius: 0;
-  box-shadow: 0 4px 20px rgba(30,60,40,0.10), inset 0 0 30px rgba(13,89,58,0.04);
+  box-shadow: 0 4px 20px rgba(30,60,40,0.10), inset 0 0 30px rgba(201,169,110,0.04);
 }
 /* Stats bar deepened */
 .stats-bar { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
@@ -1158,7 +1158,10 @@ section::after {
 /* ════ VIDEO SECTION ════ */
 #video-reel {
   padding: 5rem 0;
-  background: linear-gradient(180deg, rgba(233,241,231,.92) 0%, rgba(219,233,217,.95) 100%);
+  /* Atelier: era un degradado verde menta de la paleta anterior; ahora marfil
+     con filetes dorados, que separan la sección sin cambiar de tono. */
+  background: linear-gradient(180deg, var(--at-ivory-soft) 0%, var(--at-ivory) 100%);
+  border-top: 1px solid var(--at-gold-line); border-bottom: 1px solid var(--at-gold-line);
   position: relative; z-index: 10;
 }
 .video-wrapper {
@@ -1302,7 +1305,7 @@ section::after {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(1.5rem, 4vw, 2.8rem);
   font-weight: 400; letter-spacing: 0.12em;
-  color: #eef8f3; margin-top: 0.3rem;
+  color: var(--at-ivory); margin-top: 0.3rem;
   opacity: 0; transition: opacity 1s ease 0.4s;
 }
 .intro-title.show { opacity: 1; }
@@ -1364,7 +1367,7 @@ body.intro-active { overflow: hidden; }
    (fondo animado, hero, tarjetas) le quita fluidez al video. Se muestra al cerrar la intro. */
 body.intro-active > *:not(#video-intro):not(#cursor-dot):not(#cursor-ring) { visibility: hidden; }
 /* ════ SECCIÓN INSCRIPCIÓN ════ */
-#inscripcion { padding: 6rem 0; background: rgba(13,89,58,0.04); position: relative; z-index: 10; }
+#inscripcion { padding: 6rem 0; background: rgba(201,169,110,0.06); position: relative; z-index: 10; }
 /* La introducción es un párrafo largo: centrado se leía como un rombo, con
    cada línea de un ancho y la vista buscando dónde empieza la siguiente.
    Justificado y algo más ancho, el bloque se lee de corrido. Se corta por
@@ -2388,20 +2391,20 @@ body { animation: pageFadeIn 0.5s ease; }
 .rel-texto, .testi-text, .tl-list li, .pay-note p {
   text-align: justify; text-justify: inter-word;
   -webkit-hyphens: auto; hyphens: auto;
-  text-shadow: 0 0 7px rgba(233,241,231,0.95), 0 0 2px rgba(233,241,231,0.9);
+  text-shadow: 0 0 7px rgba(246,242,234,0.95), 0 0 2px rgba(246,242,234,0.9);
 }
 .svc-desc, .crs-desc, .role-p, .pick-why { color: rgba(18,41,28,0.84); }
 .rel-txt {
   padding: 1.5rem 1.6rem; border-radius: var(--r-md);
-  background: rgba(233,241,231,0); box-shadow: 0 6px 26px rgba(20,45,32,0);
+  background: rgba(246,242,234,0); box-shadow: 0 6px 26px rgba(20,45,32,0);
   transition: background 0.9s ease, box-shadow 0.9s ease;
 }
 .rel-cap.on .rel-txt {
-  background: rgba(233,241,231,0.8);
+  background: rgba(246,242,234,0.8);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   box-shadow: 0 6px 26px rgba(20,45,32,0.08);
 }
-.rel-titulo, .rel-cita { text-shadow: 0 0 8px rgba(233,241,231,0.9); }
+.rel-titulo, .rel-cita { text-shadow: 0 0 8px rgba(246,242,234,0.9); }
 
 /* Botones del menú: legibles pero compactos para que quepan en una sola fila */
 .nav-links { flex-wrap: nowrap; gap: 0.3rem; }
@@ -2578,3 +2581,14 @@ body::after { opacity: 0.35; }
 @media (max-width: 900px) {
   body:has(#hero.hero-rotativo) #nav:not(.scrolled) { background: var(--at-emerald-950); }
 }
+
+/* Vídeos del inicio: fuera las esquinas de visor y la línea cian (HUD);
+   el marco pasa a radio 20 px con filete dorado y sombra suave. */
+.vc-corner, .v-corner { display: none !important; }
+.vc-frame, .video-wrapper {
+  border-radius: var(--at-radius-md); border: 1px solid var(--at-gold-line);
+  background: var(--at-emerald-950);
+  box-shadow: 0 18px 44px rgba(6,26,19,0.18);
+}
+.vc-frame::before, .video-wrapper::before { background: linear-gradient(90deg, transparent, var(--at-gold), transparent); opacity: .5; }
+.play-circle { box-shadow: none; }
