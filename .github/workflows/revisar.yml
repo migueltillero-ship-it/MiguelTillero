@@ -1,0 +1,23 @@
+# Revisión automática en cada cambio: no publica nada ni toca la base.
+# Si algo sale en rojo aquí, el sitio se publica igual (lo publica GitHub
+# Pages por su lado), pero conviene corregirlo antes del siguiente cambio.
+name: Revisar el sitio
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Enlaces, imágenes, datos personales y peso de archivos
+        run: python3 pruebas-navegador/revisar-sitio.py
+      - name: Catálogo de fichas al día con la nota
+        run: node pruebas-navegador/catalogo-al-dia.js

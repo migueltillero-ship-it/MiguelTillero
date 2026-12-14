@@ -196,3 +196,27 @@ las páginas se muestran con los saltos de párrafo respetados y justificados.
   contenidos de base del Módulo 1 van en `materiales` **sin grupo**, para que
   los vean todos; lo propio de un alumno, con su `grupo_id`. La presentación de
   clase del Módulo 1 es `estudiantes/parcours-des-sons.html`.
+
+## Cómo trabajamos con el código
+
+- **Antes de cada commit**, correr `python pruebas-navegador/revisar-sitio.py`
+  y no publicar con errores. La misma revisión corre sola en GitHub con cada
+  cambio (`.github/workflows/revisar.yml`); si sale en rojo, se corrige en el
+  siguiente commit.
+- **Cambios pequeños y verificados** pueden ir directo a `main`. Lo que toca
+  muchas páginas a la vez, la base de datos o el acceso de los alumnos va en
+  una rama `claude/<tema>` con su pull request, para que la revisión corra
+  antes de que llegue al público. Al fundir una rama, se borra.
+- **Nada se copia en varias páginas.** Un bloque de JavaScript o CSS que sirve
+  a más de una página va en `assets/js/` o `assets/css/` y se enlaza. Deuda
+  conocida: el script común de ~41 KB (fondo 3D, menú, enrutador, formularios,
+  intro) está copiado en 17 páginas; cuando haya que tocarlo, primero se
+  extrae a `assets/js/sitio-comun.js`, página por página y probando cada una.
+- **SQL nuevo, seguro por defecto.** Toda vista se crea
+  `with (security_invoker = true)`, y toda función `security definer` lleva
+  `revoke all ... from public, anon` y luego el `grant` justo que necesita. Si
+  algo debe verse sin sesión, se dice en un comentario por qué.
+- **Archivos pesados**: un vídeo de más de 8 MB se comprime antes de subirlo.
+  El repositorio ronda los 300 MB y GitHub Pages admite hasta 1 GB.
+- **Ejemplos en formularios**: teléfonos y correos de ejemplo claramente
+  inventados (`961 000 0000`, `nombre@correo.com`), nunca uno que parezca real.

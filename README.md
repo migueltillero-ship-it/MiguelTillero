@@ -1,21 +1,31 @@
-﻿# Vive el Francés · Miguel Tillero
+# Vive el francés · Miguel Tillero
 
-Plataforma profesional, portafolio y ecosistema educativo de Miguel David Tillero Álvarez, especialista en la enseñanza del francés como lengua extranjera (FLE) y gestor cultural.
+Sitio y plataforma de clases de francés (FLE) del profesor Miguel David Tillero
+Álvarez: oferta de cursos, inscripción, espacio de cada estudiante, panel
+docente, panel de familias, evaluaciones y materiales.
 
-## Descripción del Proyecto
-Este repositorio aloja el sitio web estático multipágina que centraliza la oferta académica, servicios de traducción, consultoría pedagógica e información institucional del profesor Miguel Tillero.
+Publicado en https://migueltillero-ship-it.github.io/MiguelTillero/
 
-## Características Técnicas
-* **Arquitectura:** Sitio estático multipágina optimizado para SEO.
-* **Tecnologías:** HTML5 Semántico, CSS3 (Variables, Mobile-First), JavaScript Vanilla.
-* **Rendimiento:** Optimización de carga diferida (Lazy Loading) en recursos multimedia.
-* **Integraciones:** EmailJS para el procesamiento de formularios sin backend.
-* **Despliegue:** Integración Continua (CI/CD) mediante GitHub Actions hacia GitHub Pages.
+## Cómo está hecho
 
-## Instalación y Desarrollo
-1. Clonar el repositorio localmente.
-2. Abrir index.html directamente en un navegador o utilizar una extensión como Live Server.
-3. No requiere compilación previa (Build).
+- **Páginas estáticas**: HTML, CSS y JavaScript sin compilar. Lo común vive en
+  `assets/css/` y `assets/js/`.
+- **Datos**: Supabase (proyecto `miguel-tillero-plataforma`). Esquema y
+  cambios en `supabase/`, un archivo por cambio, ejecutados en el SQL Editor.
+- **Correo de los formularios**: EmailJS, con copia en la tabla `prospectos`.
+- **Publicación**: GitHub Pages publica sola la rama `main` en cada cambio.
+  Trabajar en otra rama no cambia el sitio que ve el público.
+
+## Antes de publicar
+
+```bash
+python pruebas-navegador/revisar-sitio.py      # enlaces, imágenes, datos personales, peso
+node pruebas-navegador/catalogo-al-dia.js      # fichas y nota de ejercicios
+```
+
+Las pruebas con navegador están descritas en `pruebas-navegador/LEEME.md`, y
+las reglas para trabajar en el proyecto (también con IA) en `CLAUDE.md`.
 
 ## Licencia
-Distribuido bajo la licencia MIT. Consulta el archivo LICENSE para más información.
+
+MIT. Ver `LICENSE`.
