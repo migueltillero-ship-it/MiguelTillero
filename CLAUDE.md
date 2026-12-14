@@ -48,6 +48,20 @@ botón de copiar:
   `prospectos` antes de intentar el correo, para que una caída del envío no
   pierda al prospecto.
 
+## Sistema visual «Atelier Privé de Français»
+
+- **Fuente única de verdad: `assets/css/atelier-tokens.css`** (colores, tipos,
+  radios). Un color nuevo se añade ahí, no suelto en una página. Viene de
+  `propuesta.html`, la primera página hecha con este sistema.
+- Zonas de lectura en **marfil** con tinta `#12211B`; zonas de presencia
+  (portadas, bandas con foto, pie) en **terciopelo esmeralda**. El dorado de
+  texto sobre marfil es `--at-gold-ink` (el champán `#C9A96E` sobre marfil no
+  pasa AA); dentro de zonas oscuras `--gold` vuelve al champán.
+- `sitio.css` conserva sus variables antiguas (`--void`, `--white`…) pero
+  apuntan a los tokens; la capa «Atelier» va al final de `sitio.css`.
+- Retirado en la fase 1 (diciembre de 2026): Vanta.NET, la cortinilla de
+  vídeo `#page-transition`, el lenguaje HUD y Syne en las páginas públicas.
+
 ## Decisiones del negocio
 
 - **Ningún precio visible antes del primer contacto.** La cifra solo aparece

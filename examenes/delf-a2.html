@@ -7,7 +7,7 @@
    empiece a bajar de inmediato y no después de CSS y scripts. */
 (function () {
   var c = 0; try { c = parseInt(sessionStorage.getItem('mt-transicion-contador') || '0', 10) || 0; } catch (e) {}
-  if (c >= 3) return;
+  return;   /* Atelier, fase 1: sin cortinilla no se descarga su vídeo */
   var v = document.createElement('video');
   v.preload = 'auto'; v.muted = true; v.src = '../transicion-corta.mp4';
   window.__vidTransicion = v;
@@ -18,12 +18,12 @@
 <title>DELF A2 · Miguel Tillero</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<link rel="stylesheet" href="../assets/css/sitio.css?v=113">
-<link rel="stylesheet" href="../assets/css/fondos.css?v=109">
-<link rel="stylesheet" href="../assets/css/ajustes.css?v=2">
+<link rel="stylesheet" href="../assets/css/sitio.css?v=atelier1">
+<link rel="stylesheet" href="../assets/css/fondos.css?v=atelier1">
+<link rel="stylesheet" href="../assets/css/ajustes.css?v=atelier1">
 <style>
 .hero-langs {
   display: flex; gap: 1.5rem; margin-bottom: 2.5rem;
@@ -74,7 +74,7 @@
 
 <!-- ═══ SEO EJECUTIVO ═══ -->
 <link rel="canonical" href="https://migueltillero-ship-it.github.io/MiguelTillero/examenes/delf-a2.html">
-<meta name="theme-color" content="#bcdcc9">
+<meta name="theme-color" content="#061A13">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Miguel David Tillero Álvarez">
 
@@ -187,7 +187,7 @@
 #intro-video { object-fit: cover !important; width: 100vw !important; height: 100vh !important; }
 #intro-monogram, #intro-title, #intro-sub, #intro-divider { display: none !important; }
 .intro-brand { justify-content: flex-end !important; padding-bottom: 12vh !important; }
-.intro-skip { position: absolute !important; top: 2.5rem !important; right: 2.5rem !important; z-index: 99999 !important; background: rgba(4,16,8,0.7) !important; border: 1px solid rgba(201,169,110,0.5) !important; color: #eef8f3 !important; font-family: 'Syne', sans-serif !important; font-size: 0.82rem !important; letter-spacing:0.1em !important; text-transform: uppercase !important; padding: 0.6rem 1.4rem !important; cursor: pointer !important; backdrop-filter: blur(10px) !important; border-radius: 30px !important; display: flex !important; align-items: center !important; gap: 0.6rem !important; transition: all 0.3s ease !important; }
+.intro-skip { position: absolute !important; top: 2.5rem !important; right: 2.5rem !important; z-index: 99999 !important; background: rgba(4,16,8,0.7) !important; border: 1px solid rgba(201,169,110,0.5) !important; color: #eef8f3 !important; font-family: 'Plus Jakarta Sans', sans-serif !important; font-size: 0.82rem !important; letter-spacing:0.1em !important; text-transform: uppercase !important; padding: 0.6rem 1.4rem !important; cursor: pointer !important; backdrop-filter: blur(10px) !important; border-radius: 30px !important; display: flex !important; align-items: center !important; gap: 0.6rem !important; transition: all 0.3s ease !important; }
 .intro-skip:hover { background: rgba(201,169,110,0.2) !important; border-color: #a5824a !important; color: #a5824a !important; transform: scale(1.05); }
 </style>
 <style id="lite-css">
@@ -195,21 +195,21 @@
 --r-xs: 8px; --r-sm: 14px; --r-md: 18px; --r-lg: 26px; --r-pill: 999px; --shadow-card: 0 4px 20px rgba(20,45,32,0.07), 0 1px 2px rgba(20,45,32,0.05); --shadow-card-hover: 0 20px 44px rgba(20,45,32,0.14);}
 #lite .lite-main{ padding: 4rem 5%; max-width: 1100px; margin: 0 auto; flex-grow: 1; width: 90%;}
 #lite .sec-head{ text-align: center; margin-bottom: 3rem; }
-#lite .eyebrow{ font-family: 'Syne', sans-serif; font-size: 0.7rem; letter-spacing:0.1em; text-transform: uppercase; color: var(--primary-color); margin-bottom: 0.5rem; display: block; }
+#lite .eyebrow{ font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.7rem; letter-spacing:0.1em; text-transform: uppercase; color: var(--primary-color); margin-bottom: 0.5rem; display: block; }
 #lite .sec-title{ font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--accent-green); margin: 0; }
 #lite .lede{ max-width: 760px; margin: 1.2rem auto 0; text-align:center; color: var(--text-light); line-height:1.7; font-size:1rem; }
-#lite .btn-gold{ display: inline-flex; align-items:center; gap:0.5rem; background: var(--primary-color); color: #ffffff; padding: 0.95rem 2.1rem; font-family: 'Syne', sans-serif; font-size: 0.92rem; text-decoration: none; border-radius: var(--r-pill); font-weight: 600; transition: background 0.3s, transform 0.2s; border:none; cursor:pointer; box-shadow: var(--shadow-card);}
+#lite .btn-gold{ display: inline-flex; align-items:center; gap:0.5rem; background: var(--primary-color); color: #ffffff; padding: 0.95rem 2.1rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; text-decoration: none; border-radius: var(--r-pill); font-weight: 600; transition: background 0.3s, transform 0.2s; border:none; cursor:pointer; box-shadow: var(--shadow-card);}
 #lite .btn-gold:hover{ background: var(--primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-card-hover);}
-#lite .btn-ghost{ display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.95rem 2.1rem; background: rgba(255,255,255,0.85); color: var(--primary-color); border: 1px solid var(--border); font-family: 'Syne', sans-serif; font-size: 0.92rem; font-weight: 600; text-decoration: none; border-radius: var(--r-pill); transition: all 0.3s; cursor:pointer;}
+#lite .btn-ghost{ display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.95rem 2.1rem; background: rgba(255,255,255,0.85); color: var(--primary-color); border: 1px solid var(--border); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; font-weight: 600; text-decoration: none; border-radius: var(--r-pill); transition: all 0.3s; cursor:pointer;}
 #lite .btn-ghost:hover{ border-color: var(--primary-color); background: rgba(140, 115, 75, 0.1); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(140, 115, 75, 0.1); color: var(--accent-green);}
 #lite .grid-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 #lite .card{ background: var(--card-bg); padding: 1.6rem; border: 1px solid var(--border); border-radius: var(--r-md); transition: transform 0.45s, box-shadow 0.4s; box-shadow: var(--shadow-card); }
 #lite .card:hover{ transform: translateY(-5px); box-shadow: var(--shadow-card-hover); background: #fff;}
 #lite .card-icon{ font-size: 1.6rem; color: var(--primary-color); margin-bottom: 0.8rem; display: block; }
-#lite .card-title{ font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--accent-green); margin-bottom: 0.6rem; }
+#lite .card-title{ font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 700; color: var(--accent-green); margin-bottom: 0.6rem; }
 #lite .card-p{ font-size:0.86rem; color:var(--text-light); line-height:1.6; margin:0; }
 #lite .chip-row{ display:flex; flex-wrap:wrap; gap:0.5rem; margin: 1rem 0; justify-content:center; }
-#lite .chip{ background: rgba(140,115,75,0.1); border:1px solid var(--border); color: var(--accent-green); font-family:'Syne', sans-serif; font-size:0.68rem; letter-spacing:0.06em; padding:0.4rem 0.8rem; border-radius: var(--r-pill); }
+#lite .chip{ background: rgba(140,115,75,0.1); border:1px solid var(--border); color: var(--accent-green); font-family:'Plus Jakarta Sans', sans-serif; font-size:0.68rem; letter-spacing:0.06em; padding:0.4rem 0.8rem; border-radius: var(--r-pill); }
 #lite .chip.em{ background: var(--accent-green); color:#fff; border-color: var(--accent-green); }
 #lite .cando-list{ list-style:none; padding:0; margin:0; }
 #lite .cando-list li{ display:flex; gap:0.7rem; padding:0.55rem 0; border-bottom:1px dashed var(--border); font-size:0.92rem; color:var(--text-dark); line-height:1.5; }
@@ -218,9 +218,9 @@
 #lite .note{ display:flex; gap:0.8rem; align-items:flex-start; background: rgba(140,115,75,0.08); border:1px solid var(--border); border-radius: var(--r-md); padding:1.2rem 1.4rem; margin-top:2.5rem; font-size:0.86rem; color:var(--text-light); line-height:1.6; }
 #lite .note i{ color: var(--primary-color); font-size:1.1rem; margin-top:0.1rem; }
 #lite .cta-block{ text-align:center; margin-top: 3rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
-#lite .back-link{ display:block; text-align:center; margin-top:2.5rem; font-family:'Syne', sans-serif; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color: var(--primary-color); padding:0.9rem 0; text-decoration:none; }
+#lite .back-link{ display:block; text-align:center; margin-top:2.5rem; font-family:'Plus Jakarta Sans', sans-serif; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color: var(--primary-color); padding:0.9rem 0; text-decoration:none; }
 #lite .exam-chip-nav{ display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; margin: 2rem 0 0; }
-#lite .exam-chip-nav a{ font-family:'Syne', sans-serif; font-size:0.68rem; letter-spacing:0.05em; padding:0.75rem 1.1rem; border-radius:999px; border:1px solid var(--border); color:var(--accent-green); text-decoration:none; }
+#lite .exam-chip-nav a{ font-family:'Plus Jakarta Sans', sans-serif; font-size:0.68rem; letter-spacing:0.05em; padding:0.75rem 1.1rem; border-radius:999px; border:1px solid var(--border); color:var(--accent-green); text-decoration:none; }
 #lite .exam-chip-nav a.on{ background: var(--accent-green); color:#fff; border-color:var(--accent-green); }
 @media (max-width: 768px){#lite .grid-2{ grid-template-columns: 1fr; }
 #lite .sec-title{ font-size: 2.2rem; }
@@ -235,7 +235,7 @@
    pedirlo y la visita no carga el archivo para nada. */
 (function () {
   var overlay = document.getElementById('page-transition');
-  var MAX_REPRODUCCIONES = 3;
+  var MAX_REPRODUCCIONES = 0;   /* Atelier, fase 1: cortinilla retirada; la navegación es inmediata, sobre todo en móvil */
   var contador = 0;
   try { contador = parseInt(sessionStorage.getItem('mt-transicion-contador') || '0', 10) || 0; } catch (e) {}
   if (contador >= MAX_REPRODUCCIONES) { overlay.parentNode.removeChild(overlay); return; }
@@ -323,7 +323,7 @@
   <a href="../reservar.html" onclick="closeMob()" data-es="Reservar clases" data-fr="Réserver" data-en="Book classes">Reservar clases</a>
   <a href="../reglamento.html" onclick="closeMob()" data-es="Reglamento" data-fr="Règlement" data-en="Terms">Reglamento</a>
   <a href="../contacto.html#faq" onclick="closeMob()" data-es="Preguntas frecuentes" data-fr="Foire aux questions" data-en="FAQ">Preguntas frecuentes</a>
-  <a href="../contacto.html" data-route="contacto" data-es="Contacto" data-fr="Contact" data-en="Contact">Contacto</a>
+  <a href="../contacto.html" data-es="Contacto" data-fr="Contact" data-en="Contact">Contacto</a>
   <a href="../pagos.html" data-es="Pagos" data-fr="Paiements" data-en="Payments">Pagos</a>
   <button type="button" class="desktop-toggle-btn" id="desktop-toggle-btn" onclick="toggleDesktopView()">Ver versión de escritorio</button>
 </div>
@@ -346,7 +346,7 @@
     <li class="nav-sec"><a href="../reservar.html" data-es="Reservar clases" data-fr="Réserver" data-en="Book classes">Reservar clases</a>
     <a href="../reglamento.html" data-es="Reglamento" data-fr="Règlement" data-en="Terms">Reglamento</a></li>
     <li class="nav-sec"><a href="../contacto.html#faq" data-es="Preguntas frecuentes" data-fr="Foire aux questions" data-en="FAQ">Preguntas frecuentes</a></li>
-    <li><a href="../contacto.html" data-route="contacto" data-es="Contacto" data-fr="Contact" data-en="Contact">Contacto</a></li>
+    <li><a href="../contacto.html" data-es="Contacto" data-fr="Contact" data-en="Contact">Contacto</a></li>
     <li><a href="../pagos.html" data-es="Pagos" data-fr="Paiements" data-en="Payments">Pagos</a></li>
   </ul>
   <div class="nav-controls">
@@ -628,6 +628,7 @@ function cargarScriptVanta(src, listo) {
   document.head.appendChild(s);          /* si falla, queda el degradado del CSS */
 }
 function arrancarVanta() {
+  return;   /* Atelier, fase 1: fondo 3D (Vanta.NET) retirado; queda el fondo de terciopelo esmeralda */
   if (vantaArrancado || !fondo3DPermitido()) return;
   vantaArrancado = true;
   cargarScriptVanta('https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js', function () {
