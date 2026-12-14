@@ -7,7 +7,7 @@
    empiece a bajar de inmediato y no después de CSS y scripts. */
 (function () {
   var c = 0; try { c = parseInt(sessionStorage.getItem('mt-transicion-contador') || '0', 10) || 0; } catch (e) {}
-  if (c >= 3) return;
+  return;   /* Atelier, fase 1: sin cortinilla no se descarga su vídeo */
   var v = document.createElement('video');
   v.preload = 'auto'; v.muted = true; v.src = 'transicion-corta.mp4';
   window.__vidTransicion = v;
@@ -19,12 +19,12 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<link rel="stylesheet" href="assets/css/sitio.css?v=113">
-<link rel="stylesheet" href="assets/css/fondos.css?v=109">
-<link rel="stylesheet" href="assets/css/ajustes.css?v=2">
+<link rel="stylesheet" href="assets/css/sitio.css?v=atelier1">
+<link rel="stylesheet" href="assets/css/fondos.css?v=atelier1">
+<link rel="stylesheet" href="assets/css/ajustes.css?v=atelier1">
 <style>
 .hero-langs {
   display: flex; gap: 1.5rem; margin-bottom: 2.5rem;
@@ -75,7 +75,7 @@
 
 <!-- ═══ SEO EJECUTIVO ═══ -->
 <link rel="canonical" href="https://migueltillero-ship-it.github.io/MiguelTillero/panel-representante.html">
-<meta name="theme-color" content="#bcdcc9">
+<meta name="theme-color" content="#061A13">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Miguel David Tillero Álvarez">
 
@@ -188,7 +188,7 @@
 #intro-video { object-fit: cover !important; width: 100vw !important; height: 100vh !important; }
 #intro-monogram, #intro-title, #intro-sub, #intro-divider { display: none !important; }
 .intro-brand { justify-content: flex-end !important; padding-bottom: 12vh !important; }
-.intro-skip { position: absolute !important; top: 2.5rem !important; right: 2.5rem !important; z-index: 99999 !important; background: rgba(4,16,8,0.7) !important; border: 1px solid rgba(201,169,110,0.5) !important; color: #eef8f3 !important; font-family: 'Syne', sans-serif !important; font-size: 0.82rem !important; letter-spacing:0.1em !important; text-transform: uppercase !important; padding: 0.6rem 1.4rem !important; cursor: pointer !important; backdrop-filter: blur(10px) !important; border-radius: 30px !important; display: flex !important; align-items: center !important; gap: 0.6rem !important; transition: all 0.3s ease !important; }
+.intro-skip { position: absolute !important; top: 2.5rem !important; right: 2.5rem !important; z-index: 99999 !important; background: rgba(4,16,8,0.7) !important; border: 1px solid rgba(201,169,110,0.5) !important; color: #eef8f3 !important; font-family: 'Plus Jakarta Sans', sans-serif !important; font-size: 0.82rem !important; letter-spacing:0.1em !important; text-transform: uppercase !important; padding: 0.6rem 1.4rem !important; cursor: pointer !important; backdrop-filter: blur(10px) !important; border-radius: 30px !important; display: flex !important; align-items: center !important; gap: 0.6rem !important; transition: all 0.3s ease !important; }
 .intro-skip:hover { background: rgba(201,169,110,0.2) !important; border-color: #a5824a !important; color: #a5824a !important; transform: scale(1.05); }
 </style>
 <style id="lite-css">
@@ -218,7 +218,7 @@
 #lite .aviso-item .a-tit{ font-weight:600; color:var(--accent-green); margin-bottom:0.3rem; }
 #lite .aviso-item .a-tit i{ margin-right:0.45rem; opacity:0.75; }
 #lite .aviso-item .a-msg{ font-size:0.96rem; line-height:1.6; white-space:pre-line; }
-#lite .hijo-btn{ font-family:'Syne', sans-serif; font-size:0.87rem; letter-spacing:0.06em;
+#lite .hijo-btn{ font-family:'Plus Jakarta Sans', sans-serif; font-size:0.87rem; letter-spacing:0.06em;
   text-transform:uppercase; background:transparent; border:1px solid var(--border);
   color:var(--text-light); padding:0.7rem 1.1rem; border-radius:var(--r-pill);
   cursor:pointer; min-height:44px; }
@@ -229,12 +229,12 @@
   background:linear-gradient(90deg, var(--gold), var(--cyan)); }
 #lite .panel-curso h2{ font-family:'Cormorant Garamond',serif; font-size:1.75rem; color:#fff; margin:0 0 0.5rem; }
 #lite .curso-meta{ display:flex; flex-wrap:wrap; gap:0.5rem; }
-#lite .chip{ font-family:'Syne', sans-serif; font-size:0.83rem; letter-spacing:0.08em; text-transform:uppercase;
+#lite .chip{ font-family:'Plus Jakarta Sans', sans-serif; font-size:0.83rem; letter-spacing:0.08em; text-transform:uppercase;
   background:rgba(238,240,229,0.16); color:#eef0e5; padding:0.3rem 0.7rem; border-radius:var(--r-pill); }
 #lite .stat-row{ display:flex; gap:1.2rem; flex-wrap:wrap; margin:0.6rem 0 1.2rem; }
 #lite .stat{ background:rgba(43,69,53,0.06); border-radius:var(--r-sm); padding:0.9rem 1.3rem; min-width:120px; }
 #lite .stat .num{ font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--accent-green); display:block; }
-#lite .stat .lbl{ font-family:'Syne', sans-serif; font-size:0.82rem; text-transform:uppercase;
+#lite .stat .lbl{ font-family:'Plus Jakarta Sans', sans-serif; font-size:0.82rem; text-transform:uppercase;
   letter-spacing:0.06em; color:var(--text-light); }
 #lite .stat.ok{ border-left:3px solid var(--cyan); }
 #lite .stat.no{ border-left:3px solid #a13324; }
@@ -244,9 +244,9 @@
   background:linear-gradient(90deg, var(--gold), var(--cyan)); transition:width .8s cubic-bezier(.16,1,.3,1); }
 #lite table{ width:100%; border-collapse:collapse; font-size:1rem; }
 #lite th,#lite td{ text-align:left; padding:0.6rem 0.5rem; border-bottom:1px solid var(--border); vertical-align:top; }
-#lite th{ font-family:'Syne', sans-serif; font-size:0.83rem; text-transform:uppercase;
+#lite th{ font-family:'Plus Jakarta Sans', sans-serif; font-size:0.83rem; text-transform:uppercase;
   letter-spacing:0.06em; color:var(--text-light); }
-#lite .pill-si,#lite .pill-no{ display:inline-block; font-family:'Syne', sans-serif; font-size:0.82rem; font-weight:700;
+#lite .pill-si,#lite .pill-no{ display:inline-block; font-family:'Plus Jakarta Sans', sans-serif; font-size:0.82rem; font-weight:700;
   text-transform:uppercase; letter-spacing:0.06em; padding:0.22rem 0.65rem; border-radius:var(--r-pill); }
 #lite .pill-si{ background:rgba(13,127,87,0.12); color:var(--cyan); }
 #lite .pill-no{ background:rgba(161,51,36,0.1); color:#a13324; }
@@ -259,25 +259,25 @@
    amplio y texto justificado para que se lean como una carta. */
 #lite .nota-coment{ white-space:pre-line; text-align:justify; hyphens:auto; -webkit-hyphens:auto; line-height:1.8; font-size:1.02rem; }
 #lite .nota-cifra{ font-family:'Cormorant Garamond',serif; font-size:1.9rem; color:var(--accent-green); line-height:1; }
-#lite .nota-fecha{ font-family:'Syne', sans-serif; font-size:0.82rem; letter-spacing:0.06em;
+#lite .nota-fecha{ font-family:'Plus Jakarta Sans', sans-serif; font-size:0.82rem; letter-spacing:0.06em;
   text-transform:uppercase; color:var(--text-light); }
 #lite .nota-coment{ margin:0.7rem 0 0; font-size:1.04rem; line-height:1.65; color:var(--text-light);
   border-top:1px solid var(--border); padding-top:0.7rem; }
 #lite .nota-coment::before{ content:'Comentario del profesor'; display:block;
-  font-family:'Syne', sans-serif; font-size:0.81rem; letter-spacing:0.1em;
+  font-family:'Plus Jakarta Sans', sans-serif; font-size:0.81rem; letter-spacing:0.1em;
   text-transform:uppercase; color:var(--primary-color); margin-bottom:0.35rem; }
 #lite .clase{ padding:0 0 1.1rem 1.9rem; border-left:2px solid var(--border); margin-left:0.5rem; position:relative; }
 #lite .clase:last-child{ border-left-color:transparent; padding-bottom:0; }
 #lite .clase::before{ content:''; position:absolute; left:-7px; top:4px; width:12px; height:12px;
   border-radius:50%; background:var(--card-bg); border:2px solid var(--gold); }
-#lite .clase .f{ font-family:'Syne', sans-serif; font-size:0.83rem; letter-spacing:0.06em;
+#lite .clase .f{ font-family:'Plus Jakarta Sans', sans-serif; font-size:0.83rem; letter-spacing:0.06em;
   text-transform:uppercase; color:var(--primary-color); }
 #lite .clase .t{ font-weight:600; color:var(--accent-green); margin:0.15rem 0 0.3rem; }
 #lite .clase .c{ font-size:1rem; line-height:1.6; color:var(--text-light); white-space:pre-line; }
 #lite .vacio{ color:var(--text-light); font-size:1.04rem; font-style:italic; }
 #lite .aviso{ background:rgba(140,115,75,0.1); border-left:3px solid var(--primary-color);
   border-radius:var(--r-sm); padding:1rem 1.2rem; font-size:1.04rem; line-height:1.65; color:var(--text-dark); }
-#lite .solo-lectura{ font-family:'Syne', sans-serif; font-size:0.81rem; letter-spacing:0.1em;
+#lite .solo-lectura{ font-family:'Plus Jakarta Sans', sans-serif; font-size:0.81rem; letter-spacing:0.1em;
   text-transform:uppercase; color:var(--text-light); margin-top:1.2rem; display:block; }
 @media (max-width:700px){#lite .lite-main{ padding:1.5rem 1rem 3rem; }
 #lite .hola{ font-size:1.9rem; }
@@ -455,7 +455,7 @@
    pedirlo y la visita no carga el archivo para nada. */
 (function () {
   var overlay = document.getElementById('page-transition');
-  var MAX_REPRODUCCIONES = 3;
+  var MAX_REPRODUCCIONES = 0;   /* Atelier, fase 1: cortinilla retirada; la navegación es inmediata, sobre todo en móvil */
   var contador = 0;
   try { contador = parseInt(sessionStorage.getItem('mt-transicion-contador') || '0', 10) || 0; } catch (e) {}
   if (contador >= MAX_REPRODUCCIONES) { overlay.parentNode.removeChild(overlay); return; }
@@ -861,6 +861,7 @@ function cargarScriptVanta(src, listo) {
   document.head.appendChild(s);          /* si falla, queda el degradado del CSS */
 }
 function arrancarVanta() {
+  return;   /* Atelier, fase 1: fondo 3D (Vanta.NET) retirado; queda el fondo de terciopelo esmeralda */
   if (vantaArrancado || !fondo3DPermitido()) return;
   vantaArrancado = true;
   cargarScriptVanta('https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js', function () {

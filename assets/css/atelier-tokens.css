@@ -1,0 +1,69 @@
+/* ===========================================================================
+   ATELIER PRIVÉ DE FRANÇAIS · fuente única de verdad del sistema visual
+   ---------------------------------------------------------------------------
+   Los valores salen de propuesta.html, la primera página hecha con este
+   sistema y aprobada por Miguel: terciopelo esmeralda para las zonas de
+   presencia, marfil algodón para las de lectura y oro champán cepillado como
+   único acento. Todas las hojas del sitio leen de aquí; un color o una medida
+   nueva se añade en este archivo, no suelto en una página.
+
+   Contraste (WCAG AA, 4.5:1 para texto normal), medido sobre estos fondos:
+     #F6F2EA sobre #061A13 ........ 16.2     #C9A96E sobre #061A13 ..... 8.1
+     #12211B sobre #F6F2EA ........ 14.9     #43544C sobre #F6F2EA ..... 7.2
+     #7D5F2F sobre #F6F2EA ......... 5.3     #061A13 sobre #C9A96E ..... 8.1
+   El oro champán (#C9A96E) sobre marfil da solo 2.0: por eso el texto dorado
+   en zonas claras usa --at-gold-ink, y el champán queda para filetes, fondos
+   de botón y texto sobre esmeralda.
+   =========================================================================== */
+:root {
+  /* Superficies oscuras · terciopelo esmeralda */
+  --at-emerald-950: #061A13;
+  --at-emerald-900: #092219;
+  --at-emerald-800: #0B2B20;
+  --at-emerald-ink: #145C45;           /* acento verde legible sobre marfil (7.1) */
+
+  /* Superficies claras · marfil algodón */
+  --at-ivory:       #F6F2EA;
+  --at-ivory-soft:  #EDE7DC;
+  --at-paper:       #FAF8F3;
+
+  /* Acento · oro champán cepillado */
+  --at-gold:        #C9A96E;
+  --at-gold-soft:   #DFC798;
+  --at-gold-deep:   #B48F52;
+  --at-gold-ink:    #7D5F2F;           /* texto dorado sobre marfil (5.3) */
+  --at-gold-line:   rgba(201, 169, 110, 0.28);
+  --at-gold-brush:  linear-gradient(135deg, #E3C891 0%, #C9A96E 45%, #B48F52 100%);
+  --at-gold-brush-hover: linear-gradient(135deg, #EBD3A2 0%, #D3B57C 45%, #BE9A5C 100%);
+
+  /* Tintas */
+  --at-ink-on-dark:      #F6F2EA;
+  --at-ink-on-dark-soft: rgba(246, 242, 234, 0.78);
+  --at-ink:              #12211B;      /* texto principal sobre claro */
+  --at-ink-soft:         #43544C;      /* texto secundario sobre claro */
+
+  /* Terciopelo: el mismo brillo diagonal de propuesta.html, como la tela al moverse */
+  --at-velvet:
+    linear-gradient(118deg, rgba(255,255,255,0) 28%, rgba(120,190,150,.07) 40%, rgba(255,255,255,0) 52%, rgba(120,190,150,.05) 66%, rgba(255,255,255,0) 78%),
+    radial-gradient(ellipse 85% 65% at 50% -5%, rgba(31,94,70,.55) 0%, rgba(16,48,37,0) 62%),
+    radial-gradient(ellipse 60% 50% at 85% 110%, rgba(18,70,52,.45) 0%, rgba(8,28,21,0) 70%),
+    linear-gradient(160deg, #0A2A1F 0%, #061A13 55%, #04110C 100%);
+  --at-paper-light:
+    radial-gradient(ellipse 70% 60% at 50% 0%, #FBF8F2 0%, rgba(251,248,242,0) 70%),
+    #F6F2EA;
+
+  /* Tipografía */
+  --at-font-display: 'Cormorant Garamond', Georgia, serif;
+  --at-font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Contornos */
+  --at-radius-sm:   14px;
+  --at-radius-md:   20px;
+  --at-radius-lg:   24px;
+  --at-radius-pill: 999px;
+
+  /* Sombras suaves, sin resplandores */
+  --at-shadow-card:  0 4px 20px rgba(6, 26, 19, 0.06), 0 1px 2px rgba(6, 26, 19, 0.04);
+  --at-shadow-hover: 0 18px 40px rgba(6, 26, 19, 0.12);
+  --at-tap-min: 44px;                  /* altura táctil mínima */
+}
