@@ -7,12 +7,13 @@
 <title>Grabaciones · fonética</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<link rel="stylesheet" href="../assets/css/atelier-tokens.css">
 <style>
-:root{--cream:#eef4ee;--ink:#12291c;--ink2:#0d3b2e;--muted:rgba(18,41,28,.64);--line:rgba(18,41,28,.13);--gold:#a5824a;--gold2:#e3c68e;--green:#0d7f57;--red:#b4432f;
---display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+:root{--cream:var(--at-ivory);--ink:var(--at-ink);--ink2:var(--at-emerald-800);--muted:rgba(18,33,27,.64);--line:rgba(18,33,27,.13);--gold:var(--at-gold-ink);--gold2:var(--at-gold-soft);--green:var(--at-emerald-ink);--red:#b4432f;
+--display:'Cormorant Garamond',Georgia,serif;--sans:var(--at-font-body)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -40,7 +41,7 @@ header a{color:var(--gold2);text-decoration:none;font-weight:600}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .alumno{margin:1.8rem 0 .2rem;font-size:1.6rem}
 .grupo{background:#fff;border:1.5px solid var(--line);border-radius:16px;margin:.7rem 0;overflow:hidden}
-.grupo-cab{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:.75rem 1rem;border-bottom:1.5px solid var(--line);background:#f7faf7}
+.grupo-cab{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:.75rem 1rem;border-bottom:1.5px solid var(--line);background:var(--at-paper)}
 .grupo-cab .ejer{color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
 .grupo-cab .cuenta{color:var(--muted);font-size:.85rem}
 .grupo-cab .sp{flex:1}
@@ -54,10 +55,10 @@ header a{color:var(--gold2);text-decoration:none;font-weight:600}
 .val button{padding:.45rem .8rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.85rem;white-space:nowrap}
 .val button.bien.on{background:var(--green);border-color:var(--green);color:#fff}
 .val button.repetir.on{background:var(--red);border-color:var(--red);color:#fff}
-.fila input.com{grid-column:1/-1;width:100%;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfb}
+.fila input.com{grid-column:1/-1;width:100%;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:10px;background:var(--at-paper)}
 .fila input.com:focus{outline:none;border-color:var(--gold);background:#fff}
 .fila .guardado{grid-column:1/-1;font-size:.75rem;color:var(--green);min-height:1em;margin-top:-.3rem}
-.fila.bien{background:rgba(13,127,87,.05)}.fila.repetir{background:rgba(180,67,47,.05)}
+.fila.bien{background:rgba(20,92,69,.05)}.fila.repetir{background:rgba(180,67,47,.05)}
 details.hechas>summary{cursor:pointer;padding:.6rem 1rem;color:var(--muted);font-weight:600;list-style:none;border-top:1.5px solid var(--line)}
 details.hechas>summary::before{content:'▸ '}details.hechas[open]>summary::before{content:'▾ '}
 @media(max-width:620px){.fila{grid-template-columns:1fr auto}.fila audio{grid-column:1/-1;grid-row:2}}

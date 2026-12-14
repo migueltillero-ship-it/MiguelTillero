@@ -7,13 +7,14 @@
 <title>Mi libro · Vive el francés</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Syne:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/supabase-config.js?v=1790500000"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<link rel="stylesheet" href="../assets/css/atelier-tokens.css">
 <style>
-:root{--bg:#1b2620;--bar:#0d3b2e;--ink:#12291c;--paper:#fff;--muted:rgba(255,255,255,.7);--line:rgba(255,255,255,.18);--gold:#a5824a;--gold2:#e3c68e;
---display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif;--mono:'Space Mono',monospace}
+:root{--bg:var(--at-emerald-950);--bar:var(--at-emerald-800);--ink:var(--at-ink);--paper:#fff;--muted:rgba(255,255,255,.7);--line:rgba(255,255,255,.18);--gold:var(--at-gold-ink);--gold2:var(--at-gold-soft);
+--display:'Cormorant Garamond',Georgia,serif;--sans:var(--at-font-body);--mono:var(--at-font-body)}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:#fff;font-family:var(--sans);font-size:15px;display:flex;flex-direction:column}
@@ -27,15 +28,15 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--sans);font-size:
 .b{border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:.4rem .8rem;font:inherit;font-weight:700;font-size:.82rem;cursor:pointer}
 .b:disabled{opacity:.35;cursor:default}
 select,.pg{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line);border-radius:10px;padding:.38rem .5rem;font:inherit;font-size:.82rem}
-select option{color:#12291c}
+select option{color:var(--at-ink)}
 .pg{width:4.2rem;text-align:center;font-family:var(--mono)}
 .tot{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
 main{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:18px 12px 40px;touch-action:pan-y pinch-zoom}
 .hoja{min-width:min(92vw,560px);min-height:320px;position:relative;background:var(--paper);box-shadow:0 8px 30px rgba(0,0,0,.45);line-height:0;user-select:none;-webkit-user-select:none}
 .hoja canvas{display:block;max-width:none}
 .marca{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.marca span{transform:rotate(-30deg);font-family:var(--mono);font-size:clamp(.8rem,2vw,1.2rem);color:rgba(18,41,28,.07);white-space:nowrap;line-height:1.4;text-align:center}
-.cargando{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.8rem;color:rgba(18,41,28,.6);line-height:1}
+.marca span{transform:rotate(-30deg);font-family:var(--mono);font-size:clamp(.8rem,2vw,1.2rem);color:rgba(18,33,27,.07);white-space:nowrap;line-height:1.4;text-align:center}
+.cargando{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.8rem;color:rgba(18,33,27,.6);line-height:1}
 .msg{max-width:520px;margin:12vh auto;background:#fff;color:var(--ink);border-radius:18px;padding:28px;text-align:center;line-height:1.5}
 .msg h2{font-family:var(--display);font-size:1.8rem;margin:0 0 .5rem}
 .msg a{color:var(--ink);font-weight:700}

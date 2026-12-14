@@ -8,16 +8,17 @@
 <title>Questions de goût · Évaluation B2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script src="../../assets/js/supabase-config.js"></script>
+<link rel="stylesheet" href="../../assets/css/atelier-tokens.css">
 <style>
 :root{
-  --cream:#eef4ee; --paper:#ffffff; --ink:#12291c; --ink2:#0d3b2e;
-  --muted:rgba(18,41,28,.64); --hint:rgba(18,41,28,.42); --line:rgba(18,41,28,.13);
-  --gold:#a5824a; --gold2:#e3c68e; --blue:#0d7f57; --red:#b4533a; --green:#0d7f57;
-  --co:#0d7f57; --ce:#9a7440; --pe:#b4533a;
-  --display:'Cormorant Garamond',Georgia,serif; --sans:'Syne',system-ui,sans-serif; --mono:'Syne', sans-serif;
+  --cream:var(--at-ivory); --paper:#ffffff; --ink:var(--at-ink); --ink2:var(--at-emerald-800);
+  --muted:rgba(18,33,27,.64); --hint:rgba(18,33,27,.42); --line:rgba(18,33,27,.13);
+  --gold:var(--at-gold-ink); --gold2:var(--at-gold-soft); --blue:var(--at-emerald-ink); --red:#b4533a; --green:var(--at-emerald-ink);
+  --co:var(--at-emerald-ink); --ce:var(--at-gold-ink); --pe:#b4533a;
+  --display:'Cormorant Garamond',Georgia,serif; --sans:var(--at-font-body); --mono:var(--at-font-body);
   --r:14px; --shadow:0 4px 20px rgba(20,45,32,.07),0 1px 2px rgba(20,45,32,.05);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -38,7 +39,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1}
 
 /* ───── Accueil ───── */
 #accueil{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
-.hero{background:radial-gradient(ellipse at 20% 0%,#1a5c45,#0d3b2e 60%,#0a2e24);color:#fff;padding:48px 40px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.hero{background:var(--at-velvet);color:#fff;padding:48px 40px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
 .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);color:#fff}
 .hero h1 em{color:var(--gold2);font-style:italic}
 .hero p{color:rgba(255,255,255,.78);max-width:34ch}
@@ -123,7 +124,7 @@ main{padding:28px 0 120px}
 .playing .play{animation:pulse 1s infinite}
 
 /* Teléfono / buzón */
-.phone{background:linear-gradient(160deg,#1a5c45,#0d3b2e);color:#fff;border-radius:26px;padding:22px;position:relative}
+.phone{background:var(--at-velvet);color:#fff;border-radius:26px;padding:22px;position:relative}
 .phone .who{display:flex;gap:.8rem;align-items:center;margin-bottom:1rem}
 .phone .av{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:800}
 .phone small{color:rgba(255,255,255,.6);font-family:var(--mono);font-size:.7rem}
@@ -170,7 +171,7 @@ main{padding:28px 0 120px}
 
 /* Correo */
 .mail{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.mail .mh{background:#f1f6f1;padding:10px 14px;font-size:.8rem;border-bottom:1px solid var(--line)}
+.mail .mh{background:var(--at-paper);padding:10px 14px;font-size:.8rem;border-bottom:1px solid var(--line)}
 .mail .mh b{font-family:var(--mono);font-size:.72rem;color:var(--muted);display:inline-block;width:52px}
 .mail .mb{padding:16px;font-family:var(--display);font-size:1.12rem;line-height:1.55}
 .sent{border-radius:4px;transition:background .15s;padding:1px 0}
@@ -195,7 +196,7 @@ main{padding:28px 0 120px}
 .poster .ev b{font-family:var(--mono);font-size:.75rem;display:block}
 
 /* Chat */
-.chat{background:#dfeae1;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:.5rem;max-width:380px}
+.chat{background:var(--at-ivory-soft);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:.5rem;max-width:380px}
 .chat .hd{text-align:center;font-weight:800;font-size:.85rem;margin-bottom:.3rem}
 .bub{max-width:82%;padding:.55rem .8rem;border-radius:16px;font-size:.88rem;line-height:1.35}
 .bub.in{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
@@ -210,7 +211,7 @@ main{padding:28px 0 120px}
 .form-sheet input:focus,.compose textarea:focus{outline:none;border-color:var(--pe)}
 .compose{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
 .compose textarea{width:100%;min-height:300px;border:0;padding:16px;font:inherit;font-family:var(--display);font-size:1.2rem;line-height:1.6;resize:vertical}
-.wc{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#f7f7f4;border-top:1px solid var(--line);font-family:var(--mono);font-size:.75rem}
+.wc{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:var(--at-paper);border-top:1px solid var(--line);font-family:var(--mono);font-size:.75rem}
 .wc .meter{flex:1;height:6px;background:var(--line);border-radius:3px;margin:0 1rem;overflow:hidden}
 .wc .meter i{display:block;height:100%;background:var(--pe);width:0}
 .checklist{font-size:.85rem;color:var(--muted)}
@@ -244,6 +245,12 @@ body.shield main{filter:blur(14px)}
   .mail-sticky{position:static}
   .card{padding:16px}
 }
+
+/* Atelier Privé: el botón dorado es oro cepillado con texto esmeralda
+   (6:1 en su tramo más oscuro), igual que en el sitio público. */
+.btn.gold{background:var(--at-gold-brush);color:var(--at-emerald-950)}
+.btn.gold:hover{background:var(--at-gold-brush-hover)}
+
 </style>
 </head>
 <body>

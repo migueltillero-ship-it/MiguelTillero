@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Oral B2 · Ma préparation</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/atelier-tokens.css">
 <style>
   /* Página que recibe cada alumno para preparar su oral: sus dos documentos,
      la elección de uno, el reloj de 30 minutos y una guía de preparación.
      No lleva nombres: cada enlace se distingue por un código (?e=...). */
-  :root{ --mal:#0d3b2e; --mal2:#145c46; --oro:#a5824a; --oro2:#c9a86a; --crema:#f7f3ea; --tinta:#14261f; --suave:#5a665f; }
+  :root{ --mal:var(--at-emerald-800); --mal2:var(--at-emerald-ink); --oro:var(--at-gold-ink); --oro2:var(--at-gold); --crema:var(--at-ivory); --tinta:var(--at-ink); --suave:var(--at-ink-soft); }
   *{ box-sizing:border-box; margin:0; padding:0; }
-  body{ font-family:'Syne',sans-serif; background:var(--crema); color:var(--tinta); }
-  header{ background:linear-gradient(135deg,var(--mal) 0%,var(--mal2) 100%); color:#f7f3ea; text-align:center; padding:3rem 1.2rem 3.4rem; border-bottom:4px solid var(--oro); }
+  body{ font-family:var(--at-font-body); background:var(--crema); color:var(--tinta); }
+  header{ background:var(--at-velvet); color:var(--at-ivory); text-align:center; padding:3rem 1.2rem 3.4rem; border-bottom:4px solid var(--oro); }
   .sur{ font-size:.78rem; letter-spacing:4px; text-transform:uppercase; color:var(--oro2); font-weight:700; }
   h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(2.2rem,6vw,3.4rem); margin:.6rem 0 .4rem; }
   header p{ color:#d6e2dc; max-width:640px; margin:0 auto; line-height:1.5; }
   main{ max-width:900px; margin:0 auto; padding:2rem 1.2rem 4rem; }
   h2{ font-family:'Cormorant Garamond',serif; font-size:2rem; margin:2rem 0 .8rem; color:var(--mal); }
-  .doc{ display:block; width:100%; text-align:left; background:#fff; border:2px solid rgba(165,130,74,.35); border-radius:18px; padding:1.4rem 1.6rem; margin-bottom:1rem; cursor:pointer; font:inherit; color:inherit; box-shadow:0 10px 26px rgba(13,59,46,.08); transition:transform .2s, border-color .2s; }
+  .doc{ display:block; width:100%; text-align:left; background:#fff; border:2px solid rgba(165,130,74,.35); border-radius:18px; padding:1.4rem 1.6rem; margin-bottom:1rem; cursor:pointer; font:inherit; color:inherit; box-shadow:0 10px 26px rgba(11,43,32,.08); transition:transform .2s, border-color .2s; }
   .doc:hover{ transform:translateY(-3px); }
   .doc.sel{ border-color:var(--oro); background:#fffdf6; box-shadow:0 0 0 4px rgba(165,130,74,.2); }
   .doc .n{ font-size:.75rem; letter-spacing:3px; color:var(--oro); font-weight:700; }
@@ -27,16 +28,16 @@
   .doc .s{ font-size:.9rem; color:var(--suave); margin-top:.3rem; }
   .reloj{ display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; background:var(--mal); color:#fff; border-radius:18px; padding:1.2rem 1.6rem; margin-top:1rem; }
   .reloj .t{ font-family:'Cormorant Garamond',serif; font-size:3rem; line-height:1; }
-  .btn{ background:var(--oro); color:#fff; border:none; border-radius:999px; padding:.8rem 1.5rem; font:700 .85rem 'Syne',sans-serif; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn{ background:var(--oro); color:#fff; border:none; border-radius:999px; padding:.8rem 1.5rem; font:700 .85rem var(--at-font-body); letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; text-decoration:none; display:inline-block; }
   .btn.ghost{ background:transparent; border:2px solid var(--oro2); color:var(--oro2); }
   .guia{ background:#fff; border-radius:18px; padding:1.4rem 1.6rem; border-left:4px solid var(--oro); line-height:1.6; }
   .guia li{ margin:.45rem 0 .45rem 1.2rem; }
-  textarea{ width:100%; min-height:220px; border:1px solid #d9d2c1; border-radius:14px; padding:1rem; font:1rem/1.5 'Syne',sans-serif; background:#fff; }
+  textarea{ width:100%; min-height:220px; border:1px solid #d9d2c1; border-radius:14px; padding:1rem; font:1rem/1.5 var(--at-font-body); background:#fff; }
   .nota{ font-size:.85rem; color:var(--suave); margin-top:.5rem; }
   .aviso{ background:#fff; border-radius:18px; padding:2rem; text-align:center; }
-  .texto{ background:#fff; border-radius:18px; padding:1.6rem 1.8rem; margin-top:1rem; border-left:4px solid var(--oro); font-family:'Cormorant Garamond',serif; font-size:1.3rem; line-height:1.55; white-space:pre-line; box-shadow:0 10px 26px rgba(13,59,46,.08); }
+  .texto{ background:#fff; border-radius:18px; padding:1.6rem 1.8rem; margin-top:1rem; border-left:4px solid var(--oro); font-family:'Cormorant Garamond',serif; font-size:1.3rem; line-height:1.55; white-space:pre-line; box-shadow:0 10px 26px rgba(11,43,32,.08); }
   .texto h3{ font-size:1.7rem; line-height:1.2; margin-bottom:.4rem; white-space:normal; }
-  .texto .src{ font-family:'Syne',sans-serif; font-size:.8rem; letter-spacing:2px; color:var(--oro); margin-bottom:1rem; white-space:normal; }
+  .texto .src{ font-family:var(--at-font-body); font-size:.8rem; letter-spacing:2px; color:var(--oro); margin-bottom:1rem; white-space:normal; }
 </style>
 </head>
 <body>

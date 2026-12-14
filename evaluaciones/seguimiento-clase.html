@@ -7,10 +7,11 @@
 <title>Seguimiento de la clase · Vive el francés</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,600&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/supabase-config.js?v=1790500000"></script>
 <script src="../assets/js/exigir-sesion.js?v=3"></script>
+<link rel="stylesheet" href="../assets/css/atelier-tokens.css">
 <style>
 /* ===========================================================================
    SEGUIMIENTO DE LA CLASE (solo el profesor)
@@ -21,17 +22,17 @@
    todo esto al docente; un alumno que abra la página no ve nada ajeno.
    Para corregir deberes: seguimiento.html. Para escuchar: grabaciones.html.
    =========================================================================== */
-:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--soft:#f3e8d2;--ko:#b4473a;
-  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+:root{--fg:var(--at-ink);--muted:var(--at-ink-soft);--line:rgba(18,33,27,.14);--em:var(--at-emerald-800);--em2:var(--at-emerald-ink);--gold:var(--at-gold-ink);--gold2:var(--at-gold-soft);--soft:#f3e8d2;--ko:#b4473a;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:var(--at-font-body)}
 *{box-sizing:border-box}
-body{margin:0;color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;background:var(--at-paper-light) fixed}
 h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 a{color:var(--em2)}
-.hero{position:relative;color:#f4efe2;padding:26px 16px 22px;background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.hero{position:relative;color:var(--at-ivory);padding:26px 16px 22px;background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(201,169,110,.16) 0%,transparent 60%),linear-gradient(135deg,var(--at-emerald-950) 0%,var(--at-emerald-800) 60%,var(--at-emerald-900) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--at-gold-soft),var(--at-gold-ink),var(--at-gold-soft),transparent)}
 .hero-in{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .hero h1{font-weight:300;font-size:clamp(1.9rem,5vw,2.8rem);color:#fff}
-.hero select{font:inherit;padding:.5rem .8rem;border-radius:12px;border:1px solid rgba(227,201,143,.5);background:rgba(8,42,31,.5);color:#f4efe2}
+.hero select{font:inherit;padding:.5rem .8rem;border-radius:12px;border:1px solid rgba(227,201,143,.5);background:rgba(8,42,31,.5);color:var(--at-ivory)}
 .pill{display:inline-block;padding:.25rem .8rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;color:var(--gold2);letter-spacing:.16em;font-size:.66rem;font-weight:600;text-transform:uppercase}
 .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
@@ -45,13 +46,13 @@ h2{font-size:1.6rem;margin:.2rem 0 .6rem}
 .tabla td:first-child,.tabla th:first-child{text-align:left}
 .tabla td:first-child b{font-family:var(--display);font-size:1.15rem}
 .ok{color:var(--em2);font-weight:700}.no{color:var(--ko);font-weight:700}.na{color:#9aa}
-.barra{height:6px;border-radius:3px;background:rgba(18,41,28,.1);overflow:hidden;margin-top:3px;min-width:60px}
+.barra{height:6px;border-radius:3px;background:rgba(18,33,27,.1);overflow:hidden;margin-top:3px;min-width:60px}
 .barra i{display:block;height:100%;background:var(--em2)}
-.chip{display:inline-block;padding:.12rem .5rem;border-radius:999px;font-size:.75rem;font-weight:700;background:var(--soft);color:#7a5e2e;margin:1px}
+.chip{display:inline-block;padding:.12rem .5rem;border-radius:999px;font-size:.75rem;font-weight:700;background:var(--soft);color:var(--at-gold-ink);margin:1px}
 .chip.v{background:#dff1e8;color:var(--em)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .resp{font-size:.92rem;border-left:3px solid var(--gold);background:#fffaf0;padding:8px 10px;border-radius:8px;margin-top:8px;white-space:pre-line}
-.resp b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#7a5e2e}
+.resp b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--at-gold-ink)}
 .esc{display:flex;align-items:center;gap:8px;font-size:.88rem;margin-top:4px}
 .esc span:first-child{flex:1}
 .muro{display:flex;flex-wrap:wrap;gap:8px}
