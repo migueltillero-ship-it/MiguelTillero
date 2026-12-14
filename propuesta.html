@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Su propuesta | Miguel Tillero</title>
+<title>Tu propuesta | Miguel Tillero</title>
 <meta name="robots" content="noindex">
 <!-- Sin esto, el contenido que se revela al hacer scroll quedaría invisible
      para siempre si el script fallara: la clase se pone antes de pintar y las
@@ -31,8 +31,8 @@ body{margin:0; color:var(--text); font-family:'Syne',sans-serif; line-height:1.6
 #vanta-bg{position:fixed; inset:0; z-index:0;}
 .capa{position:relative; z-index:1;}
 
-/* Barra fina que avanza con la lectura: la persona sabe cuánto falta. */
-#avance{position:fixed; top:0; left:0; height:3px; width:0; z-index:50;
+/* Barra fina que avanza paso a paso: la persona sabe siempre cuánto falta. */
+#avance{position:fixed; top:0; left:0; height:4px; width:0; z-index:50; transition:width .6s var(--curva);
   background:linear-gradient(90deg,var(--gold),#e6cf9c,var(--cyan));}
 
 nav.barra{display:flex; justify-content:space-between; align-items:center; gap:1rem;
@@ -90,6 +90,7 @@ nav.barra{display:flex; justify-content:space-between; align-items:center; gap:1
 .eyebrow{font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold2); margin:0 0 0.4rem;}
 
 /* Los párrafos largos van justificados; en pantalla estrecha, a bandera. */
+#mensaje{white-space:pre-line;}
 .largo{font-size:1.06rem; line-height:1.85; margin:0; text-align:justify; text-justify:inter-word;
   hyphens:auto; -webkit-hyphens:auto;}
 @media (max-width:560px){ .largo{text-align:left; hyphens:none;} }
@@ -277,6 +278,63 @@ textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 4px var(
 #confeti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:60;}
 .oculto{display:none !important;}
 
+
+/* ── Diapositivas ──────────────────────────────────────────────────────────
+   La propuesta se recorre por pasos, como una presentación: una idea por
+   pantalla, primero el valor y al final el precio y la decisión. */
+.paso{display:none;}
+.paso.activo{display:block; animation:pasoEntra .65s var(--curva) both;}
+.paso.activo.atras{animation-name:pasoVuelve;}
+@keyframes pasoEntra{from{opacity:0; transform:translateY(22px)} to{opacity:1; transform:none}}
+@keyframes pasoVuelve{from{opacity:0; transform:translateY(-18px)} to{opacity:1; transform:none}}
+.titulo-paso{text-align:center; margin:0 0 clamp(1.2rem,3vw,2rem);}
+.titulo-paso .eyebrow{display:inline-block;}
+.titulo-paso h2{font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(2.1rem,6vw,3.2rem);
+  line-height:1.05; margin:.2rem 0 .4rem; color:var(--white);}
+.titulo-paso h2 em{font-style:italic; color:var(--gold2);}
+.titulo-paso p{margin:0 auto; max-width:56ch; color:var(--muted); font-size:1rem;}
+.cta-inicio{display:flex; justify-content:center; margin-top:1.6rem;}
+.ecosistema{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(1rem,2.5vw,1.6rem); align-items:stretch;}
+.ecosistema .bloque{margin-bottom:0;}
+/* En la columna estrecha, las burbujas del club bajan para no tapar el título. */
+.ecosistema .burbujas span:nth-child(1), .ecosistema .burbujas span:nth-child(2){display:none;}
+.ecosistema .burbujas span:nth-child(3){bottom:5%; right:7%;}
+@media (max-width:760px){ .ecosistema{grid-template-columns:1fr;} }
+
+/* Navegación: fija abajo, con el paso en el centro */
+.navpasos{position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; align-items:center; justify-content:space-between;
+  gap:.8rem; padding:.75rem clamp(1rem,5vw,3rem) calc(.75rem + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.82); backdrop-filter:blur(12px); border-top:1px solid var(--border);}
+.navpasos .cuenta{font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold2); font-weight:700; text-align:center;}
+.navpasos .cuenta small{display:block; font-size:.7rem; letter-spacing:.04em; text-transform:none; color:var(--muted); font-weight:400; margin-top:.1rem;}
+.navpasos .btn{padding:.7rem 1.3rem; min-width:118px;}
+.navpasos .btn[hidden]{display:inline-flex !important; visibility:hidden;}
+.puntos{display:flex; gap:6px; justify-content:center; margin-top:.35rem;}
+.puntos i{width:7px; height:7px; border-radius:50%; background:rgba(165,130,74,.3); transition:all .3s;}
+.puntos i.on{background:var(--gold); width:20px; border-radius:6px;}
+.hoja{padding-bottom:8rem;}
+@media (max-width:520px){ .navpasos .btn{min-width:0; padding:.65rem 1rem;} .navpasos .btn .txt{display:none;} }
+
+/* Inversión: tarifa habitual tachada, sutil */
+.cifra.habitual b{color:rgba(18,41,28,.45); font-weight:400;}
+.cifra.habitual s{text-decoration-thickness:1.5px; text-decoration-color:rgba(165,130,74,.7);}
+.cifra.preferente{background:linear-gradient(135deg, rgba(13,127,87,.12), rgba(165,130,74,.08)); border-color:rgba(13,127,87,.4);}
+.cifra.preferente b{color:var(--cyan);}
+.cifra small em{display:block; font-style:normal; letter-spacing:.06em; text-transform:none; font-size:.72rem; color:var(--gold2); margin-top:.15rem;}
+
+/* Libertad semanal */
+.libertad{display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem; margin-top:1.2rem;}
+.libertad article{border-radius:var(--r-sm); padding:1.2rem 1.2rem 1.1rem; background:rgba(255,255,255,.75);
+  border:1px solid rgba(13,127,87,.22); box-shadow:0 10px 26px rgba(20,45,32,.07);
+  opacity:0; transform:translateY(14px); transition:all .6s var(--curva); transition-delay:calc(var(--i) * 140ms + 150ms);}
+.paso.activo .libertad article{opacity:1; transform:none;}
+.libertad i{font-size:1.35rem; color:var(--cyan);}
+.libertad b{display:block; font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:600; color:var(--white); margin:.5rem 0 .25rem; line-height:1.15;}
+.libertad span{font-size:.92rem; color:var(--muted); line-height:1.55;}
+@media (max-width:760px){ .libertad{grid-template-columns:1fr;} }
+.volver-repaso{display:block; margin:1.4rem auto 0; background:none; border:0; color:var(--gold2); font:600 .88rem 'Syne',sans-serif;
+  text-decoration:underline; text-underline-offset:3px; cursor:pointer; min-height:44px;}
+
 /* Quien pide menos movimiento lo recibe todo ya puesto, sin animar nada. */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -289,6 +347,9 @@ textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 4px var(
   .saludos span:first-child{opacity:1; transform:none;}
   .anillo .pago, .anillo .regalo{transition:none;}
   .btn, .dia{transition:none;}
+  .paso.activo{animation:none;}
+  #avance{transition:none;}
+  .libertad article{opacity:1; transform:none; transition:none;}
   .semana .d.sel{animation:none;}
   .palomita circle, .palomita path{animation:none; stroke-dashoffset:0;}
 }
@@ -309,150 +370,193 @@ textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 4px var(
 </nav>
 
 <div class="hoja">
-  <div id="cargando" class="bloque"><p style="margin:0;">Preparando su propuesta…</p></div>
+  <div id="cargando" class="bloque"><p style="margin:0;">Preparando tu propuesta…</p></div>
   <div id="aviso-config"></div>
 
   <div id="sin-propuesta" class="bloque oculto">
     <h2>Todavía no hay una propuesta preparada</h2>
-    <p class="pie">Cuando esté lista aparecerá aquí. Si cree que ya debería estar, escríbame.</p>
+    <p class="pie">Cuando esté lista aparecerá aquí. Si crees que ya debería estar, escríbeme.</p>
     <a class="btn wa" id="wa-sin" href="#" target="_blank" rel="noopener">
       <i class="fab fa-whatsapp"></i> Escribirme por WhatsApp</a>
   </div>
 
   <div id="todo" class="oculto">
 
-    <header class="portada">
-      <div class="letras" id="letras" aria-hidden="true"></div>
-      <span class="sello"><i class="fa-solid fa-feather"></i> Su propuesta de aprendizaje</span>
-      <div class="saludos" id="saludos" aria-hidden="true">
-        <span>Bonjour</span><span>Bienvenue</span><span>Allons-y !</span><span>À bientôt</span>
-      </div>
-      <h1><em id="nombre-portada"></em><span class="linea2">comencemos.</span></h1>
-      <p class="fecha" id="fecha-portada"></p>
-    </header>
-
-    <section class="bloque rv">
-      <p class="largo" id="mensaje"></p>
-    </section>
-
-    <section class="bloque rv" id="bloque-horario">
-      <p class="eyebrow">Su horario</p>
-      <h2>Confirmado con mi agenda</h2>
-      <p class="pie" id="pie-horario"></p>
-      <div class="semana" id="semana" aria-hidden="true"></div>
-      <div class="dias" id="dias"></div>
-      <p class="ayuda" id="ayuda"></p>
-      <p class="inicio oculto" id="inicio"><i class="fa-solid fa-calendar-check"></i><span></span></p>
-    </section>
-
-    <section class="bloque rv">
-      <p class="eyebrow">La propuesta</p>
-      <h2>Cotización</h2>
-      <p class="pie" id="pie-cotizacion">Tarifa preferencial, con horas de regalo por el paquete.</p>
-      <div class="cotiza">
-        <div class="anillo" id="anillo" role="img" aria-label="Horas del paquete y horas de regalo">
-          <svg viewBox="0 0 120 120">
-            <circle class="pista" cx="60" cy="60" r="52"/>
-            <circle class="pago" id="arco-pago" cx="60" cy="60" r="52"/>
-            <circle class="regalo" id="arco-regalo" cx="60" cy="60" r="52"/>
-          </svg>
-          <div class="centro"><b data-cuenta="0" data-fmt="horas" id="anillo-total">0</b><small>horas</small></div>
+    <!-- 1 · Bienvenida -->
+    <section class="paso" data-paso="1" data-titulo="Bienvenida">
+      <header class="portada">
+        <div class="letras" id="letras" aria-hidden="true"></div>
+        <span class="sello"><i class="fa-solid fa-feather"></i> Tu propuesta de aprendizaje</span>
+        <div class="saludos" id="saludos" aria-hidden="true">
+          <span>Bonjour</span><span>Bienvenue</span><span>Allons-y !</span><span>À bientôt</span>
         </div>
-        <div class="cifras" id="cifras"></div>
+        <h1><em id="nombre-portada"></em><span class="linea2">comencemos.</span></h1>
+        <p class="fecha" id="fecha-portada"></p>
+      </header>
+      <section class="bloque rv">
+        <p class="largo" id="mensaje"></p>
+        <div class="cta-inicio"><button class="btn" type="button" data-ir="2">Descubrir mi plan <i class="fa-solid fa-arrow-right"></i></button></div>
+      </section>
+    </section>
+
+    <!-- 2 · Tu ecosistema de aprendizaje -->
+    <section class="paso" data-paso="2" data-titulo="Tu ecosistema">
+      <div class="titulo-paso">
+        <p class="eyebrow">Tu ecosistema de aprendizaje</p>
+        <h2>Todo lo que <em>te acompaña</em></h2>
+        <p>Las clases son el centro, y alrededor de ellas tienes un espacio que trabaja contigo todos los días.</p>
       </div>
-      <p class="resumen" id="resumen"></p>
-      <div class="ventaja oculto" id="ventaja"></div>
-    </section>
-
-    <section class="bloque rv">
-      <p class="eyebrow">Incluido</p>
-      <h2>Lo que recibe</h2>
-      <ul class="incluye" id="incluye"></ul>
-      <p class="aparte oculto" id="aparte"></p>
-    </section>
-
-    <section class="bloque club rv" id="bloque-club">
-      <div class="burbujas" aria-hidden="true">
-        <span style="--r:0s">Bonjour !</span><span style="--r:1.6s">Ça va ?</span><span style="--r:3.1s">Et toi ?</span>
+      <div class="ecosistema">
+        <section class="bloque rv">
+          <p class="eyebrow">Incluido</p>
+          <h2>Lo que incluye tu plan</h2>
+          <ul class="incluye" id="incluye"></ul>
+          <p class="aparte oculto" id="aparte"></p>
+        </section>
+        <section class="bloque club rv" id="bloque-club">
+          <div class="burbujas" aria-hidden="true">
+            <span style="--r:0s">Bonjour !</span><span style="--r:1.6s">Ça va ?</span><span style="--r:3.1s">Et toi ?</span>
+          </div>
+          <p class="eyebrow" style="position:relative;">Un regalo más</p>
+          <h2 style="position:relative;">Vendredi entre amis</h2>
+          <span class="etiqueta" style="position:relative;">Gratis el primer mes</span>
+          <p style="position:relative;">El club de conversación es completamente gratuito durante tu primer mes. Es el lugar
+            para soltar la lengua con otras personas, no solo conmigo.</p>
+          <div class="dato" style="position:relative;"><i class="fa-regular fa-clock"></i> Todos los viernes · 6:30 pm</div>
+          <a class="btn claro" style="position:relative;" href="https://migueltillero-ship-it.github.io/VendrediEntreAmis/"
+             target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Conocer el club</a>
+        </section>
       </div>
-      <p class="eyebrow" style="position:relative;">Un regalo más</p>
-      <h2 style="position:relative;">Vendredi entre amis</h2>
-      <span class="etiqueta" style="position:relative;">Gratis el primer mes</span>
-      <p style="position:relative;">El club de conversación es completamente gratuito durante su primer mes. Sirve para
-        soltar la lengua con otras personas, no solo conmigo.</p>
-      <div class="dato" style="position:relative;"><i class="fa-regular fa-clock"></i> Todos los viernes · 6:30 pm</div>
-      <a class="btn claro" style="position:relative;" href="https://migueltillero-ship-it.github.io/VendrediEntreAmis/"
-         target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Conocer el club</a>
     </section>
 
-    <section class="bloque rv oculto" id="bloque-compromiso">
-      <p class="eyebrow">Mi compromiso</p>
-      <h2>Un acompañamiento a su medida</h2>
-      <p class="largo" id="compromiso"></p>
+    <!-- 3 · Tu ritmo semanal -->
+    <section class="paso" data-paso="3" data-titulo="Tu ritmo semanal">
+      <div class="titulo-paso">
+        <p class="eyebrow">Tu ritmo semanal</p>
+        <h2>Tu <em>horario</em></h2>
+        <p>Revisado con mi agenda. Marca el que prefieras; si alguno no te acomoda, lo ajustamos al final.</p>
+      </div>
+      <section class="bloque rv" id="bloque-horario">
+        <p class="eyebrow">Tu horario</p>
+        <h2>Confirmado con mi agenda</h2>
+        <p class="pie" id="pie-horario"></p>
+        <div class="semana" id="semana" aria-hidden="true"></div>
+        <div class="dias" id="dias"></div>
+        <p class="ayuda" id="ayuda"></p>
+        <p class="inicio oculto" id="inicio"><i class="fa-solid fa-calendar-check"></i><span></span></p>
+      </section>
     </section>
 
-    <section class="bloque decision rv" id="bloque-decision">
-      <p class="eyebrow">Su respuesta</p>
-      <h2>¿Comenzamos?</h2>
-
-      <div id="antes">
-        <p class="largo">Si le parece bien, puede dejar su horario asegurado con un solo clic.
-          Y si prefiere comentarme algo antes, hay un espacio justo aquí debajo.</p>
-        <p class="eleccion oculto" id="eleccion"></p>
-        <div class="botones">
-          <button class="btn" id="btn-asegurar"><i class="fa-solid fa-circle-check"></i> Quiero asegurar mi horario</button>
-          <button class="btn fantasma" id="btn-comentar"><i class="fa-regular fa-comment"></i> Quiero comentar algo</button>
+    <!-- 4 · Tu inversión -->
+    <section class="paso" data-paso="4" data-titulo="Tu inversión">
+      <div class="titulo-paso">
+        <p class="eyebrow">Tu inversión</p>
+        <h2>Lo que <em>inviertes</em> y lo que recibes</h2>
+      </div>
+      <section class="bloque rv">
+        <p class="eyebrow">La propuesta</p>
+        <h2>Tu cotización</h2>
+        <p class="pie" id="pie-cotizacion">Tarifa preferencial.</p>
+        <div class="cotiza">
+          <div class="anillo" id="anillo" role="img" aria-label="Horas de clase y horas bonificadas">
+            <svg viewBox="0 0 120 120">
+              <circle class="pista" cx="60" cy="60" r="52"/>
+              <circle class="pago" id="arco-pago" cx="60" cy="60" r="52"/>
+              <circle class="regalo" id="arco-regalo" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="centro"><b data-cuenta="0" data-fmt="horas" id="anillo-total">0</b><small>horas</small></div>
+          </div>
+          <div class="cifras" id="cifras"></div>
         </div>
-        <div id="caja-comentario" class="oculto" style="margin-top:1.4rem;">
-          <textarea id="texto-comentario" placeholder="Cuénteme lo que quiera: otro horario, una duda, lo que necesita…"></textarea>
-          <p style="margin:1rem 0 0;">
-            <button class="btn cyan" id="btn-enviar-comentario"><i class="fa-solid fa-paper-plane"></i> Enviar comentario</button>
-          </p>
+        <p class="resumen" id="resumen"></p>
+        <div class="ventaja oculto" id="ventaja"></div>
+      </section>
+    </section>
+
+    <!-- 5 · Claridad y flexibilidad -->
+    <section class="paso" data-paso="5" data-titulo="Claridad y flexibilidad">
+      <div class="titulo-paso">
+        <p class="eyebrow">Claridad y flexibilidad</p>
+        <h2>Libertad <em id="libertad-titulo">semanal</em></h2>
+        <p>Un compromiso claro, que se adapta a tu vida y no al revés.</p>
+      </div>
+      <section class="bloque rv oculto" id="bloque-compromiso">
+        <p class="eyebrow">Mi compromiso</p>
+        <h2>Un acompañamiento a tu medida</h2>
+        <p class="largo" id="compromiso"></p>
+      </section>
+      <div class="libertad" id="libertad"></div>
+    </section>
+
+    <!-- 6 · ¿Comenzamos? -->
+    <section class="paso" data-paso="6" data-titulo="¿Comenzamos?">
+      <section class="bloque decision rv" id="bloque-decision">
+        <p class="eyebrow">Tu respuesta</p>
+        <h2>¿Comenzamos?</h2>
+        <div id="antes">
+          <p class="largo">Con un clic dejas tu horario confirmado y empezamos. Si prefieres ajustar algo antes, también es el momento.</p>
+          <p class="eleccion oculto" id="eleccion"></p>
+          <div class="botones">
+            <button class="btn" id="btn-asegurar"><i class="fa-solid fa-circle-check"></i> Confirmar mi horario y comenzar</button>
+            <button class="btn fantasma" id="btn-comentar"><i class="fa-regular fa-comment"></i> Prefiero ajustar algún detalle antes</button>
+          </div>
+          <div id="caja-comentario" class="oculto" style="margin-top:1.4rem;">
+            <textarea id="texto-comentario" placeholder="Cuéntame lo que quieras: otro horario, una duda, lo que necesites…"></textarea>
+            <div class="botones" style="margin-top:1rem;">
+              <button class="btn cyan" id="btn-enviar-comentario"><i class="fa-solid fa-paper-plane"></i> Enviar comentario</button>
+              <a class="btn wa" id="wa-ajuste" href="#" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Conversarlo por WhatsApp</a>
+            </div>
+          </div>
         </div>
+        <div id="msg-decision"></div>
+      </section>
+
+      <section class="bloque oculto" id="bloque-pago">
+        <p class="eyebrow">Para dejarlo asegurado</p>
+        <h2>Datos para tu pago</h2>
+        <p class="pie">Cuando te venga bien. Elige la vía que te resulte más cómoda y, al terminar,
+          envíame el comprobante por WhatsApp.</p>
+        <div class="banco">
+          <article><small>Transferencia · albo</small><b><span data-pago="clabe_albo"></span></b>
+            <small style="margin-top:0.6rem;">Beneficiario</small>
+            <b style="font-size:0.92rem;">Miguel David Tillero Álvarez</b><br>
+            <button class="copiar" data-pago-copiar="clabe_albo"><i class="fa fa-copy"></i> Copiar CLABE</button></article>
+          <article><small>Transferencia · Nu</small><b><span data-pago="clabe_nu"></span></b>
+            <small style="margin-top:0.6rem;">Beneficiario</small>
+            <b style="font-size:0.92rem;">Miguel David Tillero Álvarez</b><br>
+            <button class="copiar" data-pago-copiar="clabe_nu"><i class="fa fa-copy"></i> Copiar CLABE</button></article>
+          <article><small>Desde el exterior · Remitly</small><b>miguelt4540</b>
+            <a href="https://remitly.com/pay/miguelt4540" target="_blank" rel="noopener"
+               style="display:inline-block;margin-top:0.5rem;font-size:0.85rem;color:var(--gold2);">
+               remitly.com/pay/miguelt4540</a></article>
+        </div>
+        <p style="margin:1.6rem 0 0;">
+          <a class="btn wa" id="wa-pago" href="#" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Enviar comprobante por WhatsApp</a>
+        </p>
+      </section>
+      <button class="volver-repaso oculto" id="btn-repasar" type="button">Volver a repasar mi propuesta</button>
+
+      <div class="firma rv" id="firma">
+        <div class="filete"></div>
+        <div class="nombre">Miguel Tillero</div>
+        <div class="cargo">Profesor de francés · San Cristóbal de Las Casas</div>
       </div>
-
-      <div id="msg-decision"></div>
-    </section>
-
-    <section class="bloque oculto" id="bloque-pago">
-      <p class="eyebrow">Para dejarlo asegurado</p>
-      <h2>Datos para su pago</h2>
-      <p class="pie">Cuando le venga bien. Elija la vía que le resulte más cómoda y, al terminar,
-        envíeme el comprobante por WhatsApp.</p>
-      <div class="banco">
-        <article><small>Transferencia · albo</small><b><span data-pago="clabe_albo"></span></b>
-          <small style="margin-top:0.6rem;">Beneficiario</small>
-          <b style="font-size:0.92rem;">Miguel David Tillero Álvarez</b><br>
-          <button class="copiar" data-pago-copiar="clabe_albo"><i class="fa fa-copy"></i> Copiar CLABE</button></article>
-        <article><small>Transferencia · Nu</small><b><span data-pago="clabe_nu"></span></b>
-          <small style="margin-top:0.6rem;">Beneficiario</small>
-          <b style="font-size:0.92rem;">Miguel David Tillero Álvarez</b><br>
-          <button class="copiar" data-pago-copiar="clabe_nu"><i class="fa fa-copy"></i> Copiar CLABE</button></article>
-        <article><small>Desde el exterior · Remitly</small><b>miguelt4540</b>
-          <a href="https://remitly.com/pay/miguelt4540" target="_blank" rel="noopener"
-             style="display:inline-block;margin-top:0.5rem;font-size:0.85rem;color:var(--gold2);">
-             remitly.com/pay/miguelt4540</a></article>
+      <!-- Firma: tarjeta de Miguel Tillero (el QR lleva al sitio) -->
+      <div class="firma-mt" style="text-align:center;margin:2rem 0 0;">
+        <p style="margin:0 0 .6rem;font-size:.9rem;opacity:.8;">Profesor de francés · Vive el francés</p>
+        <img src="assets/images/firma-miguel-tillero.jpg" width="420" alt="Miguel Tillero · Especialista del idioma francés" style="max-width:100%;height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(20,45,32,.18);">
       </div>
-      <p style="margin:1.6rem 0 0;">
-        <a class="btn wa" id="wa-pago" href="#" target="_blank" rel="noopener">
-          <i class="fab fa-whatsapp"></i> Enviar comprobante por WhatsApp</a>
-      </p>
     </section>
-
-    <div class="firma rv" id="firma">
-      <div class="filete"></div>
-      <div class="nombre">Miguel Tillero</div>
-      <div class="cargo">Profesor de francés · San Cristóbal de Las Casas</div>
-    </div>
-
-    <!-- Firma: tarjeta de Miguel Tillero (el QR lleva al sitio) -->
-    <div class="firma-mt" style="text-align:center;margin:2rem 0 0;">
-      <p style="margin:0 0 .6rem;font-size:.9rem;opacity:.8;">Profesor de francés · Vive el francés</p>
-      <img src="assets/images/firma-miguel-tillero.jpg" width="420" alt="Miguel Tillero · Especialista del idioma francés" style="max-width:100%;height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(20,45,32,.18);">
-    </div>
   </div>
 </div>
 </div>
+
+<nav class="navpasos oculto" id="navpasos" aria-label="Pasos de la propuesta">
+  <button class="btn fantasma" id="btn-anterior" type="button"><i class="fa-solid fa-arrow-left"></i><span class="txt">Anterior</span></button>
+  <div class="cuenta"><span id="paso-cuenta">Paso 1 de 6</span><small id="paso-nombre">Bienvenida</small><div class="puntos" id="puntos"></div></div>
+  <button class="btn" id="btn-siguiente" type="button"><span class="txt">Siguiente</span><i class="fa-solid fa-arrow-right"></i></button>
+</nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -460,7 +564,7 @@ textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 4px var(
 <script src="assets/js/datos-pago.js?v=1"></script>
 <script src="assets/js/auth-helpers.js?v=1790462574"></script>
 <script>
-/* Su propuesta.
+/* Tu propuesta, por pasos.
  *
  * La propuesta es una fila de la base, una por estudiante: la página no lleva
  * texto de nadie escrito dentro, así que la misma sirve para toda persona
@@ -472,6 +576,11 @@ textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 4px var(
  *
  * Al responder no se escribe directamente en la tabla: se llama a
  * responder_propuesta(), que comprueba que la propuesta sea suya.
+ *
+ * Se recorre en seis diapositivas, del valor al precio y de ahí a la
+ * decisión: bienvenida, ecosistema, horario, inversión, flexibilidad y
+ * respuesta. Con flechas del teclado, deslizando en el móvil o con los
+ * botones de abajo; #3 en la dirección abre directamente ese paso.
  *
  * Todo el movimiento se apaga solo para quien pide menos animación: ve el
  * contenido final, completo y sin esperas.
@@ -523,11 +632,14 @@ async function iniciar(){
   propuesta = data[0];
   pintar();
   el('todo').classList.remove('oculto');
+  el('navpasos').classList.remove('oculto');
   preparar();
   /* Que Miguel sepa si la abrió. No avisa a nadie: queda en la base. */
   if (!propuesta.visto_en) supabaseClient.rpc('marcar_propuesta_vista', { p_propuesta: propuesta.id });
 
-  if (propuesta.estado === 'aceptada') recordarEleccion();
+  /* Si ya aceptó, va directo a su confirmación con los datos de pago. */
+  if (propuesta.estado === 'aceptada'){ irPaso(6, true); recordarEleccion(); }
+  else { const n = parseInt((location.hash || '').slice(1), 10); irPaso(n >= 1 && n <= 6 ? n : 1, true); }
 }
 
 /* ── Contenido ─────────────────────────────────────────────────────────── */
@@ -549,8 +661,8 @@ function pintar(){
   nom.appendChild(document.createTextNode(','));
   el('fecha-portada').textContent = 'Preparada el ' + fechaLarga(p.creado_en);
   sembrarLetras();
-  el('mensaje').textContent = p.mensaje || ('Gracias por su confianza, ' + nombre +
-    '. Esta propuesta reúne su horario, la cotización y todo lo que incluye.');
+  el('mensaje').textContent = p.mensaje || ('Gracias por tu confianza, ' + nombre +
+    '. Esta propuesta reúne tu plan, tu horario y todo lo que incluye. Recórrela paso a paso.');
 
   /* Horario */
   const slots = [];
@@ -586,68 +698,91 @@ function pintar(){
   el('pie-horario').textContent = p.duracion_minutos
     ? 'Clases de ' + (p.duracion_minutos >= 60
         ? Math.floor(p.duracion_minutos / 60) + ' h' + (p.duracion_minutos % 60 ? ' ' + (p.duracion_minutos % 60) + ' min' : '')
-        : p.duracion_minutos + ' min') + ', como usted lo indicó.'
-    : 'Los espacios que solicitó, revisados con mi agenda.';
+        : p.duracion_minutos + ' min') + ', como lo indicaste.'
+    : 'Los espacios que pediste, revisados con mi agenda.';
   el('ayuda').textContent = slots.length > 1
-    ? 'Toque el horario que prefiera. Puede marcar más de uno, y si ninguno le acomoda, cuéntemelo abajo.'
+    ? 'Toca el horario que prefieras. Puedes marcar más de uno, y si ninguno te acomoda, cuéntamelo en el último paso.'
     : '';
   if (h.inicio){
     el('inicio').classList.remove('oculto');
     el('inicio').lastChild.textContent = h.inicio;
   }
 
-  /* Cifras y anillo */
-  const paquete = Number(p.horas_paquete), regalo = Number(p.horas_regalo), total = paquete + regalo;
+  /* Cifras y anillo. Con tarifa_regular (opcional en horario) se ancla el
+     precio: la tarifa habitual tachada, la preferencial, el ahorro real y el
+     costo efectivo por hora contando las horas bonificadas. Sin ella, la
+     cotización de siempre. */
+  const paquete = Number(p.horas_paquete), regalo = Number(p.horas_regalo || 0), total = paquete + regalo;
+  const semanal = h.periodo === 'semana';
+  const regular = Number(h.tarifa_regular || 0), tarifa = Number(p.tarifa);
+  const anclado = regular > tarifa;
+  const paga = tarifa * paquete;
   const cifras = el('cifras'); cifras.innerHTML = '';
-  const cifra = function(rotulo, valor, extra, cuenta, fmt){
+  const cifra = function(rotulo, valor, extra, cuenta, fmt, nota, tachado){
     const d = texto('div', 'cifra' + (extra ? ' ' + extra : ''));
-    d.appendChild(texto('small', '', rotulo));
-    const b = texto('b', '', valor);
-    b.dataset.cuenta = cuenta; b.dataset.fmt = fmt; b.dataset.moneda = p.moneda;
+    const sm = texto('small', '', rotulo); if (nota) sm.appendChild(texto('em', '', nota)); d.appendChild(sm);
+    const b = texto('b');
+    if (tachado) b.appendChild(texto('s', '', valor));
+    else { b.textContent = valor; b.dataset.cuenta = cuenta; b.dataset.fmt = fmt; b.dataset.moneda = p.moneda; }
     d.appendChild(b); cifras.appendChild(d);
   };
-  cifra('Por hora', dinero(p.tarifa, p.moneda), 'dinero', p.tarifa, 'dinero');
-  /* Una propuesta semanal (horario.periodo = "semana") muestra lo de una semana:
-     con muchas horas, la cifra total de golpe asusta más de lo que informa. */
-  const semanal = h.periodo === 'semana';
-  cifra(semanal ? 'Por semana' : 'Paquete', horas(paquete) + ' h', '', paquete, 'horas-h');
-  if (regalo > 0) cifra('De regalo', '+' + horas(regalo) + ' h', 'regalo', regalo, 'mas-h');
-  cifra(semanal ? 'Inversión por semana' : 'Inversión del paquete', dinero(Number(p.tarifa) * paquete, p.moneda), 'total dinero',
-        Number(p.tarifa) * paquete, 'dinero');
-  el('pie-cotizacion').textContent = regalo > 0 ? 'Tarifa preferencial, con horas de regalo por el paquete.' : 'Tarifa preferencial.';
+  if (anclado) cifra('Tarifa habitual', dinero(regular, p.moneda), 'dinero habitual', 0, '', 'por hora', true);
+  cifra(anclado ? 'Tarifa preferencial' : 'Por hora', dinero(tarifa, p.moneda), 'dinero' + (anclado ? ' preferente' : ''), tarifa, 'dinero', anclado ? 'programa intensivo' : '');
+  cifra(semanal ? 'Horas por semana' : 'Paquete', horas(paquete) + ' h', '', paquete, 'horas-h');
+  if (regalo > 0) cifra('Horas bonificadas', '+' + horas(regalo) + ' h', 'regalo', regalo, 'mas-h', semanal ? 'cada semana' : 'con el paquete');
+  cifra(semanal ? 'Inversión semanal' : 'Inversión del paquete', dinero(paga, p.moneda), 'total dinero', paga, 'dinero');
+  el('pie-cotizacion').textContent = anclado
+    ? 'Tarifa preferencial de programa intensivo' + (regalo > 0 ? ', con horas bonificadas.' : '.')
+    : (regalo > 0 ? 'Tarifa preferencial, con horas bonificadas.' : 'Tarifa preferencial.');
   el('anillo-total').dataset.cuenta = total;
   el('anillo-total').textContent = horas(total);
 
   const r = el('resumen'); r.innerHTML = '';
-  r.appendChild(document.createTextNode(semanal ? 'Cada semana recibe ' : 'En total recibe '));
+  r.appendChild(document.createTextNode(semanal ? 'Cada semana recibes ' : 'En total recibes '));
   r.appendChild(texto('b', '', horas(total) + ' horas de clase'));
   r.appendChild(document.createTextNode(regalo > 0
-    ? ': ' + horas(paquete) + ' del paquete y ' + horas(regalo) + ' de regalo, sin costo.' : '.'));
+    ? ': ' + horas(paquete) + ' de tu plan y ' + horas(regalo) + ' bonificadas, sin costo.' : '.'));
 
-  /* Beneficios en realce: valor a precio regular frente a lo que paga */
-  const regular = Number(h.tarifa_regular || 0);
-  if (regular > Number(p.tarifa)){
-    const valor = regular * total, paga = Number(p.tarifa) * paquete, ahorro = valor - paga;
-    const pct = Math.round(ahorro * 100 / valor);
-    const unidad = semanal ? 'tu semana' : 'tu paquete';
-    const v = el('ventaja'); v.innerHTML = '';
+  /* La ganancia, en grande: valor a tarifa habitual frente a lo que inviertes. */
+  const v = el('ventaja'); v.innerHTML = ''; v.classList.add('oculto');
+  if (anclado || regalo > 0){
+    const ref = anclado ? regular : tarifa;
+    const valor = ref * total, ahorro = valor - paga, pct = valor ? Math.round(ahorro * 100 / valor) : 0;
+    const unidad = semanal ? 'tu semana' : 'tu plan';
     v.appendChild(texto('div', 'tit', 'Lo que ganas con esta propuesta'));
     const f = texto('div', 'fila3');
     const caja = (rot, val, cls, tachado) => { const d = texto('div', cls || ''); d.appendChild(texto('small', '', rot));
       const b = texto('b'); if (tachado){ b.appendChild(texto('s', '', val)); } else b.textContent = val; d.appendChild(b); return d; };
-    f.appendChild(caja('Valor de ' + unidad + ' a precio regular', dinero(valor, p.moneda), '', true));
+    f.appendChild(caja('Valor de ' + unidad + (anclado ? ' a tarifa habitual' : ''), dinero(valor, p.moneda), '', true));
     f.appendChild(texto('span', 'op', '→'));
     f.appendChild(caja('Tu inversión', dinero(paga, p.moneda)));
     f.appendChild(texto('span', 'op', '='));
-    f.appendChild(caja('Ahorras', dinero(ahorro, p.moneda) + ' · ' + pct + ' %', 'gana'));
+    f.appendChild(caja(semanal ? 'Ahorro semanal real' : 'Ahorro real', dinero(ahorro, p.moneda) + ' · ' + pct + ' %', 'gana'));
     v.appendChild(f);
     const ch = texto('div', 'chips');
-    ch.appendChild(texto('span', '', 'Precio regular ' + dinero(regular, p.moneda) + ' la hora → tu precio ' + dinero(p.tarifa, p.moneda)));
-    if (regalo > 0) ch.appendChild(texto('span', '', '+' + horas(regalo) + ' h de regalo ' + (semanal ? 'cada semana' : 'con el paquete')));
-    (h.beneficios || []).forEach(t => ch.appendChild(texto('span', '', t)));
+    if (regalo > 0) ch.appendChild(texto('span', '', 'Costo efectivo por hora: ' + dinero(paga / total, p.moneda) + ', contando las horas bonificadas'));
+    if (anclado) ch.appendChild(texto('span', '', 'Tarifa habitual ' + dinero(regular, p.moneda) + ' → tu tarifa ' + dinero(tarifa, p.moneda)));
     v.appendChild(ch);
     v.classList.remove('oculto');
   }
+
+  /* Libertad: tres certezas para decidir tranquilo. */
+  const lib = el('libertad'); lib.innerHTML = '';
+  el('libertad-titulo').textContent = semanal ? 'semanal' : 'para avanzar';
+  const tarjetas = semanal ? [
+    ['fa-calendar-week', 'Inversión semana a semana', 'Se cubre al inicio de cada semana: nunca adelantas más de lo que vas a usar.'],
+    ['fa-scale-balanced', 'Se ajusta sola', 'Si una semana tiene menos clases, por un feriado o un imprevisto, inviertes menos esa semana.'],
+    ['fa-sliders', 'Tu ritmo, sin ataduras', 'Puedes adaptar el ritmo o las horas cuando lo necesites: el plan se mueve contigo.']
+  ] : [
+    ['fa-calendar-check', 'Cuando te venga bien', 'El pago se hace cuando te resulte cómodo y no condiciona el inicio de tus clases.'],
+    ['fa-rotate', 'Ninguna hora se pierde', 'Si una clase se mueve con aviso, se reprograma: tus horas son tuyas.'],
+    ['fa-sliders', 'Tu ritmo, sin ataduras', 'Puedes adaptar el ritmo o las horas cuando lo necesites: el plan se mueve contigo.']
+  ];
+  tarjetas.forEach(function(t, i){
+    const a = texto('article'); a.style.setProperty('--i', i);
+    a.appendChild(texto('i', 'fa-solid ' + t[0])); a.appendChild(texto('b', '', t[1])); a.appendChild(texto('span', '', t[2]));
+    lib.appendChild(a);
+  });
 
   /* Incluye */
   const lista = el('incluye'); lista.innerHTML = '';
@@ -663,7 +798,10 @@ function pintar(){
   if (p.compromiso){ el('compromiso').textContent = p.compromiso; el('bloque-compromiso').classList.remove('oculto'); }
 
   el('wa-pago').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(
-    'Hola Miguel, soy ' + (perfil.nombre_completo || '') + '. Te envío el comprobante de pago de mi paquete.');
+    'Hola Miguel, soy ' + (perfil.nombre_completo || '') + '. Te envío el comprobante de pago' + (semanal ? ' de esta semana.' : ' de mi paquete.'));
+  pintarResumen();
+  el('wa-ajuste').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(
+    'Hola Miguel, soy ' + (perfil.nombre_completo || '') + '. Vi mi propuesta y me gustaría ajustar un detalle.');
 
   if (p.estado === 'aceptada') mostrarAceptada();
 }
@@ -679,15 +817,21 @@ function alternar(boton, slot){
     const marcado = Array.from(elegidos).some(s => sinTildes(s.dia).indexOf(d.dataset.dia) === 0);
     d.classList.toggle('sel', marcado);
   });
-  const caja = el('eleccion');
-  if (elegidos.size){
-    caja.textContent = 'Su elección: ' + resumenEleccion();
-    caja.classList.remove('oculto');
-  } else caja.classList.add('oculto');
+  pintarResumen();
 }
 function resumenEleccion(){
   return Array.from(elegidos).map(s => s.dia + ', ' + s.hora).join(' · ');
 }
+/* Sin nada marcado, el resumen es el horario confirmado de la propuesta. */
+function confirmados(){ return (el('bloque-horario')._slots || []).filter(s => s.tipo === 'confirmado'); }
+function soloConfirmados(){ const t = el('bloque-horario')._slots || []; return t.length > 0 && t.every(s => s.tipo === 'confirmado'); }
+function resumenHorario(){
+  if (elegidos.size) return 'Tu elección: ' + resumenEleccion();
+  const c = confirmados(); if (!c.length) return '';
+  const horasIguales = c.every(s => s.hora === c[0].hora);
+  return 'Tu horario: ' + (horasIguales ? c.map(s => s.dia).join(', ') + ' · ' + c[0].hora : c.map(s => s.dia + ', ' + s.hora).join(' · '));
+}
+function pintarResumen(){ const caja = el('eleccion'), t = resumenHorario(); caja.textContent = t; caja.classList.toggle('oculto', !t); }
 
 /* ── Movimiento ────────────────────────────────────────────────────────── */
 
@@ -746,14 +890,6 @@ function dibujarAnillo(){
 }
 
 function preparar(){
-  /* Barra de avance */
-  const barra = el('avance');
-  const alvance = function(){
-    const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-    barra.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-  };
-  window.addEventListener('scroll', alvance, { passive:true }); alvance();
-
   /* Saludos que rotan */
   const palabras = Array.from(el('saludos').children);
   if (palabras.length){
@@ -766,22 +902,58 @@ function preparar(){
     }
   }
 
-  /* Revelado al hacer scroll. Sin IntersectionObserver, todo a la vista. */
-  const bloques = Array.from(document.querySelectorAll('.rv'));
-  const mostrar = function(b){
-    b.classList.add('on');
-    b.querySelectorAll('[data-cuenta]').forEach(contar);
-    if (b.contains(el('anillo'))) dibujarAnillo();
-  };
-  if (!('IntersectionObserver' in window) || MENOS_MOVIMIENTO){
-    bloques.forEach(mostrar);
-    if (MENOS_MOVIMIENTO) document.querySelectorAll('.semana').forEach(s => s.classList.add('on'));
-  } else {
-    const io = new IntersectionObserver(function(entradas){
-      entradas.forEach(function(e){ if (e.isIntersecting){ mostrar(e.target); io.unobserve(e.target); } });
-    }, { threshold:0.18, rootMargin:'0px 0px -6% 0px' });
-    bloques.forEach(function(b, i){ b.style.setProperty('--d', Math.min(i, 2) * 90 + 'ms'); io.observe(b); });
-  }
+  /* Botones, teclado y deslizamiento */
+  el('puntos').innerHTML = '';
+  for (let i = 1; i <= TOTAL_PASOS; i++) el('puntos').appendChild(texto('i'));
+  el('btn-anterior').addEventListener('click', () => irPaso(pasoActual - 1));
+  el('btn-siguiente').addEventListener('click', () => irPaso(pasoActual + 1));
+  document.addEventListener('click', function(e){ const b = e.target.closest('[data-ir]'); if (b) irPaso(Number(b.dataset.ir)); });
+  el('btn-repasar').addEventListener('click', () => irPaso(1));
+  document.addEventListener('keydown', function(e){
+    if (/^(TEXTAREA|INPUT|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
+    if (e.key === 'ArrowRight') irPaso(pasoActual + 1);
+    else if (e.key === 'ArrowLeft') irPaso(pasoActual - 1);
+  });
+  let x0 = null, y0 = null;
+  document.addEventListener('touchstart', function(e){
+    if (e.target.closest('textarea, input, .dias')) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive:true });
+  document.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) irPaso(pasoActual + (dx < 0 ? 1 : -1));
+  }, { passive:true });
+}
+
+/* ── Pasos ─────────────────────────────────────────────────────────────── */
+const TOTAL_PASOS = 6;
+let pasoActual = 0;
+function irPaso(n, inicial){
+  n = Math.max(1, Math.min(TOTAL_PASOS, n));
+  if (n === pasoActual && !inicial) return;
+  const atras = n < pasoActual;
+  document.querySelectorAll('.paso').forEach(function(s){
+    const activo = Number(s.dataset.paso) === n;
+    s.classList.toggle('activo', activo); s.classList.toggle('atras', activo && atras);
+  });
+  pasoActual = n;
+  const actual = document.querySelector('.paso[data-paso="' + n + '"]');
+  /* Al entrar: se revela su contenido, suben los números y, en la inversión,
+     el anillo se dibuja de nuevo cada vez. */
+  actual.querySelectorAll('.rv').forEach(b => b.classList.add('on'));
+  actual.querySelectorAll('.semana').forEach(b => b.classList.add('on'));
+  if (n === 4){
+    actual.querySelectorAll('[data-cuenta]').forEach(function(nodo){ delete nodo.dataset.contado; contar(nodo); });
+    dibujarAnillo();
+  } else actual.querySelectorAll('[data-cuenta]').forEach(contar);
+  el('avance').style.width = (n / TOTAL_PASOS * 100) + '%';
+  el('paso-cuenta').textContent = 'Paso ' + n + ' de ' + TOTAL_PASOS;
+  el('paso-nombre').textContent = actual.dataset.titulo || '';
+  Array.from(el('puntos').children).forEach((p, i) => p.classList.toggle('on', i === n - 1));
+  el('btn-anterior').hidden = n === 1;
+  el('btn-siguiente').hidden = n === TOTAL_PASOS;
+  if (!inicial) window.scrollTo({ top: 0, behavior: MENOS_MOVIMIENTO ? 'auto' : 'smooth' });
+  if (history.replaceState) history.replaceState(null, '', '#' + n);
 }
 
 /* Confeti de la casa: papel verde, crema y oro. Dura dos segundos y se quita. */
@@ -818,12 +990,12 @@ function mostrarAceptada(eleccion){
   caja.insertAdjacentHTML('beforeend',
     '<svg class="palomita" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26"/><path d="M16 29l8 8 16-17"/></svg>');
   const aviso = texto('div', 'aviso ok',
-    'Gracias, ' + primerNombre() + '. Recibí su respuesta' + (eleccion ? ' y su elección: ' + eleccion : '') + '. ' +
-    'Para dejar su horario asegurado, puede realizar el pago del paquete cuando le venga bien; abajo están los datos. ' +
-    'Y escríbame por WhatsApp para confirmar día y hora de su primera clase.');
+    '¡Bienvenido a bordo, ' + primerNombre() + '! Recibí tu confirmación' + (eleccion ? ': ' + eleccion : '') + '. ' +
+    'Abajo tienes los datos de pago, para cuando te venga bien; tus clases no dependen de ello.');
   caja.appendChild(aviso);
   el('bloque-pago').classList.remove('oculto');
   el('bloque-pago').classList.add('on');
+  el('btn-repasar').classList.remove('oculto');
 }
 
 /* Si vuelve a entrar después de aceptar, se le recuerda qué eligió. */
@@ -852,29 +1024,32 @@ function avisarMiguel(asunto, cuerpo){
 el('btn-asegurar').addEventListener('click', async function(){
   /* Si hay varios horarios, hace falta saber cuál quiere: sin eso, «asegurar»
      no dice qué se asegura. */
-  const hayOpciones = el('dias').children.length > 1;
+  /* Si todos los horarios están confirmados, se aceptan tal cual: no hace
+     falta marcar nada. Solo cuando hay alternativas hay que elegir. */
+  const hayOpciones = el('dias').children.length > 1 && !soloConfirmados();
   if (hayOpciones && !elegidos.size){
-    msg(el('msg-decision'), 'Antes, toque arriba el horario que prefiera (puede marcar más de uno).', 'error');
-    el('bloque-horario').scrollIntoView({ behavior:'smooth', block:'start' });
+    msg(el('msg-decision'), 'Antes, marca en el paso 3 el horario que prefieras (puedes elegir más de uno).', 'error');
+    irPaso(3);
     document.querySelectorAll('#dias .dia').forEach(function(d){
       d.classList.remove('sacude'); void d.offsetWidth; d.classList.add('sacude');
     });
     return;
   }
-  const eleccion = elegidos.size ? resumenEleccion() : null;
+  const eleccion = elegidos.size ? resumenEleccion()
+    : (soloConfirmados() ? resumenHorario().replace(/^Tu horario: /, '') : null);
   const b = el('btn-asegurar');
   b.disabled = true; b.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Un momento…';
   const { error } = await supabaseClient.rpc('responder_propuesta',
     { p_propuesta: propuesta.id, p_tipo: 'acepta', p_texto: eleccion });
   if (error){
     msg(el('msg-decision'), 'No se pudo registrar: ' + error.message, 'error');
-    b.disabled = false; b.innerHTML = '<i class="fa-solid fa-circle-check"></i> Quiero asegurar mi horario';
+    b.disabled = false; b.innerHTML = '<i class="fa-solid fa-circle-check"></i> Confirmar mi horario y comenzar';
     return;
   }
   propuesta.estado = 'aceptada';
   avisarMiguel('Quiere asegurar su horario',
     (eleccion ? 'Eligió: ' + eleccion + '\n\n' : 'No marcó ningún horario.\n\n') +
-    'Falta que haga el pago del paquete y que le confirmes día y hora de la primera clase.')
+    'Falta el pago' + ((propuesta.horario || {}).periodo === 'semana' ? ' de la semana' : ' del paquete') + ' y confirmarle día y hora de la próxima clase.')
     .catch(function(e){ console.warn('Aviso no salió:', e); });
   mostrarAceptada(eleccion);
   lanzarConfeti();
@@ -888,7 +1063,7 @@ el('btn-comentar').addEventListener('click', function(){
 
 el('btn-enviar-comentario').addEventListener('click', async function(){
   const t = el('texto-comentario').value.trim();
-  if (!t){ msg(el('msg-decision'), 'Escriba primero su comentario.', 'error'); return; }
+  if (!t){ msg(el('msg-decision'), 'Escribe primero tu comentario.', 'error'); return; }
   const b = el('btn-enviar-comentario');
   b.disabled = true; b.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Enviando…';
   const { error } = await supabaseClient.rpc('responder_propuesta',
@@ -899,7 +1074,7 @@ el('btn-enviar-comentario').addEventListener('click', async function(){
     .catch(function(e){ console.warn('Aviso no salió:', e); });
   el('texto-comentario').value = '';
   el('caja-comentario').classList.add('oculto');
-  msg(el('msg-decision'), 'Gracias, recibí su comentario. Le respondo en breve.', 'ok');
+  msg(el('msg-decision'), 'Gracias, recibí tu comentario. Te respondo en breve.', 'ok');
 });
 
 document.addEventListener('click', function(e){
