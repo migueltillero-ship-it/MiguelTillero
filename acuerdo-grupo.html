@@ -111,6 +111,7 @@ input[type=text]:focus{outline:none;border-color:var(--champagne)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="assets/js/supabase-config.js?v=1790462574"></script>
+<script src="assets/js/beca.js?v=1"></script>
 <script src="assets/js/auth-helpers.js?v=1790600000"></script>
 <script>
 /* Todo lo que viene de la base se pone con textContent. Los tres actos se
@@ -182,14 +183,14 @@ function pintar(){
       enLinea ? 'En las sesiones en línea trabajamos con la cámara encendida: ver tu boca y tu gesto es parte de cómo corrijo la pronunciación.' : 'En presencial, te pido puntualidad y llegar con el material revisado.'
     ]],
     ['Asistencia', ['Las clases de grupo se dan en su horario y no se reprograman de manera individual. Si faltas, no te quedas sin el contenido: en tu espacio están la presentación y la práctica de la sesión, y te digo qué repasar para no perder el hilo.']],
-    ['La inversión', [
+    perfil.becado ? null : ['La inversión', [
       g.costo ? 'La mensualidad del grupo es de ' + dinero(g.costo) + '. Los datos de pago están en tu espacio, en «Pagos».' : 'Los datos de pago están en tu espacio, en «Pagos».',
       'El pago no condiciona nada: puedes entrar a la plataforma y tomar tus clases antes de pagar. Cuando realices tu transferencia, envíame el comprobante por WhatsApp o súbelo en tu espacio.'
     ]],
     ['Reglamento e imagen', ['El reglamento de las clases forma parte de este acuerdo: puntualidad, cambios, materiales y el uso de tu imagen en las grabaciones de clase (punto 7). Se acepta abajo, como paso aparte.']]
   ];
   const caja = el('clausulas');
-  cl.forEach((c, i) => {
+  cl.filter(Boolean).forEach((c, i) => {
     const d = texto('div', 'clausula'); d.appendChild(texto('span', 'n', String(i + 1).padStart(2, '0')));
     const b = texto('div'); b.appendChild(texto('h2', '', c[0]));
     c[1].forEach(t => b.appendChild(texto('p', '', t)));

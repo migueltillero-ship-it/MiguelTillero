@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/beca.js?v=1"></script>
 <script src="../assets/js/pendientes.js?v=2"></script>
 <script src="../assets/js/exigir-sesion.js?v=3"></script>
 <style>
@@ -223,8 +224,9 @@ async function pintarBienvenida(uid, correo, perfil, ins, contr){
     { t: 'Tu primera clase', d: 'Las presentaciones y la práctica de cada clase están aquí abajo, para repasar a tu ritmo.', ok: !!(as && as.length) },
     { t: 'Completa tu perfil', d: 'Tu nombre completo y tu teléfono. Si eres menor de edad o quieres que un familiar siga tu avance, añade a tu representante.', ok: perfilOk, perfil: true },
     { t: 'Reglamento y uso de tu imagen', d: 'Dos confirmaciones breves: que leíste cómo funcionan las clases y que autorizas el uso educativo de las grabaciones.', ok: firmasOk, href: '../acuerdo-grupo.html', btn: 'Revisar y confirmar' },
+    perfil.becado ? { t: 'Tu horario', d: 'Acordamos juntos tus días y horas de clase; en cuanto los tengamos, aparecen aquí.', ok: !!k, href: '' } :
     { t: 'Tu horario y tu presupuesto', d: prop ? 'Tu propuesta te espera en tu buzón: revisa el plan, el horario y la inversión, y confírmala o cuéntame qué ajustar.' : 'Muy pronto verás aquí tu propuesta de horario y presupuesto.', ok: prop && prop.estado === 'aceptada', href: prop ? '../propuesta.html' : '', btn: 'Ver mi propuesta' },
-    { t: 'Firmamos tu acuerdo', d: k ? 'Acepta tu acuerdo de aprendizaje y confirma la lectura del reglamento.' : 'Cuando valides la propuesta, preparo tu acuerdo y lo firmamos aquí.', ok: !!(k && k.aceptado_en && k.reglamento_aceptado_en), href: k ? '../contrato.html' : '', btn: 'Ver mi acuerdo' }
+    { t: 'Firmamos tu acuerdo', d: k ? 'Acepta tu acuerdo de aprendizaje y confirma la lectura del reglamento.' : perfil.becado ? 'Cuando acordemos tu horario, preparo tu acuerdo y lo firmamos aquí.' : 'Cuando valides la propuesta, preparo tu acuerdo y lo firmamos aquí.', ok: !!(k && k.aceptado_en && k.reglamento_aceptado_en), href: k ? '../contrato.html' : '', btn: 'Ver mi acuerdo' }
   ];
   /* Los pasos se abren en orden: hasta no completar uno, el siguiente queda en
      espera. Así la propuesta no llega «en frío»: primero el alumno conoce su
@@ -236,7 +238,7 @@ async function pintarBienvenida(uid, correo, perfil, ins, contr){
     if (i > 0 && !p.ok) abierto = false;
     if (!p.abierto && !p.ok) p.d = 'Se abre cuando completes el paso anterior.';
   });
-  const propAbierta = prop && pasos[3].abierto && !pasos[3].ok;
+  const propAbierta = !perfil.becado && prop && pasos[3].abierto && !pasos[3].ok;
   if (propAbierta) {
     $('#avisos-lista').insertAdjacentHTML('afterbegin', `<article><b>Tu propuesta está lista</b>
       <p>Ya completaste tu perfil y el reglamento. Preparé tu plan hacia tus metas: el horario, lo que incluye y la inversión. Recórrela con calma y dime qué te parece.</p>
@@ -321,7 +323,7 @@ async function pintarPlan(uid){
   const { data: s } = await sb.auth.getSession(); if (!s || !s.session) { $('#sin-mats').hidden = false; return; }
   const uid = s.session.user.id;
 
-  const { data: perfil } = await sb.from('profiles').select('nombre_completo, nombre_preferido, telefono, representante_nombre, representante_parentesco, representante_telefono, representante_email').eq('id', uid).maybeSingle();
+  const { data: perfil } = await sb.from('profiles').select('nombre_completo, nombre_preferido, becado, telefono, representante_nombre, representante_parentesco, representante_telefono, representante_email').eq('id', uid).maybeSingle();
   // Primero el nombre con el que lo llamamos (p. ej. Ángel), si no el primer nombre.
   $('#nombre').textContent = ((perfil && perfil.nombre_preferido) || '').trim() || ((perfil && perfil.nombre_completo) || '').split(' ')[0] || 'bienvenue';
 
