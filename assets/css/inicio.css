@@ -92,3 +92,15 @@
 .guia-pie a:hover { color: var(--at-gold-ink, #7D5F2F); border-color: var(--at-gold-ink, #7D5F2F); }
 
 @media (prefers-reduced-motion: reduce) { .guia-card, .guia-card:hover { transition: none; transform: none; } }
+
+/* Fotografía a sangre arriba de cada tarjeta «Empieza aquí» (sustituye al
+   icono circular). Altura fija para que las seis queden alineadas; el radio
+   superior lo da el overflow:hidden de la tarjeta. */
+.guia-card::before { display: none; }
+.guia-foto {
+  display: block; width: calc(100% + 3.2rem); max-width: none;
+  height: 160px; object-fit: cover;
+  margin: -1.7rem -1.6rem 1.2rem;
+  border-bottom: 1px solid rgba(201,169,110,0.35);
+  background: var(--at-ivory-soft, #EDE7DC);
+}
