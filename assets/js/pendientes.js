@@ -47,6 +47,8 @@
   }
 
   function pintar(p) {
+    // mon-espace ya muestra los pasos en orden: allí no se repite el aviso.
+    if (window.__sinAvisoPendientes) return;
     var l = pasos(p);
     if (!l.length) return;
     try { if (sessionStorage.getItem(CLAVE) === String(l.length)) return; } catch (e) { /* sin almacenamiento: se muestra */ }

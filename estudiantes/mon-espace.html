@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/supabase-config.js?v=1790500000"></script>
-<script src="../assets/js/pendientes.js?v=1"></script>
+<script src="../assets/js/pendientes.js?v=2"></script>
 <script src="../assets/js/exigir-sesion.js?v=3"></script>
 <style>
 /* ===========================================================================
@@ -88,7 +88,9 @@ th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu
 .paso span{font-size:.88rem;color:var(--muted)}
 .paso .btn{padding:.5rem 1rem;font-size:.85rem}
 .paso .ok{font-size:.78rem;font-weight:700;color:var(--em2);white-space:nowrap}
-.paso.bloq .btn{opacity:.45;pointer-events:none}
+.paso.bloq{opacity:.6}.paso.bloq .btn{opacity:.45;pointer-events:none}
+.paso.actual{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,.18)}
+.avisos article .btn{margin-top:.6rem;display:inline-block}
 .perfil{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .perfil label{font-size:.78rem;font-weight:700;color:var(--muted);display:grid;gap:4px}
 .perfil input,.perfil select{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px}
@@ -197,8 +199,9 @@ async function pintarAvisos(){
   const { data } = await sb.from('avisos').select('titulo, mensaje, desde, hasta, creado_en').order('creado_en', { ascending: false }).limit(6);
   const vigentes = (data || []).filter(a => (!a.desde || a.desde <= hoy) && (!a.hasta || a.hasta >= hoy));
   if (!vigentes.length) return;
-  $('#avisos-lista').innerHTML = vigentes.map(a => `<article><b>${esc(a.titulo)}</b><p>${esc(a.mensaje)}</p>
-    <small>${esc(fecha(String(a.desde || a.creado_en).slice(0, 10)))}</small></article>`).join('');
+  // Se añade al final (no se reemplaza): la bienvenida puede haber puesto ya el aviso de la propuesta.
+  $('#avisos-lista').insertAdjacentHTML('beforeend', vigentes.map(a => `<article><b>${esc(a.titulo)}</b><p>${esc(a.mensaje)}</p>
+    <small>${esc(fecha(String(a.desde || a.creado_en).slice(0, 10)))}</small></article>`).join(''));
   $('#avisos').hidden = false;
 }
 
@@ -207,27 +210,51 @@ async function pintarBienvenida(uid, correo, perfil, ins, contr){
   const { data: g } = await sb.from('grupos').select('mensaje_bienvenida').eq('id', ins.grupo_id).maybeSingle();
   if (!g || !g.mensaje_bienvenida) return;
   $('#bv-texto').innerHTML = g.mensaje_bienvenida.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('');
-  const [{ data: as }, { data: pr }, ct] = await Promise.all([
+  const [{ data: as }, { data: pr }, ct, pend] = await Promise.all([
     sb.from('asistencia').select('presente').eq('estudiante_id', uid).eq('presente', true).limit(1),
     sb.from('propuestas').select('estado').eq('estudiante_id', uid).neq('estado', 'descartada').order('creado_en', { ascending: false }).limit(1),
-    contr ? sb.from('contratos').select('aceptado_en, reglamento_aceptado_en').eq('contratacion_id', contr.id).limit(1) : Promise.resolve({ data: [] })
+    contr ? sb.from('contratos').select('aceptado_en, reglamento_aceptado_en').eq('contratacion_id', contr.id).limit(1) : Promise.resolve({ data: [] }),
+    sb.rpc('mis_pendientes_firma')
   ]);
+  const firmasOk = !!(pend && pend.data && pend.data.reglamento && pend.data.imagen);
   const prop = pr && pr[0], k = ct.data && ct.data[0];
   const perfilOk = String(perfil.nombre_completo || '').trim().split(/\s+/).length >= 2 && String(perfil.telefono || '').replace(/\D/g, '').length >= 8;
   const pasos = [
     { t: 'Tu primera clase', d: 'Las presentaciones y la práctica de cada clase están aquí abajo, para repasar a tu ritmo.', ok: !!(as && as.length) },
     { t: 'Completa tu perfil', d: 'Tu nombre completo y tu teléfono. Si eres menor de edad o quieres que un familiar siga tu avance, añade a tu representante.', ok: perfilOk, perfil: true },
-    { t: 'Tu horario y tu presupuesto', d: prop ? 'Revisa la propuesta: marca el horario que te acomoda o cuéntame si prefieres otro, y valídala.' : 'Muy pronto verás aquí tu propuesta de horario y presupuesto.', ok: prop && prop.estado === 'aceptada', href: prop ? '../propuesta.html' : '', btn: 'Ver mi propuesta' },
+    { t: 'Reglamento y uso de tu imagen', d: 'Dos confirmaciones breves: que leíste cómo funcionan las clases y que autorizas el uso educativo de las grabaciones.', ok: firmasOk, href: '../acuerdo-grupo.html', btn: 'Revisar y confirmar' },
+    { t: 'Tu horario y tu presupuesto', d: prop ? 'Tu propuesta te espera en tu buzón: revisa el plan, el horario y la inversión, y confírmala o cuéntame qué ajustar.' : 'Muy pronto verás aquí tu propuesta de horario y presupuesto.', ok: prop && prop.estado === 'aceptada', href: prop ? '../propuesta.html' : '', btn: 'Ver mi propuesta' },
     { t: 'Firmamos tu acuerdo', d: k ? 'Acepta tu acuerdo de aprendizaje y confirma la lectura del reglamento.' : 'Cuando valides la propuesta, preparo tu acuerdo y lo firmamos aquí.', ok: !!(k && k.aceptado_en && k.reglamento_aceptado_en), href: k ? '../contrato.html' : '', btn: 'Ver mi acuerdo' }
   ];
+  /* Los pasos se abren en orden: hasta no completar uno, el siguiente queda en
+     espera. Así la propuesta no llega «en frío»: primero el alumno conoce su
+     espacio, completa su perfil y confirma el reglamento (lo pidió Miguel). */
+  let abierto = true, actual = -1;
+  pasos.forEach((p, i) => {
+    p.abierto = i === 0 || abierto;
+    if (i > 0 && !p.ok && p.abierto && actual < 0) actual = i;
+    if (i > 0 && !p.ok) abierto = false;
+    if (!p.abierto && !p.ok) p.d = 'Se abre cuando completes el paso anterior.';
+  });
+  const propAbierta = prop && pasos[3].abierto && !pasos[3].ok;
+  if (propAbierta) {
+    $('#avisos-lista').insertAdjacentHTML('afterbegin', `<article><b>Tu propuesta está lista</b>
+      <p>Ya completaste tu perfil y el reglamento. Preparé tu plan hacia tus metas: el horario, lo que incluye y la inversión. Recórrela con calma y dime qué te parece.</p>
+      <a class="btn" href="../propuesta.html">Ver mi propuesta</a></article>`);
+    $('#avisos').hidden = false;
+  }
   const ol = $('#pasos');
-  ol.innerHTML = pasos.map((p, i) => `<li class="paso ${p.ok ? 'hecho' : ''} ${!p.ok && !p.href && !p.perfil && i > 0 ? 'bloq' : ''}">
+  ol.innerHTML = pasos.map((p, i) => `<li class="paso ${p.ok ? 'hecho' : ''} ${!p.ok && (!p.abierto || (!p.href && !p.perfil)) && i > 0 ? 'bloq' : ''} ${i === actual ? 'actual' : ''}">
       <span class="n">${p.ok ? '✓' : i + 1}</span>
       <div><b>${esc(p.t)}</b><span>${esc(p.d)}</span></div>
-      <div class="acc">${p.ok ? '<span class="ok">Hecho</span>' : p.perfil ? '<button class="btn" type="button" id="b-perfil">Completar</button>' : p.href ? `<a class="btn" href="${p.href}">${esc(p.btn)}</a>` : ''}</div>
+      <div class="acc">${p.ok ? '<span class="ok">Hecho</span>' : !p.abierto ? '' : p.perfil ? '<button class="btn" type="button" id="b-perfil">Completar</button>' : p.href ? `<a class="btn" href="${p.href}">${esc(p.btn)}</a>` : ''}</div>
       ${p.perfil ? formPerfil(correo, perfil) : ''}</li>`).join('');
   $('#bienvenida').hidden = false;
+  // Con los pasos a la vista, el aviso general de pendientes sobra aquí.
+  window.__sinAvisoPendientes = true;
+  const ap = document.getElementById('aviso-pendientes'); if (ap) ap.remove();
   conectarPerfil(perfil);
+  if (actual === 1 && !perfilOk) { const f = $('#f-perfil'); if (f) f.hidden = false; }
 }
 
 function formPerfil(correo, p){
