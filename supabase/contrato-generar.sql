@@ -101,11 +101,18 @@ begin
     'si el que falla soy yo, la repongo sin descontarla.' || E'\n\n' ||
 
     '5. CÓMO TRABAJAREMOS' || E'\n' ||
+    -- Diciembre de 2026: la cláusula depende de la modalidad (hay alumnos presenciales).
+    (case when c.modalidad = 'presencial' then
+    'Las clases son presenciales. Enseño francés por el método comunicativo: ' ||
+    'hablamos desde el primer minuto, y tener tu gesto, tu boca y tu reacción ' ||
+    'a la vista es parte de cómo corrijo la pronunciación. Solo te pido llegar ' ||
+    'puntual y con el material de la clase revisado.'
+  else
     'Las clases en línea se dan por videollamada, con la cámara encendida. No es ' ||
     'un capricho: enseño francés por el método comunicativo, y ver tu gesto, tu ' ||
     'boca y tu reacción es parte de cómo corrijo la pronunciación. Necesitarás un ' ||
     'lugar tranquilo, buena conexión y un equipo con cámara y micrófono que ' ||
-    'funcionen.' || E'\n\n' ||
+    'funcionen.' end) || E'\n\n' ||
 
     '6. TU ESPACIO EN LA PLATAFORMA' || E'\n' ||
     'Desde el primer día tienes tu propio espacio, y no es un archivo muerto: ' ||
