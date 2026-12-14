@@ -125,7 +125,7 @@
 /* Teléfono: en pantallas estrechas el código de país va arriba y el número
    tiene todo el ancho (antes quedaba apretado a unos pocos dígitos). */
 .tel-combo { gap: .6rem; }
-.insc-field .tel-combo select { flex: 0 0 8.6rem; width: 8.6rem; min-width: 0; }
+.insc-field .tel-combo select { flex: 0 0 10.2rem; width: 10.2rem; min-width: 0; }
 .insc-field .tel-combo input { flex: 1 1 auto; width: auto; min-width: 0; }
 @media (max-width: 760px) {
   .tel-combo { flex-wrap: wrap; }
@@ -194,16 +194,15 @@
 .insc-fallo { border-color: rgba(143,39,39,.45); background: #FBF1EF; color: #8f2727; }
 
 /* ── Reservar: los campos van en bloques con encabezado.
-   Divulgación progresiva suave: el primer bloque está a plena luz y los
-   siguientes se aclaran un poco hasta que la persona llega a ellos. Nunca se
-   ocultan, porque un campo obligatorio escondido bloquearía el envío sin
-   decir por qué. */
-.at-form-bloques .at-bloque { transition: opacity .35s, box-shadow .35s, border-color .35s; }
+   Divulgación progresiva suave: el bloque en el que la persona está escribiendo
+   se ilumina (filete y sombra más marcados). Los demás no se aclaran ni se
+   ocultan: aclararlos bajaría el contraste de sus etiquetas por debajo de AA,
+   y un campo obligatorio escondido bloquearía el envío sin decir por qué. */
+.at-form-bloques .at-bloque { transition: box-shadow .35s, border-color .35s, transform .35s; }
+.at-form-bloques .at-bloque:focus-within { border-color: rgba(125,95,47,.55); box-shadow: var(--at-shadow-hover); }
 @media (prefers-reduced-motion: no-preference) {
-  .at-form-bloques:not(:focus-within) .at-bloque + .at-bloque,
-  .at-form-bloques:focus-within .at-bloque:not(:focus-within) { opacity: .82; }
+  .at-form-bloques .at-bloque:focus-within { transform: translateY(-2px); }
 }
-.at-form-bloques .at-bloque:focus-within { opacity: 1; border-color: rgba(125,95,47,.45); box-shadow: var(--at-shadow-hover, var(--at-shadow-card)); }
 .at-bloque .form-field:last-child { margin-bottom: .4rem; }
 .at-bloque-envio { margin-top: .4rem; }
 .at-bloque-envio .btn-gold { width: 100%; }
