@@ -76,6 +76,10 @@ begin
     else '' end ||
 
     '3. LAS HORAS' || E'\n' ||
+    case when coalesce(c.importe_total, 0) = 0 then
+      'Tienes ' || horas_legibles(c.horas_totales) || ' horas de clase, todas en el ' ||
+      'calendario que viene abajo.'
+    else
     'Contratas ' || horas_legibles(c.horas_pagadas) || ' horas de clase.' ||
     case when v_regalo > 0 then
       ' A esas te añado ' || horas_legibles(v_regalo) ||
@@ -87,7 +91,8 @@ begin
       ' horas de clase, todas ellas en el calendario que viene abajo. ' ||
       'Pagas ' || horas_legibles(c.horas_pagadas) || ' y recibes ' ||
       horas_legibles(c.horas_totales) || '.'
-    else '' end || E'\n\n' ||
+    else '' end
+    end || E'\n\n' ||
 
     '4. NUESTRO CALENDARIO' || E'\n' ||
     'Empezamos el ' || fecha_larga(c.fecha_inicio, true) ||
@@ -126,6 +131,13 @@ begin
     'al club de conversación de los viernes, que es gratuito y sirve para soltar ' ||
     'la lengua con otras personas, no solo conmigo.' || E'\n\n' ||
 
+    -- Beca: con importe 0 no se menciona ningún precio ni el pago. El alumno
+    -- becado no debe ver cifras en ninguna parte (lo pidió Miguel).
+    case when coalesce(c.importe_total, 0) = 0 then
+      '7. SIN COSTO PARA TI' || E'\n' ||
+      'Este curso no tiene ningún costo para ti. Lo único que te pido a cambio es ' ||
+      'constancia: venir a clase, practicar en la plataforma y contarme cómo vas.' || E'\n\n'
+    else
     '7. LA INVERSIÓN' || E'\n' ||
     'El precio es de ' || dinero_legible(c.precio_hora) || ' ' || c.moneda ||
     ' por hora. En total son ' || dinero_legible(c.importe_total) || ' ' || c.moneda ||
@@ -148,20 +160,21 @@ begin
     '8. EL PAGO' || E'\n' ||
     'El pago no condiciona nada: puedes entrar a la plataforma y empezar las ' ||
     'clases antes de pagar. En tu espacio tienes mis datos bancarios y, cuando te ' ||
-    'venga bien, subes el comprobante o me lo mandas por WhatsApp.' || E'\n\n' ||
+    'venga bien, subes el comprobante o me lo mandas por WhatsApp.' || E'\n\n'
+    end ||
 
-    '9. EL REGLAMENTO' || E'\n' ||
+    case when coalesce(c.importe_total, 0) = 0 then '8' else '9' end || '. EL REGLAMENTO' || E'\n' ||
     'El reglamento de las clases forma parte de este acuerdo. Ahí están, con más ' ||
     'detalle, nuestros compromisos sobre puntualidad, cámara, cancelaciones y uso ' ||
     'de los materiales. Lo confirmas aparte al aceptar.' || E'\n\n' ||
 
-    '10. VIGENCIA' || E'\n' ||
+    case when coalesce(c.importe_total, 0) = 0 then '9' else '10' end || '. VIGENCIA' || E'\n' ||
     'Del ' || fecha_larga(c.fecha_inicio) ||
     coalesce(' al ' || fecha_larga(c.fecha_fin), '') ||
     '. Si al terminar quedaran horas sin usar, las reprogramamos entre los dos.' || E'\n\n' ||
 
-    '11. LA FIRMA' || E'\n' ||
-    'Este acuerdo se acepta en línea. Al marcar las dos casillas y escribir tu ' ||
+    case when coalesce(c.importe_total, 0) = 0 then '10' else '11' end || '. LA FIRMA' || E'\n' ||
+    'Este acuerdo se acepta en línea. Al marcar las casillas y escribir tu ' ||
     'nombre completo quedas firmando: se guarda la fecha, la hora y el ' ||
     'dispositivo desde el que lo aceptaste, con el mismo valor que una firma de ' ||
     'puño y letra.';

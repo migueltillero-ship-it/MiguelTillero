@@ -58,6 +58,13 @@ botón de copiar:
   después, subido o por WhatsApp, y lo verifica Miguel.
 - El estudiante debe **aceptar el contrato y confirmar la lectura del
   reglamento** como dos actos separados, cada uno con su registro.
+- **Becas: el becado no ve dinero en ninguna parte.** Se marca
+  `profiles.becado = true` (lo hace el docente) y `assets/js/beca.js` oculta
+  pagos, datos bancarios y cifras; su acuerdo se emite con `importe_total = 0`
+  y `crear_contrato` lo redacta sin cláusulas de precio ni de pago. Al
+  becado no se le hace propuesta. No se le dice que es una beca.
+- **Cómo se llama a cada alumno:** `profiles.nombre_preferido` manda sobre el
+  primer nombre en saludos y mensajes (Ángel, no José).
 
 ## Al escribir a las familias
 

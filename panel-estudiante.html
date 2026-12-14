@@ -659,6 +659,7 @@ table { font-size: 1.1rem; } th { font-size: .9rem; }
      esperar a que Miguel entre al panel es esperar demasiado. -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="assets/js/supabase-config.js?v=1790462574"></script>
+<script src="assets/js/beca.js?v=1"></script>
 <script src="assets/js/pendientes.js?v=2"></script>
 <script src="assets/js/datos-pago.js?v=1"></script>
 <script src="assets/js/actividad.js?v=1"></script>
@@ -716,7 +717,7 @@ async function iniciar() {
     const selTipo = document.getElementById('selector-tipo-constancia');
     document.getElementById('form-constancia').style.display = tiposConstancia.length ? 'block' : 'none';
     document.getElementById('sin-tipos-constancia').style.display = tiposConstancia.length ? 'none' : 'block';
-    selTipo.innerHTML = tiposConstancia.map(t => `<option value="${t.id}">${esc(t.nombre)}${t.costo > 0 ? ' — ' + t.costo + ' ' + (t.moneda || 'MXN') : ''}</option>`).join('');
+    selTipo.innerHTML = tiposConstancia.map(t => `<option value="${t.id}">${esc(t.nombre)}${t.costo > 0 && !perfilEstudiante.becado ? ' — ' + t.costo + ' ' + (t.moneda || 'MXN') : ''}</option>`).join('');
 
     await cargarMisPagos();
     await cargarAvisos();
