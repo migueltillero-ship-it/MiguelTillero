@@ -683,7 +683,7 @@ async function iniciar() {
     document.getElementById('nombre-estudiante').textContent = perfilEstudiante.nombre_completo;
 
     // El primer nombre basta para el saludo; el completo ya sale en la barra.
-    const primerNombre = (perfilEstudiante.nombre_completo || '').trim().split(/\s+/)[0] || '';
+    const primerNombre = (perfilEstudiante.nombre_preferido || '').trim() || (perfilEstudiante.nombre_completo || '').trim().split(/\s+/)[0] || '';
     /* «Bienvenido» obliga a saber el género de quien entra, y no siempre se
        sabe ni hace falta. El verbo evita el problema sin inventar grafías. */
     document.getElementById('saludo').innerHTML =

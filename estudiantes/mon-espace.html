@@ -321,8 +321,9 @@ async function pintarPlan(uid){
   const { data: s } = await sb.auth.getSession(); if (!s || !s.session) { $('#sin-mats').hidden = false; return; }
   const uid = s.session.user.id;
 
-  const { data: perfil } = await sb.from('profiles').select('nombre_completo, telefono, representante_nombre, representante_parentesco, representante_telefono, representante_email').eq('id', uid).maybeSingle();
-  $('#nombre').textContent = ((perfil && perfil.nombre_completo) || '').split(' ')[0] || 'bienvenue';
+  const { data: perfil } = await sb.from('profiles').select('nombre_completo, nombre_preferido, telefono, representante_nombre, representante_parentesco, representante_telefono, representante_email').eq('id', uid).maybeSingle();
+  // Primero el nombre con el que lo llamamos (p. ej. Ángel), si no el primer nombre.
+  $('#nombre').textContent = ((perfil && perfil.nombre_preferido) || '').trim() || ((perfil && perfil.nombre_completo) || '').split(' ')[0] || 'bienvenue';
 
   /* Grupo y curso de su inscripción más reciente */
   const { data: insc } = await sb.from('inscripciones').select('grupo_id, curso_id, estado, cursos(nombre)').eq('estudiante_id', uid).order('created_at', { ascending: false }).limit(1);

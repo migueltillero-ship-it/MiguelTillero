@@ -463,10 +463,11 @@ async function iniciar(){
 function pintar(clases){
   const c = contratacion;
   const nombre = perfil.nombre_completo || '';
-  el('nombre-portada').textContent = nombre.split(' ')[0] || nombre;
+  const pila = (perfil.nombre_preferido || '').trim() || nombre.split(' ')[0] || nombre;  // el nombre con el que lo llamamos
+  el('nombre-portada').textContent = pila;
   el('num-portada').textContent = contrato ? contrato.numero : 'Pendiente de emitir';
 
-  el('saludo').textContent = '¡Qué gusto tenerte aquí, ' + (nombre.split(' ')[0] || '') +
+  el('saludo').textContent = '¡Qué gusto tenerte aquí, ' + pila +
     '! Felicito tu decisión de aprender francés y te agradezco la confianza. ' +
     'A partir del ' + fechaLarga(c.fecha_inicio) + ' empezamos.';
 

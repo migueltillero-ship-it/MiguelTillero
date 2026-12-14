@@ -152,7 +152,7 @@ async function iniciar(){
 let soloReglamento = false;
 function modoSoloReglamento(){
   soloReglamento = true;
-  el('saludo').textContent = (perfil.nombre_completo || '').trim().split(/\s+/)[0] || 'Hola';
+  el('saludo').textContent = (perfil.nombre_preferido || '').trim() || (perfil.nombre_completo || '').trim().split(/\s+/)[0] || 'Hola';
   el('rotulo-doc').textContent = 'Reglamento e imagen';
   el('entrada-doc').textContent = 'Te pido dos confirmaciones: que leíste el reglamento de las clases y que autorizas el uso educativo de tu imagen en las grabaciones. Cada una queda registrada por separado.';
   el('acto-acuerdo').classList.add('oculto'); el('c-acuerdo').checked = true;
@@ -165,7 +165,7 @@ function modoSoloReglamento(){
 
 function pintar(){
   const g = grupo, h = g.horario || {}, curso = g.cursos || {};
-  const nombre = (perfil.nombre_completo || '').trim().split(/\s+/)[0];
+  const nombre = (perfil.nombre_preferido || '').trim() || (perfil.nombre_completo || '').trim().split(/\s+/)[0];
   el('saludo').textContent = nombre || 'Hola';
   const datos = el('datos');
   const dato = (r, v) => { if (!v) return; const d = texto('div'); d.appendChild(texto('small', '', r)); d.appendChild(texto('b', '', v)); datos.appendChild(d); };
