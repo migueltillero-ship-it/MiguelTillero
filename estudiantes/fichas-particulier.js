@@ -21,10 +21,7 @@ const SERPENT_ABEILLE = Object.assign({}, RN, {
       sous: 'La misma boca; solo cambia la garganta.',
       rappels: [
         { titulo: 'Un seul geste, deux sons',
-          html: `<div style="display:flex;gap:1.2rem;align-items:center;justify-content:center;flex-wrap:wrap;margin:.2rem 0 .8rem">
-            <figure style="margin:0;text-align:center"><img src="img/serpent.svg" alt="Serpiente que silba" style="width:220px;max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>[s]</b> le serpent siffle</figcaption></figure>
-            <figure style="margin:0;text-align:center"><img src="img/abeille.svg" alt="Abeja que zumba" style="width:180px;max-width:100%;height:auto"><figcaption style="font-size:.85rem"><b>[z]</b> l’abeille bourdonne</figcaption></figure>
-          </div>
+          html: `<img src="img/sifflantes-ondes.svg" alt="La serpiente [s], sin voz, y la abeja [z], con voz" style="display:block;width:100%;max-width:560px;height:auto;margin:.2rem auto .8rem">
           <p>Los dos sonidos se hacen <b>igual con la boca</b>: los dientes casi cerrados, la punta de la lengua
           detrás de los dientes de abajo y el aire saliendo por el centro.</p>
           <table ${TBL}>
