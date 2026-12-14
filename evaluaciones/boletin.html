@@ -8,26 +8,27 @@
 <title>Boletín de resultados · Vive el francés</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,600&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<link rel="stylesheet" href="../assets/css/atelier-tokens.css">
 <style>
-:root{--bg:#eef4ee;--surface:#fff;--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d3b2e;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--gold-soft:#f3e8d2;
---co:#0d7f57;--ce:#2e6f95;--pe:#a5824a;--po:#8c3b5a;--ok:#0d7f57;--ko:#b4473a;
---display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+:root{--bg:var(--at-ivory);--surface:#fff;--fg:var(--at-ink);--muted:var(--at-ink-soft);--line:rgba(18,33,27,.14);--em:var(--at-emerald-800);--em2:var(--at-emerald-ink);--gold:var(--at-gold-ink);--gold2:var(--at-gold-soft);--gold-soft:#f3e8d2;
+--co:var(--at-emerald-ink);--ce:#2e6f95;--pe:var(--at-gold-ink);--po:#8c3b5a;--ok:var(--at-emerald-ink);--ko:#b4473a;
+--display:'Cormorant Garamond',Georgia,serif;--sans:var(--at-font-body)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;font-variant-numeric:lining-nums;
-  background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed}
+  background:var(--at-paper-light) fixed}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px 56px}
 h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 .kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
 /* ── Cabecera de malaquita con veta y filete dorado ── */
-.hero{position:relative;overflow:hidden;color:#f4efe2;padding:44px 16px 40px;
-  background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),
-             radial-gradient(ellipse 70% 80% at 10% 100%,rgba(13,127,87,.40) 0%,transparent 65%),
-             linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.hero{position:relative;overflow:hidden;color:var(--at-ivory);padding:44px 16px 40px;
+  background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(201,169,110,.16) 0%,transparent 60%),
+             radial-gradient(ellipse 70% 80% at 10% 100%,rgba(20,92,69,.40) 0%,transparent 65%),
+             linear-gradient(135deg,var(--at-emerald-950) 0%,var(--at-emerald-800) 60%,var(--at-emerald-900) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--at-gold-soft),var(--at-gold-ink),var(--at-gold-soft),transparent)}
 .hero::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 380' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%23f1dfae'/><stop offset='.5' stop-color='%23c9a45c'/><stop offset='1' stop-color='%23f1dfae'/></linearGradient></defs><path d='M-20 300 C 140 250, 210 120, 360 150 S 560 330, 700 200 S 880 40, 1030 90' fill='none' stroke='url(%23g)' stroke-width='1.6'/><path d='M-20 340 C 180 330, 260 230, 420 250 S 640 360, 790 270 S 930 150, 1030 190' fill='none' stroke='url(%23g)' stroke-width='1' opacity='.7'/></svg>") center/100% 100% no-repeat}
 .hero-in{position:relative;z-index:1;max-width:868px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
@@ -57,13 +58,13 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 
 /* Competencias */
 .comps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.comp{border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,#fff,#f8faf7);border:1px solid var(--line);position:relative;overflow:hidden}
+.comp{border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,#fff,var(--at-paper));border:1px solid var(--line);position:relative;overflow:hidden}
 .comp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
 .comp .k{font-size:.72rem;letter-spacing:.16em;font-weight:700;color:var(--c)}
 .comp .n{font-weight:600;margin-top:2px}
 .comp .s{font-family:var(--display);font-size:2.2rem;font-weight:700;line-height:1.05;margin-top:6px}
 .comp .s small{font-size:1rem;color:var(--muted);font-weight:600}
-.bar{height:8px;border-radius:4px;background:rgba(18,41,28,.08);overflow:hidden;margin-top:8px}
+.bar{height:8px;border-radius:4px;background:rgba(18,33,27,.08);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--c,var(--em2));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .radar{display:flex;align-items:center;justify-content:center}
 .radar svg{width:100%;max-width:340px;height:auto;overflow:visible}
@@ -95,23 +96,23 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 
 /* Plataforma */
 .gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.gauge{text-align:center;padding:14px 8px;border-radius:16px;border:1px solid var(--line);background:#fbfcfa}
+.gauge{text-align:center;padding:14px 8px;border-radius:16px;border:1px solid var(--line);background:var(--at-paper)}
 .gauge svg{width:96px;height:96px;transform:rotate(-90deg)}
 .gauge b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1;margin-top:-62px;margin-bottom:38px}
 .gauge span{font-size:.82rem;color:var(--muted);font-weight:600}
 .check{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:#fbfcfa;border:1px solid var(--line)}
+.check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--at-paper);border:1px solid var(--line)}
 .check .i{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
 .check .y .i{background:var(--ok)} .check .n .i{background:var(--gold)}
 .check .n{background:#fffaf0;border-color:rgba(165,130,74,.35)}
-.estreno{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-bottom:16px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#0d4b38,#0d7f57);color:#f4efe2}
+.estreno{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-bottom:16px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,var(--at-emerald-800),var(--at-emerald-950));color:var(--at-ivory)}
 .estreno b{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--gold2)}
 .estreno p{margin:0}
 .check small{display:block;color:var(--muted)}
 
 /* Fortalezas y refuerzo */
 .forts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.fort{padding:16px;border-radius:16px;background:linear-gradient(160deg,#0d4b38,#0d7f57);color:#f4efe2}
+.fort{padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--at-emerald-800),var(--at-emerald-950));color:var(--at-ivory)}
 .fort h3{font-size:1.35rem;color:#fff;margin-bottom:.35rem}
 .fort p{margin:0;font-size:.92rem;color:rgba(244,239,226,.9)}
 .ref{display:grid;gap:14px}
@@ -121,14 +122,14 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 .refc .como{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--gold-soft);font-size:.95rem}
 .refc .como b{color:var(--gold)}
 .ejs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.ejs a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;font-weight:600;font-size:.88rem;padding:.55rem 1rem;border-radius:999px;background:linear-gradient(135deg,#0d4b38,#0d7f57);box-shadow:0 8px 22px rgba(13,127,87,.25);transition:transform .2s}
+.ejs a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;font-weight:600;font-size:.88rem;padding:.55rem 1rem;border-radius:999px;background:linear-gradient(135deg,var(--at-emerald-800),var(--at-emerald-950));box-shadow:0 8px 22px rgba(20,92,69,.25);transition:transform .2s}
 .ejs a:hover{transform:translateY(-2px)}
 
 /* Metas */
 .metas{display:grid;gap:16px}
 .meta .row{display:flex;justify-content:space-between;gap:10px;font-size:.95rem}
-.meta .track{position:relative;height:14px;border-radius:7px;background:rgba(18,41,28,.08);margin-top:6px}
-.meta .hoy{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:linear-gradient(90deg,#0d4b38,#0d7f57);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.meta .track{position:relative;height:14px;border-radius:7px;background:rgba(18,33,27,.08);margin-top:6px}
+.meta .hoy{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:linear-gradient(135deg,var(--at-emerald-800),var(--at-emerald-950));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .meta .obj{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--gold)}
 .meta .obj::after{content:"";position:absolute;top:-6px;left:50%;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:var(--gold);border-radius:2px}
 
@@ -194,7 +195,7 @@ function radar(comps){
   const anillos = [.25, .5, .75, 1].map(f => `<polygon points="${comps.map((_, i) => pt(i, f).join(',')).join(' ')}" fill="none" stroke="rgba(18,41,28,.12)"/>`).join('');
   const ejes = comps.map((_, i) => `<line x1="${cx}" y1="${cy}" x2="${pt(i, 1)[0]}" y2="${pt(i, 1)[1]}" stroke="rgba(18,41,28,.12)"/>`).join('');
   const area = comps.map((c, i) => pt(i, c.p == null ? 0 : c.p / c.m).join(',')).join(' ');
-  const etiquetas = comps.map((c, i) => { const [x, y] = pt(i, 1.2); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-family="Syne" font-size="13" font-weight="700" fill="${COLOR[c.k] || '#12291c'}">${esc(c.k)} ${c.p == null ? '·' : pct(c.p, c.m) + '%'}</text>`; }).join('');
+  const etiquetas = comps.map((c, i) => { const [x, y] = pt(i, 1.2); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="${COLOR[c.k] || '#12291c'}">${esc(c.k)} ${c.p == null ? '·' : pct(c.p, c.m) + '%'}</text>`; }).join('');
   const puntos = comps.map((c, i) => c.p == null ? '' : `<circle cx="${pt(i, c.p / c.m)[0]}" cy="${pt(i, c.p / c.m)[1]}" r="5" fill="${COLOR[c.k]}" stroke="#fff" stroke-width="2"/>`).join('');
   return `<svg viewBox="-40 -10 420 360" role="img" aria-label="Gráfico de las cuatro competencias">${anillos}${ejes}
     <g class="area"><polygon points="${area}" fill="rgba(13,127,87,.22)" stroke="#0d7f57" stroke-width="2.5" stroke-linejoin="round"/>${puntos}</g>${etiquetas}</svg>`;

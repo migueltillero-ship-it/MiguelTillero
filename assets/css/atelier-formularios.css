@@ -1,0 +1,235 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Atelier Privé · formularios del embudo (inscribete.html y reservar.html)
+
+   Por qué existe: los dos formularios que convierten visitas en alumnos
+   seguían con el estilo anterior (un solo bloque blanco, campos con línea
+   inferior casi invisible, texto de ayuda pequeño y botón café). Aquí se
+   ordenan en tarjetas de marfil, una por tema, con encabezado propio, foco
+   dorado suave y botones de oro cepillado. Solo estilo: ni un nombre de
+   campo, ni un script, ni el envío cambian.
+
+   Colores: todos salen de atelier-tokens.css. Contrastes medidos (WCAG):
+   · tinta #12211B sobre papel #FAF8F3 ............ 15.7 : 1
+   · ayuda #43544C sobre papel ...................... 7.6 : 1
+   · etiqueta oro tinta #7D5F2F sobre papel ......... 5.6 : 1 (sobre blanco 5.9)
+   · texto de ejemplo #66706A sobre blanco .......... 5.1 : 1
+   · borde de campo #8E7F66 sobre blanco ............ 3.9 : 1 (mínimo 3 para controles)
+   · botón: esmeralda #061A13 sobre el oro más oscuro del degradado 6.0 : 1
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --af-borde-campo: #8E7F66;          /* borde de campo visible (3.9:1 sobre blanco) */
+  --af-ejemplo: #66706A;              /* texto de ejemplo dentro del campo */
+  --af-foco: 0 0 0 4px rgba(201,169,110,.32);
+}
+
+/* ── Contenedor: deja de ser una caja blanca y pasa a sostener tarjetas ── */
+.insc-form {
+  background: transparent; backdrop-filter: none; border: 0; padding: 0;
+  overflow: visible; max-width: 800px;
+}
+.insc-form::before { display: none; }
+
+/* ── Cada tema es una tarjeta de marfil con filete dorado ── */
+.insc-group,
+.at-bloque {
+  background: var(--at-paper);
+  border: 1px solid var(--at-gold-line);
+  border-radius: var(--at-radius-md);
+  box-shadow: var(--at-shadow-card);
+  padding: 1.9rem 2rem 1.5rem;
+  margin-bottom: 1.4rem;
+  position: relative;
+}
+/* filete superior: una línea de oro muy fina que da el acabado de papelería */
+.insc-group::before,
+.at-bloque::before {
+  content: ''; position: absolute; top: 0; left: 2rem; right: 2rem; height: 2px;
+  border-radius: 0 0 2px 2px; background: var(--at-gold-brush); opacity: .75;
+}
+
+/* Encabezado de cada tarjeta: medallón dorado + título en Cormorant.
+   En modo por pasos antes se ocultaba y el título flotaba fuera de la caja;
+   ahora vive dentro de su tarjeta, que es donde se lee como sección. */
+.insc-legend,
+.insc-form.wizard .insc-legend,
+.at-bloque-cab {
+  display: flex; align-items: center; gap: .85rem;
+  font-family: var(--at-font-display); font-size: 1.6rem; font-weight: 600;
+  letter-spacing: 0; text-transform: none; line-height: 1.15;
+  color: var(--at-ink);
+  margin: 0 0 1.2rem; padding: 0 0 .9rem;
+  border-bottom: 1px solid var(--at-gold-line);
+}
+.insc-legend i,
+.at-bloque-cab i {
+  flex: none; width: 42px; height: 42px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: var(--at-emerald-950); background: var(--at-gold-brush);
+  box-shadow: 0 6px 14px rgba(125,95,47,.22);
+}
+.at-bloque-cab small {
+  display: block; font-family: var(--at-font-body); font-size: .92rem; font-weight: 500;
+  color: var(--at-ink-soft); margin-top: .2rem; letter-spacing: 0;
+}
+/* el título del paso ya está dentro de la tarjeta: arriba sobraba */
+.insc-form.wizard .wz-titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── Etiquetas, ayudas y notas legibles ── */
+.insc-field label,
+.at-bloque .form-field label {
+  font-family: var(--at-font-body); font-size: .86rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--at-gold-ink);
+  margin-bottom: .5rem;
+}
+.insc-field label .req { color: var(--at-gold-ink); }
+.insc-ayuda { font-size: 1rem; color: var(--at-ink-soft); line-height: 1.6; }
+.insc-nota { font-size: .9rem; color: var(--at-ink-soft); line-height: 1.5; }
+.insc-nota.desacuerdo { color: #7a5a12; }        /* 6.3:1 sobre papel */
+.hora-aviso { font-size: .9rem; color: #8f2727; } /* 7.9:1 sobre papel */
+
+/* ── Campos: blancos, bordes que se ven, 48 px de alto y foco dorado ── */
+.insc-field input:not([type=checkbox]):not([type=radio]),
+.insc-field select, .insc-field textarea,
+.at-bloque .form-field input:not([type=checkbox]):not([type=radio]),
+.at-bloque .form-field select, .at-bloque .form-field textarea {
+  width: 100%; min-height: 48px; box-sizing: border-box;
+  background: #fff; color: var(--at-ink);
+  border: 1px solid var(--af-borde-campo); border-radius: var(--at-radius-sm);
+  padding: .75rem 1rem; font-family: var(--at-font-body); font-size: 1.04rem;
+  box-shadow: 0 1px 2px rgba(18,33,27,.05);
+  transition: border-color .25s, box-shadow .25s;
+}
+.insc-field textarea, .at-bloque .form-field textarea { min-height: 110px; line-height: 1.55; }
+.insc-field select, .at-bloque .form-field select {
+  -webkit-appearance: none; appearance: none; padding-right: 2.6rem; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237D5F2F' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center;
+}
+.insc-field input::placeholder, .insc-field textarea::placeholder,
+.at-bloque .form-field input::placeholder, .at-bloque .form-field textarea::placeholder {
+  color: var(--af-ejemplo); opacity: 1;
+}
+.insc-field input:hover, .insc-field select:hover, .insc-field textarea:hover,
+.at-bloque .form-field input:hover, .at-bloque .form-field select:hover, .at-bloque .form-field textarea:hover {
+  border-color: var(--at-gold-ink);
+}
+.insc-field input:focus, .insc-field select:focus, .insc-field textarea:focus,
+.at-bloque .form-field input:focus, .at-bloque .form-field select:focus, .at-bloque .form-field textarea:focus {
+  outline: none; border-color: var(--at-gold-ink); background-color: #fff;
+  box-shadow: var(--af-foco), 0 1px 2px rgba(18,33,27,.05);
+}
+/* teclado: el anillo se ve siempre, aunque el navegador no use :focus */
+.insc-field :focus-visible, .at-bloque .form-field :focus-visible { outline: 2px solid var(--at-gold-ink); outline-offset: 2px; }
+
+/* Teléfono: en pantallas estrechas el código de país va arriba y el número
+   tiene todo el ancho (antes quedaba apretado a unos pocos dígitos). */
+.tel-combo { gap: .6rem; }
+.insc-field .tel-combo select { flex: 0 0 10.2rem; width: 10.2rem; min-width: 0; }
+.insc-field .tel-combo input { flex: 1 1 auto; width: auto; min-width: 0; }
+@media (max-width: 760px) {
+  .tel-combo { flex-wrap: wrap; }
+  .insc-field .tel-combo select, .insc-field .tel-combo input { flex: 1 1 100%; width: 100%; }
+}
+/* dentro de una fila de dos columnas, el espacio lo pone la fila */
+.insc-row { gap: 1.1rem 1.2rem; margin-bottom: 1.1rem; }
+.insc-row > .insc-field { margin-bottom: 0; }
+
+/* Días de disponibilidad: filas con la misma piel que las tarjetas */
+.dia-fila { background: #fff; border-color: var(--at-gold-line); border-radius: var(--at-radius-sm); }
+.dia-fila.activa { border-color: var(--at-gold-ink); background: rgba(201,169,110,.10); }
+.dia-marca { color: var(--at-ink); font-weight: 600; }
+.dia-marca input, .insc-casilla input, .dispo-option input, .radio-opt input { accent-color: var(--at-gold-ink); }
+.dia-horas label { color: var(--at-ink-soft); font-size: .95rem; }
+.dia-horas input[type="time"] { border-color: var(--af-borde-campo); color: var(--at-ink); min-height: 44px; }
+
+/* Casillas y opciones: toda la fila se puede tocar (44 px como mínimo) */
+.insc-casilla, .dispo-option, .radio-opt {
+  min-height: var(--at-tap-min); align-items: center; color: var(--at-ink);
+}
+.insc-casilla { padding: .6rem .9rem; border-radius: var(--at-radius-sm); background: var(--at-paper); border: 1px solid var(--at-gold-line); }
+.insc-casilla input { margin-top: 0; width: 20px; height: 20px; }
+.insc-casilla a { color: var(--at-gold-ink); }
+.dispo-option { border-color: var(--at-gold-line); background: #fff; border-radius: var(--at-radius-sm); }
+.dispo-option.checked { border-color: var(--at-gold-ink); background: rgba(201,169,110,.12); }
+
+/* ── Navegación por pasos ── */
+.wz-cab { margin-bottom: 1.4rem; }
+.wz-bola { background: var(--at-paper); border-color: var(--at-gold-line); color: var(--at-gold-ink); }
+.wz-paso.hecho .wz-bola { background: var(--at-gold-ink); border-color: var(--at-gold-ink); color: #fff; }
+.wz-barra { background: rgba(125,95,47,.16); }
+.wz-barra i { background: var(--at-gold-brush); }
+.wz-nav { margin: .4rem 0 .6rem; }
+.wz-cuenta { color: var(--at-ink-soft); font-weight: 600; }
+
+/* ── Botones: primario en píldora de oro cepillado, secundario fantasma ── */
+.wz-sig, .insc-submit,
+.at-bloque-envio .btn-gold {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 48px; padding: .85rem 1.8rem; border: 0; border-radius: var(--at-radius-pill);
+  background: var(--at-gold-brush); color: var(--at-emerald-950);
+  font-family: var(--at-font-body); font-weight: 700; font-size: 1.04rem; letter-spacing: .01em;
+  box-shadow: 0 10px 24px rgba(125,95,47,.28); cursor: pointer;
+  transition: transform .3s, box-shadow .3s, background .3s;
+}
+.wz-sig:hover, .insc-submit:hover,
+.at-bloque-envio .btn-gold:hover {
+  background: var(--at-gold-brush-hover, var(--at-gold-brush)); transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(125,95,47,.36);
+}
+.wz-sig:focus-visible, .insc-submit:focus-visible, .wz-atras:focus-visible,
+.at-bloque-envio .btn-gold:focus-visible { outline: 2px solid var(--at-emerald-950); outline-offset: 3px; }
+.insc-submit { width: 100%; margin-top: .6rem; }
+.wz-atras {
+  min-height: 48px; background: transparent; color: var(--at-gold-ink);
+  border: 1px solid var(--at-gold-ink); border-radius: var(--at-radius-pill);
+}
+.wz-atras:hover { background: rgba(201,169,110,.12); color: var(--at-ink); }
+
+/* Mensajes de resultado: legibles, sin texto en mayúsculas diminutas */
+.insc-success {
+  border-radius: var(--at-radius-md); border-color: var(--at-gold-line); background: var(--at-paper);
+  color: var(--at-ink); font-size: 1rem; letter-spacing: 0; line-height: 1.6;
+}
+.insc-fallo { border-color: rgba(143,39,39,.45); background: #FBF1EF; color: #8f2727; }
+
+/* ── Reservar: los campos van en bloques con encabezado.
+   Divulgación progresiva suave: el bloque en el que la persona está escribiendo
+   se ilumina (filete y sombra más marcados). Los demás no se aclaran ni se
+   ocultan: aclararlos bajaría el contraste de sus etiquetas por debajo de AA,
+   y un campo obligatorio escondido bloquearía el envío sin decir por qué. */
+.at-form-bloques .at-bloque { transition: box-shadow .35s, border-color .35s, transform .35s; }
+.at-form-bloques .at-bloque:focus-within { border-color: rgba(125,95,47,.55); box-shadow: var(--at-shadow-hover); }
+@media (prefers-reduced-motion: no-preference) {
+  .at-form-bloques .at-bloque:focus-within { transform: translateY(-2px); }
+}
+.at-bloque .form-field:last-child { margin-bottom: .4rem; }
+/* filas de dos campos dentro de un bloque: el espacio lo pone la fila, no
+   cada campo, para que en móvil (una columna) los saltos queden parejos */
+.at-bloque .form-row { gap: 1.3rem 1.2rem; margin-bottom: 1.3rem; }
+.at-bloque .form-row > .form-field { margin-bottom: 0; }
+.at-bloque .form-field { margin-bottom: 1.3rem; }
+.at-bloque-envio { margin-top: .4rem; }
+.at-bloque-envio .btn-gold { width: 100%; }
+.at-bloque-envio p { font-size: .95rem; color: var(--at-ink-soft); text-align: center; margin: .8rem 0 0; line-height: 1.5; }
+
+/* ── Móvil ── */
+@media (max-width: 640px) {
+  .insc-group, .at-bloque { padding: 1.4rem 1.15rem 1.1rem; border-radius: var(--at-radius-md); }
+  .insc-group::before, .at-bloque::before { left: 1.15rem; right: 1.15rem; }
+  .insc-legend, .insc-form.wizard .insc-legend, .at-bloque-cab { font-size: 1.4rem; gap: .7rem; }
+  .insc-legend i, .at-bloque-cab i { width: 38px; height: 38px; }
+  .wz-nav { gap: .6rem; }
+  .wz-sig, .wz-atras { padding: .8rem 1.2rem; }
+  /* sitio.css encoge en móvil todo «.insc-legend span» y espacia todo
+     «.insc-form label»: el título de la tarjeta y las casillas recuperan
+     su tamaño y su espaciado normal (las etiquetas de campo siguen igual). */
+  .insc-form .insc-legend span { font-size: inherit; letter-spacing: normal; }
+  .insc-form label.insc-casilla, .insc-form .dispo-option, .insc-form .radio-opt { letter-spacing: normal; }
+}
+
+/* Los bloques de reservar son <fieldset>: se les quita el marco del navegador
+   y su <legend> queda solo para lectores de pantalla (el encabezado visible
+   es .at-bloque-cab). */
+fieldset.at-bloque { min-width: 0; margin: 0 0 1.4rem; }
+.at-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

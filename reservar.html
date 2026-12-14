@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="assets/css/sitio.css?v=atelier2">
 <link rel="stylesheet" href="assets/css/fondos.css?v=atelier1">
 <link rel="stylesheet" href="assets/css/ajustes.css?v=atelier1">
+<link rel="stylesheet" href="assets/css/atelier-formularios.css?v=5">
 <style>
 .hero-langs {
   display: flex; gap: 1.5rem; margin-bottom: 2.5rem;
@@ -335,11 +336,15 @@
     </div>
     <div class="contact-grid">
       <div class="reveal d1">
-        <form action="https://api.web3forms.com/submit" method="POST">
+        <form class="at-form-bloques" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="b916dcfc-fd99-4464-a963-7913e8b6799a">
           <input type="hidden" name="redirect" value="https://migueltillero-ship-it.github.io/MiguelTillero/gracias.html">
           <input type="hidden" name="subject" value="Nueva RESERVA de Clase o Cita - Miguel Tillero">
           <input type="checkbox" name="botcheck" style="display: none;">
+          <!-- Bloque 1: quién eres -->
+          <fieldset class="at-bloque">
+            <legend class="at-sr">Tus datos</legend>
+            <div class="at-bloque-cab"><i class="fa fa-user" aria-hidden="true"></i><span><span data-es="Tus datos" data-fr="Vos coordonnées" data-en="Your details">Tus datos</span><small data-es="Para responderte y confirmar." data-fr="Pour vous répondre et confirmer." data-en="So I can reply and confirm.">Para responderte y confirmar.</small></span></div>
           <div class="form-row">
             <div class="form-field">
               <label data-es="Nombre completo *" data-fr="Nom complet *" data-en="Full name *">Nombre completo *</label>
@@ -352,8 +357,13 @@
           </div>
           <div class="form-field">
             <label data-es="WhatsApp / Teléfono *" data-fr="WhatsApp / Téléphone *" data-en="WhatsApp / Phone *">WhatsApp / Teléfono *</label>
-            <input type="tel" name="Telefono" required placeholder="+58 xxx xxx xxxx">
+            <input type="tel" name="Telefono" required placeholder="+52 961 000 0000">
           </div>
+          </fieldset>
+          <!-- Bloque 2: qué quieres reservar -->
+          <fieldset class="at-bloque">
+            <legend class="at-sr">Tu reserva</legend>
+            <div class="at-bloque-cab"><i class="fa fa-calendar-days" aria-hidden="true"></i><span><span data-es="Tu reserva" data-fr="Votre réservation" data-en="Your booking">Tu reserva</span><small data-es="Qué te interesa, cuándo y cómo." data-fr="Ce qui vous intéresse, quand et comment." data-en="What you need, when and how.">Qué te interesa, cuándo y cómo.</small></span></div>
           <div class="form-row">
             <div class="form-field">
               <label data-es="Tipo de reserva *" data-fr="Type de réservation *" data-en="Booking type *">Tipo de reserva *</label>
@@ -375,14 +385,23 @@
             <label data-es="Fecha y hora preferida *" data-fr="Date et heure préférées *" data-en="Preferred date & time *">Fecha y hora preferida *</label>
             <input type="text" name="Fecha_Hora" required placeholder="Ej: lunes por la mañana o viernes a las 16h">
           </div>
+          </fieldset>
+          <!-- Bloque 3: contexto -->
+          <fieldset class="at-bloque">
+            <legend class="at-sr">Cuéntame más</legend>
+            <div class="at-bloque-cab"><i class="fa fa-comment-dots" aria-hidden="true"></i><span><span data-es="Cuéntame más" data-fr="Dites-m’en plus" data-en="Tell me more">Cuéntame más</span><small data-es="Opcional: tu nivel o lo que te gustaría lograr." data-fr="Facultatif : votre niveau ou votre objectif." data-en="Optional: your level or what you would like to achieve.">Opcional: tu nivel o lo que te gustaría lograr.</small></span></div>
           <div class="form-field">
             <label data-es="Comentarios o nivel actual de francés" data-fr="Commentaires ou niveau de français actuel" data-en="Comments or current French level">Comentarios o nivel actual de francés</label>
             <textarea name="Comentarios" rows="3" placeholder="Cuéntame el contexto de tu solicitud..."></textarea>
           </div>
-          <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">
-            <i class="fa fa-calendar-check"></i>
+          </fieldset>
+          <div class="at-bloque-envio">
+          <button type="submit" class="btn btn-gold">
+            <i class="fa fa-calendar-check" aria-hidden="true"></i>
             <span data-es="Solicitar reserva" data-fr="Demander une réservation" data-en="Request booking">Solicitar reserva</span>
           </button>
+          <p data-es="Sin cobro automático: te escribo para confirmar." data-fr="Aucun paiement automatique : je vous écris pour confirmer." data-en="No automatic charge: I will write to confirm.">Sin cobro automático: te escribo para confirmar.</p>
+          </div>
         </form>
       </div>
       <div class="reveal d2">

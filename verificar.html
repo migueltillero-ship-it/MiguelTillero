@@ -5,18 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Verificar acuerdo | Miguel Tillero</title>
 <meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Syne:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/atelier-tokens.css">
 <style>
-:root{--gold:#a5824a;--green:#0d7f57;--ink:#12291c;--bg:radial-gradient(ellipse 80% 80% at 50% 40%,#c5e0d3 0%,#b8d9ca 55%,#a5cdbf 100%)}
+/* Verificación pública de un acuerdo firmado (se abre desde el código QR del
+   PDF). Atelier Privé: tarjeta de marfil sobre terciopelo esmeralda, como un
+   certificado. Contrastes: tinta sobre papel 15.7:1, ayuda 7.6:1, esmeralda
+   de «firmado» 7.5:1, rojo de «no se pudo» 7.9:1. Solo estilo: el script de
+   abajo no cambia. */
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;color:var(--ink);font-family:'Syne',sans-serif;background:var(--bg)}
-.tarjeta{width:100%;max-width:460px;background:rgba(255,255,255,.94);border:1px solid rgba(165,130,74,.38);border-radius:20px;padding:2rem 1.5rem;text-align:center}
-h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.7rem;margin:.4rem 0}
-.sello{font-size:2.6rem}
-.nombre{font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin:.8rem 0 .2rem}
-small{color:rgba(18,41,28,.75)}
-.ok{color:var(--green)} .no{color:#9a3b2e}
-a{color:var(--gold)}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;color:var(--at-ink);
+  font-family:var(--at-font-body);background:var(--at-velvet);background-attachment:fixed}
+.tarjeta{width:100%;max-width:480px;background:var(--at-paper);border:1px solid var(--at-gold-line);
+  border-radius:var(--at-radius-lg);padding:2.4rem 1.8rem 2.1rem;text-align:center;position:relative;
+  box-shadow:0 30px 70px rgba(3,12,8,.45)}
+.tarjeta::before{content:'';position:absolute;top:0;left:2rem;right:2rem;height:2px;background:var(--at-gold-brush);border-radius:0 0 2px 2px}
+h1{font-family:var(--at-font-display);font-weight:600;font-size:2rem;line-height:1.1;margin:.6rem 0 .5rem;color:var(--at-ink)}
+.sello{width:72px;height:72px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:2.1rem;line-height:1;border:1px solid var(--at-gold-line);background:var(--at-ivory)}
+.sello.ok{background:var(--at-gold-brush);color:var(--at-emerald-950);border-color:transparent}
+.sello.no{color:#8f2727}
+.nombre{font-family:var(--at-font-display);font-style:italic;font-size:1.8rem;margin:1rem 0 .3rem;color:var(--at-ink)}
+small{display:block;font-size:.98rem;line-height:1.6;color:var(--at-ink-soft)}
+.ok{color:var(--at-emerald-ink)} .no{color:#8f2727}
+a{color:var(--at-gold-ink)}
+@media (max-width:520px){.tarjeta{padding:2rem 1.3rem 1.8rem}h1{font-size:1.75rem}}
 </style>
 </head>
 <body>
