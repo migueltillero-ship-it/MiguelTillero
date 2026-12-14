@@ -338,6 +338,14 @@ input[type=text]:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 
           <p class="pista" id="pista-reglamento">Se abrirá en otra pestaña. Cuando vuelvas podrás
             marcar esta casilla.</p>
         </div>
+        <!-- Diciembre de 2026: la autorización de imagen es un tercer acto, con su
+             propio registro (consentimientos, tipo «imagen»). -->
+        <label class="casilla">
+          <input type="checkbox" id="ok-imagen">
+          <span>Autorizo el uso educativo de mi imagen y mi voz en las grabaciones de clase, solo dentro
+                de la plataforma (<a href="reglamento.html#imagen" target="_blank" rel="noopener">punto 7 del reglamento</a>).
+                Cualquier otro uso me lo pedirán aparte y por escrito.</span>
+        </label>
         <label class="campo" for="nombre-firma">Escribe tu nombre completo para firmar</label>
         <input type="text" id="nombre-firma" autocomplete="name" placeholder="Nombre y apellidos">
         <div id="msg-aceptar"></div>
@@ -399,7 +407,7 @@ input[type=text]:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 
  * aquí solo se presenta bien. Las cláusulas se parten por sus títulos
  * numerados para poder maquetarlas, pero no se reescribe ni una palabra.
  *
- * La aceptación son tres gestos, no uno: el acuerdo, el reglamento y el
+ * La aceptación son varios gestos, no uno: el acuerdo, el reglamento, la imagen y el
  * nombre escrito. Y el pago aparece al final, después de firmar, porque no
  * condiciona ni el acceso ni las clases.
  */
@@ -644,9 +652,9 @@ function dibujarQR(){
 /* Las tres cosas juntas son la firma, no un trámite. */
 function revisarFirma(){
   el('btn-aceptar').disabled = !(el('ok-contrato').checked && el('ok-reglamento').checked
-    && el('nombre-firma').value.trim().length >= 3);
+    && el('ok-imagen').checked && el('nombre-firma').value.trim().length >= 3);
 }
-['ok-contrato','ok-reglamento'].forEach(function(id){ el(id).addEventListener('change', revisarFirma); });
+['ok-contrato','ok-reglamento','ok-imagen'].forEach(function(id){ el(id).addEventListener('change', revisarFirma); });
 el('nombre-firma').addEventListener('input', revisarFirma);
 
 /* El reglamento, obligatorio de verdad.
@@ -717,6 +725,11 @@ el('btn-aceptar').addEventListener('click', async function(){
     msg(el('msg-aceptar'), 'No se pudo firmar: ' + error.message, 'error');
     b.disabled = false; b.innerHTML = '<i class="fa-solid fa-feather-pointed"></i> Aceptar y firmar';
     return;
+  }
+  /* El reglamento y la imagen quedan además como actos propios, igual que en los grupos. */
+  for (const tipo of ['reglamento', 'imagen']){
+    await supabaseClient.rpc('registrar_consentimiento', { p_tipo: tipo, p_version: '2026-12',
+      p_nombre: el('nombre-firma').value.trim(), p_grupo: null, p_agente: navigator.userAgent.slice(0,250) });
   }
   const { data } = await supabaseClient.from('contratos').select('*').eq('id', contrato.id).limit(1);
   contrato = (data && data[0]) || contrato;

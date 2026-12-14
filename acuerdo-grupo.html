@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Acuerdo de grupo | Miguel Tillero</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===========================================================================
+   ACUERDO DE GRUPO
+   ---------------------------------------------------------------------------
+   Los alumnos de grupo no tenían nada que firmar. Esta página arma su acuerdo
+   con los datos de su grupo (curso, horario, ciclo, mensualidad, objetivo) y
+   pide tres actos separados, cada uno con su registro en «consentimientos»:
+   aceptar el acuerdo, confirmar la lectura del reglamento y autorizar el uso
+   educativo de su imagen y su voz. El pago no condiciona nada.
+   Misma identidad que la propuesta: papel marfil, verde bosque y oro.
+   =========================================================================== */
+:root{--marfil:#F6F2EA;--tinta:#0D241B;--tinta2:#4F6058;--oro:#96743E;--champagne:#C9A96E;--bosque:#081C15;
+  --filete:rgba(13,36,27,.12);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--marfil);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.03;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:var(--oro)}
+.oculto{display:none!important}
+.cab{display:flex;justify-content:space-between;align-items:center;padding:1.05rem clamp(1.1rem,5vw,3.2rem);border-bottom:1px solid var(--filete)}
+.marca{font-family:var(--serif);font-size:1.45rem;text-decoration:none;color:var(--tinta)}
+.enlace-fino{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--oro);border-bottom:1px solid var(--oro);padding-bottom:2px}
+.hoja{max-width:820px;margin:0 auto;padding:clamp(2rem,6vh,4rem) clamp(1.1rem,5vw,2rem) 5rem}
+.rotulo{font-size:.68rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--oro);margin:0 0 .9rem}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.04;margin:0 0 .6rem}
+h1 em{font-style:italic;color:var(--oro)}
+.entrada{color:var(--tinta2);font-size:1.03rem;margin:0}
+.filete-oro{width:56px;height:1px;background:var(--champagne);border:0;margin:2rem 0}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:1px solid var(--filete);border-bottom:1px solid var(--filete);margin:2rem 0}
+.datos div{padding:1rem 1rem 1rem 0}
+.datos small{display:block;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oro);margin-bottom:.3rem}
+.datos b{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.2}
+.clausula{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--filete)}
+.clausula .n{font-family:var(--serif);font-size:1.4rem;color:var(--oro)}
+.clausula h2{font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1.2;margin:0 0 .4rem}
+.clausula p{margin:0 0 .6rem;color:var(--tinta);text-align:justify}
+.clausula p.meta{white-space:pre-line;color:var(--tinta2)}
+.firma{margin-top:2.6rem;background:var(--bosque);color:#F5F0E6;border-radius:8px;padding:clamp(1.4rem,4vw,2.4rem)}
+.firma .rotulo{color:var(--champagne)}
+.firma h2{font-family:var(--serif);font-weight:300;font-size:2rem;margin:0 0 1.2rem}
+.acto{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;padding:1rem 0;border-top:1px solid rgba(201,169,110,.24);cursor:pointer}
+.acto input{width:20px;height:20px;margin-top:.25rem;accent-color:var(--champagne)}
+.acto b{display:block;font-weight:500}
+.acto span{color:#C9D3CE;font-size:.92rem}
+.acto a{color:var(--champagne)}
+.acto.bloq{opacity:.55;cursor:not-allowed}
+label.nombre{display:block;margin-top:1.2rem;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--champagne)}
+input[type=text]{width:100%;margin-top:.5rem;padding:.85rem 1rem;border-radius:4px;border:1px solid rgba(201,169,110,.35);background:rgba(245,240,230,.05);color:#F5F0E6;font:400 1.05rem var(--sans)}
+input[type=text]:focus{outline:none;border-color:var(--champagne)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.85rem 1.7rem;margin-top:1.4rem;border-radius:2px;border:1px solid var(--champagne);
+  background:var(--champagne);color:#081C15;font:500 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.aviso{margin-top:1rem;padding:.9rem 1.1rem;border-radius:4px;font-size:.95rem}
+.aviso.error{border:1px solid rgba(231,130,110,.5);color:#F2B5A8}
+.aviso.ok{border:1px solid rgba(201,169,110,.4);color:#EDE4D2}
+.hecho{margin-top:2.6rem;padding:1.6rem;border:1px solid var(--filete);border-radius:8px;background:rgba(255,255,255,.5)}
+.hecho h2{font-family:var(--serif);font-weight:400;font-size:1.8rem;margin:0 0 .4rem}
+.selector{display:flex;gap:.6rem;flex-wrap:wrap;margin:0 0 1.6rem}
+.selector a{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:.45rem .9rem;border:1px solid var(--filete);border-radius:2px;color:var(--tinta2)}
+.selector a.on{border-color:var(--oro);color:var(--oro)}
+@media (max-width:560px){.clausula{grid-template-columns:2.2rem 1fr}.clausula p{text-align:left}}
+</style>
+</head>
+<body>
+<header class="cab"><a href="index.html" class="marca">Miguel Tillero</a><a href="estudiantes/mon-espace.html" class="enlace-fino">Mi espacio</a></header>
+<main class="hoja">
+  <p id="cargando" class="entrada">Preparando tu acuerdo…</p>
+  <div id="aviso-config"></div>
+
+  <div id="todo" class="oculto">
+    <div class="selector oculto" id="selector"></div>
+    <p class="rotulo" id="rotulo-doc">Acuerdo de grupo</p>
+    <h1><span id="saludo"></span>, <em>antes de empezar</em></h1>
+    <p class="entrada" id="entrada-doc">Este acuerdo no es un trámite: reúne lo que vamos a hacer juntos en tu grupo y lo que cada uno pone de su parte. Léelo con calma; si algo no te queda claro, pregúntame antes de aceptar.</p>
+    <div class="datos" id="datos"></div>
+    <div id="clausulas"></div>
+
+    <section class="hecho oculto" id="hecho">
+      <p class="rotulo">Firmado</p>
+      <h2>Gracias, tu acuerdo está aceptado</h2>
+      <p class="entrada" id="hecho-txt"></p>
+    </section>
+
+    <section class="firma" id="firma">
+      <p class="rotulo">Tres pasos, cada uno con su registro</p>
+      <h2>Tu firma</h2>
+      <label class="acto" id="acto-acuerdo"><input type="checkbox" id="c-acuerdo"><div><b>Acepto el acuerdo de mi grupo.</b><span>Lo que acabo de leer: horario, ciclo, mensualidad y compromisos.</span></div></label>
+      <label class="acto bloq" id="acto-reglamento"><input type="checkbox" id="c-reglamento" disabled><div><b>He leído el reglamento de las clases y estoy de acuerdo.</b>
+        <span><a href="reglamento.html" target="_blank" rel="noopener" id="abrir-reglamento">Abrir el reglamento</a>: se abre en otra pestaña y al volver podrás marcar esta casilla.</span></div></label>
+      <label class="acto"><input type="checkbox" id="c-imagen"><div><b>Autorizo el uso educativo de mi imagen y mi voz en las grabaciones de clase.</b>
+        <span>Solo dentro de la plataforma, para repasar. Cualquier otro uso me lo pedirán aparte y por escrito (<a href="reglamento.html#imagen" target="_blank" rel="noopener">punto 7 del reglamento</a>).</span></div></label>
+      <p class="entrada oculto" id="nota-menor" style="color:#C9D3CE;font-size:.88rem;margin-top:.6rem"></p>
+      <label class="nombre" for="nombre">Escribe tu nombre completo para firmar</label>
+      <input type="text" id="nombre" autocomplete="name" placeholder="Nombre y apellidos">
+      <button class="btn" id="btn-firmar" disabled>Aceptar y firmar</button>
+      <div id="msg"></div>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/js/supabase-config.js?v=1790462574"></script>
+<script src="assets/js/auth-helpers.js?v=1790462574"></script>
+<script>
+/* Todo lo que viene de la base se pone con textContent. Los tres actos se
+   registran por separado con registrar_consentimiento(), que comprueba que el
+   alumno esté inscrito en el grupo. */
+const el = id => document.getElementById(id);
+const texto = (tag, cls, t) => { const n = document.createElement(tag); if (cls) n.className = cls; if (t !== undefined) n.textContent = t; return n; };
+const dinero = n => '$' + Number(n).toLocaleString('es-MX', { maximumFractionDigits: 0 }) + ' MXN';
+const fechaLarga = f => { const [a, m, d] = String(f).split('-').map(Number); return new Date(a, m - 1, d).toLocaleDateString('es-MX', { day:'numeric', month:'long', year:'numeric' }); };
+const MOD = { virtual:'En línea (Microsoft Teams)', presencial:'Presencial', hibrido:'Híbrida: presencial y en línea', en_linea:'En línea (Microsoft Teams)', mixta:'Mixta' };
+const VERSION = '2026-12';
+let perfil = null, grupo = null;
+
+async function iniciar(){
+  if (!supabaseConfigurado){ mostrarAvisoSinConfigurar('aviso-config'); el('cargando').classList.add('oculto'); return; }
+  const ctx = await requerirSesion(); if (!ctx) return;
+  perfil = ctx.perfil;
+  const { data: ins } = await supabaseClient.from('inscripciones')
+    .select('grupo_id, grupos(id, codigo, formato, modalidad, fecha_inicio, fecha_fin, horario, costo, moneda, meta_ciclo, cursos(nombre, nivel))')
+    .eq('estudiante_id', perfil.id).eq('estado', 'activa');
+  const hoy = new Date().toLocaleDateString('en-CA', { timeZone:'America/Mexico_City' });
+  const grupos = (ins || []).map(i => i.grupos).filter(g => g && g.formato !== 'individual' && (!g.fecha_fin || g.fecha_fin >= hoy));
+  el('cargando').classList.add('oculto');
+  /* Sin grupo vigente (clases particulares o club): el acuerdo es el contrato,
+     que tiene su propia página; aquí solo quedan el reglamento y la imagen. */
+  if (!grupos.length){ modoSoloReglamento(); return; }
+  const pedido = new URLSearchParams(location.search).get('g');
+  grupo = grupos.find(g => g.id === pedido) || grupos[0];
+  if (grupos.length > 1){
+    const s = el('selector'); s.classList.remove('oculto');
+    grupos.forEach(g => { const a = texto('a', g.id === grupo.id ? 'on' : '', g.cursos ? g.cursos.nombre : g.codigo); a.href = '?g=' + g.id; s.appendChild(a); });
+  }
+  pintar();
+  el('todo').classList.remove('oculto');
+  const { data: hechos } = await supabaseClient.from('consentimientos').select('tipo, grupo_id, aceptado_en, nombre').eq('estudiante_id', perfil.id);
+  marcarHechos(hechos || []);
+}
+
+let soloReglamento = false;
+function modoSoloReglamento(){
+  soloReglamento = true;
+  el('saludo').textContent = (perfil.nombre_completo || '').trim().split(/\s+/)[0] || 'Hola';
+  el('rotulo-doc').textContent = 'Reglamento e imagen';
+  el('entrada-doc').textContent = 'Te pido dos confirmaciones: que leíste el reglamento de las clases y que autorizas el uso educativo de tu imagen en las grabaciones. Cada una queda registrada por separado.';
+  el('acto-acuerdo').classList.add('oculto'); el('c-acuerdo').checked = true;
+  el('firma').querySelector('.rotulo').textContent = 'Dos pasos, cada uno con su registro';
+  el('hecho').querySelector('h2').textContent = 'Gracias, quedó registrado';
+  el('todo').classList.remove('oculto');
+  supabaseClient.from('consentimientos').select('tipo, grupo_id, aceptado_en, nombre').eq('estudiante_id', perfil.id)
+    .then(r => marcarHechos(r.data || []));
+}
+
+function pintar(){
+  const g = grupo, h = g.horario || {}, curso = g.cursos || {};
+  const nombre = (perfil.nombre_completo || '').trim().split(/\s+/)[0];
+  el('saludo').textContent = nombre || 'Hola';
+  const datos = el('datos');
+  const dato = (r, v) => { if (!v) return; const d = texto('div'); d.appendChild(texto('small', '', r)); d.appendChild(texto('b', '', v)); datos.appendChild(d); };
+  dato('Curso', curso.nombre);
+  dato('Nivel', curso.nivel);
+  dato('Horario', (h.dias || []).map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(' y ') + (h.hora_inicio ? ' · ' + h.hora_inicio + ' – ' + h.hora_fin : ''));
+  dato('Modalidad', MOD[g.modalidad] || g.modalidad);
+  dato('Ciclo', g.fecha_inicio ? fechaLarga(g.fecha_inicio) + (g.fecha_fin ? ' al ' + fechaLarga(g.fecha_fin) : '') : '');
+  const enLinea = g.modalidad !== 'presencial';
+  const cl = [
+    ['Nuestro objetivo', ['Trabajaremos el francés en grupo, con el método comunicativo: hablamos desde el primer minuto, nos equivocamos juntos y avanzamos con seguridad. Yo preparo cada sesión según lo que el grupo necesita; tú llegas con ganas de participar.'], g.meta_ciclo],
+    ['Cómo trabajamos', [
+      'Cada clase tiene su presentación y su práctica en tu espacio de la plataforma. Te pido revisar el material antes de clase cuando te lo indique y hacer las actividades después: así la clase se dedica a practicar.',
+      enLinea ? 'En las sesiones en línea trabajamos con la cámara encendida: ver tu boca y tu gesto es parte de cómo corrijo la pronunciación.' : 'En presencial, te pido puntualidad y llegar con el material revisado.'
+    ]],
+    ['Asistencia', ['Las clases de grupo se dan en su horario y no se reprograman de manera individual. Si faltas, no te quedas sin el contenido: en tu espacio están la presentación y la práctica de la sesión, y te digo qué repasar para no perder el hilo.']],
+    ['La inversión', [
+      g.costo ? 'La mensualidad del grupo es de ' + dinero(g.costo) + '. Los datos de pago están en tu espacio, en «Pagos».' : 'Los datos de pago están en tu espacio, en «Pagos».',
+      'El pago no condiciona nada: puedes entrar a la plataforma y tomar tus clases antes de pagar. Cuando realices tu transferencia, envíame el comprobante por WhatsApp o súbelo en tu espacio.'
+    ]],
+    ['Reglamento e imagen', ['El reglamento de las clases forma parte de este acuerdo: puntualidad, cambios, materiales y el uso de tu imagen en las grabaciones de clase (punto 7). Se acepta abajo, como paso aparte.']]
+  ];
+  const caja = el('clausulas');
+  cl.forEach((c, i) => {
+    const d = texto('div', 'clausula'); d.appendChild(texto('span', 'n', String(i + 1).padStart(2, '0')));
+    const b = texto('div'); b.appendChild(texto('h2', '', c[0]));
+    c[1].forEach(t => b.appendChild(texto('p', '', t)));
+    if (c[2]) b.appendChild(texto('p', 'meta', c[2]));
+    d.appendChild(b); caja.appendChild(d);
+  });
+  if (perfil.representante_email) {
+    el('nota-menor').textContent = 'Tu representante recibió acceso para seguir tu avance; si eres menor de edad, la autorización de imagen la confirma también tu madre, padre o tutor.';
+    el('nota-menor').classList.remove('oculto');
+  }
+}
+
+function marcarHechos(hechos){
+  const acuerdo = soloReglamento ? hechos.find(x => x.tipo === 'imagen') : hechos.find(x => x.tipo === 'acuerdo_grupo' && x.grupo_id === grupo.id);
+  const regl = hechos.some(x => x.tipo === 'reglamento'), img = hechos.some(x => x.tipo === 'imagen');
+  if (regl){ el('c-reglamento').checked = true; el('c-reglamento').disabled = true; el('acto-reglamento').classList.remove('bloq'); }
+  if (img){ el('c-imagen').checked = true; el('c-imagen').disabled = true; }
+  if (acuerdo && regl && img){
+    el('firma').classList.add('oculto');
+    el('hecho-txt').textContent = 'Firmado por ' + (acuerdo.nombre || '') + ' el ' + new Date(acuerdo.aceptado_en).toLocaleString('es-MX', { dateStyle:'long', timeStyle:'short' }) + '. Puedes volver a leerlo aquí cuando quieras.';
+    el('hecho').classList.remove('oculto');
+  }
+  revisar();
+}
+
+/* El reglamento se puede marcar después de abrirlo. */
+el('abrir-reglamento').addEventListener('click', () => { el('c-reglamento').disabled = false; el('acto-reglamento').classList.remove('bloq'); });
+['c-acuerdo', 'c-reglamento', 'c-imagen', 'nombre'].forEach(id => el(id).addEventListener(id === 'nombre' ? 'input' : 'change', revisar));
+function revisar(){
+  el('btn-firmar').disabled = !(el('c-acuerdo').checked && el('c-reglamento').checked && el('c-imagen').checked && el('nombre').value.trim().split(/\s+/).length >= 2);
+}
+
+el('btn-firmar').addEventListener('click', async () => {
+  const b = el('btn-firmar'), nombre = el('nombre').value.trim(), agente = navigator.userAgent;
+  b.disabled = true; b.textContent = 'Un momento…';
+  const actos = (soloReglamento ? [] : [['acuerdo_grupo', grupo.id]]).concat([['reglamento', null], ['imagen', null]]);
+  for (const [tipo, g] of actos){
+    const { error } = await supabaseClient.rpc('registrar_consentimiento', { p_tipo: tipo, p_version: VERSION, p_nombre: nombre, p_grupo: g, p_agente: agente });
+    if (error){ el('msg').innerHTML = ''; el('msg').appendChild(texto('div', 'aviso error', 'No se pudo registrar: ' + error.message)); b.disabled = false; b.textContent = 'Aceptar y firmar'; return; }
+  }
+  const { data: hechos } = await supabaseClient.from('consentimientos').select('tipo, grupo_id, aceptado_en, nombre').eq('estudiante_id', perfil.id);
+  marcarHechos(hechos || []);
+  window.scrollTo({ top: el('hecho').offsetTop - 20, behavior: 'smooth' });
+});
+
+iniciar();
+</script>
+</body>
+</html>
