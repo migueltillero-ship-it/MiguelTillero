@@ -125,11 +125,15 @@
 /* Teléfono: en pantallas estrechas el código de país va arriba y el número
    tiene todo el ancho (antes quedaba apretado a unos pocos dígitos). */
 .tel-combo { gap: .6rem; }
-.tel-combo select { min-width: 8.5rem; }
-@media (max-width: 560px) {
+.insc-field .tel-combo select { flex: 0 0 8.6rem; width: 8.6rem; min-width: 0; }
+.insc-field .tel-combo input { flex: 1 1 auto; width: auto; min-width: 0; }
+@media (max-width: 760px) {
   .tel-combo { flex-wrap: wrap; }
-  .tel-combo select, .tel-combo input { flex: 1 1 100%; width: 100%; }
+  .insc-field .tel-combo select, .insc-field .tel-combo input { flex: 1 1 100%; width: 100%; }
 }
+/* dentro de una fila de dos columnas, el espacio lo pone la fila */
+.insc-row { gap: 1.1rem 1.2rem; margin-bottom: 1.1rem; }
+.insc-row > .insc-field { margin-bottom: 0; }
 
 /* Días de disponibilidad: filas con la misma piel que las tarjetas */
 .dia-fila { background: #fff; border-color: var(--at-gold-line); border-radius: var(--at-radius-sm); }
