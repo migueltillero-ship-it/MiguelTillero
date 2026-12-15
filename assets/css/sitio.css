@@ -2607,3 +2607,106 @@ body::after { opacity: 0.35; }
 }
 #vendredi-fab i { color: var(--at-ivory); }
 #vendredi-fab:hover, #vendredi-fab:focus-visible { background: var(--at-emerald-900); border-color: var(--at-gold); }
+
+/* ══════════════════════════════════════════════════════════
+   CAPA MÓVIL (auditoría de diciembre de 2026)
+   El sitio se consulta sobre todo desde el celular. Esta capa
+   arregla lo que la revisión encontró en pantallas pequeñas:
+   el menú que se cortaba y no se podía cerrar, los botones
+   flotantes que tapaban textos y formularios, y la cabecera
+   apretada. Va al final para ganar a las reglas anteriores.
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Menú: se desplaza si no cabe y deja ver la cabecera ──
+   Antes estaba centrado sin desplazamiento: con 14 opciones de
+   48 px de alto, las primeras y las últimas quedaban fuera de la
+   pantalla, y la capa (z 950) tapaba la cabecera (z 900), así
+   que el botón para cerrarlo desaparecía. Ahora empieza bajo la
+   cabecera, se desplaza, y los márgenes automáticos lo centran
+   solo cuando cabe entero. */
+.mobile-menu {
+  justify-content: flex-start;
+  gap: clamp(0.7rem, 2.2vh, 1.5rem);
+  padding: 5.5rem 1.5rem 2.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.mobile-menu::before { content: ''; margin-top: auto; }
+.mobile-menu::after  { content: ''; margin-bottom: auto; }
+.mobile-menu a {
+  font-size: clamp(1.55rem, 6.4vw, 2.4rem);
+  line-height: 1.2; text-align: center;
+  padding: 0.15rem 0.5rem;
+}
+.mobile-menu .desktop-toggle-btn { max-width: 20rem; min-height: 44px; margin-top: 0.5rem; }
+body.menu-abierto { overflow: hidden; }
+body.menu-abierto #nav { z-index: 960; }
+body.menu-abierto #wa-float,
+body.menu-abierto #audio-player,
+body.menu-abierto #vendredi-fab,
+body.menu-abierto #back-top,
+body.menu-abierto #event-popup { display: none !important; }
+
+/* Música dentro del menú (en el teléfono el botón flotante se retira) */
+.menu-extra { display: none; }
+@media (max-width: 700px) {
+  .menu-extra {
+    display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;
+    padding-top: 0.6rem; border-top: 1px solid rgba(201,169,110,0.35);
+    width: min(20rem, 100%);
+  }
+  .menu-extra button {
+    min-height: 44px; padding: 0.5rem 1.1rem;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: none; border: 1px solid var(--at-gold, #C9A96E);
+    border-radius: 999px; color: var(--at-gold-ink, #7D5F2F);
+    font-family: var(--at-font-body, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.9rem; cursor: pointer;
+  }
+  .menu-extra button[aria-pressed="true"] { background: var(--at-gold, #C9A96E); color: #12211B; }
+}
+
+/* ── Cabecera del teléfono: más aire para el contenido ── */
+@media (max-width: 640px) {
+  #nav { padding: 0.6rem 1rem; }
+  .nav-controls { gap: 0.3rem; }
+  .nav-controls .ctrl-btn { min-width: 40px; padding: 0 0.4rem; font-size: 0.82rem; }
+}
+
+/* ── Botones flotantes en el teléfono ──
+   Eran cuatro (club al centro del borde derecho, WhatsApp, música
+   y subir) y tapaban títulos, cifras y campos de formulario.
+   Ahora: WhatsApp y club juntos abajo a la derecha, subir abajo a
+   la izquierda, la música pasa al menú, y todos se apartan
+   mientras se lee bajando o se escribe en un formulario. Vuelven
+   en cuanto se sube un poco. */
+@media (max-width: 700px) {
+  #audio-player { display: none; }
+  #wa-float { bottom: 1rem; right: 0.9rem; }
+  #wa-lbl { display: none; }
+  #wa-btn { width: 3rem; height: 3rem; }
+  #vendredi-fab {
+    top: auto; bottom: 4.6rem; right: 1rem;
+    transform: none; border-radius: 999px;
+    width: 2.75rem; height: 2.75rem; min-height: 0;
+    padding: 0; justify-content: center;
+    animation: none;
+  }
+  #vendredi-fab:hover { transform: none; padding: 0; }
+  #back-top { bottom: 1rem; left: 0.9rem; width: 2.75rem; height: 2.75rem; }
+  #wa-float, #vendredi-fab, #back-top {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  body.flotantes-ocultos #wa-float,
+  body.flotantes-ocultos #vendredi-fab,
+  body.flotantes-ocultos #back-top,
+  body.escribiendo #wa-float,
+  body.escribiendo #vendredi-fab,
+  body.escribiendo #back-top {
+    opacity: 0 !important; pointer-events: none !important;
+    transform: translateY(1.5rem);
+  }
+  /* Que el final de cada página no quede debajo de los botones */
+  footer { padding-bottom: 5.5rem; }
+}

@@ -101,8 +101,99 @@ window.addEventListener('scroll', () => {
 });
 
 /* ── MOBILE ──────────────────────────────── */
-function toggleMob() { document.getElementById('mobile-menu').classList.toggle('open'); }
-function closeMob()  { document.getElementById('mobile-menu').classList.remove('open'); }
+/* El menú del teléfono ocupa toda la pantalla. Al abrirlo:
+   - el icono de tres rayas pasa a una X (para que se vea cómo cerrarlo),
+   - la página de fondo deja de desplazarse,
+   - se cierra con Escape, con la X o al elegir una opción.
+   En el teléfono la música se controla desde aquí, porque su botón
+   flotante tapaba textos y formularios. */
+function abrirCerrarMenu(abrir) {
+  var menu = document.getElementById('mobile-menu');
+  if (!menu) return;
+  menu.classList.toggle('open', abrir);
+  document.body.classList.toggle('menu-abierto', abrir);
+  document.querySelectorAll('.hamburger').forEach(function (b) {
+    b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    b.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Menú');
+    var i = b.querySelector('i');
+    if (i) { i.classList.toggle('fa-bars', !abrir); i.classList.toggle('fa-xmark', abrir); }
+  });
+  if (abrir) { reflejarMusica(); menu.scrollTop = 0; }
+}
+function toggleMob() {
+  var menu = document.getElementById('mobile-menu');
+  abrirCerrarMenu(!(menu && menu.classList.contains('open')));
+}
+function closeMob() { abrirCerrarMenu(false); }
+
+function reflejarMusica() {
+  var b = document.getElementById('menu-musica');
+  var origen = document.getElementById('audio-btn');
+  if (!b || !origen) return;
+  var suena = origen.classList.contains('playing');
+  b.setAttribute('aria-pressed', suena ? 'true' : 'false');
+  b.querySelector('span').textContent = suena ? 'Pausar música' : 'Música de fondo';
+}
+
+(function prepararMenuMovil() {
+  function preparar() {
+    var menu = document.getElementById('mobile-menu');
+    if (!menu) return;
+    document.querySelectorAll('.hamburger').forEach(function (b) {
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-controls', 'mobile-menu');
+    });
+    /* Cualquier enlace del menú lo cierra (algunos llevan a otra
+       sección de la misma página y el menú se quedaba abierto). */
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) abrirCerrarMenu(false);
+    });
+    var origen = document.getElementById('audio-btn');
+    if (origen && !document.getElementById('menu-musica')) {
+      var caja = document.createElement('div');
+      caja.className = 'menu-extra';
+      caja.innerHTML = '<button type="button" id="menu-musica" aria-pressed="false">' +
+        '<i class="fa fa-music" aria-hidden="true"></i><span>Música de fondo</span></button>';
+      menu.appendChild(caja);
+      caja.querySelector('button').addEventListener('click', function () {
+        origen.click();
+        setTimeout(reflejarMusica, 60);
+      });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', preparar);
+  else preparar();
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') abrirCerrarMenu(false);
+  });
+})();
+
+/* ── BOTONES FLOTANTES EN EL TELÉFONO ──
+   Se apartan mientras la persona baja leyendo y vuelven en cuanto
+   sube un poco o se detiene; también se apartan mientras escribe en
+   un formulario, para no tapar el campo ni el botón de enviar. */
+(function flotantesDiscretos() {
+  var telefono = window.matchMedia('(max-width: 700px)');
+  var ultimo = window.scrollY, espera = null;
+  window.addEventListener('scroll', function () {
+    if (!telefono.matches) return;
+    var y = window.scrollY;
+    if (y > ultimo + 8 && y > 200) document.body.classList.add('flotantes-ocultos');
+    else if (y < ultimo - 8) document.body.classList.remove('flotantes-ocultos');
+    ultimo = y;
+    clearTimeout(espera);
+    espera = setTimeout(function () { document.body.classList.remove('flotantes-ocultos'); }, 1200);
+  }, { passive: true });
+  function esCampo(el) {
+    return el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), textarea, select');
+  }
+  document.addEventListener('focusin', function (e) {
+    if (esCampo(e.target)) document.body.classList.add('escribiendo');
+  });
+  document.addEventListener('focusout', function (e) {
+    if (esCampo(e.target)) document.body.classList.remove('escribiendo');
+  });
+})();
 
 /* ── LANG ────────────────────────────────── */
 /* Sistema i18n cargado automáticamente desde i18n.js */
