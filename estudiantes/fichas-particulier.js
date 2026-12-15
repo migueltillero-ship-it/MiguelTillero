@@ -38,9 +38,8 @@ const SERPENT_ABEILLE = Object.assign({}, RN, {
           <div class="ex"><i>Le <b>s</b>erpent qui dan<b>s</b>e, dan<b>s</b>e et <b>s</b>e balan<b>c</b>e, au <b>s</b>on des <b>c</b>ymbales,
           <b>s</b>ur un air de val<b>s</b>e que jouent les <b>c</b>igales.</i></div>
           <p><b>Une abeille se pose</b> 🐝 — la abeja aparece en cada s entre vocales:</p>
-          <div class="ex"><i>Une abeille se po<b>s</b>e sur une belle ro<b>s</b>e et vient l’arro<b>ss</b>er. Laquelle ? La ro<b>s</b>ée !</i></div>
-          <div class="piege"><b>Fíjate:</b> <i>pose, rose, rosée</i> llevan [z], pero <i>arroser</i>, con <b>ss</b>,
-          vuelve a la serpiente. Y <i>danse, valse, balance</i> silban: la s va después de una consonante.</div>` }
+          <div class="ex"><i>Une abeille se po<b>s</b>e sur une belle ro<b>s</b>e et vient l’arro<b>s</b>er. Laquelle ? La ro<b>s</b>ée !</i></div>
+          <div class="piege"><b>Fíjate:</b> <i>pose, rose, arroser, rosée</i>: las cuatro llevan una sola s entre vocales, y las cuatro zumban. En cambio <i>danse, valse, balance</i> silban: la s va después de una consonante.</div>` }
       ],
       ejercicios: [0, 1]
     },
@@ -51,7 +50,7 @@ const SERPENT_ABEILLE = Object.assign({}, RN, {
           html: `<table ${TBL}>
             <tr><th style="text-align:left;padding:.3rem">Se oye</th><th style="text-align:left;padding:.3rem">Se escribe</th><th style="text-align:left;padding:.3rem">Ejemplos</th></tr>
             <tr><td style="padding:.3rem">[s] 🐍</td><td><b>s</b> al principio o después de consonante</td><td>sac, serpent, danse, penser</td></tr>
-            <tr><td style="padding:.3rem">[s] 🐍</td><td><b>ss</b> entre vocales</td><td>poisson, dessert, arroser</td></tr>
+            <tr><td style="padding:.3rem">[s] 🐍</td><td><b>ss</b> entre vocales</td><td>poisson, dessert, coussin</td></tr>
             <tr><td style="padding:.3rem">[s] 🐍</td><td><b>c</b> + e, i, y · <b>ç</b> · <b>sc</b> · <b>t</b> + ion</td><td>cigale, cymbales, garçon, piscine, attention</td></tr>
             <tr><td style="padding:.3rem">[z] 🐝</td><td><b>s</b> sola entre dos vocales</td><td>rose, maison, cousin, désert</td></tr>
             <tr><td style="padding:.3rem">[z] 🐝</td><td><b>z</b> · <b>x</b> en <i>deuxième, sixième, dixième</i></td><td>zéro, douze, deuxième</td></tr>
@@ -99,7 +98,7 @@ const SERPENT_ABEILLE = Object.assign({}, RN, {
         { enonce:'Une belle ro___e rouge.', r:['s'], taille:4 },
         { enonce:'Le de___ert au chocolat. (postre)', r:['ss'], taille:4 },
         { enonce:'Ma cou___ine Marie habite à Paris.', r:['s'], taille:4 },
-        { enonce:'Il faut arro___er les fleurs.', r:['ss'], taille:4 }
+        { enonce:'Il faut arro___er les fleurs. (regar)', r:['s'], taille:4 }
       ] },
     /* 3 */ { t:'qcm', etiqueta:'La liaison',
       consigne:'¿Se oye la abeja [z] entre las dos palabras?',
