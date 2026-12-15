@@ -91,7 +91,7 @@ window.arrancarVanta = function () {
 };
 (function () {
   var introPendiente = true;
-  try { introPendiente = sessionStorage.getItem('introVisto') !== 'true'; } catch (e) {}
+  try { introPendiente = (sessionStorage.getItem('introVisto') || localStorage.getItem('introVisto')) !== 'true'; } catch (e) {}
   if (!introPendiente) window.arrancarVanta();
 })();
 
@@ -101,8 +101,106 @@ window.addEventListener('scroll', () => {
 });
 
 /* ── MOBILE ──────────────────────────────── */
-function toggleMob() { document.getElementById('mobile-menu').classList.toggle('open'); }
-function closeMob()  { document.getElementById('mobile-menu').classList.remove('open'); }
+/* El menú del teléfono ocupa toda la pantalla. Al abrirlo:
+   - el icono de tres rayas pasa a una X (para que se vea cómo cerrarlo),
+   - la página de fondo deja de desplazarse,
+   - se cierra con Escape, con la X o al elegir una opción.
+   En el teléfono la música se controla desde aquí, porque su botón
+   flotante tapaba textos y formularios. */
+function abrirCerrarMenu(abrir) {
+  var menu = document.getElementById('mobile-menu');
+  if (!menu) return;
+  menu.classList.toggle('open', abrir);
+  document.body.classList.toggle('menu-abierto', abrir);
+  document.querySelectorAll('.hamburger').forEach(function (b) {
+    b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    b.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Menú');
+    var i = b.querySelector('i');
+    if (i) { i.classList.toggle('fa-bars', !abrir); i.classList.toggle('fa-xmark', abrir); }
+  });
+  if (abrir) { reflejarMusica(); menu.scrollTop = 0; }
+}
+function toggleMob() {
+  var menu = document.getElementById('mobile-menu');
+  abrirCerrarMenu(!(menu && menu.classList.contains('open')));
+}
+function closeMob() { abrirCerrarMenu(false); }
+
+function reflejarMusica() {
+  var b = document.getElementById('menu-musica');
+  var origen = document.getElementById('audio-btn');
+  if (!b || !origen) return;
+  var suena = origen.classList.contains('playing');
+  b.setAttribute('aria-pressed', suena ? 'true' : 'false');
+  var lang = 'es';
+  try { lang = localStorage.getItem('preferenciaIdioma_MT') || 'es'; } catch (e) {}
+  var textos = {
+    es: ['Pausar música', 'Música de fondo'],
+    fr: ['Couper la musique', 'Musique de fond'],
+    en: ['Pause music', 'Background music']
+  }[lang] || ['Pausar música', 'Música de fondo'];
+  b.querySelector('span').textContent = suena ? textos[0] : textos[1];
+}
+
+(function prepararMenuMovil() {
+  function preparar() {
+    var menu = document.getElementById('mobile-menu');
+    if (!menu) return;
+    document.querySelectorAll('.hamburger').forEach(function (b) {
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-controls', 'mobile-menu');
+    });
+    /* Cualquier enlace del menú lo cierra (algunos llevan a otra
+       sección de la misma página y el menú se quedaba abierto). */
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) abrirCerrarMenu(false);
+    });
+    var origen = document.getElementById('audio-btn');
+    if (origen && !document.getElementById('menu-musica')) {
+      var caja = document.createElement('div');
+      caja.className = 'menu-extra';
+      caja.innerHTML = '<button type="button" id="menu-musica" aria-pressed="false">' +
+        '<i class="fa fa-music" aria-hidden="true"></i><span>Música de fondo</span></button>';
+      menu.appendChild(caja);
+      caja.querySelector('button').addEventListener('click', function () {
+        origen.click();
+        setTimeout(reflejarMusica, 60);
+      });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', preparar);
+  else preparar();
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') abrirCerrarMenu(false);
+  });
+})();
+
+/* ── BOTONES FLOTANTES EN EL TELÉFONO ──
+   Se apartan mientras la persona baja leyendo y vuelven en cuanto
+   sube un poco o se detiene; también se apartan mientras escribe en
+   un formulario, para no tapar el campo ni el botón de enviar. */
+(function flotantesDiscretos() {
+  var telefono = window.matchMedia('(max-width: 700px)');
+  var ultimo = window.scrollY, espera = null;
+  window.addEventListener('scroll', function () {
+    if (!telefono.matches) return;
+    var y = window.scrollY;
+    if (y > ultimo + 8 && y > 200) document.body.classList.add('flotantes-ocultos');
+    else if (y < ultimo - 8) document.body.classList.remove('flotantes-ocultos');
+    ultimo = y;
+    clearTimeout(espera);
+    espera = setTimeout(function () { document.body.classList.remove('flotantes-ocultos'); }, 1200);
+  }, { passive: true });
+  function esCampo(el) {
+    return el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), textarea, select');
+  }
+  document.addEventListener('focusin', function (e) {
+    if (esCampo(e.target)) document.body.classList.add('escribiendo');
+  });
+  document.addEventListener('focusout', function (e) {
+    if (esCampo(e.target)) document.body.classList.remove('escribiendo');
+  });
+})();
 
 /* ── LANG ────────────────────────────────── */
 /* Sistema i18n cargado automáticamente desde i18n.js */
@@ -777,11 +875,11 @@ window.addEventListener('DOMContentLoaded', function() {
     return;
   }
 
-  /* Si el intro ya se vio en esta sesión, la hoja de estilo de más arriba
+  /* Si el intro ya se vio en este dispositivo, la hoja de estilo de más arriba
      lo ha ocultado. Salimos antes de asignar el src: si no, el navegador
      descarga el vídeo entero para algo que nadie va a ver. */
   var yaVisto = false;
-  try { yaVisto = sessionStorage.getItem('introVisto') === 'true'; } catch (e) {}
+  try { yaVisto = (sessionStorage.getItem('introVisto') || localStorage.getItem('introVisto')) === 'true'; } catch (e) {}
   if (yaVisto) {
     if (introEl.parentNode) introEl.parentNode.removeChild(introEl);
     document.body.classList.remove('intro-active');
@@ -903,7 +1001,7 @@ window.addEventListener('DOMContentLoaded', function() {
 
   /* ── FASE 3: BOTÓN ENTRAR — sonido del vídeo + audio de fondo ── */
   window.enterSite = function() {
-    try { sessionStorage.setItem('introVisto', 'true'); } catch (e) {}
+    try { sessionStorage.setItem('introVisto', 'true'); localStorage.setItem('introVisto', 'true'); } catch (e) {}
     if (!introVid) { closeIntro(); return; }
 
     introVid.loop = false;
@@ -1637,3 +1735,49 @@ window.addEventListener('DOMContentLoaded', function() {
   });
 });
 
+
+/* ── ACCESOS RÁPIDOS AL PIE DE PÁGINA ──
+   Al terminar de leer en el teléfono, lo natural es querer escribir,
+   inscribirse o entrar al espacio de estudiante. El pie solo tenía el
+   nombre y los avisos; aquí se añaden esos accesos en todas las páginas
+   desde un único sitio (las rutas se calculan desde este archivo, así
+   sirven igual en las páginas de subcarpetas como examenes/ o cursos/). */
+(function accesosDelPie() {
+  var base;
+  try { base = new URL('../../', document.currentScript.src); } catch (e) { return; }
+  function poner() {
+    var pie = document.querySelector('#footer .footer-inner');
+    if (!pie || document.getElementById('pie-accesos')) return;
+    var enlaces = [
+      ['mi-espacio.html', 'fa-user-graduate', 'Mi espacio', 'Mon espace', 'My space'],
+      ['inscribete.html', 'fa-pen-to-square', 'Inscríbete', "S'inscrire", 'Enroll'],
+      ['reservar.html', 'fa-calendar-check', 'Clase de prueba', "Cours d'essai", 'Trial class']
+    ];
+    var nav = document.createElement('nav');
+    nav.id = 'pie-accesos';
+    nav.className = 'pie-accesos';
+    nav.setAttribute('aria-label', 'Accesos rápidos');
+    enlaces.forEach(function (e) {
+      var a = document.createElement('a');
+      a.href = new URL(e[0], base).href;
+      a.innerHTML = '<i class="fa ' + e[1] + '" aria-hidden="true"></i>';
+      var t = document.createElement('span');
+      t.textContent = e[2];
+      t.setAttribute('data-es', e[2]); t.setAttribute('data-fr', e[3]); t.setAttribute('data-en', e[4]);
+      a.appendChild(t);
+      nav.appendChild(a);
+    });
+    var wa = document.createElement('a');
+    wa.href = 'https://wa.me/529671836405?text=' + encodeURIComponent('Hola Miguel, vengo de tu sitio web.');
+    wa.target = '_blank'; wa.rel = 'noopener';
+    wa.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span>';
+    nav.appendChild(wa);
+    pie.insertBefore(nav, pie.children[1] || null);
+    /* Si la página ya se tradujo antes de añadir los accesos, se traducen ahora. */
+    var lang = 'es';
+    try { lang = localStorage.getItem('preferenciaIdioma_MT') || 'es'; } catch (e) {}
+    if (lang !== 'es') nav.querySelectorAll('[data-' + lang + ']').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poner);
+  else poner();
+})();
