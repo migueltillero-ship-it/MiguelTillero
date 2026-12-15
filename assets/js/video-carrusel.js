@@ -224,7 +224,10 @@
         return r.json();
       })
       .then(function (datos) {
-        var videos = (datos && datos.videos || []).filter(function (v) { return v && v.archivo; });
+        /* data-omitir: archivos que esa página ya muestra en otro lugar
+           (en Inicio, el vídeo de «Así son mis clases»), para no repetirlo. */
+        var omitir = (contenedor.dataset.omitir || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+        var videos = (datos && datos.videos || []).filter(function (v) { return v && v.archivo && omitir.indexOf(v.archivo) === -1; });
         return Promise.all(videos.map(function (v) { return existe(v.archivo); }))
           .then(function (resultados) {
             return videos.filter(function (v, i) { return resultados[i]; });

@@ -11,13 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
-<link rel="stylesheet" href="assets/css/video-carrusel.css?v=atelier1">
+<link rel="stylesheet" href="assets/css/video-carrusel.css?v=movil1">
 <link rel="stylesheet" href="assets/css/fondos.css?v=atelier1">
 <!-- three.js y Vanta (fondo 3D) ya no se piden aquí: se cargan al terminar la intro, ver arrancarVanta() -->
 
 <link rel="stylesheet" href="assets/css/sitio.css?v=movil1">
 <link rel="stylesheet" href="assets/css/ajustes.css?v=atelier1">
-<link rel="stylesheet" href="assets/css/inicio.css?v=atelier3">
+<link rel="stylesheet" href="assets/css/inicio.css?v=movil1">
 <style>
 /* Fondo 3D solo en el inicio (decisión de Miguel tras la fase 1): sutil, sobre marfil. */
 #vanta-bg { opacity: 0.38; }
@@ -170,15 +170,15 @@
 </script>
 
 <!-- Sistema de Internacionalización (i18n) -->
-<script defer src="assets/js/i18n.js"></script>
-<script defer src="assets/js/video-carrusel.js"></script>
+<script defer src="assets/js/i18n.js?v=movil1"></script>
+<script defer src="assets/js/video-carrusel.js?v=movil1"></script>
 
 <script>
 /* Mientras suena la bienvenida, las fotos de fondo del resto de la página no se
    piden: con una 4G floja compiten con el vídeo por la conexión y lo atascan.
    Se liberan al entrar (o a los 30 s, por si algo fallara). */
 (function () {
-  try { if (sessionStorage.getItem('introVisto') === 'true') return; } catch (e) {}
+  try { if ((sessionStorage.getItem('introVisto') || localStorage.getItem('introVisto')) === 'true') return; } catch (e) {}
   var h = document.documentElement;
   h.classList.add('intro-pendiente');
   setTimeout(function () { h.classList.remove('intro-pendiente'); }, 30000);
@@ -200,7 +200,7 @@ html.intro-pendiente .banda-foto::before, html.intro-pendiente .banda-foto::afte
 </style>
 </head>
 <body>
-<script>try { if(sessionStorage.getItem('introVisto') === 'true') { document.write('<style>#video-intro { display: none !important; }</style>'); } } catch (e) {}</script>
+<script>try { if((sessionStorage.getItem('introVisto') || localStorage.getItem('introVisto')) === 'true') { document.write('<style>#video-intro { display: none !important; }</style>'); } } catch (e) {}</script>
 
 <a class="skip-link" href="#saltar-al-contenido" id="skip-link"
    data-es="Saltar al contenido" data-fr="Aller au contenu" data-en="Skip to content">Saltar al contenido</a>
@@ -229,7 +229,7 @@ html.intro-pendiente .banda-foto::before, html.intro-pendiente .banda-foto::afte
      · Horizontal: 1080p en pantallas grandes con buena conexión; 720p en el
        resto y una versión ligera (0,95 MB) si la red es lenta o ahorra datos. */
   (function () {
-    try { if (sessionStorage.getItem('introVisto') === 'true') return; } catch (e) {}
+    try { if ((sessionStorage.getItem('introVisto') || localStorage.getItem('introVisto')) === 'true') return; } catch (e) {}
     var v = document.getElementById('intro-video'); if (!v) return;
     window.elegirFuenteIntro = function () {
       var vertical = window.matchMedia('(orientation: portrait)').matches;
@@ -408,6 +408,8 @@ html.intro-pendiente .banda-foto::before, html.intro-pendiente .banda-foto::afte
         </ul>
         <div class="hero-cta">
           <button onclick="openModal('modal-clase')" class="btn btn-gold"><i class="fa fa-graduation-cap"></i><span data-es="Clase de prueba gratuita" data-fr="Cours d'essai gratuit" data-en="Free trial class">Clase de prueba gratuita</span></button>
+          <!-- Los estudiantes entran casi siempre desde el teléfono: su acceso va arriba, a la vista. -->
+          <a href="mi-espacio.html" class="btn btn-ghost btn-alumno"><i class="fa fa-user-graduate"></i><span data-es="Ya soy estudiante: Mi espacio" data-fr="Déjà élève : Mon espace" data-en="Already a student: My space">Ya soy estudiante: Mi espacio</span></a>
           <a href="#guia" class="btn btn-ghost btn-guia"><i class="fa fa-compass"></i><span data-es="¿Por dónde empiezo?" data-fr="Par où commencer ?" data-en="Where do I start?">¿Por dónde empiezo?</span></a>
           <a href="contacto.html#contact" class="btn btn-ghost"><i class="fa fa-envelope"></i><span data-es="Escribirme" data-fr="Me contacter" data-en="Contact me">Escribirme</span></a>
           <a href="#mis-clases" class="btn btn-ghost btn-clases"><i class="fa fa-play"></i><span data-es="Así son mis clases" data-fr="Mes cours en images" data-en="What my classes are like">Así son mis clases</span></a>
@@ -656,7 +658,7 @@ html.intro-pendiente .banda-foto::before, html.intro-pendiente .banda-foto::afte
       </h2>
     </div>
 
-    <div class="reveal" data-carrusel-videos></div>
+    <div class="reveal" data-carrusel-videos data-omitir="assets/videos/venez-vivre-francais-16x9.mp4"></div>
 
     <div class="video-meta reveal">
       <span class="vtag">MT · FLE</span>

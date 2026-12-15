@@ -40,6 +40,17 @@
     }
 };
 
+/* Algunos textos traducidos llevan cursivas o negritas (<em>, <strong>).
+   Antes se pintaban como texto y en pantalla aparecía «<em>r</em>» tal
+   cual. Ahora se respetan solo esas etiquetas sencillas; cualquier otra
+   cosa se muestra como texto, así nadie puede colar código en la página. */
+const ETIQUETAS_EN_LINEA = /<\/?(em|strong|b|i|br)\s*\/?>/i;
+function conEtiquetasSeguras(texto) {
+    return texto
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/&lt;(\/?)(em|strong|b|i|br)\s*\/?&gt;/gi, '<$1$2>');
+}
+
 function setLang(lang) {
     localStorage.setItem('preferenciaIdioma_MT', lang);
     document.documentElement.lang = lang;
@@ -58,6 +69,8 @@ function setLang(lang) {
         if (texto === null) return;
         if (elemento.tagName === 'INPUT' || elemento.tagName === 'TEXTAREA') {
             elemento.setAttribute('placeholder', texto);
+        } else if (ETIQUETAS_EN_LINEA.test(texto)) {
+            elemento.innerHTML = conEtiquetasSeguras(texto);
         } else {
             elemento.textContent = texto;
         }

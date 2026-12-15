@@ -209,3 +209,13 @@
   .vc-controles { flex-wrap: wrap; gap: 0.8rem 1.2rem; }
   .vc-dots { order: 3; flex-basis: 100%; flex-wrap: wrap; justify-content: center; }
 }
+
+/* ── Ajustes para el teléfono (auditoría de diciembre de 2026) ──
+   Las tarjetas verticales son mucho más altas que las horizontales; con el
+   estiramiento por defecto, una tarjeta horizontal dejaba un hueco vacío de
+   varios centímetros bajo su texto. Cada tarjeta mide ahora lo que ocupa. */
+.vc-track { align-items: flex-start; }
+@media (max-width: 640px) {
+  .vc-dot::before { width: 11px; height: 11px; }
+  .vc-desc { font-size: 1rem; line-height: 1.6; }
+}

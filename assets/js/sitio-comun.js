@@ -91,7 +91,7 @@ window.arrancarVanta = function () {
 };
 (function () {
   var introPendiente = true;
-  try { introPendiente = sessionStorage.getItem('introVisto') !== 'true'; } catch (e) {}
+  try { introPendiente = (sessionStorage.getItem('introVisto') || localStorage.getItem('introVisto')) !== 'true'; } catch (e) {}
   if (!introPendiente) window.arrancarVanta();
 })();
 
@@ -132,7 +132,14 @@ function reflejarMusica() {
   if (!b || !origen) return;
   var suena = origen.classList.contains('playing');
   b.setAttribute('aria-pressed', suena ? 'true' : 'false');
-  b.querySelector('span').textContent = suena ? 'Pausar música' : 'Música de fondo';
+  var lang = 'es';
+  try { lang = localStorage.getItem('preferenciaIdioma_MT') || 'es'; } catch (e) {}
+  var textos = {
+    es: ['Pausar música', 'Música de fondo'],
+    fr: ['Couper la musique', 'Musique de fond'],
+    en: ['Pause music', 'Background music']
+  }[lang] || ['Pausar música', 'Música de fondo'];
+  b.querySelector('span').textContent = suena ? textos[0] : textos[1];
 }
 
 (function prepararMenuMovil() {
@@ -868,11 +875,11 @@ window.addEventListener('DOMContentLoaded', function() {
     return;
   }
 
-  /* Si el intro ya se vio en esta sesión, la hoja de estilo de más arriba
+  /* Si el intro ya se vio en este dispositivo, la hoja de estilo de más arriba
      lo ha ocultado. Salimos antes de asignar el src: si no, el navegador
      descarga el vídeo entero para algo que nadie va a ver. */
   var yaVisto = false;
-  try { yaVisto = sessionStorage.getItem('introVisto') === 'true'; } catch (e) {}
+  try { yaVisto = (sessionStorage.getItem('introVisto') || localStorage.getItem('introVisto')) === 'true'; } catch (e) {}
   if (yaVisto) {
     if (introEl.parentNode) introEl.parentNode.removeChild(introEl);
     document.body.classList.remove('intro-active');
@@ -994,7 +1001,7 @@ window.addEventListener('DOMContentLoaded', function() {
 
   /* ── FASE 3: BOTÓN ENTRAR — sonido del vídeo + audio de fondo ── */
   window.enterSite = function() {
-    try { sessionStorage.setItem('introVisto', 'true'); } catch (e) {}
+    try { sessionStorage.setItem('introVisto', 'true'); localStorage.setItem('introVisto', 'true'); } catch (e) {}
     if (!introVid) { closeIntro(); return; }
 
     introVid.loop = false;
@@ -1728,3 +1735,49 @@ window.addEventListener('DOMContentLoaded', function() {
   });
 });
 
+
+/* ── ACCESOS RÁPIDOS AL PIE DE PÁGINA ──
+   Al terminar de leer en el teléfono, lo natural es querer escribir,
+   inscribirse o entrar al espacio de estudiante. El pie solo tenía el
+   nombre y los avisos; aquí se añaden esos accesos en todas las páginas
+   desde un único sitio (las rutas se calculan desde este archivo, así
+   sirven igual en las páginas de subcarpetas como examenes/ o cursos/). */
+(function accesosDelPie() {
+  var base;
+  try { base = new URL('../../', document.currentScript.src); } catch (e) { return; }
+  function poner() {
+    var pie = document.querySelector('#footer .footer-inner');
+    if (!pie || document.getElementById('pie-accesos')) return;
+    var enlaces = [
+      ['mi-espacio.html', 'fa-user-graduate', 'Mi espacio', 'Mon espace', 'My space'],
+      ['inscribete.html', 'fa-pen-to-square', 'Inscríbete', "S'inscrire", 'Enroll'],
+      ['reservar.html', 'fa-calendar-check', 'Clase de prueba', "Cours d'essai", 'Trial class']
+    ];
+    var nav = document.createElement('nav');
+    nav.id = 'pie-accesos';
+    nav.className = 'pie-accesos';
+    nav.setAttribute('aria-label', 'Accesos rápidos');
+    enlaces.forEach(function (e) {
+      var a = document.createElement('a');
+      a.href = new URL(e[0], base).href;
+      a.innerHTML = '<i class="fa ' + e[1] + '" aria-hidden="true"></i>';
+      var t = document.createElement('span');
+      t.textContent = e[2];
+      t.setAttribute('data-es', e[2]); t.setAttribute('data-fr', e[3]); t.setAttribute('data-en', e[4]);
+      a.appendChild(t);
+      nav.appendChild(a);
+    });
+    var wa = document.createElement('a');
+    wa.href = 'https://wa.me/529671836405?text=' + encodeURIComponent('Hola Miguel, vengo de tu sitio web.');
+    wa.target = '_blank'; wa.rel = 'noopener';
+    wa.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span>';
+    nav.appendChild(wa);
+    pie.insertBefore(nav, pie.children[1] || null);
+    /* Si la página ya se tradujo antes de añadir los accesos, se traducen ahora. */
+    var lang = 'es';
+    try { lang = localStorage.getItem('preferenciaIdioma_MT') || 'es'; } catch (e) {}
+    if (lang !== 'es') nav.querySelectorAll('[data-' + lang + ']').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poner);
+  else poner();
+})();

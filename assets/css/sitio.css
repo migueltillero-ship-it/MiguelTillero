@@ -2710,3 +2710,50 @@ body.menu-abierto #event-popup { display: none !important; }
   /* Que el final de cada página no quede debajo de los botones */
   footer { padding-bottom: 5.5rem; }
 }
+
+/* ── Accesos rápidos del pie (los añade sitio-comun.js en todas las páginas) ── */
+.pie-accesos {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; align-items: center;
+}
+.pie-accesos a {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px;
+  padding: 0.45rem 0.95rem; border: 1px solid var(--border); border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.86rem;
+  color: var(--text); text-decoration: none; transition: border-color 0.3s, color 0.3s;
+}
+.pie-accesos a:hover { border-color: var(--at-gold, #C9A96E); color: var(--gold); }
+.pie-accesos a i { color: var(--gold); }
+@media (max-width: 700px) {
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .pie-accesos { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .pie-accesos a { justify-content: center; }
+}
+
+/* ── Páginas de formulario en el teléfono (Mi espacio, iniciar sesión,
+   inscripción, reserva): la foto grande de cabecera empujaba el formulario
+   y el botón de entrar por debajo de la primera pantalla. En el teléfono
+   queda solo la franja con el título y el formulario aparece enseguida. */
+@media (max-width: 700px) {
+  .banda-foto.completa.sin-foto-movil .banda-img { display: none; }
+  .banda-foto.completa.sin-foto-movil { padding: 1.3rem 0 1.4rem; }
+}
+
+/* ── Barra de secciones de Cursos: en el teléfono no caben todas; un
+   difuminado a la derecha indica que se puede deslizar para ver el resto. */
+@media (max-width: 700px) {
+  #studybar { top: 52px; }
+  .studybar-inner {
+    padding-right: 2.2rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent);
+            mask-image: linear-gradient(90deg, #000 82%, transparent);
+  }
+  .studybar-inner a { padding: 0.6rem 0.85rem; min-height: 40px; display: inline-flex; align-items: center; }
+}
+
+/* ── Inicio en el teléfono: la tira bajo los vídeos se partía en
+   renglones sueltos («MT · / FLE»); queda solo la indicación útil. */
+@media (max-width: 600px) {
+  .video-meta { justify-content: center; }
+  .video-meta .vtag { display: none; }
+  .portal-flecha { display: none; }
+}
