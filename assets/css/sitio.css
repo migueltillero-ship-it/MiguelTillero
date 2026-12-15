@@ -2641,7 +2641,13 @@ body::after { opacity: 0.35; }
 }
 .mobile-menu .desktop-toggle-btn { max-width: 20rem; min-height: 44px; margin-top: 0.5rem; }
 body.menu-abierto { overflow: hidden; }
-body.menu-abierto #nav { z-index: 960; }
+body.menu-abierto #nav {
+  z-index: 960;
+  /* Fondo opaco: al desplazar el menú, las opciones pasan por debajo
+     de la cabecera en lugar de mezclarse con el nombre y los botones. */
+  background: rgba(255,255,255,0.98) !important;
+  box-shadow: 0 1px 0 rgba(201,169,110,0.3);
+}
 body.menu-abierto #wa-float,
 body.menu-abierto #audio-player,
 body.menu-abierto #vendredi-fab,
