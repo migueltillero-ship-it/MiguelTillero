@@ -251,7 +251,9 @@ const SD = (window.UNITE2 || {})[CLAVE_D];
 if (SD) document.title = SD.titulo + ' · ' + SD.fecha + ' · Vive el francés';
 const DECK = [];
 const chrome = (lab, sec) => `<div class="top lbl">${lab}</div><div class="foot">Vive el francés · B2</div><div class="foot2">${sec}</div>`;
-const SEC = SD ? 'Unité 2 · ' + SD.fecha : '';
+const SEC = SD ? (SD.deck.sec || 'Unité 2 · ' + SD.fecha) : '';
+/* «livre»: la referencia del libro (página, actividad, pista o vídeo) visible en la diapositiva. */
+const LIVRE = s => s.livre ? `<p class="lead a-up d1" style="font-size:30px;margin-top:14px;opacity:.85">📖 ${s.livre}</p>` : '';
 const MQ = {};
 if (!SD){ DECK.push({ theme:'dark', trans:'zoom', label:'—', notes:'', html:`<div class="abs" style="left:120px;top:400px"><h1 class="h2">Cette présentation n’existe pas encore.</h1></div>` }); }
 else {
@@ -269,9 +271,9 @@ else {
         <div class="mur9" data-preg="${s.pregunta}" style="margin-top:34px"><p class="lead">Les réponses de l’avant-première apparaîtront ici…</p></div></div>`; }
     else if (s.type === 'flips'){ html = `${chrome(s.label, SEC)}<div class="abs" style="left:120px;top:170px;width:1680px;display:flex;flex-wrap:wrap;gap:24px;justify-content:center">
         ${s.items.map(d => `<div class="flipc b" data-s="1" data-fx="pop" data-a="${d[1]}" data-n="${d[0]}"><b>${d[0]}</b><small>touchez</small></div>`).join('')}</div>`; }
-    else if (s.type === 'tiles'){ const c = s.cols || 2; html = `${chrome(s.label, SEC)}<div class="abs" style="left:120px;top:150px;width:1680px">${s.titre ? `<h2 class="h3 a-up">${s.titre}</h2>` : ''}
+    else if (s.type === 'tiles'){ const c = s.cols || 2; html = `${chrome(s.label, SEC)}<div class="abs" style="left:120px;top:150px;width:1680px">${s.titre ? `<h2 class="h3 a-up">${s.titre}</h2>` : ''}${LIVRE(s)}
         <div class="grid" style="grid-template-columns:repeat(${c},1fr);margin-top:30px">${s.items.map((it, i) => `<div class="tile b" data-s="${i + 1}" data-fx="pop"><h4>${it[0]}</h4><p>${it[1]}</p></div>`).join('')}</div></div>`; }
-    else if (s.type === 'lignes'){ theme = s.theme || 'dark'; html = `${chrome(s.label, SEC)}<div class="abs" style="left:120px;top:180px;width:1680px"><h2 class="h2 a-up">${s.titre}</h2>
+    else if (s.type === 'lignes'){ theme = s.theme || 'dark'; html = `${chrome(s.label, SEC)}<div class="abs" style="left:120px;top:180px;width:1680px"><h2 class="h2 a-up">${s.titre}</h2>${LIVRE(s)}
         ${s.lignes.map((l, i) => `<p class="ex b" data-s="${i + 1}" ${s.say ? `data-say="${l.replace(/<[^>]+>/g, '').replace(/"/g, '')}" style="cursor:pointer;margin-top:${i ? 20 : 40}px"` : `style="margin-top:${i ? 20 : 40}px"`}>${l}</p>`).join('')}</div>`; }
     else if (s.type === 'tags'){ html = `${chrome(s.label, SEC)}<div class="abs grid" style="left:120px;top:160px;width:1680px;grid-template-columns:repeat(${s.groups.length},1fr)">
         ${s.groups.map((g, i) => `<div class="tile b" data-s="${i + 1}"><h4>${g[0]}</h4><p>${g[1].map(t => `<span class="tag">${t}</span>`).join('')}</p></div>`).join('')}</div>`; }
