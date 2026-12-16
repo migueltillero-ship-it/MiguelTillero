@@ -727,7 +727,8 @@ let idle; const despierta = () => { document.body.classList.remove('quiet'); cle
 let tx = null; addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 60){ dx < 0 ? siguiente() : anterior(); } }, { passive: true });
 if ('speechSynthesis' in window) speechSynthesis.getVoices();
-const m = /^#(\d+)$/.exec(location.hash); ir(m ? +m[1] - 1 : 0, 0);
+const m = /^#(\d+)$/.exec(location.hash); ir(m ? +m[1] - 1 : 0, 0); if (location.search.includes('todo')) { step = DECK[cur].max; render(); }
+addEventListener('hashchange', () => { if (location.search.includes('todo')) setTimeout(() => { step = DECK[cur].max; render(); }, 50); });
 addEventListener('hashchange', () => { const h = /^#(\d+)$/.exec(location.hash); if (h && +h[1] - 1 !== cur) ir(+h[1] - 1, 0); });
 
 /* ═══ La chanson de la conjugaison: cada persona se ilumina al ritmo de la voz ═══ */
