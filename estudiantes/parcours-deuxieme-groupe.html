@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Parcours · le deuxième groupe · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=3"></script>
+<style>
+/* ===========================================================================
+   PARCOURS · LE DEUXIÈME GROUPE — práctica previa a la clase (A2.1)
+   ---------------------------------------------------------------------------
+   Puente entre la clase de fonética de être y avoir (la S del serpent [s],
+   la S de l’abeille [z] y la liaison obligatoria: ils sont / ils ont) y la
+   clase de los verbos en -IR del segundo grupo (finir). Cada etapa explica
+   antes de practicar. Resultados en fichas_avance (clave
+   «a2-deuxieme-groupe»); el texto final va al muro del grupo (pregunta
+   «mes-choix»), donde lo lee el profesor.
+   =========================================================================== */
+:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--soft:#f3e8d2;
+  --er:#0d7f57;--ir:#2e6f95;--irr:#8c3b5a;--con:#a5824a;--ok:#0d7f57;--ko:#b4473a;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.6;
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed;min-height:100vh}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+.hero{position:relative;overflow:hidden;color:#f4efe2;padding:22px 16px 18px;
+  background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.in{max-width:900px;margin:0 auto;position:relative}
+.pill{display:inline-block;padding:.25rem .8rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;color:var(--gold2);letter-spacing:.18em;font-size:.66rem;font-weight:600;text-transform:uppercase}
+.hero h1{font-weight:300;font-size:clamp(1.8rem,5.5vw,2.7rem);margin:.35rem 0 0;color:#fff}
+.hero h1 em{color:var(--gold2)}
+.prog{position:sticky;top:0;z-index:5;background:rgba(238,244,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prog .in{padding:9px 16px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips span{flex:none;font-size:.74rem;font-weight:700;padding:.28rem .7rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.chips span.on{background:var(--em);color:#fff;border-color:var(--em)}
+.chips span.hecha{background:#e3f1ea;color:var(--em2);border-color:rgba(13,127,87,.35)}
+.barra{height:6px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em2),var(--gold));transition:width .5s}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 70px}
+.pant{display:none;animation:entra .45s cubic-bezier(.2,.8,.2,1)}
+.pant.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid rgba(165,130,74,.38);border-radius:20px;padding:22px;box-shadow:0 14px 40px rgba(20,45,32,.10);margin-top:14px}
+.kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.h2{font-size:clamp(1.8rem,5vw,2.5rem);margin:.3rem 0 .6rem}
+.h2 em{color:var(--gold)}
+.card p{text-align:justify;margin:.5rem 0}
+.tabla{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tabla div{border-radius:14px;padding:10px 14px;background:#f7faf7;border:1px solid var(--line)}
+.tabla b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1.1;color:var(--c,var(--em))}
+.tabla span{font-size:.82rem;color:var(--muted)}
+.fr{font-family:var(--display);font-size:1.25rem}
+.fr b{color:var(--c,var(--em2))}
+.ojo{border-left:4px solid var(--gold);background:#fffaf0;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.btn{font:600 .95rem var(--sans);border:0;border-radius:999px;padding:.7rem 1.3rem;cursor:pointer;background:var(--em);color:#fff;display:inline-flex;align-items:center;gap:.4rem}
+.btn.gold{background:var(--gold)}
+.btn.borde{background:#fff;color:var(--em);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+/* ejercicio */
+.ej-num{text-align:center;color:var(--muted);font-weight:700;font-size:.85rem;letter-spacing:.12em}
+.ej-pregunta{text-align:center;font-family:var(--display);font-size:clamp(2.2rem,8vw,3.6rem);margin:10px 0 2px;line-height:1.1}
+.ej-pregunta small{display:block;font-family:var(--sans);font-size:.95rem;color:var(--muted);margin-top:6px}
+.ej-input{display:block;margin:16px auto 0;width:min(100%,420px);font:500 1.8rem var(--display);text-align:center;padding:.5rem 1rem;border-radius:16px;border:2px solid var(--line);outline:none}
+.ej-input:focus{border-color:var(--gold)}
+.ej-input.ok{border-color:var(--ok);background:#eef7f1}.ej-input.ko{border-color:var(--ko);background:#fbefed}
+.opciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.opciones button{font:500 1.3rem var(--display);padding:.5rem 1.2rem;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.opciones button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opciones button.ko{background:#fbefed;border-color:var(--ko);opacity:.7}
+.fb{text-align:center;min-height:3.2em;margin-top:12px;font-size:1rem}
+.fb .bien{color:var(--ok);font-weight:700}.fb .mal{color:var(--ko);font-weight:700}
+.centro{display:flex;justify-content:center;gap:10px;margin-top:10px}
+/* producción */
+textarea{width:100%;min-height:220px;font:400 1.2rem/1.55 var(--display);padding:14px 16px;border-radius:16px;border:2px solid var(--line);resize:vertical}
+.guia{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.guia div{border-radius:12px;padding:8px 10px;background:#f7faf7;border:1px solid var(--line);font-size:.85rem}
+.guia b{display:block;font-family:var(--display);font-size:1.15rem;color:var(--con)}
+.contador{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.contador span{font-size:.82rem;font-weight:700;border-radius:999px;padding:.25rem .8rem;background:#f3f6f3;color:var(--muted)}
+.contador span.ok{background:#e3f1ea;color:var(--em2)}
+/* balance */
+.res{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-top:12px}
+.res .b2{height:10px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden;grid-column:1/-1}
+.res .b2 i{display:block;height:100%;background:var(--c)}
+.reco{margin-top:14px}
+.reco p{border-left:4px solid var(--gold);background:#fffaf0;border-radius:12px;padding:10px 14px;margin:8px 0;text-align:left}
+@media (max-width:640px){.tabla{grid-template-columns:1fr 1fr}.guia{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <span class="pill" lang="fr">A2.1 · Avant le cours</span>
+  <h1 lang="fr">Nous finissons, <em>vous réussissez</em></h1>
+</div></header>
+<div class="prog"><div class="in"><div class="chips" id="chips"></div><div class="barra"><i id="barra"></i></div></div></div>
+<main class="wrap" id="wrap"></main>
+
+<script>
+/* ── Contenido ─────────────────────────────────────────────────────────── */
+const ETAPAS = [
+  { id:'rappel', chip:'1 · être y avoir', c:'var(--irr)' },
+  { id:'fam', chip:'2 · ¿Segundo grupo?', c:'var(--con)' },
+  { id:'term', chip:'3 · Las terminaciones', c:'var(--ir)' },
+  { id:'conj', chip:'4 · Conjugar', c:'var(--er)' },
+  { id:'son', chip:'5 · Cómo suena', c:'var(--irr)' },
+  { id:'frases', chip:'6 · En frases', c:'var(--ir)' },
+  { id:'routine', chip:'7 · En acción', c:'var(--gold)' }
+];
+/* escribir: [pronombre o frase con ___, infinitivo, forma]
+   opcion: [enunciado, pista, respuesta, complemento opcional para la corrección] */
+const EJ = {
+  rappel: { tipo:'opcion', opts:['serpent [s]','abeille [z]'], items:[
+    ['ils (s)ont','être · la s de sont','serpent [s]','ils sont: los que son'],
+    ['ils‿ont','avoir · la liaison','abeille [z]','ils‿ont: los que tienen'],
+    ['vous‿êtes','être · la liaison obligatoria','abeille [z]'],
+    ['nous (s)ommes','être · la s de sommes','serpent [s]'],
+    ['elles‿ont','avoir · la liaison','abeille [z]'],
+    ['nous‿avons','avoir · la liaison','abeille [z]'],
+    ['elles (s)ont','être · la s de sont','serpent [s]'],
+    ['le poi(ss)on','dos s','serpent [s]'],
+    ['la mai(s)on','una s entre dos vocales','abeille [z]']] },
+  fam: { tipo:'opcion', opts:['2º grupo (finir)','3er grupo (partir)'], items:[
+    ['choisir','¿Con -iss- o sin -iss-?','2º grupo (finir)','nous choisissons'],
+    ['dormir','¿Con -iss- o sin -iss-?','3er grupo (partir)','nous dormons'],
+    ['réussir','¿Con -iss- o sin -iss-?','2º grupo (finir)','nous réussissons'],
+    ['sortir','¿Con -iss- o sin -iss-?','3er grupo (partir)','nous sortons'],
+    ['réfléchir','¿Con -iss- o sin -iss-?','2º grupo (finir)','nous réfléchissons'],
+    ['remplir','¿Con -iss- o sin -iss-?','2º grupo (finir)','nous remplissons'],
+    ['partir','¿Con -iss- o sin -iss-?','3er grupo (partir)','nous partons'],
+    ['grandir','¿Con -iss- o sin -iss-?','2º grupo (finir)','nous grandissons']] },
+  term: { tipo:'opcion', opts:['is','it','issons','issez','issent'], items:[
+    ['je chois_','Elige la terminación','is'],['il réfléch_','Elige la terminación','it'],['nous fin_','Elige la terminación','issons'],
+    ['vous réuss_','Elige la terminación','issez'],['ils obé_','Elige la terminación','issent'],['tu rempl_','Elige la terminación','is'],
+    ['elles grand_','Elige la terminación','issent'],['nous chois_','Elige la terminación','issons']] },
+  conj: { tipo:'escribir', items:[
+    ['je','réussir','réussis'],['tu','choisir','choisis'],['il','finir','finit'],['nous','réfléchir','réfléchissons'],
+    ['vous','choisir','choisissez'],['ils','finir','finissent'],['elle','obéir','obéit'],['nous','remplir','remplissons'],
+    ['elles','réussir','réussissent'],['j’','agir','agis']] },
+  son: { tipo:'opcion', opts:['serpent [s]','abeille [z]','muda'], items:[
+    ['nous fini(ss)ons','dos s','serpent [s]'],
+    ['choi(s)ir','una s entre dos vocales','abeille [z]'],
+    ['il fini(t)','la letra final','muda'],
+    ['je fini(s)','la letra final','muda'],
+    ['ils‿obéissent','la liaison','abeille [z]'],
+    ['ils réfléchi(ss)ent','dos s','serpent [s]'],
+    ['vous choi(s)issez','la primera s','abeille [z]'],
+    ['elles‿applaudissent','la liaison','abeille [z]']] },
+  frases: { tipo:'escribir', items:[
+    ['Le cours ___ à huit heures du soir.','finir','finit'],
+    ['Nous ___ un restaurant pour samedi.','choisir','choisissons'],
+    ['Les enfants ___ vite !','grandir','grandissent'],
+    ['Tu ___ avant de répondre ?','réfléchir','réfléchis'],
+    ['Vous ___ toujours vos examens.','réussir','réussissez'],
+    ['Je ___ le formulaire d’inscription.','remplir','remplis'],
+    ['Le public ___ à la fin du concert.','applaudir','applaudit'],
+    ['Mes amis et moi, nous ___ le travail à six heures.','finir','finissons']] }
+};
+const EXPL = {
+  rappel: `<div class="kicker">Etapa 1 · Lo que vimos hoy</div><h2 class="h2">ils sont, <em>ils‿ont</em></h2>
+    <p>En la clase de hoy trabajamos dos sonidos que la boca hace en la misma posición: el <b>serpent</b> [s], que solo silba, y la <b>abeille</b> [z], que hace vibrar la garganta. Pon la mano en el cuello: sss… nada; zzz… ¡vibra!</p>
+    <div class="tabla" lang="fr" style="--c:var(--irr)"><div><b>ils sont</b><span>être · [il sɔ̃] · serpent: «ellos son»</span></div><div><b>ils‿ont</b><span>avoir · [il zɔ̃] · abeille: «ellos tienen»</span></div><div><b>vous‿êtes</b><span>être · [vu zɛt] · liaison obligatoria</span></div></div>
+    <p>Entre ser y tener, a veces la única diferencia es el sonido de la s. Por eso la liaison es <b>obligatoria</b> entre el pronombre y un verbo que empieza por vocal: nous‿avons, vous‿avez, vous‿êtes, ils‿ont, elles‿ont.</p>
+    <div class="ojo"><b>Dos reglas para el oído:</b> <span lang="fr">ss</span> siempre silba (poisson); una sola <span lang="fr">s</span> entre dos vocales vibra (maison). En la liaison, la s también vibra.</div>
+    <p>Escucha: <span class="fr" lang="fr"><a href="#" data-voz="ils sont">ils sont</a> · <a href="#" data-voz="ils ont">ils ont</a> · <a href="#" data-voz="vous êtes">vous êtes</a> · <a href="#" data-voz="nous avons">nous avons</a></span></p>
+    <div class="ojo">En los ejercicios, lo que está entre paréntesis es la letra que debes escuchar, y el signo ‿ marca una liaison.</div>`,
+  fam: `<div class="kicker">Etapa 2 · Reconocer</div><h2 class="h2">¿Es del <em>segundo grupo</em>?</h2>
+    <p>Los verbos en -IR no se conjugan todos igual. Los del <b>segundo grupo</b> siguen el modelo de <b>finir</b> y llevan <b>-iss-</b> en el plural. La prueba está en <b>nous</b>:</p>
+    <div class="tabla" lang="fr" style="--c:var(--con)"><div><b>nous finissons</b><span>2º grupo · con -iss- · finir, choisir, réussir, réfléchir, grandir, remplir, obéir</span></div><div><b>nous partons</b><span>3er grupo · sin -iss- · partir, dormir, sortir, sentir, servir</span></div></div>
+    <div class="ojo"><b>Pista:</b> muchos verbos del segundo grupo vienen de un adjetivo: grand → grandir, rouge → rougir, lent → ralentir.</div>
+    <div class="ojo"><b>Error típico:</b> «nous dormissons». Partir, dormir, sortir, sentir y servir son del tercer grupo: los veremos en clase después del segundo.</div>`,
+  term: `<div class="kicker">Etapa 3 · La regla</div><h2 class="h2">Una base y <em>seis terminaciones</em></h2>
+    <p>Quita -ir del infinitivo y tendrás la base: fin<s>ir</s> → <b>fin-</b>. Luego añade siempre las mismas terminaciones:</p>
+    <div class="tabla" lang="fr" style="--c:var(--ir)"><div><b>je finis</b><span>-is</span></div><div><b>tu finis</b><span>-is</span></div><div><b>il / elle finit</b><span>-it</span></div><div><b>nous finissons</b><span>-issons</span></div><div><b>vous finissez</b><span>-issez</span></div><div><b>ils / elles finissent</b><span>-issent</span></div></div>
+    <div class="ojo"><b>Para recordarlo:</b> en singular, -is, -is, -it; en plural, aparece -iss- y detrás las terminaciones que ya conoces de parler: -ons, -ez, -ent.</div>
+    <div class="ojo"><b>Error típico:</b> «il finis». Con il y elle, la terminación es <b>-it</b>.</div>`,
+  conj: `<div class="kicker">Etapa 4 · Conjugar</div><h2 class="h2">Ahora <em>tú</em></h2>
+    <p>Conjuga cada verbo con su pronombre. Base + terminación: réuss- + is → je réussis. Escribe también los acentos de réfléchir.</p>
+    <div class="ojo">En el teclado del teléfono, mantén pulsada la e para elegir é.</div>`,
+  son: `<div class="kicker">Etapa 5 · Cómo suena</div><h2 class="h2">El serpent <em>anuncia el plural</em></h2>
+    <p>Aquí se juntan las dos clases. En singular, la letra final no se pronuncia: <b>je finis, tu finis, il finit</b> suenan igual, [fini]. En plural aparece la <b>ss</b>, que silba como el serpent: <b>ils finissent</b> [finis].</p>
+    <div class="tabla" lang="fr" style="--c:var(--irr)"><div><b>il finit</b><span>[il fini] · la t es muda</span></div><div><b>ils finissent</b><span>[il finis] · el serpent marca el plural</span></div><div><b>ils‿obéissent</b><span>[il zɔbeis] · liaison: la abeille, como en ils‿ont</span></div></div>
+    <div class="ojo"><b>Cuidado con choisir:</b> tiene las dos s. La primera, entre vocales, vibra: choi[z]ir. La doble, silba: nous choi[z]i[s]ons.</div>
+    <p>Escucha: <span class="fr" lang="fr"><a href="#" data-voz="il finit">il finit</a> · <a href="#" data-voz="ils finissent">ils finissent</a> · <a href="#" data-voz="ils obéissent">ils obéissent</a> · <a href="#" data-voz="nous choisissons">nous choisissons</a></span></p>`,
+  frases: `<div class="kicker">Etapa 6 · En frases</div><h2 class="h2">El verbo <em>en su lugar</em></h2>
+    <p>Ahora los verbos viven dentro de frases. Fíjate en quién hace la acción: <b>le cours</b> es il, <b>les enfants</b> es ils, <b>mes amis et moi</b> es nous.</p>
+    <div class="ojo"><b>Vocabulario útil:</b> choisir (elegir), réussir (lograr, aprobar), réfléchir (pensar, reflexionar), grandir (crecer), remplir (llenar, rellenar), obéir (obedecer), applaudir (aplaudir), agir (actuar).</div>`
+};
+const RECO = {
+  rappel:'Lee en voz alta, con la mano en el cuello: ils sont, ils‿ont, elles sont, elles‿ont. Siente cuándo vibra.',
+  fam:'Haz dos columnas: verbos con -iss- (finir, choisir…) y sin -iss- (partir, dormir…), y escribe su forma de nous.',
+  term:'Copia la tabla de finir y repítela en voz alta: -is, -is, -it, -issons, -issez, -issent.',
+  conj:'Conjuga choisir y réussir completos por escrito y marca en color la parte -iss-.',
+  son:'Di en voz alta il finit / ils finissent, il choisit / ils choisissent: el plural se oye gracias al serpent.',
+  frases:'Escribe cinco frases sobre tu semana con finir, choisir, réussir, réfléchir y remplir.',
+  routine:'Termina tu mensaje para Camille con al menos cinco frases y cuatro verbos del segundo grupo, y envíalo.'
+};
+/* ── Estado y utilidades ──────────────────────────────────────────────── */
+const $ = s => document.querySelector(s);
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const CLAVE = 'a2-deuxieme-groupe';
+const lee = (k, d) => { try { const v = localStorage.getItem('dg-' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } };
+const guarda = (k, v) => { try { localStorage.setItem('dg-' + k, JSON.stringify(v)); } catch(e){} };
+const sinAcentos = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+const limpia = s => String(s || '').trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+let R = lee('res', {});          // resultados por etapa: { bien, total }
+let pos = lee('pos', 'inicio');
+
+function hablar(t){ if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .9;
+  const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); }
+
+async function guardarEtapa(id, bien, total, texto){
+  R[id] = { bien, total }; guarda('res', R); pintaChips();
+  if (!sb) return; try {
+    const { data: s } = await sb.auth.getSession(); if (!s || !s.session) return;
+    await sb.from('fichas_avance').upsert({ estudiante_id: s.session.user.id, clave: CLAVE, ficha: 'deuxieme-groupe', ejercicio: id, bien, total, texto: texto || null, actualizado: new Date().toISOString() },
+      { onConflict: 'estudiante_id,clave,ficha,ejercicio' });
+  } catch(e){}
+}
+
+function pintaChips(){
+  const idx = ETAPAS.findIndex(e => pos.split(':')[0] === e.id);
+  $('#chips').innerHTML = ETAPAS.map((e, i) => `<span class="${i === idx ? 'on' : (R[e.id] ? 'hecha' : '')}">${e.chip}</span>`).join('');
+  const hechas = ETAPAS.filter(e => R[e.id]).length;
+  $('#barra').style.width = (pos === 'balance' ? 100 : Math.round(hechas / ETAPAS.length * 100)) + '%';
+}
+function ir(p){ pos = p; guarda('pos', p); pintaChips(); pinta(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+/* ── Pantallas ────────────────────────────────────────────────────────── */
+function pinta(){
+  const w = $('#wrap');
+  if (pos === 'inicio') return pintaInicio(w);
+  if (pos === 'balance') return pintaBalance(w);
+  const [id, fase] = pos.split(':');
+  if (id === 'routine') return pintaRutina(w);
+  if (fase === 'expl') { w.innerHTML = `<section class="pant on"><div class="card">${EXPL[id]}<div class="fila"><button class="btn" id="b-prac">A practicar →</button></div></div></section>`;
+    $('#b-prac').onclick = () => ir(id + ':ej');
+    w.querySelectorAll('[data-voz]').forEach(a => a.onclick = e => { e.preventDefault(); hablar(a.dataset.voz); }); return; }
+  pintaEjercicio(w, id);
+}
+
+function pintaInicio(w){
+  w.innerHTML = `<section class="pant on"><div class="card">
+    <div class="kicker">Antes de la clase · unos 45 minutos</div>
+    <h2 class="h2">Prepárate para <em>el segundo grupo</em></h2>
+    <p>Hoy trabajamos la S del serpent y la S de la abeille con être y avoir. Esta práctica parte de ahí y te prepara para la próxima clase: los verbos en -IR del segundo grupo, los de finir. Son siete etapas; en cada una lees primero la explicación y luego practicas, con corrección inmediata. Al final escribes un mensaje corto a Camille.</p>
+    <p>Si llegas con esta práctica hecha, en clase tendremos todo el tiempo para conjugar y conversar juntos, y después daremos el paso al tercer grupo.</p>
+    <div class="tabla">
+      <div><b>1</b><span>être y avoir · 6 min</span></div><div><b>2</b><span>¿Segundo grupo? · 5 min</span></div><div><b>3</b><span>Las terminaciones · 5 min</span></div>
+      <div><b>4</b><span>Conjugar · 8 min</span></div><div><b>5</b><span>Cómo suena · 6 min</span></div><div><b>6</b><span>En frases · 7 min</span></div><div><b>7</b><span>En acción · 10 min</span></div></div>
+    <div class="ojo">Entra con tu cuenta antes de empezar: así tu avance queda guardado y tu profesor lo ve.</div>
+    <div class="fila"><button class="btn" id="b-ini">${Object.keys(R).length ? 'Seguir donde lo dejé →' : 'Empezar →'}</button>
+      ${Object.keys(R).length ? '<button class="btn borde" id="b-cero">Empezar de cero</button>' : ''}</div></div></section>`;
+  $('#b-ini').onclick = () => { const sig = ETAPAS.find(e => !R[e.id]); ir(sig ? sig.id + (sig.id === 'routine' ? '' : ':expl') : 'balance'); };
+  if ($('#b-cero')) $('#b-cero').onclick = () => { R = {}; guarda('res', R); ir('rappel:expl'); };
+}
+
+const junta = (pr, v) => pr.includes('___') ? pr.replace('___', v) : pr.endsWith('’') ? pr + v : pr + ' ' + v;
+function pintaEjercicio(w, id){
+  const D = EJ[id], et = ETAPAS.find(e => e.id === id);
+  let i = 0, bien = 0, respondido = false;
+  const siguienteEtapa = () => { const k = ETAPAS.findIndex(e => e.id === id), sig = ETAPAS[k + 1]; return sig.id === 'routine' ? 'routine' : sig.id + ':expl'; };
+  function item(){
+    const it = D.items[i];
+    const frase = it[0].includes('___');
+    const pregunta = D.tipo === 'escribir'
+      ? (frase ? `<div class="ej-pregunta" lang="fr" style="color:${et.c};font-size:clamp(1.5rem,5vw,2.2rem)">${esc(it[0]).replace('___', '<u>&nbsp;&nbsp;…&nbsp;&nbsp;</u>')} <span style="opacity:.55">(${esc(it[1])})</span><small>Escribe solo el verbo conjugado</small></div>`
+         : `<div class="ej-pregunta" lang="fr" style="color:${et.c}">${esc(it[0])} <span style="opacity:.55">(${esc(it[1])})</span><small>Escribe solo el verbo conjugado</small></div>`)
+         + `<input class="ej-input" id="resp" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…">`
+      : `<div class="ej-pregunta" lang="fr" style="color:${et.c}">${esc(it[0])}<small>${esc(it[1])}</small></div>
+         <div class="opciones" lang="fr">${D.opts.map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+    w.innerHTML = `<section class="pant on"><div class="card">
+      <div class="ej-num">${et.chip.toUpperCase()} · ${i + 1} / ${D.items.length} · ${bien} ✓</div>${pregunta}
+      <div class="fb" id="fb"></div>
+      <div class="centro">${D.tipo === 'escribir' ? '<button class="btn" id="b-ver">Comprobar</button>' : ''}<button class="btn gold" id="b-sig" style="display:none">${i + 1 < D.items.length ? 'Siguiente →' : 'Ver mi resultado →'}</button></div>
+      <div class="centro"><button class="btn borde" id="b-expl">Volver a la explicación</button></div></div></section>`;
+    respondido = false;
+    $('#b-expl').onclick = () => ir(id + ':expl');
+    $('#b-sig').onclick = () => { if (i + 1 < D.items.length){ i++; item(); } else fin(); };
+    if (D.tipo === 'escribir'){
+      const inp = $('#resp'); inp.focus();
+      const comprobar = () => { if (respondido) { $('#b-sig').click(); return; } const v = limpia(inp.value); if (!v) return; respondido = true;
+        const ok = v === limpia(it[2]), casi = !ok && sinAcentos(v) === sinAcentos(limpia(it[2]));
+        if (ok || casi) bien++;
+        inp.classList.add(ok || casi ? 'ok' : 'ko'); inp.readOnly = true;
+        $('#fb').innerHTML = ok ? `<span class="bien">¡Bien!</span> ${esc(junta(it[0], it[2]))}`
+          : casi ? `<span class="bien">¡Casi!</span> Cuidado con el acento: <b lang="fr">${esc(it[2])}</b>`
+          : `<span class="mal">No es así.</span> La forma correcta es <b lang="fr">${esc(junta(it[0], it[2]))}</b>`;
+        hablar(junta(it[0], it[2]));
+        $('#b-ver').style.display = 'none'; $('#b-sig').style.display = ''; };
+      $('#b-ver').onclick = comprobar;
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') comprobar(); });
+    } else {
+      document.querySelectorAll('.opciones button').forEach(b => b.onclick = () => { if (respondido) return; respondido = true;
+        const ok = b.dataset.o === it[2]; if (ok) bien++;
+        b.classList.add(ok ? 'ok' : 'ko'); if (!ok) document.querySelectorAll('.opciones button').forEach(x => { if (x.dataset.o === it[2]) x.classList.add('ok'); });
+        const completa = id === 'term' ? ` <b lang="fr">${esc(it[0].replace('_', it[2]))}</b>` : it[3] ? ` <b lang="fr">${esc(it[3])}</b>` : '';
+        $('#fb').innerHTML = ok ? '<span class="bien">¡Bien!</span>' + completa : `<span class="mal">No es así.</span> Era <b lang="fr">${esc(it[2])}</b>` + (completa ? ':' + completa : '');
+        hablar(id === 'term' ? it[0].replace('_', it[2]) : it[0].replace(/[()]/g, '').replace(/‿/g, ' '));
+        $('#b-sig').style.display = ''; });
+    }
+  }
+  function fin(){
+    guardarEtapa(id, bien, D.items.length);
+    const pct = Math.round(bien * 100 / D.items.length);
+    w.innerHTML = `<section class="pant on"><div class="card" style="text-align:center">
+      <div class="kicker">${et.chip}</div><h2 class="h2">${bien} / ${D.items.length}</h2>
+      <p style="text-align:center">${pct >= 80 ? '¡Muy bien! Ya lo dominas: pasa a la siguiente etapa.' : pct >= 50 ? 'Vas bien. Si quieres, vuelve a la explicación y repite la práctica antes de seguir.' : 'Conviene repasar: vuelve a la explicación y repite la práctica.'}</p>
+      <div class="fila" style="justify-content:center"><button class="btn borde" id="b-rep">Repetir</button><button class="btn" id="b-sig2">Siguiente etapa →</button></div></div></section>`;
+    $('#b-rep').onclick = () => ir(id + ':expl');
+    $('#b-sig2').onclick = () => ir(siguienteEtapa());
+  }
+  item();
+}
+
+/* Tarea final: un mensaje real, con verbos del segundo grupo en varias personas */
+const VERBOS = ['finis','finit','finissons','finissez','finissent','choisis','choisit','choisissons','choisissez','choisissent','réussis','réussit','réussissons','réussissez','réussissent','réfléchis','réfléchit','réfléchissons','réfléchissez','réfléchissent','grandis','grandit','grandissons','grandissez','grandissent','remplis','remplit','remplissons','remplissez','remplissent','obéis','obéit','obéissons','obéissez','obéissent','applaudis','applaudit','applaudissons','applaudissez','applaudissent','agis','agit','agissons','agissez','agissent'];
+function pintaRutina(w){
+  const borrador = lee('rutina', '');
+  w.innerHTML = `<section class="pant on"><div class="card">
+    <div class="kicker">Etapa 7 · En acción</div><h2 class="h2">Tu <em>semana</em></h2>
+    <p>Camille te escribe: «Comment se passe ta semaine ? À quelle heure tu finis ta journée ? Qu’est-ce que tu choisis pour te détendre ?». Contéstale con cinco frases o más: a qué hora terminas, qué eliges hacer, qué logras, en qué piensas. Usa al menos cuatro verbos del segundo grupo.</p>
+    <div class="guia" lang="fr"><div><b>finir</b>je finis à…</div><div><b>choisir</b>je choisis, nous choisissons…</div><div><b>réussir</b>je réussis à…</div><div><b>réfléchir · grandir</b>je réfléchis, ils grandissent…</div></div>
+    <div class="ojo" lang="fr"><b>Modèle :</b> Salut Camille ! En semaine, je finis mon travail à six heures. Le soir, je choisis un bon livre ou une série. Le samedi, mes amis et moi, nous choisissons un restaurant et nous finissons la soirée au cinéma. Mes neveux grandissent vite et ils réussissent bien à l’école. Avant de dormir, je réfléchis à mes projets. Et toi ?</div>
+    <textarea id="txt" lang="fr" placeholder="Salut Camille ! En semaine, je finis…">${esc(borrador)}</textarea>
+    <div class="contador"><span id="k-fr">0 / 5 frases</span><span id="k-per">0 / 4 verbos del 2º grupo</span></div>
+    <div class="fila"><button class="btn gold" id="b-env">Enviar a mi profesor</button><span id="estado" style="color:var(--muted)"></span></div>
+    <div class="fila"><button class="btn borde" id="b-bal">Ver mi balance →</button></div></div></section>`;
+  const t = $('#txt');
+  const contar = () => { guarda('rutina', t.value);
+    const v = ' ' + limpia(t.value).replace(/[.,!?;:«»"]/g, ' ') + ' ';
+    const fr = (t.value.match(/[^.!?]+[.!?]/g) || []).filter(f => f.trim().split(/\s+/).length > 2).length;
+    const per = new Set(VERBOS.filter(x => v.includes(' ' + x + ' ') || v.includes("'" + x + ' '))).size;
+    $('#k-fr').textContent = fr + ' / 5 frases'; $('#k-fr').classList.toggle('ok', fr >= 5);
+    $('#k-per').textContent = per + ' / 4 verbos del 2º grupo'; $('#k-per').classList.toggle('ok', per >= 4);
+    return { fr, per }; };
+  t.addEventListener('input', contar); contar();
+  $('#b-bal').onclick = () => ir('balance');
+  $('#b-env').onclick = async () => { const k = contar(), txt = t.value.trim();
+    if (txt.length < 40){ $('#estado').textContent = 'Escribe un poco más antes de enviarlo.'; return; }
+    $('#estado').textContent = 'Enviando…';
+    await guardarEtapa('routine', Math.min(k.fr, 5) + Math.min(k.per, 4), 9, txt.slice(0, 4000));
+    let ok = false;
+    if (sb) try {
+      const { data: s } = await sb.auth.getSession();
+      if (s && s.session){
+        const { data: ins } = await sb.from('inscripciones').select('grupo_id').eq('estudiante_id', s.session.user.id).eq('estado', 'activa').order('created_at', { ascending: false }).limit(1);
+        const g = ins && ins[0] && ins[0].grupo_id;
+        if (g){ const { error } = await sb.from('lluvia_ideas').insert({ grupo_id: g, pregunta: 'mes-choix', estudiante_id: s.session.user.id, texto: txt.slice(0, 4000) }); ok = !error; }
+      }
+    } catch(e){}
+    $('#estado').textContent = ok ? '¡Enviado! Tu profesor lo va a leer y corregir.' : 'Quedó guardado en tu avance; si no aparece, mándaselo por WhatsApp.';
+    if (!ok && sb){ try { const { data: s2 } = await sb.auth.getSession(); if (!s2 || !s2.session) $('#estado').textContent = 'No has iniciado sesión: tu texto quedó guardado en este navegador. Recarga la página, inicia sesión y vuelve a enviarlo.'; } catch(e){} }
+  };
+}
+
+function pintaBalance(w){
+  const filas = ETAPAS.map(e => { const r = R[e.id]; const pct = r ? Math.round(r.bien * 100 / r.total) : 0;
+    return `<span>${e.chip}</span><b>${r ? r.bien + ' / ' + r.total : '—'}</b><div class="b2" style="--c:${e.c}"><i style="width:${pct}%"></i></div>`; }).join('');
+  const flojas = ETAPAS.filter(e => !R[e.id] || R[e.id].bien / R[e.id].total < .8);
+  w.innerHTML = `<section class="pant on"><div class="card">
+    <div class="kicker">Balance</div><h2 class="h2">Tu <em>recorrido</em></h2>
+    <div class="res">${filas}</div>
+    <div class="reco"><div class="kicker" style="margin-top:16px">Para seguir mejorando</div>
+      ${flojas.length ? flojas.map(e => `<p>${RECO[e.id]}</p>`).join('') : '<p>¡Excelente trabajo en todas las etapas! Sigue diciendo en voz alta il finit, ils finissent, nous choisissons, ils‿ont: el oído se educa repitiendo. ¡Nos vemos en clase!</p>'}</div>
+    <div class="fila"><button class="btn borde" id="b-ini">Volver al inicio</button></div></div></section>`;
+  $('#b-ini').onclick = () => ir('inicio');
+}
+
+/* Lo resuelto sin sesión (o con la sesión caída) se queda en el navegador y no
+   llega al profesor. Al volver con sesión, se suben esos resultados solos. */
+async function revisaSesion(){
+  let s = null;
+  if (sb) try { s = (await sb.auth.getSession()).data.session; } catch(e){}
+  if (!s) return;
+  const borrador = lee('rutina', '');
+  for (const id of Object.keys(R)){
+    const r = R[id]; if (!r) continue;
+    try { await sb.from('fichas_avance').upsert({ estudiante_id: s.user.id, clave: CLAVE, ficha: 'deuxieme-groupe', ejercicio: id, bien: r.bien, total: r.total,
+      texto: id === 'routine' && borrador ? String(borrador).slice(0, 4000) : null, actualizado: new Date().toISOString() },
+      { onConflict: 'estudiante_id,clave,ficha,ejercicio' }); } catch(e){}
+  }
+}
+
+pintaChips(); pinta(); revisaSesion();
+</script>
+</body>
+</html>
