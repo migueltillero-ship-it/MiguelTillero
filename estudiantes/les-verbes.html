@@ -255,183 +255,370 @@ const chip = (w, ipa, c, s, say) => `<button class="chip b" data-fx="pop" data-s
 const chrome = (lab, sec) => `<div class="top lbl">${lab}</div><div class="foot">Vive el francés</div><div class="foot2">${sec}</div>`;
 
 
-/* ═══ LES VERBES · la conjugaison, de l'infinitif au conjugué ═══ */
+/* ═══ LES VERBES · el texto de cada diapositiva es el de la presentación original de Miguel,
+   palabra por palabra (diapositivas 1 a 18). Lo que cambia es la puesta en escena: el estilo
+   inmersivo de «Le parcours des sons». La parte 2 (los verbos en -IR, diapositivas 19 en adelante)
+   es nueva y sigue el mismo lenguaje visual.
+   Colores del verbo, iguales en todas las diapositivas: azul = la base, ámbar = la terminación,
+   verde = el -ISS- de la familia de FINIR. ═══ */
 const XCSS = `<style>
-.vb{color:var(--nas)}.vt{color:#c98a00}.dark .vb{color:#8cc4f5}.dark .vt{color:#ffd166}
+.vb{color:var(--nas)}.vt{color:#c98a00}.vi{color:#1f9d73}
+.dark .vb{color:#8cc4f5}.dark .vt{color:#ffd166}.dark .vi{color:#5be3b3}
 .vw{font-family:var(--display);font-weight:600;line-height:1}
 .vcard{background:#fff;border:2px solid rgba(165,130,74,.35);border-radius:34px;box-shadow:0 18px 44px rgba(18,51,43,.10);color:var(--tinta)}
 .dark .vcard{background:rgba(255,255,255,.07);border-color:rgba(217,189,134,.4);color:var(--crema);box-shadow:none}
-.row6{display:grid;grid-template-columns:420px 1fr 1fr;gap:0}
-.cell{font-family:var(--display);font-size:62px;line-height:1.1;padding:8px 30px}
-.cell small{font-family:var(--mono);font-size:24px;letter-spacing:.08em;color:var(--oro2);margin-left:14px}
-.dark .cell small{color:var(--oro-claro)}
-.pron{color:var(--oro2);font-style:italic}.dark .pron{color:var(--oro-claro)}
+.tt{font-family:var(--display);font-weight:400;line-height:1;text-align:center}
+.tt em{font-style:italic;color:var(--oro)}.dark .tt em{color:var(--oro-claro)}
+.conj{display:grid;grid-template-columns:600px 170px 1fr;align-items:center;border-bottom:2px solid rgba(165,130,74,.25);padding:6px 34px;min-height:92px}
+.dark .conj{border-bottom-color:rgba(217,189,134,.25)}
+.conj:last-child{border-bottom:0}
+.conj .p6{font-family:var(--sans);font-weight:700;font-size:40px;letter-spacing:.04em;color:var(--oro2)}
+.dark .conj .p6{color:var(--oro-claro)}
+.conj .p6 small,.conj .fm small{font-size:.66em;font-weight:600;opacity:.75}
+.conj .fm{font-family:var(--sans);font-weight:700;font-size:54px;letter-spacing:.03em}
+.conj[data-say]{cursor:pointer}
+.conj.said{animation:pulsa .6s ease}
+.arr{position:relative;height:5px;width:120px;background:var(--oro);border-radius:3px}
+.arr::after{content:"";position:absolute;right:-4px;top:-9px;border-left:22px solid var(--oro);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.dark .arr{background:var(--oro-claro)}.dark .arr::after{border-left-color:var(--oro-claro)}
+.medal{display:inline-grid;place-items:center;width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,var(--oro2),var(--oro-claro));color:#12332b;font-family:var(--display);font-weight:600;font-size:96px;box-shadow:0 0 0 10px rgba(217,189,134,.18)}
+.vlabel{font-family:var(--sans);font-weight:700;font-size:56px;letter-spacing:.06em}
+.ghostline{display:inline-block;width:300px;height:5px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--oro) 0 18px,transparent 18px 30px);opacity:.55;vertical-align:middle}
+.dark .ghostline{background:repeating-linear-gradient(90deg,var(--oro-claro) 0 18px,transparent 18px 30px)}
 .bar{display:inline-block;width:14px;border-radius:7px;background:currentColor;margin:0 5px;animation:eq 0.9s ease-in-out infinite alternate;vertical-align:bottom}
 @keyframes eq{from{height:20px}to{height:84px}}
-.ex-row{display:grid;grid-template-columns:330px 1fr;align-items:center;border-bottom:2px solid rgba(165,130,74,.25)}
-.ex-row:last-child{border-bottom:0}
-.ans{font-family:var(--display);font-size:60px;font-weight:600}
-.pulse{animation:pulsa .6s ease}@keyframes pulsa{40%{transform:scale(1.06)}}
+.chant-row{transition:.25s}
+.pulse,.pulsa{animation:pulsa .6s ease}@keyframes pulsa{40%{transform:scale(1.04)}}
 .fl{opacity:.05!important}
-.flowarrow{font-family:var(--display);font-size:90px;color:var(--oro);line-height:1}
+.mk{border-radius:10px;padding:0 6px;margin:0 -2px;transition:background .6s,color .6s}
+.mk.on{background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.mk[data-c=sif]{--c:var(--sif)}.mk[data-c=nas]{--c:var(--nas)}.mk[data-c=chu]{--c:var(--chu)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,.35),rgba(255,209,102,0) 70%);pointer-events:none;animation:respira 4s ease-in-out infinite alternate}
+@keyframes respira{from{transform:scale(.9);opacity:.6}to{transform:scale(1.1);opacity:1}}
+.ear{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ear .colh{font-family:var(--mono);font-size:28px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro2);margin-bottom:18px}
+.dark .ear .colh{color:var(--oro-claro)}
 </style>`;
 
-const pronR = [['je', 'e', 'parle'], ['tu', 'es', 'parles'], ['il / elle / on', 'e', 'parle'], ['nous', 'ons', 'parlons'], ['vous', 'ez', 'parlez'], ['ils / elles', 'ent', 'parlent']];
-const filaV = (base, fins, ipa, s0, dark) => pronR.map((p, i) => `<div class="b row6" data-s="${s0 + i}" data-fx="right" style="border-bottom:2px solid ${dark ? 'rgba(217,189,134,.25)' : 'rgba(165,130,74,.25)'}">
-  <div class="cell pron">${p[0]}</div><div class="cell"><span class="vb">${base}</span><span class="vt">${fins[i]}</span></div><div class="cell mono" style="font-size:36px;color:var(--oro2);align-self:center">${ipa ? ipa[i] : ''}</div></div>`).join('');
+/* bombilla dibujada a trazos (sustituye a la de la original, mismo papel: «idea clave») */
+const BULB = (s = 1, w = 230) => `<svg viewBox="0 0 200 260" width="${w}" height="${w * 1.3}" class="abs" style="overflow:visible">
+ <g fill="none" stroke="#d9bd86" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ln" data-s="${s}" pathLength="1" d="M70 178 C70 150 40 132 40 96 A60 60 0 1 1 160 96 C160 132 130 150 130 178 Z"/>
+  <path class="ln" data-s="${s}" pathLength="1" d="M72 198 H128 M76 216 H124 M86 234 H114"/>
+  <path class="ln" data-s="${s}" pathLength="1" d="M82 176 L88 120 Q100 108 112 120 L118 176"/>
+  <path class="ln dots" data-s="${s}" pathLength="1" d="M100 4 V-18 M24 34 L8 20 M176 34 L192 20 M4 104 H-18 M196 104 H218"/></g></svg>`;
 
-/* 1 · Portada */
-DECK.push({ theme: 'dark', trans: 'zoom', label: 'Portada',
-  notes: 'Minuto 0. Portada. «Les verbes»: el motor de la frase. Hoy: qué es un verbo, infinitivo y conjugado, y la canción de la conjugación para los verbos en -ER.',
-  html: `<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(8,30,24,.95) 0%,rgba(8,30,24,.8) 45%,rgba(8,30,24,.2) 80%,rgba(8,30,24,.1) 100%),url(img/verbes-portada.jpg) right center/cover;animation:kb 24s ease-in-out infinite alternate"></div><div class="bg"><span class="fl" style="left:1200px;top:70px;font-size:300px;--d:19s">parler</span><span class="fl" style="left:1380px;top:470px;font-size:240px;--d:23s;--r0:6deg">chanter</span><span class="fl" style="left:900px;top:760px;font-size:190px;--d:21s">manger</span></div>
-   <div class="abs" style="left:120px;top:260px;width:1500px"><div class="lbl a-up">Les bases · Niveau A1</div>
-    <h1 class="h1 a-up d1" style="margin-top:26px;font-size:230px">Les <em class="shimmer">verbes</em></h1>
-    <div class="rule b" data-s="1" data-fx="wipe"></div>
-    <p class="lead b" data-s="1" style="max-width:1200px">Les mots qui font bouger la phrase… et la chanson pour les conjuguer.</p></div>
+/* carita sonriente (la de «À toi :») */
+const SMILE = `<svg viewBox="0 0 200 200" width="260" height="260"><circle cx="100" cy="100" r="92" fill="#ffd166"/><circle cx="100" cy="100" r="92" fill="none" stroke="#d9bd86" stroke-width="6"/>
+ <circle cx="70" cy="80" r="11" fill="#12332b"/><circle cx="130" cy="80" r="11" fill="#12332b"/><path d="M58 120 Q100 162 142 120" fill="none" stroke="#12332b" stroke-width="10" stroke-linecap="round"/></svg>`;
+
+/* las seis personas, escritas como en la original */
+const P6 = ['JE', 'TU', 'IL <small>(OU)</small> ELLE <small>(OU)</small> ON', 'NOUS', 'VOUS', 'ILS <small>(OU)</small> ELLES'];
+const P6say = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
+/* forma = [base, iss, terminación]; la terminación siempre en ámbar */
+const FM = (b, t, i = '') => `<span class="vb">${b}</span>${i ? `<span class="vi">${i}</span>` : ''}<span class="vt">${t}</span>`;
+/* tabla «persona → forma». formas: html de la columna derecha; s0: primer paso; say: lo que se oye al tocar la fila;
+   oculto: true = la flecha y la persona están, la respuesta aparece con el clic (ejercicios) */
+const tabla = (formas, s0, say, oculto) => P6.map((p, i) => {
+  const s = s0 + i, row = oculto ? '' : ` b" data-s="${s}" data-fx="right`;
+  return `<div class="conj${row}"${say ? ` data-say="${say[i]}"` : ''}><span class="p6">${p}</span><span class="arr"></span>
+   <span class="fm${oculto ? ' b" data-s="' + s + '" data-fx="pop' : ''}">${formas[i]}</span></div>`; }).join('');
+
+/* pantalla de título, como las de la original */
+const titulo = (o) => ({ theme: o.theme, trans: o.trans, label: o.label, notes: o.notes, step: o.step,
+  html: `${o.bg ? `<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:url(${o.bg}) center/cover"></div>` : ''}${o.extra || ''}
+   <div class="abs" style="left:0;top:0;width:1920px;height:1080px;display:grid;place-items:center"><div class="tt a-up" style="font-size:${o.size || 220}px">${o.t}</div></div>
+   <div class="foot">Vive el francés</div><div class="foot2">${o.sec || ''}</div>` });
+
+/* ── 1 · Les verbes ─────────────────────────────────────────────────────── */
+DECK.push({ theme: 'dark', trans: 'zoom', label: 'Les verbes',
+  notes: 'Portada. Se presenta el tema del día: los verbos.',
+  html: `<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(8,30,24,.95) 0%,rgba(8,30,24,.8) 45%,rgba(8,30,24,.2) 80%,rgba(8,30,24,.1) 100%),url(img/verbes-portada.jpg) right center/cover;animation:kb 24s ease-in-out infinite alternate"></div>
+   <div class="bg"><span class="fl" style="left:1200px;top:70px;font-size:300px;--d:19s">parler</span><span class="fl" style="left:1380px;top:470px;font-size:240px;--d:23s;--r0:6deg">finir</span><span class="fl" style="left:900px;top:760px;font-size:190px;--d:21s">manger</span></div>
+   <div class="abs" style="left:120px;top:330px;width:1500px">
+    <h1 class="h1 a-up" style="font-size:260px">Les <em class="shimmer">verbes</em></h1>
+    <div class="rule a-up d1"></div></div>
    <div class="foot">Vive el francés</div>${XCSS}${CSSX}` });
 
-/* 2 · Un verbe, c'est quoi ? */
-DECK.push({ theme: 'light', trans: 'slide', label: 'Définition',
-  notes: 'Minutos 1 a 4. Un verbo describe una acción, un estado o un acontecimiento. Haz clic en cada ficha para oírla. Pregunta: «¿qué otros verbos conocen?» y anótalos.',
-  html: `${chrome('Un verbe, c’est quoi ?', 'Définition')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:150px;width:1680px">Un verbe <em>décrit…</em></h2>
-   <div class="abs b vcard" data-s="1" data-fx="left" style="left:120px;top:380px;width:760px;padding:50px 56px"><p class="p" style="font-size:44px;color:var(--tinta)">Un <b>verbe</b> est un mot qui décrit <b>une action</b>, <b>un état</b> ou <b>un événement</b>.</p></div>
-   <div class="abs" style="left:960px;top:360px;width:840px;display:grid;gap:30px">
-    ${[['courir', 'une action', 2], ['manger', 'une action', 3], ['être', 'un état', 4]].map(([w, t, s]) => `<button class="chip b" data-fx="pop" data-s="${s}" data-c="${s === 4 ? 'chu' : 'sif'}" data-say="${w}"><span class="w" style="font-size:96px">${w}</span><span class="ipa" style="font-size:30px">${t}</span></button>`).join('')}</div>
-   <p class="abs b" data-s="5" data-fx="blur" style="left:120px;top:870px;width:760px;font-family:var(--display);font-style:italic;font-size:50px;color:var(--oro2)">Sans verbe, pas de phrase.</p>` });
+/* ── 2 · Définition ─────────────────────────────────────────────────────── */
+DECK.push({ theme: 'light', trans: 'slide', label: 'Les verbes · définition',
+  notes: 'Lee la definición. Cada clic ilumina una parte: acción, estado, acontecimiento, y luego los tres ejemplos. Toca cada verbo para oírlo y pregunta qué otros verbos conoce.',
+  html: `${chrome('Les verbes', 'Définition')}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:170px;width:700px">Les <em>verbes</em></h2>
+   <div class="abs" style="left:800px;top:150px;width:6px;height:780px;background:linear-gradient(var(--oro),transparent);border-radius:3px"></div>
+   <div class="abs vcard a-up d1" style="left:880px;top:200px;width:920px;padding:56px 60px">
+    <p class="p" style="font-size:50px;line-height:1.45;color:var(--tinta)">Les verbes sont des mots qui décrivent
+     <span class="mk" data-s="1" data-c="sif">une action</span>, <span class="mk" data-s="2" data-c="nas">un état</span> ou <span class="mk" data-s="3" data-c="chu">un événement</span>.</p>
+    <p class="p b" data-s="4" data-fx="blur" style="font-size:50px;line-height:1.45;color:var(--tinta);margin-top:30px">Par exemple, &quot;courir&quot;, &quot;manger&quot; et &quot;être&quot; sont des verbes.</p></div>
+   <div class="abs" style="left:880px;top:770px;width:920px;display:flex;gap:26px">
+    ${[['courir', 'sif', 5], ['manger', 'sif', 6], ['être', 'nas', 7]].map(([w, c, s]) => `<button class="chip b" data-fx="pop" data-s="${s}" data-c="${c}" data-say="${w}" style="flex:1"><span class="w" style="font-size:72px">${w}</span></button>`).join('')}</div>` });
 
-/* 3 · Deux états */
-DECK.push({ theme: 'dark', trans: 'circle', label: 'Deux états',
-  notes: 'Minutos 4 a 6. Un verbo puede estar en dos estados: infinitivo (sin sujeto, el nombre del verbo) y conjugado (con sujeto, cambia de forma).',
-  html: `<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:url(img/verbes-etats.svg) center/cover"></div>${chrome('Deux états', 'Infinitif · Conjugué')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:150px;width:1680px">Un verbe peut être dans <em>deux états</em></h2>
-   <div class="abs b vcard" data-s="1" data-fx="left" style="left:120px;top:430px;width:810px;height:430px;padding:50px 56px"><div class="lbl" style="color:var(--oro-claro)">État 1</div><div class="vw" style="font-size:130px;margin:14px 0 14px;color:#8cc4f5">INFINITIF</div><p class="p">Le verbe <b>à l’état naturel</b>, sans personne. C’est son nom : <i>parler, chanter</i>.</p></div>
-   <div class="abs b vcard" data-s="2" data-fx="right" style="left:990px;top:430px;width:810px;height:430px;padding:50px 56px"><div class="lbl" style="color:var(--oro-claro)">État 2</div><div class="vw" style="font-size:130px;margin:14px 0 14px;color:#ffd166">CONJUGUÉ</div><p class="p">Le verbe <b>avec une personne</b> : il change de forme. <i>je parle, nous chantons</i>.</p></div>` });
+/* ── 3 · Deux états ─────────────────────────────────────────────────────── */
+DECK.push(titulo({ theme: 'dark', trans: 'circle', label: 'Deux états', bg: 'img/verbes-etats.svg', size: 150, sec: 'Deux états',
+  t: 'Un verbe peut être<br><em>dans deux états :</em>',
+  notes: 'Pregunta antes de pasar: «¿cuáles serán los dos estados?».' }));
 
-/* 4 · L'infinitif */
-DECK.push({ theme: 'light', trans: 'rise', label: 'Infinitif',
-  notes: 'Minutos 6 a 10. El infinitivo se compone de una base (PARL-) y una terminación (-ER). Hoy: los verbos en -ER, que son los más numerosos. Pide que digan otros ejemplos: chanter, manger, placer.',
-  html: `${chrome('L’infinitif', 'Base + terminaison')}
-   <div class="abs" style="left:120px;top:190px;width:1680px;text-align:center"><div class="lbl">L’infinitif</div>
-    <div class="vw" style="font-size:300px;margin-top:20px"><span class="vb b on" data-s="1" style="opacity:1">PARL</span><span class="vt b" data-s="1" data-fx="pop">ER</span></div></div>
-   <div class="abs b" data-s="2" data-fx="blur" style="left:340px;top:610px;width:600px;text-align:center"><div style="height:8px;background:var(--nas);border-radius:6px;margin-bottom:16px"></div><span class="mono vb" style="font-size:40px;letter-spacing:.2em">LA BASE</span></div>
-   <div class="abs b" data-s="2" data-fx="blur" style="left:1000px;top:610px;width:520px;text-align:left"><div style="width:310px;height:8px;background:#d99a12;border-radius:6px;margin-bottom:16px"></div><span class="mono vt" style="font-size:38px;letter-spacing:.14em;white-space:nowrap">LA TERMINAISON</span></div>
-   <p class="abs b" data-s="3" data-fx="blur" style="left:120px;top:760px;width:1680px;text-align:center;font-size:44px;line-height:1.4;color:var(--suave)">Aujourd’hui : les verbes en <b class="vt">-ER</b>, les plus nombreux du français.</p>
-   <div class="abs cu" style="left:120px;top:880px;width:1680px;display:flex;gap:26px;justify-content:center">${[['parler', 4], ['chanter', 5], ['manger', 6], ['placer', 7]].map(([w, s]) => `<button class="chip b" data-fx="pop" data-s="${s}" data-c="nas" data-say="${w}"><span class="w">${w}</span></button>`).join('')}</div>` });
+/* ── 4 · CONJUGUÉ · INFINITIF ──────────────────────────────────────────── */
+DECK.push({ theme: 'light', trans: 'wipe', label: 'Conjugué · Infinitif',
+  notes: 'Los dos estados del verbo, como en la original: a la izquierda CONJUGUÉ, a la derecha INFINITIF. Un clic por estado.',
+  html: `${chrome('Deux états', 'Conjugué · Infinitif')}
+   <div class="abs b" data-s="1" data-fx="left" style="left:120px;top:250px;width:800px;height:580px;display:grid;place-items:center"><div class="vw" style="font-size:150px;color:#c98a00">CONJUGUÉ</div></div>
+   <div class="abs a-fade" style="left:957px;top:230px;width:6px;height:620px;background:linear-gradient(transparent,var(--oro),transparent);border-radius:3px"></div>
+   <div class="abs b" data-s="2" data-fx="right" style="left:1000px;top:250px;width:800px;height:580px;display:grid;place-items:center"><div class="vw" style="font-size:150px;color:var(--nas)">INFINITIF</div></div>` });
 
-/* 5 · Le conjugué */
-DECK.push({ theme: 'dark', trans: 'flip', label: 'Conjugué',
-  notes: 'Minutos 10 a 14. Conjugar es cambiar la terminación según la persona: la base se queda (PARL-) y la terminación cambia. Ve un clic por persona.',
-  html: `${chrome('Le conjugué', 'La terminaison change')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:130px;width:1680px">La base reste, la terminaison <em>change</em></h2>
-   <div class="abs" style="left:120px;top:330px;width:1680px;display:grid;gap:16px">
-    ${[['je', 'e', 1], ['tu', 'es', 2], ['nous', 'ons', 3], ['ils', 'ent', 4]].map(([p, f, s]) => `<div class="b vcard" data-s="${s}" data-fx="left" style="display:grid;grid-template-columns:330px 1fr;align-items:center;padding:2px 50px"><span class="vw pron" style="font-size:66px">${p}</span><span class="vw" style="font-size:96px"><span class="vb">parl</span><span class="vt">${f}</span></span></div>`).join('')}</div>
-   <p class="abs b" data-s="5" data-fx="blur" style="left:120px;top:900px;width:1680px;text-align:center;font-family:var(--display);font-style:italic;font-size:54px;color:var(--oro-claro)">Chaque personne, sa terminaison.</p>` });
+/* ── 5 · INFINITIF ──────────────────────────────────────────────────────── */
+DECK.push(titulo({ theme: 'dark', trans: 'zoom', label: 'Infinitif', sec: 'État 1',
+  t: '<span style="color:#8cc4f5">INFINITIF</span>', size: 230,
+  notes: 'Primer estado: el infinitivo, el «nombre» del verbo.' }));
 
-/* 6 · La chanson (tableau) */
-DECK.push({ theme: 'light', trans: 'wipe', label: 'La chanson',
-  notes: 'Minutos 14 a 20. «La chanson de la conjugaison»: las terminaciones de todos los verbos regulares: JE -e/-s, TU siempre -s, IL -e/-t/-d, NOUS -ons, VOUS -ez, ILS -ent. Un clic por persona; léelo a ritmo.',
+/* ── 6 · PARLER · BASE · TERMINAISON ───────────────────────────────────── */
+DECK.push({ theme: 'dark', trans: 'rise', label: 'PARLER',
+  notes: 'El infinitivo tiene dos partes. Clic 1: se dibuja la bombilla (idea clave). Clic 2: el círculo marca ER. Clic 3: BASE y TERMINAISON. Toca PARLER para oírlo.',
+  html: `${chrome('Infinitif', 'Base + terminaison')}
+   <div class="glow" style="left:150px;top:250px;width:520px;height:520px"></div>
+   <div style="position:absolute;left:260px;top:300px">${BULB(1, 260)}</div>
+   <div class="abs" style="left:760px;top:330px;width:1060px">
+    <div class="vw" data-say="parler" style="font-family:var(--sans);font-weight:800;font-size:220px;letter-spacing:.12em;position:relative;cursor:pointer;display:inline-block">
+     <span class="vb">PARL</span><span class="vt">ER</span>
+     <svg class="abs" viewBox="0 0 400 240" style="left:600px;top:-40px;width:430px;height:260px;overflow:visible"><ellipse class="ln" data-s="2" pathLength="1" cx="200" cy="120" rx="190" ry="105" stroke="#ff6b5b" stroke-width="7" transform="rotate(-6 200 120)"/></svg></div>
+    <div style="display:grid;grid-template-columns:600px 1fr;margin-top:40px">
+     <div class="b" data-s="3" data-fx="blur"><div style="height:8px;width:520px;background:#8cc4f5;border-radius:6px;margin-bottom:18px"></div><span class="vlabel" style="color:#ffd166">BASE</span></div>
+     <div class="b" data-s="3" data-fx="blur"><div style="height:8px;width:300px;background:#ff6b5b;border-radius:6px;margin-bottom:18px"></div><span class="vlabel" style="color:#ff8a7a">TERMINAISON</span></div></div></div>` });
+
+/* ── 7 · CONJUGUÉ ───────────────────────────────────────────────────────── */
+DECK.push(titulo({ theme: 'light', trans: 'flip', label: 'Conjugué', sec: 'État 2',
+  t: '<span style="color:#c98a00">CONJUGUÉ</span>', size: 230,
+  notes: 'Segundo estado: el verbo conjugado, con una persona. Para conjugar, la canción.' }));
+
+/* ── 8 · La chanson de la conjugaison ──────────────────────────────────── */
+DECK.push(titulo({ theme: 'dark', trans: 'iris', label: 'La chanson', bg: 'img/verbes-musique.svg', size: 170, sec: 'On chante !',
+  t: 'La chanson de la<br><em>conjugaison</em>',
+  extra: `<div class="bg"><span class="fl" style="left:160px;top:120px;font-size:200px;--d:17s">♪</span><span class="fl" style="left:1560px;top:560px;font-size:240px;--d:21s">♫</span></div>`,
+  notes: 'Presenta la canción: las terminaciones de los verbos se aprenden cantando.' }));
+
+/* la canción, tal como está en la original */
+const CANCION = ['E <small>(OU)</small> S', 'TOUJOURS S', 'E <small>(OU)</small> T <small>(OU)</small> D', 'ONS', 'EZ', 'ENT'];
+const cancionFormas = CANCION.map(c => `<span class="vt">${c}</span>`);
+
+/* ── 9 · La chanson (tableau) ───────────────────────────────────────────── */
+DECK.push({ theme: 'dark', trans: 'wipe', label: 'La chanson · tableau',
+  notes: 'La canción de la conjugación, una persona por clic. Léela a ritmo: «je, e ou s; tu, toujours s; il, elle, on, e ou t ou d; nous, ons; vous, ez; ils, elles, ent».',
   html: `${chrome('La chanson de la conjugaison', 'Les terminaisons')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:130px;width:1680px">La chanson de la <em>conjugaison</em></h2>
-   <div class="abs vcard" style="left:120px;top:300px;width:1680px;padding:10px 40px">
-   ${[['je', 'e <small>ou</small> s', 1], ['tu', 'toujours s', 2], ['il · elle · on', 'e <small>ou</small> t <small>ou</small> d', 3], ['nous', 'ons', 4], ['vous', 'ez', 5], ['ils · elles', 'ent', 6]].map(([p, f, s]) => `<div class="b" data-s="${s}" data-fx="right" style="display:grid;grid-template-columns:500px 1fr;align-items:center;border-bottom:2px solid rgba(165,130,74,.25);padding:0"><span class="cell pron" style="font-size:58px;padding:6px 30px">${p}</span><span class="cell vt" style="font-size:66px;font-weight:600;padding:6px 30px">${f}</span></div>`).join('')}</div>
-   <p class="abs b" data-s="7" data-fx="blur" style="left:120px;top:925px;width:1680px;text-align:center;font-family:var(--display);font-style:italic;font-size:46px;color:var(--oro2)">Pour les verbes en <b class="vt">-ER</b> : <b class="vt">e · es · e · ons · ez · ent</b></p>` });
+   <div class="glow" style="left:40px;top:300px;width:420px;height:420px"></div>
+   <div style="position:absolute;left:130px;top:360px">${BULB(1, 200)}</div>
+   <div class="abs vcard" style="left:520px;top:190px;width:1280px;padding:16px 10px">${tabla(cancionFormas, 1)}</div>` });
 
-/* 7 · Avec de la musique */
-DECK.push({ theme: 'dark', trans: 'iris', label: 'Musique',
-  notes: 'Minutos 20 a 24. Cantad: pulsa «Chanter» y la clase repite con el ritmo. Dos velocidades. Idea: que lo acompañen con palmas. Las terminaciones se retienen con el ritmo.',
-  html: `<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:url(img/verbes-musique.svg) center/cover"></div>${chrome('Avec de la musique', 'On chante !')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px;width:1680px">Avec de la <em>musique</em></h2>
-   <div class="abs" id="chantList" style="left:120px;top:310px;width:1100px;display:grid;gap:10px">
-    ${pronR.map(([p, f, w], i) => `<div class="chant-row vcard" data-i="${i}" style="display:grid;grid-template-columns:340px 1fr;align-items:center;padding:0 40px;transition:.25s"><span class="vw pron" style="font-size:56px">${p}</span><span class="vw" style="font-size:68px"><span class="vb">parl</span><span class="vt">${f}</span></span></div>`).join('')}</div>
-   <div class="abs" style="left:1330px;top:360px;width:470px;text-align:center">
-    <div id="eq" style="height:110px;color:#ffd166"><i class="bar" style="animation-delay:0s"></i><i class="bar" style="animation-delay:.15s"></i><i class="bar" style="animation-delay:.3s"></i><i class="bar" style="animation-delay:.1s"></i><i class="bar" style="animation-delay:.25s"></i></div>
-    <button class="btn gold" data-act="vchant" data-rate=".8" style="margin-top:34px">▶ Chanter</button><br>
-    <button class="btn" data-act="vchant" data-rate=".62" style="margin-top:22px;background:rgba(255,255,255,.1);color:#f3eee2;border:2px solid #d9bd86;box-shadow:none">▶ Plus lent</button>
-    <p class="mono" style="margin-top:34px;font-size:22px;letter-spacing:.08em;color:var(--oro-claro)">je parle · tu parles · il parle<br>nous parlons · vous parlez · ils parlent</p></div>` });
+/* ── 10 · Avec de la musique ────────────────────────────────────────────── */
+DECK.push(titulo({ theme: 'light', trans: 'zoom', label: 'Avec de la musique', size: 210, sec: 'On chante !',
+  t: 'Avec <em>de la</em><br>musique',
+  extra: `<div class="abs" style="left:1500px;top:150px;color:var(--oro);font-size:160px;font-family:var(--display);opacity:.35;animation:flota 6s ease-in-out infinite alternate">♫</div>`,
+  notes: 'Ahora con música: en la diapositiva siguiente, botón ▶ para cantar.' }));
 
-/* 8 · Voyons l'exemple : PARLER */
-DECK.push({ theme: 'light', trans: 'slide', label: 'Exemple PARLER',
-  notes: 'Minutos 24 a 28. Se construye la conjugación de PARLER, una persona por clic: base azul, terminación ámbar y su pronunciación entre corchetes. Subraya: cuatro formas suenan igual.',
+/* ── 11 · La chanson, en musique ───────────────────────────────────────── */
+const FR_CANCION = ['je : e, ou esse', 'tu : toujours esse', 'il, elle, on : e, ou té, ou dé', 'nous : o, ène, esse', 'vous : e, zède', 'ils, elles : e, ène, té'];
+DECK.push({ theme: 'dark', trans: 'iris', label: 'La chanson · en musique',
+  notes: 'Pulsa ▶ y canten juntos: cada persona se ilumina con el ritmo. Dos velocidades. Pide que acompañe con palmas.',
+  html: `<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:url(img/verbes-musique.svg) center/cover;opacity:.55"></div>${chrome('Avec de la musique', 'On chante !')}
+   <div style="position:absolute;left:120px;top:150px">${BULB(0, 120)}</div>
+   <div class="abs vcard" id="ch-er" style="left:120px;top:330px;width:1180px;padding:10px 0" data-chant="${FR_CANCION.join('|')}">
+    ${P6.map((p, i) => `<div class="conj chant-row" style="grid-template-columns:560px 130px 1fr;padding:4px 34px;min-height:86px"><span class="p6">${p}</span><span class="arr" style="width:90px"></span><span class="fm vt">${CANCION[i]}</span></div>`).join('')}</div>
+   <div class="abs" style="left:1380px;top:400px;width:420px;text-align:center">
+    <div style="height:110px;color:#ffd166"><i class="bar" style="animation-delay:0s"></i><i class="bar" style="animation-delay:.15s"></i><i class="bar" style="animation-delay:.3s"></i><i class="bar" style="animation-delay:.1s"></i><i class="bar" style="animation-delay:.25s"></i></div>
+    <button class="btn gold" data-act="vchant" data-for="ch-er" data-rate=".8" style="margin-top:34px">▶</button>
+    <button class="btn" data-act="vchant" data-for="ch-er" data-rate=".6" style="margin-top:34px;background:rgba(255,255,255,.1);color:#f3eee2;border:2px solid #d9bd86;box-shadow:none">▶ ½</button></div>` });
+
+/* ── 12 · Voyons l’exemple : ────────────────────────────────────────────── */
+DECK.push(titulo({ theme: 'light', trans: 'slide', label: 'Voyons l’exemple', size: 190, sec: 'PARLER',
+  t: 'Voyons <em>l’exemple :</em>',
+  notes: 'Pasamos al ejemplo con PARLER.' }));
+
+/* ── 13 · PARL ER ───────────────────────────────────────────────────────── */
+DECK.push({ theme: 'dark', trans: 'flip', label: 'Exemple PARLER',
+  notes: 'Se construye PARLER, una persona por clic: la base (azul) no se mueve y la terminación (ámbar) sigue la canción. Toca cada fila para oírla.',
   html: `${chrome('Voyons l’exemple', 'PARLER')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:120px;width:1680px">Voyons l’exemple : <em>PARL</em><span style="color:#c98a00;font-style:italic">ER</span></h2>
-   <div class="abs vcard" style="left:120px;top:290px;width:1680px;padding:10px 20px">${filaV('parl', ['e', 'es', 'e', 'ons', 'ez', 'ent'], ['[paʁl]', '[paʁl]', '[paʁl]', '[paʁlɔ̃]', '[paʁle]', '[paʁl]'], 1, false)}</div>
-   <p class="abs b" data-s="7" data-fx="blur" style="left:120px;top:925px;width:1680px;text-align:center;font-family:var(--display);font-style:italic;font-size:46px;color:var(--oro2)">La base ne bouge pas : <b class="vb">parl</b>.</p>` });
+   <div class="abs a-up" style="left:120px;top:150px;width:1680px;text-align:center"><span class="vw" data-say="parler" style="font-family:var(--sans);font-weight:800;font-size:110px;letter-spacing:.1em;cursor:pointer"><span class="vb">PARL</span>&nbsp;<span class="vt">ER</span></span></div>
+   <div class="abs vcard" style="left:220px;top:320px;width:1480px;padding:10px 10px">${tabla(['E', 'ES', 'E', 'ONS', 'EZ', 'ENT'].map(t => FM('PARL', t)), 1, ['je parle', 'tu parles', 'il parle', 'nous parlons', 'vous parlez', 'ils parlent'])}</div>` });
 
-/* 9 · On l'entend ? */
-DECK.push({ theme: 'dark', trans: 'zoom', label: 'Ce qu’on entend',
-  notes: 'Minutos 28 a 31. Punto clave: je parle, tu parles, il parle y ils parlent suenan IGUAL. Solo nous y vous se oyen distintos. Haz clic en cada ficha para escucharla.',
-  html: `${chrome('Ce qu’on entend', 'Ce qu’on écrit ≠ ce qu’on dit')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px;width:1680px">À l’oreille, <em>presque pareil</em></h2>
-   <div class="abs" style="left:120px;top:370px;width:1680px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px">
-    ${[['je parle', 1], ['tu parles', 1], ['il parle', 1], ['ils parlent', 1]].map(([w], i) => `<button class="chip b" data-fx="pop" data-s="${i + 1}" data-c="sif" data-say="${w}"><span class="w" style="font-size:58px">${w}</span><span class="ipa" style="font-size:34px">[paʁl]</span></button>`).join('')}</div>
-   <p class="abs b" data-s="5" data-fx="blur" style="left:120px;top:590px;width:1680px;text-align:center;font-family:var(--display);font-size:60px;color:#5be3b3">les quatre se disent <em>pareil</em> : [paʁl]</p>
-   <div class="abs" style="left:120px;top:730px;width:1680px;display:grid;grid-template-columns:1fr 1fr;gap:40px">
-    <button class="chip b" data-fx="left" data-s="6" data-c="vib" data-say="nous parlons"><span class="w" style="font-size:66px">nous parlons</span><span class="ipa" style="font-size:34px">[paʁlɔ̃]</span></button>
-    <button class="chip b" data-fx="right" data-s="7" data-c="chu" data-say="vous parlez"><span class="w" style="font-size:66px">vous parlez</span><span class="ipa" style="font-size:34px">[paʁle]</span></button></div>
-   <p class="abs b" data-s="8" data-fx="blur" style="left:120px;top:940px;width:1680px;text-align:center;font-size:40px;color:#bfd6cc">Seuls <b style="color:#ffd166">nous</b> et <b style="color:#ff9fba">vous</b> se font entendre. Les autres terminaisons sont <b>muettes</b>.</p>` });
+/* ── 14 · À toi : ───────────────────────────────────────────────────────── */
+DECK.push(titulo({ theme: 'light', trans: 'circle', label: 'À toi', size: 260, sec: 'À toi !',
+  t: '<span style="display:inline-flex;align-items:center;gap:60px"><span class="a-pop" style="display:inline-block">' + SMILE + '</span><span>À <em>toi :</em></span></span>',
+  notes: 'Ahora le toca a ella.' }));
 
-/* 10 · Cas particuliers */
-DECK.push({ theme: 'light', trans: 'rise', label: 'Cas particuliers',
-  notes: 'Minutos 31 a 35. MANGER: nous mangeons (se conserva la e para que la G suene [ʒ]); PLACER: nous plaçons (cedilla para que suene [s]). Se explica cada caso en dos clics.',
-  html: `${chrome('Deux cas à retenir', 'Pour garder le son')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px;width:1680px">Pour garder <em>le même son</em></h2>
-   <div class="abs vcard" style="left:120px;top:360px;width:810px;height:560px;padding:44px 52px"><div class="lbl">MANGER</div>
-     <div class="b vw" data-s="1" data-fx="blur" style="font-size:78px;margin-top:20px;color:#b13c5c"><s style="text-decoration-thickness:6px">nous mangons</s> <small style="font-size:34px;font-family:var(--mono)">[ɡ] ✗</small></div>
-     <div class="b vw" data-s="2" data-fx="pop" style="font-size:96px;margin-top:20px"><span class="vb">mang</span><span style="color:#1f9d73">e</span><span class="vt">ons</span> <small style="font-size:34px;font-family:var(--mono);color:var(--sif)">[ʒ] ✓</small></div>
-     <p class="p b" data-s="3" data-fx="blur" style="margin-top:20px">On <b>garde le e</b> : sans lui, la lettre G sonnerait [ɡ].</p></div>
-   <div class="abs vcard" style="left:990px;top:360px;width:810px;height:560px;padding:44px 52px"><div class="lbl">PLACER</div>
-     <div class="b vw" data-s="4" data-fx="blur" style="font-size:78px;margin-top:20px;color:#b13c5c"><s style="text-decoration-thickness:6px">nous placons</s> <small style="font-size:34px;font-family:var(--mono)">[k] ✗</small></div>
-     <div class="b vw" data-s="5" data-fx="pop" style="font-size:96px;margin-top:20px"><span class="vb">pla</span><span style="color:#1f9d73">ç</span><span class="vt">ons</span> <small style="font-size:34px;font-family:var(--mono);color:var(--sif)">[s] ✓</small></div>
-     <p class="p b" data-s="6" data-fx="blur" style="margin-top:20px">On met une <b>cédille</b> : sans elle, le C sonnerait [k].</p></div>` });
+/* ── 15 · Conjugons ─────────────────────────────────────────────────────── */
+DECK.push({ theme: 'dark', trans: 'zoom', label: 'Conjugons',
+  notes: 'Tres verbos para conjugar. Toca cada uno para oírlo.',
+  html: `${chrome('À toi', 'Conjugons')}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:170px;width:1680px;text-align:center"><em>Conjugons</em></h2>
+   <div class="abs" style="left:120px;top:420px;width:1680px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;text-align:center">
+    ${[['1', 'CHANTER'], ['2', 'MANGER'], ['3', 'PLACER']].map(([n, v], i) => `<div class="b" data-s="${i + 1}" data-fx="pop" data-say="${v.toLowerCase()}" style="cursor:pointer"><span class="medal">${n}</span><div class="vlabel" style="margin-top:40px;color:#f3eee2">${v}</div></div>`).join('')}</div>` });
 
-/* 11-13 · À toi : chanter, manger, placer */
-const ejercicio = (verbo, num, base, fins, notas, trans) => ({ theme: num % 2 ? 'dark' : 'light', trans, label: 'À toi · ' + verbo.toUpperCase(),
-  notes, html: `${chrome('À toi : conjugue', verbo.toUpperCase())}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:120px;width:1680px">Conjugue <em>${verbo.toUpperCase()}</em></h2>
-   <p class="mono" style="position:absolute;left:120px;top:290px;font-size:30px;letter-spacing:.14em;color:var(--oro${num % 2 ? '-claro' : '2'})">Exercice ${num} · Réponds à voix haute, puis un clic pour vérifier.</p>
-   <div class="abs vcard" style="left:120px;top:350px;width:1680px;padding:4px 50px">${pronR.map((p, i) => `<div class="ex-row" style="padding:2px 0"><span class="vw pron" style="font-size:56px">${p[0]}</span><span class="ans b" data-s="${i + 1}" data-fx="pop">${base[i] || base[0]}<span class="vt">${fins[i]}</span></span></div>`).join('')}</div>` });
-DECK.push(ejercicio('chanter', 1, ['chant'], ['e', 'es', 'e', 'ons', 'ez', 'ent'], 'Minutos 35 a 38. Cada alumno conjuga en voz alta antes de cada clic: je chante, tu chantes, il chante, nous chantons, vous chantez, ils chantent.', 'slide'));
-DECK.push(ejercicio('manger', 2, ['mang', 'mang', 'mang', 'mange', 'mang', 'mang'], ['e', 'es', 'e', 'ons', 'ez', 'ent'], 'Minutos 38 a 41. Cuidado con «nous mangeons»: conservar la e. Los demás, como PARLER.', 'rise'));
-DECK.push(ejercicio('placer', 3, ['plac', 'plac', 'plac', 'plaç', 'plac', 'plac'], ['e', 'es', 'e', 'ons', 'ez', 'ent'], 'Minutos 41 a 44. Cuidado con «nous plaçons»: cedilla. Los demás, como PARLER.', 'wipe'));
+/* ── 16 · MANGER ────────────────────────────────────────────────────────── */
+DECK.push({ theme: 'light', trans: 'rise', label: 'MANGER',
+  notes: 'MANGER, como PARLER, salvo NOUS: MANG + EONS, se conserva la E para que la G siga sonando [ʒ]. Una persona por clic; la E de «mangeons» se ilumina en verde.',
+  html: `${chrome('Conjugons', 'MANGER')}
+   <div class="abs a-up" style="left:120px;top:110px;width:1680px;text-align:center"><span class="medal" style="width:120px;height:120px;font-size:76px">2</span>
+    <div class="vlabel" data-say="manger" style="margin-top:20px;cursor:pointer">MANGER</div></div>
+   <div class="abs vcard" style="left:220px;top:370px;width:1480px;padding:10px 10px">${tabla(['E', 'ES', 'E', '<span class="vi">E</span>ONS', 'EZ', 'ENT'].map(t => FM('MANG', t)), 1, ['je mange', 'tu manges', 'il mange', 'nous mangeons', 'vous mangez', 'ils mangent'])}</div>` });
 
-/* 14 · Pour retenir */
-DECK.push({ theme: 'dark', trans: 'circle', label: 'Pour retenir',
-  notes: 'Minutos 44 a 47. Resumen en tres ideas: base + terminación; la canción e-es-e-ons-ez-ent; los dos cuidados (mangeons, plaçons).',
-  html: `${chrome('Pour retenir', 'Trois idées')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px;width:1680px">Trois idées <em>à garder</em></h2>
-   <div class="abs" style="left:120px;top:370px;width:1680px;display:grid;gap:30px">
-    <div class="b vcard" data-s="1" data-fx="left" style="padding:36px 56px;display:grid;grid-template-columns:130px 1fr;align-items:center"><span class="vw" style="font-size:110px;color:var(--oro-claro)">1</span><span class="p" style="font-size:46px">Un verbe = <b class="vb">base</b> + <b class="vt">terminaison</b>. À l’infinitif : <b>parl</b>+<b>er</b>.</span></div>
-    <div class="b vcard" data-s="2" data-fx="left" style="padding:36px 56px;display:grid;grid-template-columns:130px 1fr;align-items:center"><span class="vw" style="font-size:110px;color:var(--oro-claro)">2</span><span class="p" style="font-size:46px">La chanson : <b class="vt">e · es · e · ons · ez · ent</b>. Seuls nous et vous s’entendent.</span></div>
-    <div class="b vcard" data-s="3" data-fx="left" style="padding:36px 56px;display:grid;grid-template-columns:130px 1fr;align-items:center"><span class="vw" style="font-size:110px;color:var(--oro-claro)">3</span><span class="p" style="font-size:46px">Pour garder le son : <b>nous mange<u>o</u>ns</b>, <b>nous pla<u>ç</u>ons</b>.</span></div></div>` });
+/* ── 17 · CHANTER ───────────────────────────────────────────────────────── */
+DECK.push({ theme: 'dark', trans: 'slide', label: 'CHANTER',
+  notes: 'Ejercicio: ella conjuga en voz alta y cada clic muestra la respuesta: je chante, tu chantes, il chante, nous chantons, vous chantez, ils chantent. Toca la fila para oírla.',
+  html: `${chrome('Conjugons', 'CHANTER')}
+   <div class="abs a-up" style="left:120px;top:110px;width:1680px;text-align:center"><span class="medal" style="width:120px;height:120px;font-size:76px">1</span>
+    <div class="vlabel" data-say="chanter" style="margin-top:20px;cursor:pointer;color:#f3eee2">CHANTER</div></div>
+   <div class="abs vcard" style="left:220px;top:370px;width:1480px;padding:10px 10px">${tabla(['E', 'ES', 'E', 'ONS', 'EZ', 'ENT'].map(t => FM('CHANT', t)), 1, ['je chante', 'tu chantes', 'il chante', 'nous chantons', 'vous chantez', 'ils chantent'], true)}</div>` });
 
-/* 15 · Bonus : petits changements */
-DECK.push({ theme: 'light', trans: 'slide', label: 'Bonus · petits changements', bonus: true,
-  notes: 'Diapositiva bonus (tecla B para omitirla). Algunos verbos en -ER cambian un poco ANTES de las terminaciones mudas: appeler → j’appelle, acheter → j’achète, payer → je paie, envoyer → j’envoie. Solo las formas je/tu/il/ils; nous y vous quedan normales.',
-  html: `${chrome('Bonus', 'Petits changements')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px;width:1680px">Quelques verbes <em>changent un peu</em></h2>
-   <p class="p b" data-s="1" data-fx="blur" style="position:absolute;left:120px;top:330px;width:1680px;font-size:38px">Avant une terminaison <b>muette</b> (je, tu, il, ils), la base se modifie. Nous et vous : rien ne change.</p>
-   <div class="abs" style="left:120px;top:470px;width:1680px;display:grid;grid-template-columns:1fr 1fr;gap:26px">
-    ${[['appeler', 'j’appelle', 'nous appelons', 2], ['acheter', 'j’achète', 'nous achetons', 3], ['payer', 'je paie', 'nous payons', 4], ['envoyer', 'j’envoie', 'nous envoyons', 5]].map(([a, b, c, s]) => `<div class="b vcard" data-s="${s}" data-fx="pop" style="padding:24px 40px"><div class="mono" style="font-size:28px;color:var(--oro2);letter-spacing:.12em">${a.toUpperCase()}</div><div class="vw" style="font-size:70px;margin-top:6px"><span class="vt">${b}</span></div><div class="vw" style="font-size:48px;color:var(--suave);margin-top:4px">${c}</div></div>`).join('')}</div>` });
+/* ── 18 · PLACER ────────────────────────────────────────────────────────── */
+DECK.push({ theme: 'light', trans: 'wipe', label: 'PLACER',
+  notes: 'Ejercicio: atención a NOUS: PLAÇ + ONS, con cedilla para que la C siga sonando [s]. Cada clic muestra la respuesta.',
+  html: `${chrome('Conjugons', 'PLACER')}
+   <div class="abs a-up" style="left:120px;top:110px;width:1680px;text-align:center"><span class="medal" style="width:120px;height:120px;font-size:76px">3</span>
+    <div class="vlabel" data-say="placer" style="margin-top:20px;cursor:pointer">PLACER</div></div>
+   <div class="abs vcard" style="left:220px;top:370px;width:1480px;padding:10px 10px">${tabla([FM('PLAC', 'E'), FM('PLAC', 'ES'), FM('PLAC', 'E'), '<span class="vb">PLA</span><span class="vi">Ç</span><span class="vt">ONS</span>', FM('PLAC', 'EZ'), FM('PLAC', 'ENT')], 1, ['je place', 'tu places', 'il place', 'nous plaçons', 'vous placez', 'ils placent'], true)}</div>` });
 
-/* 16 · Cierre */
-DECK.push({ theme: 'dark', trans: 'zoom', label: 'Merci',
-  notes: 'Minutos 47 a 50. Cierre. Pide que canten una última vez. Deberes: conjugar tres verbos en -ER a elección en su espacio personal y grabarse cantando la canción.',
-  html: `<canvas id="confetti" width="1920" height="1080" class="abs" style="left:0;top:0;pointer-events:none"></canvas>
-   <div class="bg"><span class="fl" style="left:1200px;top:90px;font-size:290px;--d:19s">ons</span><span class="fl" style="left:1430px;top:520px;font-size:250px;--d:23s">ez</span></div>
-   <div class="abs" style="left:120px;top:250px;width:1560px"><h1 class="h1 a-up" style="font-size:190px">Chanter, c’est <em class="shimmer">retenir</em> !</h1>
+
+/* ═══ PARTE 2 · LES VERBES EN -IR: deux familles ═══════════════════════════ */
+
+/* ── 19 · Portada de la parte 2 ─────────────────────────────────────────── */
+DECK.push({ theme: 'dark', trans: 'zoom', label: 'Les verbes en -IR',
+  notes: 'Segunda parte: los verbos en -IR. Hay dos familias: la de FINIR, que en plural lleva -ISSONS, -ISSEZ, -ISSENT, y la de PARTIR, que sigue la canción de la conjugación.',
+  html: `<div class="bg"><span class="fl" style="left:1150px;top:80px;font-size:300px;--d:19s">finir</span><span class="fl" style="left:1350px;top:500px;font-size:240px;--d:23s;--r0:6deg">partir</span><span class="fl" style="left:860px;top:780px;font-size:190px;--d:21s">iss</span></div>
+   <div class="abs" style="left:120px;top:300px;width:1500px"><div class="lbl a-up">Deuxième partie</div>
+    <h1 class="h1 a-up d1" style="margin-top:26px;font-size:210px">Les verbes en <em class="shimmer">-IR</em></h1>
     <div class="rule b" data-s="1" data-fx="wipe"></div>
-    <p class="lead b" data-s="1" style="max-width:1300px"><b class="vb">parl</b><b class="vt">e</b> · <b class="vb">parl</b><b class="vt">es</b> · <b class="vb">parl</b><b class="vt">e</b> · <b class="vb">parl</b><b class="vt">ons</b> · <b class="vb">parl</b><b class="vt">ez</b> · <b class="vb">parl</b><b class="vt">ent</b></p>
-    <p class="lead b" data-s="2" style="margin-top:20px">Dans ton espace : <em class="i" style="color:var(--oro-claro)">trois verbes en -ER à conjuguer et à chanter</em>.</p></div>
+    <p class="lead b" data-s="1" style="max-width:1300px">Deux familles : <b class="vi">-issons</b> ou <b class="vt">la chanson</b>.</p></div>
+   <div class="foot">Vive el francés</div>` });
+
+/* ── 20 · INFINITIF en -IR ──────────────────────────────────────────────── */
+DECK.push({ theme: 'light', trans: 'rise', label: 'Infinitif en -IR',
+  notes: 'Como con PARLER: base + terminación. Aquí la terminación es IR. Clic 1: FINIR; clic 2: PARTIR; clic 3: el círculo en IR. Toca cada verbo para oírlo.',
+  html: `${chrome('Infinitif', 'Base + terminaison')}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:130px;width:1680px;text-align:center">L’<em>infinitif</em> en -IR</h2>
+   ${[['FIN', 'finir', 1, 350], ['PART', 'partir', 2, 620]].map(([b, say, s, top]) => `<div class="abs b" data-s="${s}" data-fx="left" style="left:0;top:${top}px;width:1920px;text-align:center"><span class="vw" data-say="${say}" style="font-family:var(--sans);font-weight:800;font-size:170px;letter-spacing:.12em;cursor:pointer;position:relative;display:inline-block"><span class="vb">${b}</span><span class="vt">IR</span>
+     <svg class="abs" viewBox="0 0 400 240" style="right:-60px;top:-50px;width:330px;height:230px;overflow:visible"><ellipse class="ln" data-s="3" pathLength="1" cx="200" cy="120" rx="185" ry="100" stroke="#e0533f" stroke-width="7" transform="rotate(-6 200 120)"/></svg></span></div>`).join('')}
+   <div class="abs b" data-s="3" data-fx="blur" style="left:0;top:900px;width:1920px;text-align:center"><span class="vlabel" style="color:var(--nas)">BASE</span><span style="display:inline-block;width:120px"></span><span class="vlabel" style="color:#c98a00">TERMINAISON</span></div>` });
+
+/* ── 21 · Deux familles ─────────────────────────────────────────────────── */
+DECK.push({ theme: 'dark', trans: 'iris', label: 'Deux familles',
+  notes: 'Las dos familias. Familia 1 (finir, choisir, réussir, grandir): en plural, -ISSONS, -ISSEZ, -ISSENT. Muchas vienen de un adjetivo: grand → grandir, rouge → rougir. Familia 2 (partir, dormir, sortir): sin -ISS-, siguen la canción de la conjugación.',
+  html: `${chrome('Les verbes en -IR', 'Deux familles')}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:130px;width:1680px">Les verbes en -IR : <em>deux familles</em></h2>
+   <div class="abs b vcard" data-s="1" data-fx="left" style="left:120px;top:330px;width:810px;height:600px;padding:44px 52px"><div class="lbl" style="color:var(--oro-claro)">Famille 1</div>
+     <div class="vw" style="font-size:76px;margin-top:22px;line-height:1.15">nous fin<span class="vi">iss</span><span class="vt">ons</span><br>vous fin<span class="vi">iss</span><span class="vt">ez</span><br>ils fin<span class="vi">iss</span><span class="vt">ent</span></div>
+     <p class="p" style="margin-top:30px">finir · choisir · réussir · grandir</p></div>
+   <div class="abs b vcard" data-s="2" data-fx="right" style="left:990px;top:330px;width:810px;height:600px;padding:44px 52px"><div class="lbl" style="color:var(--oro-claro)">Famille 2</div>
+     <div style="margin-top:28px;display:flex;align-items:center;gap:26px"><span style="font-size:90px;color:#ffd166">♪</span><span class="vw" style="font-size:68px;line-height:1.1">la chanson de la <em style="color:var(--oro-claro)">conjugaison</em></span></div>
+     <div class="vw" style="font-size:64px;margin-top:30px;color:#bfd6cc">nous part<span class="vt">ons</span> · vous part<span class="vt">ez</span></div>
+     <p class="p" style="margin-top:30px">partir · dormir · sortir</p></div>` });
+
+/* ── 22 · Famille 1 : FINIR ─────────────────────────────────────────────── */
+DECK.push({ theme: 'light', trans: 'slide', label: 'Famille 1 · FINIR',
+  notes: 'FINIR, una persona por clic. Singular: FIN + IS, IS, IT (la S y la T de la canción). Plural: FIN + ISS (verde) + ONS, EZ, ENT. Toca cada fila para oírla.',
+  html: `${chrome('Famille 1', 'FINIR')}
+   <div class="abs a-up" style="left:120px;top:120px;width:1680px;text-align:center"><span class="vw" data-say="finir" style="font-family:var(--sans);font-weight:800;font-size:110px;letter-spacing:.1em;cursor:pointer"><span class="vb">FIN</span>&nbsp;<span class="vt">IR</span></span></div>
+   <div class="abs vcard" style="left:220px;top:280px;width:1480px;padding:10px 10px">${tabla([FM('FIN', 'S', 'I'), FM('FIN', 'S', 'I'), FM('FIN', 'T', 'I'), FM('FIN', 'ONS', 'ISS'), FM('FIN', 'EZ', 'ISS'), FM('FIN', 'ENT', 'ISS')], 1, ['je finis', 'tu finis', 'il finit', 'nous finissons', 'vous finissez', 'ils finissent'])}</div>
+   <p class="abs b" data-s="7" data-fx="blur" style="left:120px;top:930px;width:1680px;text-align:center;font-family:var(--display);font-style:italic;font-size:48px;color:var(--oro2)">Au pluriel : <b class="vi">-issons</b> · <b class="vi">-issez</b> · <b class="vi">-issent</b></p>` });
+
+/* ── 23 · FINIR · ce qu’on écrit, ce qu’on entend ──────────────────────── */
+DECK.push({ theme: 'dark', trans: 'zoom', label: 'FINIR · on entend',
+  notes: 'Lo que se escribe y lo que se oye. Je finis, tu finis, il finit suenan igual: [fini]. En plural se oye la [s] de -ISS-: [finisɔ̃], [finise], [finis]. Ojo: en «ils finissent» la terminación -ENT sigue muda, pero la [s] sí se oye. Toca cada ficha.',
+  html: `${chrome('Ce qu’on écrit, ce qu’on entend', 'FINIR')}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:130px;width:1680px">À l’oreille : le <em>[s]</em> du pluriel</h2>
+   <div class="abs ear" style="left:120px;top:320px;width:1680px">
+    <div><div class="colh b" data-s="1" data-fx="blur">Au singulier · on entend [fini]</div>
+     <div style="display:grid;gap:18px">${[['je finis', 1], ['tu finis', 2], ['il finit', 3]].map(([w, s]) => `<button class="chip b" data-fx="left" data-s="${s}" data-c="nas" data-say="${w}"><span class="w">${w}</span><span class="ipa">[fini]</span></button>`).join('')}</div></div>
+    <div><div class="colh b" data-s="4" data-fx="blur">Au pluriel · on entend [s]</div>
+     <div style="display:grid;gap:18px">${[['nous finissons', '[finisɔ̃]', 4], ['vous finissez', '[finise]', 5], ['ils finissent', '[finis]', 6]].map(([w, f, s]) => `<button class="chip b" data-fx="right" data-s="${s}" data-c="sif" data-say="${w}"><span class="w">${w.replace('iss', '<span class="vi">iss</span>')}</span><span class="ipa">${f}</span></button>`).join('')}</div></div></div>` });
+
+/* ── 24 · Famille 2 : PARTIR, avec la chanson ──────────────────────────── */
+DECK.push({ theme: 'light', trans: 'flip', label: 'Famille 2 · PARTIR',
+  notes: 'PARTIR sigue la canción: JE → S, TU → toujours S, IL → T, NOUS → ONS, VOUS → EZ, ILS → ENT. En singular la base pierde su última consonante: PART → PAR (je pars, il part). En plural vuelve entera: PART + ONS. Nunca «nous partissons».',
+  html: `${chrome('Famille 2', 'PARTIR · la chanson')}
+   <div class="abs a-up" style="left:120px;top:120px;width:1680px;text-align:center"><span class="vw" data-say="partir" style="font-family:var(--sans);font-weight:800;font-size:110px;letter-spacing:.1em;cursor:pointer"><span class="vb">PART</span>&nbsp;<span class="vt">IR</span></span></div>
+   <div class="abs vcard" style="left:120px;top:280px;width:1180px;padding:10px 0">
+    ${P6.map((p, i) => `<div class="conj b" data-s="${i + 1}" data-fx="right" data-say="${['je pars', 'tu pars', 'il part', 'nous partons', 'vous partez', 'ils partent'][i]}" style="grid-template-columns:520px 130px 1fr;padding:4px 30px;min-height:90px"><span class="p6">${p}</span><span class="arr" style="width:90px"></span><span class="fm">${FM(i < 3 ? 'PAR' : 'PART', ['S', 'S', 'T', 'ONS', 'EZ', 'ENT'][i])}</span></div>`).join('')}</div>
+   <div class="abs mono" style="left:1340px;top:232px;width:460px;text-align:center;font-size:24px;letter-spacing:.16em;color:var(--oro2)">♪ LA CHANSON</div>
+   <div class="abs vcard" style="left:1340px;top:280px;width:460px;padding:10px 0;background:rgba(201,138,0,.07)">
+    ${CANCION.map((c, i) => `<div class="b" data-s="${i + 1}" data-fx="pop" style="min-height:90px;padding:4px 0;display:grid;place-items:center;border-bottom:${i < 5 ? '2px solid rgba(165,130,74,.25)' : '0'}"><span class="fm vt" style="font-family:var(--sans);font-weight:700;font-size:38px">${c}</span></div>`).join('')}</div>
+   <p class="abs b" data-s="7" data-fx="blur" style="left:120px;top:935px;width:1680px;text-align:center;font-family:var(--display);font-style:italic;font-size:46px;color:var(--oro2)">Au singulier, la base perd sa consonne : <b class="vb">part</b> → <b class="vb">par</b>. Jamais <s>nous partissons</s>.</p>` });
+
+/* ── 25 · PARTIR · ce qu’on écrit, ce qu’on entend ─────────────────────── */
+DECK.push({ theme: 'dark', trans: 'circle', label: 'PARTIR · on entend',
+  notes: 'Je pars, tu pars, il part suenan igual: [paʁ]. En plural vuelve la [t] de la base: [paʁtɔ̃], [paʁte], [paʁt]. Toca cada ficha. Igual con DORMIR: je dors [dɔʁ], nous dormons [dɔʁmɔ̃].',
+  html: `${chrome('Ce qu’on écrit, ce qu’on entend', 'PARTIR')}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:130px;width:1680px">À l’oreille : le <em>[t]</em> revient</h2>
+   <div class="abs ear" style="left:120px;top:320px;width:1680px">
+    <div><div class="colh b" data-s="1" data-fx="blur">Au singulier · on entend [paʁ]</div>
+     <div style="display:grid;gap:18px">${[['je pars', 1], ['tu pars', 2], ['il part', 3]].map(([w, s]) => `<button class="chip b" data-fx="left" data-s="${s}" data-c="nas" data-say="${w}"><span class="w">${w}</span><span class="ipa">[paʁ]</span></button>`).join('')}</div></div>
+    <div><div class="colh b" data-s="4" data-fx="blur">Au pluriel · on entend [t]</div>
+     <div style="display:grid;gap:18px">${[['nous partons', '[paʁtɔ̃]', 4], ['vous partez', '[paʁte]', 5], ['ils partent', '[paʁt]', 6]].map(([w, f, s]) => `<button class="chip b" data-fx="right" data-s="${s}" data-c="vib" data-say="${w}"><span class="w">${w}</span><span class="ipa">${f}</span></button>`).join('')}</div></div></div>` });
+
+/* ── 26 · Avec de la musique · -IR ─────────────────────────────────────── */
+const FR_FINIR = ['je finis', 'tu finis', 'il finit', 'nous finissons', 'vous finissez', 'ils finissent'];
+const FR_PARTIR = ['je pars', 'tu pars', 'il part', 'nous partons', 'vous partez', 'ils partent'];
+DECK.push({ theme: 'dark', trans: 'iris', label: 'Musique · -IR',
+  notes: 'A cantar las dos familias: ▶ en cada columna. Primero FINIR (escucha el -ISS- del plural), luego PARTIR (la canción de siempre).',
+  html: `<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:url(img/verbes-musique.svg) center/cover;opacity:.5"></div>${chrome('Avec de la musique', 'Les deux familles')}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:120px;width:1680px">Avec de la <em>musique</em></h2>
+   ${[[FR_FINIR, 'Famille 1', 120, 'ch-fin', (w) => w.replace('iss', '<span class="vi">iss</span>')], [FR_PARTIR, 'Famille 2', 990, 'ch-par', (w) => w]].map(([fr, lab, left, id, fx]) => `
+   <div class="abs" style="left:${left}px;top:290px;width:810px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><span class="lbl" style="color:var(--oro-claro)">${lab}</span><button class="btn gold" data-act="vchant" data-for="${id}" data-rate=".8" style="padding:12px 34px">▶</button></div>
+    <div class="vcard" id="${id}" style="padding:6px 0" data-chant="${fr.join('|')}">${fr.map(w => `<div class="chant-row" style="padding:10px 44px;border-bottom:2px solid rgba(217,189,134,.18)"><span class="vw" style="font-size:58px">${fx(w)}</span></div>`).join('')}</div></div>`).join('')}` });
+
+/* ── 27 · À toi : Conjugons (-IR) ──────────────────────────────────────── */
+DECK.push({ theme: 'light', trans: 'zoom', label: 'Conjugons · -IR',
+  notes: 'Dos verbos para conjugar: RÉUSSIR (familia 1) y SORTIR (familia 2). Pregunta primero a qué familia pertenece cada uno.',
+  html: `${chrome('À toi', 'Conjugons')}
+   <div class="abs a-pop" style="left:200px;top:150px">${SMILE}</div>
+   <h2 class="h2 a-up" style="position:absolute;left:520px;top:200px;width:1200px">À toi : <em>conjugons</em></h2>
+   <div class="abs" style="left:320px;top:500px;width:1280px;display:grid;grid-template-columns:1fr 1fr;gap:60px;text-align:center">
+    ${[['1', 'RÉUSSIR', 'réussir'], ['2', 'SORTIR', 'sortir']].map(([n, v, say], i) => `<div class="b" data-s="${i + 1}" data-fx="pop" data-say="${say}" style="cursor:pointer"><span class="medal">${n}</span><div class="vlabel" style="margin-top:40px">${v}</div></div>`).join('')}</div>` });
+
+/* ── 28 · RÉUSSIR ───────────────────────────────────────────────────────── */
+DECK.push({ theme: 'dark', trans: 'slide', label: 'RÉUSSIR',
+  notes: 'Familia 1. Ella conjuga en voz alta y cada clic muestra la respuesta: je réussis, tu réussis, il réussit, nous réussissons, vous réussissez, ils réussissent.',
+  html: `${chrome('Conjugons', 'RÉUSSIR · Famille 1')}
+   <div class="abs a-up" style="left:120px;top:110px;width:1680px;text-align:center"><span class="medal" style="width:120px;height:120px;font-size:76px">1</span>
+    <div class="vlabel" data-say="réussir" style="margin-top:20px;cursor:pointer;color:#f3eee2">RÉUSSIR</div></div>
+   <div class="abs vcard" style="left:220px;top:370px;width:1480px;padding:10px 10px">${tabla([FM('RÉUSS', 'S', 'I'), FM('RÉUSS', 'S', 'I'), FM('RÉUSS', 'T', 'I'), FM('RÉUSS', 'ONS', 'ISS'), FM('RÉUSS', 'EZ', 'ISS'), FM('RÉUSS', 'ENT', 'ISS')], 1, ['je réussis', 'tu réussis', 'il réussit', 'nous réussissons', 'vous réussissez', 'ils réussissent'], true)}</div>` });
+
+/* ── 29 · SORTIR ────────────────────────────────────────────────────────── */
+DECK.push({ theme: 'light', trans: 'rise', label: 'SORTIR',
+  notes: 'Familia 2, la canción: je sors, tu sors, il sort, nous sortons, vous sortez, ils sortent. En singular la T se va (sor-), en plural vuelve (sort-).',
+  html: `${chrome('Conjugons', 'SORTIR · Famille 2')}
+   <div class="abs a-up" style="left:120px;top:110px;width:1680px;text-align:center"><span class="medal" style="width:120px;height:120px;font-size:76px">2</span>
+    <div class="vlabel" data-say="sortir" style="margin-top:20px;cursor:pointer">SORTIR</div></div>
+   <div class="abs vcard" style="left:220px;top:370px;width:1480px;padding:10px 10px">${tabla([FM('SOR', 'S'), FM('SOR', 'S'), FM('SOR', 'T'), FM('SORT', 'ONS'), FM('SORT', 'EZ'), FM('SORT', 'ENT')], 1, ['je sors', 'tu sors', 'il sort', 'nous sortons', 'vous sortez', 'ils sortent'], true)}</div>` });
+
+/* ── 30 · Quelle famille ? ──────────────────────────────────────────────── */
+DECK.push({ theme: 'dark', trans: 'circle', label: 'Quelle famille ?',
+  notes: 'Juego rápido: ella dice la familia y conjuga NOUS en voz alta antes del clic. grandir (1, grandissons), dormir (2, dormons), choisir (1, choisissons), servir (2, servons), rougir (1, rougissons), sentir (2, sentons).',
+  html: `${chrome('Quelle famille ?', 'Jeu rapide')}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:130px;width:1680px"><em>-issons</em> ou <em>la chanson</em> ?</h2>
+   <div class="abs" style="left:120px;top:320px;width:1680px;display:grid;grid-template-columns:1fr 1fr;gap:22px">
+    ${[['grandir', 'nous grand<span class="vi">iss</span><span class="vt">ons</span>', 1], ['dormir', 'nous dorm<span class="vt">ons</span>', 2], ['choisir', 'nous chois<span class="vi">iss</span><span class="vt">ons</span>', 3], ['servir', 'nous serv<span class="vt">ons</span>', 4], ['rougir', 'nous roug<span class="vi">iss</span><span class="vt">ons</span>', 5], ['sentir', 'nous sent<span class="vt">ons</span>', 6]].map(([v, r, k]) => `<div class="vcard" data-say="${v}" style="cursor:pointer;padding:22px 40px;display:grid;grid-template-columns:300px 1fr;align-items:center"><span class="vw" style="font-size:62px">${v}</span><span class="vw b" data-s="${k}" data-fx="pop" style="font-size:54px;color:#bfd6cc">${r}</span></div>`).join('')}</div>` });
+
+/* ── 31 · Bravo · logros ────────────────────────────────────────────────── */
+DECK.push({ theme: 'dark', trans: 'zoom', label: 'Bravo',
+  notes: 'Felicitación y repaso de lo logrado, como al final de cada etapa del parcours. Cada clic añade un logro.',
+  html: `<canvas id="confetti" width="1920" height="1080" class="abs" style="left:0;top:0;pointer-events:none"></canvas>
+   <div class="bg"><span class="fl" style="left:1200px;top:90px;font-size:290px;--d:19s">ons</span><span class="fl" style="left:1430px;top:520px;font-size:250px;--d:23s">iss</span></div>
+   <div class="abs" style="left:120px;top:150px;width:1680px"><h1 class="h1 a-up" style="font-size:190px"><em class="shimmer">Bravo</em> !</h1>
+    <div class="rule a-up d1"></div>
+    <div style="display:grid;gap:22px;margin-top:20px">
+     ${[['Infinitif', '<b class="vb">base</b> + <b class="vt">terminaison</b> : parl<b class="vt">er</b>, fin<b class="vt">ir</b>, part<b class="vt">ir</b>'],
+        ['La chanson', '<b class="vt">e ou s · toujours s · e ou t ou d · ons · ez · ent</b>'],
+        ['-ER', 'je parle, nous mange<b class="vi">o</b>ns, nous pla<b class="vi">ç</b>ons'],
+        ['-IR', 'nous fin<b class="vi">iss</b>ons… et nous partons, avec la chanson']].map(([k, t], i) => `<div class="b vcard" data-s="${i + 1}" data-fx="left" style="padding:24px 48px;display:grid;grid-template-columns:70px 300px 1fr;align-items:center"><span style="font-size:52px;color:#5be3b3">✓</span><span class="lbl" style="color:var(--oro-claro)">${k}</span><span class="p" style="font-size:42px;color:#f3eee2">${t}</span></div>`).join('')}</div></div>
    <div class="foot">Vive el francés</div>`,
-  step: (n) => { if (n === 1) confeti(); } });
+  step: (n) => { if (n === 0) confeti(); } });
 
 
 /* ═══ 4. MOTOR: pasos, transiciones, interacciones ═══ */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const stage = $('#stage'); let cur = -1, step = 0, skipBonus = false, anim = null;
 /* partículas de fondo en las diapositivas oscuras */
-const GLIFOS = ['parl', 'chant', 'mang', 'plac', 'e', 'es', 'ons', 'ez', 'ent'];
+const GLIFOS = ['parl', 'fin', 'part', 'iss', 'e', 'es', 'ons', 'ez', 'ent'];
 function particulas(){ let h = ''; for (let i = 0; i < 9; i++){ const g = GLIFOS[(i * 3) % GLIFOS.length];
   h += `<span class="fl" style="left:${(i * 211) % 1800}px;top:${(i * 137) % 900}px;font-size:${90 + (i * 47) % 160}px;--d:${15 + (i * 3) % 14}s;--dx:${30 + i * 9}px;--dy:${-30 - i * 12}px">${g}</span>`; } return h; }
 stage.innerHTML = DECK.map((d, i) => `<section class="slide ${d.theme}" data-i="${i}" data-trans="${d.trans}">${d.theme === 'dark' && !/class="bg"/.test(d.html) ? `<div class="bg">${particulas()}</div>` : ''}${d.html}</section>`).join('');
@@ -548,7 +735,6 @@ addEventListener('hashchange', () => { const h = /^#(\d+)$/.exec(location.hash);
   const st = document.createElement('style');
   st.textContent = '.chant-row.on{transform:scale(1.03);border-color:#ffd166!important;background:rgba(255,209,102,.2)!important}';
   document.head.appendChild(st);
-  const FRASES = ['je parle', 'tu parles', 'il parle', 'nous parlons', 'vous parlez', 'ils parlent'];
   let cantando = false;
   function tic(f = 190) { if (!soundOn) return; const a = ac(); if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
     o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(60, t + .12);
@@ -563,9 +749,10 @@ addEventListener('hashchange', () => { const h = /^#(\d+)$/.exec(location.hash);
       setTimeout(hecho, 2600);   // sin voz o sin evento «end»: no se queda colgado
     });
   }
-  async function cantar(rate) {
-    if (cantando) return; cantando = true;
-    const filas = [...document.querySelectorAll('.chant-row')];
+  /* cada botón ▶ canta su propio bloque: data-for apunta al bloque, data-chant trae las frases */
+  async function cantar(rate, cont) {
+    if (cantando || !cont) return; cantando = true;
+    const FRASES = cont.dataset.chant.split('|'), filas = [...cont.querySelectorAll('.chant-row')];
     for (let r = 0; r < 2; r++) {
       for (let i = 0; i < FRASES.length; i++) {
         filas.forEach(f => f.classList.remove('on')); if (filas[i]) filas[i].classList.add('on');
@@ -574,7 +761,7 @@ addEventListener('hashchange', () => { const h = /^#(\d+)$/.exec(location.hash);
     }
     filas.forEach(f => f.classList.remove('on')); cantando = false;
   }
-  document.getElementById('stage').addEventListener('click', e => { const b = e.target.closest('[data-act="vchant"]'); if (b) cantar(parseFloat(b.dataset.rate) || .8); });
+  document.getElementById('stage').addEventListener('click', e => { const b = e.target.closest('[data-act="vchant"]'); if (b) cantar(parseFloat(b.dataset.rate) || .8, document.getElementById(b.dataset.for)); });
 })();
 
 </script>
