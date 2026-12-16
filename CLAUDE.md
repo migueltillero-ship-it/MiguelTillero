@@ -210,15 +210,13 @@ las páginas se muestran con los saltos de párrafo respetados y justificados.
   parte. No se saltan ni se reordenan actividades.
 - **Regla nasal de Miguel:** AN, EN, IN y UN se enseñan y se pronuncian todas
   como «un» (una sola nasal abierta). No se favorece ninguna nasalidad
-  regional ni se introduce la distinción entre ellas. ON queda aparte.
+  regional ni se introduce la distinción entre ellas. Al hablar de las
+  nasales no se menciona ON.
 - **Todas las clases van en el Google Calendar del Gmail de Miguel.** Tras
   cada clase se registra, sin excepción: asistencia, si se dio o se postergó,
   cambios de fecha u hora, contenido trabajado y tarea. Ese registro sirve
   para preparar actividades complementarias; la planificación no se toca por
   eso.
-- **Alumno en pausa por decisión propia:** conserva su acceso a la plataforma
-  y al club, no se le insiste y vuelve cuando él decida. Quién está en pausa
-  se anota en la plataforma, no en este archivo.
 
 ## Club Vendredi entre amis
 
