@@ -285,7 +285,7 @@ else {
         <div class="abs" style="left:120px;top:180px;width:1680px"><h2 class="h2 a-up">Ce soir, j’ai appris <em>à…</em></h2>
         <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:40px"><div class="tile b" data-s="1"><h4>Après le cours</h4><p>${s.apres}</p></div><div class="tile b" data-s="2"><h4>${s.prochaine[0]}</h4><p>${s.prochaine[1]}</p></div></div>
         <p class="lead b" data-s="3" style="margin-top:40px;text-align:center"><em class="i shimmer" style="font-size:80px;font-family:var(--display)">${s.merci}</em></p></div>`; s.label = 'Bilan'; }
-    const d = { theme, trans: tr, label: s.label || s.type, notes: s.notes || '', html };
+    const d = { theme, trans: tr, label: s.label || s.type, notes: s.notes || '', html, bonus: !!s.bonus };
     if (s.type === 'bilan') d.step = k => { if (k === 3) confeti(); };
     DECK.push(d); });
 }
