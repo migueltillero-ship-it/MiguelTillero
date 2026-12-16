@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Le parcours des sons · Vive el francés</title>
+<title>Le parcours des sons · Module 1 · Vive el francés</title>
+<meta name="claude:search" content="Presentación de clase de francés a pantalla completa, de 1920 por 1080, que repasa la fonética: combinaciones de vocales, vocales nasales, los sonidos [s] y [z] con dos escenas de cine (una serpiente en la selva y una abeja sobre una rosa) y la lectura decodificada de los primeros versos de la fábula Le Corbeau et le Renard. Se avanza con clic o flechas.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Space+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===========================================================================
@@ -114,7 +115,7 @@ em.i{font-style:italic}
 .chip{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;text-align:left;
   background:#fff;border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-left:10px solid var(--c);border-radius:26px;padding:20px 30px;
   cursor:pointer;font:inherit;color:var(--tinta);box-shadow:0 14px 34px rgba(18,51,43,.10)}
-.chip[data-c=voy]{--c:var(--bosque)}.chip[data-c=cmp]{--c:var(--oro)}.chip[data-c=nas]{--c:var(--nas)}.chip[data-c=sif]{--c:var(--sif)}.chip[data-c=vib]{--c:var(--vib)}.chip[data-c=chu]{--c:var(--chu)}
+.chip[data-c=nas]{--c:var(--nas)}.chip[data-c=sif]{--c:var(--sif)}.chip[data-c=vib]{--c:var(--vib)}.chip[data-c=chu]{--c:var(--chu)}
 .chip .w{font-family:var(--display);font-size:64px;font-weight:500;line-height:1}
 .chip .ipa{font-family:var(--mono);font-size:26px;color:var(--c)}
 .chip::after{content:"♪";position:absolute;right:24px;top:18px;font-size:30px;color:var(--c);opacity:.55}
@@ -162,6 +163,153 @@ body.quiet #tools{opacity:0}
 canvas.scope{display:block;width:100%;height:100%}
 @media print{#tools,#ui,#count{display:none}}
 @media (prefers-reduced-motion:reduce){.fl,.shimmer,.hz.buzz,.hs.sss{animation:none!important}}
+
+/* ═══ añadidos: combinaciones, escenas de cine, fábula ═══ */
+
+/* ── Añadidos de «Des sons à la fable» ─────────────────────────────────── */
+:root{--cmp:#a5824a}
+.chip[data-c=cmp]{--c:var(--cmp)}
+.hm{color:#9aa8a2;opacity:.75}                       /* letra muda */
+.dark .hm{color:#7f948b}
+.hn1{font-style:normal;color:var(--nas);border-bottom:6px solid color-mix(in srgb,var(--nas) 55%,transparent)}
+
+/* ── Escenas de cine (serpiente y abeja): pausa inmersiva dentro de la clase ── */
+.slide.cine{background:#000;color:#f3eee2}
+.cine .scene{position:absolute;inset:0;opacity:0;transition:opacity 5s ease}
+.cine .scene.on{opacity:1}
+.cine .scene.b{transform:none;filter:none}
+.cine .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.82) 0,rgba(0,0,0,.55) 34%,rgba(0,0,0,0) 62%),radial-gradient(ellipse at 62% 46%,transparent 38%,rgba(0,0,0,.88) 100%)}
+.cine .ttl{position:absolute;left:0;right:0;top:390px;text-align:center;font-family:var(--display);font-style:italic;font-weight:300;font-size:210px;letter-spacing:.02em;line-height:1}
+.cine .ttl .lt{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(24px)}
+.slide.cine.active .ttl .lt{animation:letra 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes letra{to{opacity:1;filter:none;transform:none}}
+.cine .ttl.b.off{opacity:0!important;filter:blur(20px);transition:opacity 1.4s,filter 1.4s,visibility 0s 1.4s}
+.cine .sss{position:absolute;left:0;right:0;top:660px;text-align:center;font-family:var(--display);font-style:italic;font-size:120px;color:#5be3b3;letter-spacing:.06em}
+.cine .sss span{display:inline-block;margin:0 .35em;opacity:0}
+.cine .sss.on span{animation:silba 1.2s ease forwards}
+.cine .sss.on span:nth-child(2){animation-delay:.9s}.cine .sss.on span:nth-child(3){animation-delay:1.8s}.cine .sss.on span:nth-child(4){animation-delay:2.9s;font-size:1.6em;font-style:normal}
+@keyframes silba{0%{opacity:0;transform:scaleX(.4);filter:blur(10px)}60%{opacity:1;transform:scaleX(1.12) skewX(-10deg)}100%{opacity:1;transform:none;filter:none}}
+.cine .ph{position:absolute;left:110px;top:250px;width:1080px;font-family:var(--display);font-size:172px;line-height:1.02;font-weight:400;text-shadow:0 8px 50px rgba(0,0,0,.9)}
+.cine .ph.b{transform:translateY(40px);filter:blur(16px);transition:opacity 1.3s ease,transform 1.5s cubic-bezier(.2,.8,.2,1),filter 1.3s ease}
+.cine .ph.b.on{transform:none;filter:none}
+.cine .ph.b.off{opacity:0!important;transform:translateY(-40px);filter:blur(16px);visibility:hidden;transition:opacity 1s,transform 1.2s,filter 1s,visibility 0s 1.2s}
+.cine .ph em{font-style:italic;color:var(--oro-claro)}
+.cine .s{color:#5be3b3}.cine .z{color:#ffd166}
+.cine .summary{position:absolute;left:110px;top:170px;width:1000px;font-family:var(--display);font-size:78px;line-height:1.22;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+.cine .btns{display:flex;gap:18px;margin-top:40px}
+.cine .btn.ghost{color:var(--crema);border-color:var(--oro-claro)}
+.cine .foot,.cine .foot2{color:rgba(217,189,134,.55)}
+/* luz, bruma, luciérnagas */
+.ray{position:absolute;top:-200px;width:260px;height:1500px;background:linear-gradient(180deg,rgba(190,255,215,.22),rgba(190,255,215,0) 80%);filter:blur(26px);transform-origin:top center;mix-blend-mode:screen;animation:rayo 9s ease-in-out infinite alternate}
+@keyframes rayo{from{opacity:.35}to{opacity:.9}}
+.mist{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(170,215,195,.16),rgba(170,215,195,0));animation:bruma var(--d,40s) linear infinite alternate}
+@keyframes bruma{from{transform:translateX(-160px)}to{transform:translateX(160px)}}
+.fly1{position:absolute;width:7px;height:7px;border-radius:50%;background:#e9ffb0;box-shadow:0 0 12px 4px rgba(214,255,140,.7);animation:luz var(--d,7s) ease-in-out infinite alternate,parpadeo var(--p,3s) ease-in-out infinite}
+@keyframes luz{from{transform:translate(0,0)}to{transform:translate(var(--dx,40px),var(--dy,-60px))}}
+@keyframes parpadeo{0%,100%{opacity:.1}50%{opacity:1}}
+.leafsway{transform-box:fill-box;transform-origin:var(--o,0% 50%);animation:hoja var(--d,9s) ease-in-out infinite alternate}
+@keyframes hoja{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+/* la gran serpiente */
+.snk-head{transform-box:fill-box;transform-origin:100% 50%;animation:acecha 7s ease-in-out infinite alternate}
+@keyframes acecha{0%{transform:rotate(-2deg) translate(0,0)}50%{transform:rotate(1.5deg) translate(-10px,-6px)}100%{transform:rotate(-1deg) translate(-4px,4px)}}
+.snk-body{animation:respira 5s ease-in-out infinite}
+@keyframes respira{50%{transform:translateY(-3px)}}
+.tongue{transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(0);animation:lengua2 4.5s ease-in-out infinite}
+.tongue.r{transform-origin:0% 50%}
+@keyframes lengua2{0%,58%{transform:scaleX(0)}62%{transform:scaleX(1) rotate(-7deg)}66%{transform:scaleX(.8) rotate(6deg)}70%{transform:scaleX(1) rotate(-5deg)}74%{transform:scaleX(.82) rotate(5deg)}78%{transform:scaleX(1) rotate(-3deg)}84%,100%{transform:scaleX(0)}}
+.eye-glint{animation:brillo 4.5s ease-in-out infinite}@keyframes brillo{0%,55%,90%,100%{opacity:.6}62%,80%{opacity:1}}
+#snkPhoto{position:absolute;display:none;animation:kenburns 40s ease-in-out infinite alternate;transform-origin:80% 40%}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.06)}}
+.cine.photo #snkPhoto{display:block}.cine.photo .drawn{display:none}
+#ptongue{position:absolute;display:none}.cine.photo #ptongue{display:block}
+#danceSnake{position:absolute;left:90px;top:800px;width:760px;height:260px;opacity:0;transition:opacity 1.5s}
+#danceSnake.on{opacity:1}
+/* la abeja y la rosa */
+.bokeh{position:absolute;border-radius:50%;filter:blur(var(--bl,8px));background:radial-gradient(circle,rgba(255,214,140,.55),rgba(255,180,90,0) 70%);animation:bruma var(--d,30s) ease-in-out infinite alternate}
+.sunray{position:absolute;right:-300px;top:-400px;width:1600px;height:1600px;background:conic-gradient(from 200deg at 70% 20%,transparent 0deg,rgba(255,220,150,.13) 8deg,transparent 16deg,rgba(255,220,150,.10) 26deg,transparent 36deg,rgba(255,220,150,.08) 48deg,transparent 60deg);filter:blur(10px);animation:rayo 8s ease-in-out infinite alternate}
+#beeCine{position:absolute;left:0;top:0;offset-rotate:0deg;opacity:0;z-index:3}
+#beeCine.in{opacity:1;offset-path:path('M-220 520 C 200 180, 520 820, 820 470 S 1180 260, 1000 420');animation:vuela 5s cubic-bezier(.4,.1,.3,1) forwards}
+#beeCine.land{opacity:1;offset-path:path('M1000 420 C 1130 300, 1330 110, 1418 176');animation:vuela 2.6s cubic-bezier(.4,.1,.2,1) forwards}
+#beeCine.still{opacity:1;offset-path:path('M1418 176 L1418 176');offset-distance:100%}
+@keyframes vuela{from{offset-distance:0%}to{offset-distance:100%}}
+.dew{opacity:0;transition:opacity 1.2s}.dew.on{opacity:1}
+.dew circle.g{animation:destello 2.4s ease-in-out infinite}
+@keyframes destello{0%,100%{opacity:.35}50%{opacity:1}}
+.drop{position:absolute;width:14px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff,rgba(190,225,255,.6) 40%,rgba(120,170,220,.3));opacity:0}
+.rain .drop{animation:cae 2.4s ease-in infinite}
+@keyframes cae{0%{opacity:0;transform:translateY(-60px)}15%{opacity:.9}100%{opacity:0;transform:translateY(240px)}}
+.glow-rose{transition:filter 2s}.glow-rose.on{filter:drop-shadow(0 0 60px rgba(255,150,170,.45))}
+/* caza de sonidos en la fábula */
+.hunt .w{border-radius:10px;padding:0 4px;margin:0 -2px;transition:background .6s,color .6s,opacity .6s}
+.mk{display:none}
+.slide:has(.k1.on) .c-cmp{background:color-mix(in srgb,var(--oro) 26%,transparent);color:var(--oro2)}
+.slide:has(.k2.on) .c-nas{background:color-mix(in srgb,var(--nas) 22%,transparent);color:var(--nas)}
+.slide:has(.k3.on) .c-s{background:color-mix(in srgb,var(--sif) 22%,transparent);color:var(--sif)}
+.slide:has(.k3.on) .c-z{background:color-mix(in srgb,var(--vib) 28%,transparent);color:#9a6a00}
+.slide:has(.k4.on) .c-eo{box-shadow:inset 0 -8px 0 color-mix(in srgb,var(--chu) 45%,transparent)}
+.slide:has(.k4.on) .c-ef{box-shadow:inset 0 -8px 0 color-mix(in srgb,var(--bosque) 45%,transparent)}
+.slide:has(.k5.on) .c-mu{opacity:.28;text-decoration:line-through;text-decoration-thickness:3px}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:24px;letter-spacing:.04em}
+.legend span{padding:6px 16px;border-radius:999px}
+/* decodificación paso a paso */
+.verse{font-family:var(--display);font-size:104px;line-height:1.1;font-weight:500}
+.sg{border-radius:12px;padding:0 4px;margin:0 -2px;transition:background .5s,color .5s,box-shadow .5s}
+.sg.on{background:var(--oro);color:#fff;box-shadow:0 10px 30px rgba(165,130,74,.4)}
+.sg.off{color:var(--bosque);box-shadow:inset 0 -6px 0 rgba(31,107,85,.25)}
+.sg.mute.off{color:#a9b5af}
+.lk{display:inline-block;width:.32em;text-align:center;color:transparent}
+.lk::before{content:'‿';color:var(--oro)}
+.lk:not(.on):not(.off)::before{opacity:0}
+.lk.on{background:none;box-shadow:none}.lk.on::before{color:var(--chu)}
+.ex{position:absolute;left:120px;top:560px;width:1680px;display:grid;grid-template-columns:330px 1fr;gap:44px;align-items:center;padding:40px 54px}
+.ex .g{font-family:var(--display);font-size:118px;font-weight:600;color:var(--oro);line-height:1;text-align:center}
+.ex .g small{display:block;font-family:var(--mono);font-size:30px;color:var(--oro2);margin-top:14px;font-weight:400}
+.ex .t{font-size:40px;line-height:1.4;color:var(--tinta)}
+.ex .t b{color:var(--bosque)}
+.res{position:absolute;left:120px;top:600px;width:1680px;text-align:center}
+.res .syl{font-family:var(--display);font-size:96px;letter-spacing:.01em}
+.res .syl i{font-style:normal;color:var(--oro);margin:0 .08em}
+.rainbox{opacity:0;transition:opacity 1s}.rainbox.on{opacity:1}.rainbox.off{opacity:0}
+
+/* la combinaison des voyelles (estilo de la ficha: letra grande con reflejo) */
+.vbig{font-family:var(--display);font-weight:500;font-size:270px;line-height:1;color:var(--bosque);background:linear-gradient(180deg,#2c6f86 0%,#1f6b55 55%,#8fb8b0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-reflect:below -18px linear-gradient(transparent 58%,rgba(255,255,255,.32))}
+.crow{display:grid;grid-template-columns:400px 190px 1fr;align-items:center;gap:24px}
+.cf{font-family:'Syne',sans-serif;font-size:66px;font-weight:400;color:var(--tinta);white-space:nowrap}
+.cr{font-family:var(--display);font-size:118px;font-weight:600;line-height:1;color:var(--oro);text-align:center}
+.cr small{display:block;font-family:var(--mono);font-size:22px;font-weight:400;color:var(--oro2);margin-top:6px;letter-spacing:.04em}
+.cx{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.cx .dots{font-family:var(--display);font-size:64px;color:var(--oro2)}
+.csum{display:flex;align-items:center;justify-content:center;gap:22px}.csum .cf{font-size:52px}.csum .cr{font-size:92px}
+/* ═══ Módulo 1: etapas, vocales con imagen, felicitaciones ═══ */
+.vbig.dk{background:linear-gradient(180deg,#f3eee2 0%,#d9bd86 60%,#a5824a 100%);-webkit-background-clip:text;background-clip:text;-webkit-box-reflect:below -24px linear-gradient(transparent 60%,rgba(255,255,255,.18))}
+.vcard{text-align:center}
+.vcard .ph{height:330px;border-radius:26px;background:#fff;box-shadow:0 16px 40px rgba(18,51,43,.12);display:grid;place-items:center;overflow:hidden;padding:14px}
+.vcard .ph img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px}
+.vcard .es{font-family:var(--display);font-style:italic;font-size:40px;color:var(--suave);margin-top:8px}
+.hv{font-style:normal;border-radius:10px;padding:0 6px;margin:0 -2px;background:color-mix(in srgb,var(--oro) 24%,transparent);color:var(--oro2)}
+.etp-dots{display:flex;gap:18px}
+.etp-dots span{width:30px;height:30px;border-radius:50%;border:3px solid rgba(217,189,134,.55)}
+.etp-dots span.ok{background:var(--oro-claro);border-color:var(--oro-claro)}
+.etp-dots span.cur{background:#fff;border-color:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.18)}
+.etp-dots.big{gap:22px}
+.etp-dots.big span{width:76px;height:76px;display:grid;place-items:center;font-family:var(--display);font-size:38px;font-weight:600;color:rgba(243,238,226,.55);animation:sello .7s cubic-bezier(.2,1.4,.3,1) both}
+.etp-dots.big span.ok{color:#12332b}
+@keyframes sello{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.logro{display:grid;grid-template-columns:90px 1fr;gap:26px;align-items:center}
+.logro .tick{width:76px;height:76px;border-radius:50%;background:var(--sif);color:#fff;display:grid;place-items:center;font-size:44px;font-weight:700;box-shadow:0 0 0 10px rgba(31,157,115,.2)}
+.logro .lf{font-family:var(--display);font-size:56px;line-height:1.1;color:var(--crema)}
+.logro .le{font-family:var(--sans);font-size:28px;color:var(--oro-claro);margin-top:6px}
+.animo{font-family:var(--display);font-style:italic;font-size:62px;color:#ffd166}
+.animo span{display:block;font-family:var(--sans);font-style:normal;font-size:30px;color:var(--oro-claro);margin-top:6px}
+.etp-card{text-align:center;padding:26px 16px 30px;border-radius:28px;background:#fff;box-shadow:0 14px 34px rgba(18,51,43,.1)}
+.etp-card .num{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:58px;font-weight:600;background:var(--menta2);color:var(--bosque)}
+.etp-card .num.last{background:var(--oro);color:#fff}
+.etp-card .t{font-family:var(--display);font-size:46px;font-weight:600;line-height:1}
+.etp-card .s{font-family:var(--mono);font-size:21px;color:var(--oro2);margin-top:10px}
+.sello{text-align:center;padding:22px 12px;border-radius:26px;border:2px solid rgba(217,189,134,.45);background:rgba(255,255,255,.06)}
+.sello .n{width:70px;height:70px;margin:0 auto 12px;border-radius:50%;background:var(--oro-claro);color:#12332b;display:grid;place-items:center;font-size:40px;font-weight:700}
+.sello .t{font-family:var(--display);font-size:40px;font-weight:600;color:var(--crema);line-height:1}
+.sello .s{font-family:var(--mono);font-size:19px;color:var(--oro-claro);margin-top:8px}
 </style>
 </head>
 <body>
@@ -183,9 +331,9 @@ function ac(){ if (!AC){ const C = window.AudioContext || window.webkitAudioCont
 function ruido(a, d){ const n = Math.floor(a.sampleRate * d), buf = a.createBuffer(1, n, a.sampleRate), x = buf.getChannelData(0);
   for (let i = 0; i < n; i++) x[i] = Math.random() * 2 - 1; const s = a.createBufferSource(); s.buffer = buf; return s; }
 /* [s]: ruido agudo, sin voz */
-function hiss(d = 1.7){ if (!soundOn) return; const a = ac(); if (!a) return; const t = a.currentTime;
+function hiss(d = 1.7, v = .32){ if (!soundOn) return; const a = ac(); if (!a) return; const t = a.currentTime;
   const s = ruido(a, d), hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 4800;
-  const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .18); g.gain.setValueAtTime(.32, t + d - .35); g.gain.linearRampToValueAtTime(0, t + d);
+  const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .18); g.gain.setValueAtTime(v, t + Math.max(.2, d - .35)); g.gain.linearRampToValueAtTime(0, t + d);
   s.connect(hp); hp.connect(g); g.connect(a.destination); s.start(t); }
 /* [z]: el mismo ruido, pero con la voz (un pulso grave) por debajo: eso es «vibrar» */
 function buzz(d = 1.7){ if (!soundOn) return; const a = ac(); if (!a) return; const t = a.currentTime;
@@ -248,214 +396,591 @@ const CSSX = `<style>
 .quiz .opt.no{animation:sacude .45s;opacity:.45}
 @keyframes sacude{25%{transform:translateX(-14px)}50%{transform:translateX(14px)}75%{transform:translateX(-8px)}}
 .quiz .fb{font-family:var(--display);font-style:italic;font-size:52px;min-height:70px}
+/* ═══ Módulo 1: etapas, vocales con imagen, felicitaciones ═══ */
+.vbig.dk{background:linear-gradient(180deg,#f3eee2 0%,#d9bd86 60%,#a5824a 100%);-webkit-background-clip:text;background-clip:text;-webkit-box-reflect:below -24px linear-gradient(transparent 60%,rgba(255,255,255,.18))}
+.vcard{text-align:center}
+.vcard .ph{height:330px;border-radius:26px;background:#fff;box-shadow:0 16px 40px rgba(18,51,43,.12);display:grid;place-items:center;overflow:hidden;padding:14px}
+.vcard .ph img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px}
+.vcard .es{font-family:var(--display);font-style:italic;font-size:40px;color:var(--suave);margin-top:8px}
+.hv{font-style:normal;border-radius:10px;padding:0 6px;margin:0 -2px;background:color-mix(in srgb,var(--oro) 24%,transparent);color:var(--oro2)}
+.etp-dots{display:flex;gap:18px}
+.etp-dots span{width:30px;height:30px;border-radius:50%;border:3px solid rgba(217,189,134,.55)}
+.etp-dots span.ok{background:var(--oro-claro);border-color:var(--oro-claro)}
+.etp-dots span.cur{background:#fff;border-color:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.18)}
+.etp-dots.big{gap:22px}
+.etp-dots.big span{width:76px;height:76px;display:grid;place-items:center;font-family:var(--display);font-size:38px;font-weight:600;color:rgba(243,238,226,.55);animation:sello .7s cubic-bezier(.2,1.4,.3,1) both}
+.etp-dots.big span.ok{color:#12332b}
+@keyframes sello{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.logro{display:grid;grid-template-columns:90px 1fr;gap:26px;align-items:center}
+.logro .tick{width:76px;height:76px;border-radius:50%;background:var(--sif);color:#fff;display:grid;place-items:center;font-size:44px;font-weight:700;box-shadow:0 0 0 10px rgba(31,157,115,.2)}
+.logro .lf{font-family:var(--display);font-size:56px;line-height:1.1;color:var(--crema)}
+.logro .le{font-family:var(--sans);font-size:28px;color:var(--oro-claro);margin-top:6px}
+.animo{font-family:var(--display);font-style:italic;font-size:62px;color:#ffd166}
+.animo span{display:block;font-family:var(--sans);font-style:normal;font-size:30px;color:var(--oro-claro);margin-top:6px}
+.etp-card{text-align:center;padding:26px 16px 30px;border-radius:28px;background:#fff;box-shadow:0 14px 34px rgba(18,51,43,.1)}
+.etp-card .num{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:58px;font-weight:600;background:var(--menta2);color:var(--bosque)}
+.etp-card .num.last{background:var(--oro);color:#fff}
+.etp-card .t{font-family:var(--display);font-size:46px;font-weight:600;line-height:1}
+.etp-card .s{font-family:var(--mono);font-size:21px;color:var(--oro2);margin-top:10px}
+.sello{text-align:center;padding:22px 12px;border-radius:26px;border:2px solid rgba(217,189,134,.45);background:rgba(255,255,255,.06)}
+.sello .n{width:70px;height:70px;margin:0 auto 12px;border-radius:50%;background:var(--oro-claro);color:#12332b;display:grid;place-items:center;font-size:40px;font-weight:700}
+.sello .t{font-family:var(--display);font-size:40px;font-weight:600;color:var(--crema);line-height:1}
+.sello .s{font-family:var(--mono);font-size:19px;color:var(--oro-claro);margin-top:8px}
 </style>`;
+
+/* ═══ 2b. AMBIENTE SONORO de las escenas de cine (todo se genera aquí: no hay archivos de audio) ═══ */
+let AMB = null;
+function ruidoLoop(a, seg, marron){ const n = Math.floor(a.sampleRate * seg), buf = a.createBuffer(1, n, a.sampleRate), x = buf.getChannelData(0); let u = 0;
+  for (let i = 0; i < n; i++){ const w = Math.random() * 2 - 1; if (marron){ u = (u + .02 * w) / 1.02; x[i] = u * 3.5; } else x[i] = w; }
+  const s = a.createBufferSource(); s.buffer = buf; s.loop = true; return s; }
+function pajaro(a, out, alto){ const t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.type = 'sine';
+  const f0 = (alto ? 2600 : 1900) + Math.random() * 900, notas = 2 + Math.floor(Math.random() * 4);
+  g.gain.setValueAtTime(0, t);
+  for (let k = 0; k < notas; k++){ const tk = t + k * .16; o.frequency.setValueAtTime(f0, tk); o.frequency.exponentialRampToValueAtTime(f0 * (1.25 + Math.random() * .4), tk + .09);
+    g.gain.setValueAtTime(0, tk); g.gain.linearRampToValueAtTime(.035, tk + .02); g.gain.linearRampToValueAtTime(0, tk + .11); }
+  o.connect(g); g.connect(out); o.start(t); o.stop(t + notas * .16 + .2); }
+function ambiente(tipo){ pararAmbiente(); if (!soundOn) return; const a = ac(); if (!a) return; const t = a.currentTime;
+  const out = a.createGain(); out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(1, t + 5); out.connect(a.destination);
+  const nodes = [];
+  /* viento entre las hojas */
+  const v = ruidoLoop(a, 4, true), lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = tipo === 'selva' ? 520 : 800;
+  const vg = a.createGain(); vg.gain.value = tipo === 'selva' ? .16 : .08; const lfo = a.createOscillator(); lfo.frequency.value = .07; const lg = a.createGain(); lg.gain.value = .07;
+  lfo.connect(lg); lg.connect(vg.gain); v.connect(lp); lp.connect(vg); vg.connect(out); v.start(); lfo.start(); nodes.push(v, lfo);
+  let cg = null;
+  if (tipo === 'selva'){ /* cigarras: ruido agudo que late muy rápido */
+    const c = ruidoLoop(a, 2, false), bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 4600; bp.Q.value = 7;
+    const am = a.createGain(); am.gain.value = .5; const tr = a.createOscillator(); tr.type = 'square'; tr.frequency.value = 42; const tg = a.createGain(); tg.gain.value = .5; tr.connect(tg); tg.connect(am.gain);
+    cg = a.createGain(); cg.gain.value = .05; c.connect(bp); bp.connect(am); am.connect(cg); cg.connect(out); c.start(); tr.start(); nodes.push(c, tr); }
+  const timer = setInterval(() => { if (soundOn && Math.random() < .55) pajaro(a, out, tipo !== 'selva'); }, tipo === 'selva' ? 2600 : 1500);
+  AMB = { out, nodes, timer, cg }; }
+function cigarras(v){ if (!AMB || !AMB.cg) return; const a = ac(); AMB.cg.gain.setTargetAtTime(v, a.currentTime, 1.2); }
+function pararAmbiente(){ if (!AMB) return; const a = ac(), A = AMB; AMB = null; clearInterval(A.timer);
+  if (a){ A.out.gain.cancelScheduledValues(a.currentTime); A.out.gain.setTargetAtTime(0, a.currentTime, .5); }
+  setTimeout(() => { A.nodes.forEach(n => { try{ n.stop(); }catch(e){} }); try{ A.out.disconnect(); }catch(e){} }, 2500); }
+/* lectura de varias frases seguidas (evita que el navegador corte los textos largos) */
+function leer(frases, rate = .8){ if (!soundOn || !('speechSynthesis' in window)) return; try{ speechSynthesis.cancel();
+  const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang));
+  frases.forEach(f => { const u = new SpeechSynthesisUtterance(f); u.lang = 'fr-FR'; u.rate = rate; if (v) u.voice = v; speechSynthesis.speak(u); }); }catch(e){} }
+
+/* ═══ 2c. DIBUJOS NUEVOS ═══ */
+/* título que aparece letra a letra sobre la pantalla negra */
+const letras = (txt, d0 = 1.3, paso = .075) => [...txt].map((c, i) => c === ' ' ? '<span class="lt">&nbsp;</span>' : `<span class="lt" style="animation-delay:${(d0 + i * paso).toFixed(2)}s">${c}</span>`).join('');
+/* hojas de selva en silueta */
+const hoja = (x, y, r, s, col, d) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><g class="leafsway" style="--d:${d}s"><path d="M0 0 C70 -62 214 -74 330 0 C214 74 70 62 0 0Z" fill="${col}"/><path d="M0 0 L322 0" stroke="${col === '#030b07' ? '#071a10' : '#16402b'}" stroke-width="4"/></g></g>`;
+const HOJAS_LEJOS = [[-40,120,-20,1.5,9],[160,-30,30,1.3,11],[1480,-20,150,1.4,10],[1700,180,200,1.2,12],[-60,760,-10,1.6,13],[700,-60,70,1.1,14]].map(h => hoja(h[0],h[1],h[2],h[3],'#0d2c1d',h[4])).join('');
+const HOJAS_CERCA = [[-120,40,-12,1.9,8],[-80,980,-35,2.1,10],[1700,-80,120,1.8,9],[1980,520,190,1.6,11],[380,1120,-70,1.7,12],[-140,500,8,1.5,10]].map(h => hoja(h[0],h[1],h[2],h[3],'#030b07',h[4])).join('');
+const SNK_BODY = 'M1990 820 C1840 760 1640 800 1560 860 C1480 920 1600 990 1730 950 C1860 910 1850 800 1700 760 C1560 722 1420 760 1380 650 C1350 560 1300 470 1215 446';
+const BRANCH = 'M1990 990 C1700 905 1420 935 1120 1010 C920 1060 700 1090 480 1120';
+const HEAD_D = 'M0 8 C0 -22 34 -48 96 -58 C166 -68 232 -60 264 -30 C282 -10 282 24 264 42 C232 68 162 72 102 62 C50 54 4 40 0 8Z';
+const LENGUA = (cls) => `<g class="tongue ${cls}"><path d="M0 0 L-74 0 M-72 0 L-104 -15 M-72 0 L-104 13" stroke="#d1223f" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M-30 -1.5 L-70 -1.5" stroke="#ff8fa2" stroke-width="1.6" opacity=".7"/></g>`;
+const SELVA = `
+ <div class="ray" style="left:860px;transform:rotate(20deg)"></div><div class="ray" style="left:1240px;width:180px;transform:rotate(13deg);animation-delay:-4s"></div><div class="ray" style="left:1560px;width:140px;transform:rotate(8deg);animation-delay:-7s;opacity:.5"></div>
+ <svg class="abs" style="left:0;top:0;filter:blur(7px)" width="1920" height="1080">${HOJAS_LEJOS}</svg>
+ <div class="mist" style="left:500px;top:520px;width:1300px;height:420px;--d:46s"></div><div class="mist" style="left:-200px;top:700px;width:1200px;height:380px;--d:38s"></div>
+ <svg class="abs drawn" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+   <pattern id="scl" patternUnits="userSpaceOnUse" width="24" height="16"><path d="M0 16 A12 12 0 0 1 24 16 M-12 8 A12 12 0 0 1 12 8 M12 8 A12 12 0 0 1 36 8" fill="none" stroke="#04140c" stroke-width="1.6"/></pattern>
+   <radialGradient id="eyeG" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#d78a00"/><stop offset="1" stop-color="#5a2f00"/></radialGradient>
+   <filter id="bl4" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+   <filter id="bl14" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+   <mask id="bodyMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path d="${SNK_BODY}" stroke="#fff" stroke-width="92" fill="none" stroke-linecap="round"/></mask>
+  </defs>
+  <path d="${BRANCH}" stroke="#000" stroke-width="110" fill="none" opacity=".6" filter="url(#bl14)" transform="translate(0 30)"/>
+  <path d="${BRANCH}" stroke="#1b140c" stroke-width="84" fill="none" stroke-linecap="round"/>
+  <path d="${BRANCH}" stroke="#3b2b1a" stroke-width="34" fill="none" stroke-linecap="round" transform="translate(0 -16)" opacity=".75"/>
+  <path d="${BRANCH}" stroke="#2f6e2c" stroke-width="24" fill="none" stroke-dasharray="16 20 6 34" transform="translate(0 -36)" opacity=".85" filter="url(#bl4)"/>
+  <g class="snk-body">
+   <path d="${SNK_BODY}" stroke="#000" stroke-width="104" fill="none" stroke-linecap="round" opacity=".55" filter="url(#bl14)" transform="translate(10 26)"/>
+   <path d="${SNK_BODY}" stroke="#08401f" stroke-width="96" fill="none" stroke-linecap="round"/>
+   <path d="${SNK_BODY}" stroke="#168a43" stroke-width="66" fill="none" stroke-linecap="round" transform="translate(0 -8)" mask="url(#bodyMask)"/>
+   <path d="${SNK_BODY}" stroke="#e9f5df" stroke-width="34" fill="none" stroke-dasharray="26 70 14 96 30 84" transform="translate(0 -14)" opacity=".88" mask="url(#bodyMask)"/>
+   <path d="${SNK_BODY}" stroke="url(#scl)" stroke-width="96" fill="none" stroke-linecap="round" opacity=".55"/>
+   <path d="${SNK_BODY}" stroke="#7ff0a8" stroke-width="12" fill="none" stroke-linecap="round" transform="translate(-2 -30)" opacity=".5" filter="url(#bl4)" mask="url(#bodyMask)"/>
+  </g>
+  <g transform="translate(955 440)"><g class="snk-head">
+   <g transform="translate(2 18)">${LENGUA('')}</g>
+   <path d="${HEAD_D}" fill="#127a3d"/>
+   <path d="M6 24 C60 34 150 40 262 30 C240 60 160 70 100 62 C50 54 12 42 6 24Z" fill="#8fdca8" opacity=".5"/>
+   <path d="${HEAD_D}" fill="url(#scl)" opacity=".45"/>
+   <path d="M150 -60 C168 -40 198 -42 216 -60 C200 -66 170 -66 150 -60Z" fill="#e9f5df" opacity=".9"/>
+   <path d="M226 -50 C236 -30 256 -28 268 -20 C266 -40 250 -54 226 -50Z" fill="#e9f5df" opacity=".75"/>
+   <path d="M30 -30 C90 -54 190 -62 250 -36" stroke="#9af5bc" stroke-width="10" fill="none" opacity=".45" filter="url(#bl4)"/>
+   <path d="M90 -38 C112 -48 142 -46 158 -32" stroke="#03120a" stroke-width="7" fill="none" opacity=".65" stroke-linecap="round"/>
+   <circle cx="122" cy="-14" r="18" fill="url(#eyeG)"/><circle cx="122" cy="-14" r="18" fill="none" stroke="#03120a" stroke-width="3"/>
+   <ellipse cx="122" cy="-14" rx="3.4" ry="14" fill="#050505"/><circle class="eye-glint" cx="114" cy="-21" r="4.6" fill="#fff"/>
+   <ellipse cx="22" cy="-6" rx="5" ry="3" fill="#03120a"/>
+   <path d="M4 20 C60 28 150 32 236 24" stroke="#03120a" stroke-width="3.5" fill="none" opacity=".7"/>
+   <path d="${HEAD_D}" fill="none" stroke="#a6ffcb" stroke-width="2.5" opacity=".35"/>
+  </g></g>
+ </svg>
+ <img id="snkPhoto" src="img/serpent-fond.jpg" alt="" style="left:-200px;top:-25px;width:2000px" onload="this.closest('.cine').classList.add('photo')" onerror="this.remove()">
+ <svg id="ptongue" style="left:1724px;top:356px;overflow:visible" width="1" height="1"><g transform="scale(-1 1)">${LENGUA('')}</g></svg>
+ <div class="mist" style="left:200px;top:-80px;width:1500px;height:420px;--d:52s;opacity:.7"></div>
+ ${Array.from({ length: 14 }, (_, i) => `<i class="fly1" style="left:${(i * 263 + 140) % 1800}px;top:${(i * 157 + 120) % 900}px;--d:${6 + i % 5}s;--p:${2 + (i * 7) % 4}s;--dx:${-60 + (i * 37) % 120}px;--dy:${-80 + (i * 53) % 110}px;animation-delay:${-i * .7}s"></i>`).join('')}
+ <svg class="abs" style="left:0;top:0;filter:blur(2px)" width="1920" height="1080">${HOJAS_CERCA}</svg>`;
+
+/* la pequeña serpiente que baila (al ritmo de un vals: un-dos-tres) */
+let danceRAF = null;
+function bailar(cv){ pararBaile(); const g = cv.getContext('2d'), W = cv.width, H = cv.height, t0 = performance.now();
+  const dibuja = t => { const s = (t - t0) / 1000; g.clearRect(0, 0, W, H);
+    const pulso = Math.pow(Math.max(0, Math.sin(s * Math.PI * 2 / 1.2 * 3 / 3)), 6) * 14; /* acento en el «un» del vals */
+    const pts = []; for (let k = 0; k <= 60; k++){ const u = k / 60, x = 40 + u * 560;
+      const y = H * .62 + Math.sin(u * 9 - s * 4.2) * (10 + 26 * u) * (0.7 + .3 * Math.sin(s * 1.3)) - u * u * 70 - (u > .85 ? pulso * (u - .85) * 6 : 0); pts.push([x, y]); }
+    for (let k = 0; k < pts.length - 1; k++){ const u = k / 60; g.strokeStyle = `hsl(${148 - u * 10},${55 + u * 10}%,${22 + u * 14}%)`; g.lineWidth = 6 + u * 26; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(pts[k][0], pts[k][1]); g.lineTo(pts[k + 1][0], pts[k + 1][1]); g.stroke();
+      if (k % 6 === 3 && k > 6){ g.fillStyle = 'rgba(233,245,223,.8)'; g.beginPath(); g.ellipse(pts[k][0], pts[k][1] - 2 - u * 4, 3 + u * 6, 2 + u * 3, 0, 0, Math.PI * 2); g.fill(); } }
+    const [hx, hy] = pts[60], a = Math.atan2(pts[60][1] - pts[57][1], pts[60][0] - pts[57][0]);
+    g.save(); g.translate(hx, hy); g.rotate(a + Math.sin(s * 5.2) * .12);
+    if (Math.sin(s * 3.1) > .55){ g.strokeStyle = '#d1223f'; g.lineWidth = 3; g.beginPath(); g.moveTo(34, 4); g.lineTo(58, 4); g.lineTo(68, -3); g.moveTo(58, 4); g.lineTo(68, 11); g.stroke(); }
+    g.fillStyle = '#1a8f49'; g.beginPath(); g.ellipse(14, 2, 26, 17, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#ffd34d'; g.beginPath(); g.arc(20, -5, 5.5, 0, Math.PI * 2); g.fill(); g.fillStyle = '#050505'; g.fillRect(19, -10, 2.4, 10); g.restore();
+    danceRAF = requestAnimationFrame(dibuja); };
+  danceRAF = requestAnimationFrame(dibuja); }
+function pararBaile(){ if (danceRAF) cancelAnimationFrame(danceRAF); danceRAF = null; }
+let flickT = [];
+function lenguaSonora(){ pararLengua(); /* un siseo suave cada vez que la serpiente saca la lengua (cada 4,5 s, al 58 %) */
+  document.querySelectorAll('.cine .tongue').forEach(e => { e.style.animation = 'none'; void e.getBoundingClientRect(); e.style.animation = ''; });
+  flickT.push(setTimeout(() => { hiss(.6, .07); flickT.push(setInterval(() => hiss(.6, .07), 4500)); }, 2650)); }
+function pararLengua(){ flickT.forEach(t => { clearTimeout(t); clearInterval(t); }); flickT = []; }
+
+/* ilustración de la fábula (la misma de la página Le Corbeau et le Renard) */
+const FABLE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="t-ilus">
+        <title id="t-ilus">El cuervo, posado en una rama con un queso en el pico, y el zorro que lo mira desde abajo</title>
+        <defs>
+          <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6efdc"/>
+            <stop offset="1" stop-color="#d9eadf"/>
+          </linearGradient>
+          <radialGradient id="sol" cx="0.22" cy="0.28" r="0.35">
+            <stop offset="0" stop-color="#f3dfa8" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#f3dfa8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="zorroG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d9772f"/>
+            <stop offset="1" stop-color="#b4541f"/>
+          </linearGradient>
+          <clipPath id="marco"><rect width="800" height="420" rx="22"/></clipPath>
+        </defs>
+        <g clip-path="url(#marco)">
+          <rect width="800" height="420" fill="url(#cielo)"/>
+          <rect width="800" height="420" fill="url(#sol)"/>
+          <!-- colinas lejanas -->
+          <path d="M0 300 C120 250 220 270 330 285 S560 250 800 275 V420 H0Z" fill="#b8d9ca"/>
+          <path d="M0 330 C140 300 260 315 400 325 S650 300 800 318 V420 H0Z" fill="#8fbfa8"/>
+          <!-- arbolitos del fondo -->
+          <g fill="#6fa78c">
+            <path d="M70 300 l18 -60 l18 60z"/><path d="M112 306 l14 -46 l14 46z"/>
+            <path d="M380 318 l16 -52 l16 52z"/><path d="M412 322 l12 -38 l12 38z"/>
+          </g>
+          <!-- suelo -->
+          <path d="M0 360 C150 345 300 352 450 356 S700 348 800 352 V420 H0Z" fill="#2f6b4f"/>
+          <path d="M0 380 C200 370 420 378 800 372 V420 H0Z" fill="#1f5139"/>
+          <!-- hierbas -->
+          <g stroke="#3e8a63" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M40 372 q4 -16 0 -26"/><path d="M48 372 q6 -14 10 -20"/>
+            <path d="M320 368 q-4 -14 -2 -24"/><path d="M328 368 q6 -12 12 -16"/>
+            <path d="M520 366 q2 -16 -2 -24"/><path d="M760 368 q-6 -14 -4 -22"/>
+          </g>
+      
+          <!-- el árbol -->
+          <path d="M640 420 C632 340 628 250 636 170 C640 130 652 90 668 40 L700 40 C690 100 682 150 684 200 C688 270 700 350 712 420Z" fill="#6b4a2b"/>
+          <path d="M652 420 C646 340 644 260 650 190" stroke="#4f351e" stroke-width="4" fill="none" opacity="0.6"/>
+          <!-- la rama -->
+          <path d="M646 196 C590 188 520 176 440 172 C430 171 426 178 436 182 C520 190 586 202 644 214Z" fill="#6b4a2b"/>
+          <path d="M520 180 C505 166 495 160 478 156" stroke="#6b4a2b" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <!-- follaje -->
+          <g fill="#1f5139">
+            <circle cx="700" cy="40" r="70"/><circle cx="600" cy="20" r="60"/><circle cx="770" cy="110" r="60"/>
+            <circle cx="520" cy="10" r="50"/>
+          </g>
+          <g fill="#2f6b4f">
+            <circle cx="650" cy="60" r="48"/><circle cx="740" cy="70" r="44"/><circle cx="560" cy="40" r="36"/>
+          </g>
+          <g fill="#3e8a63">
+            <circle cx="626" cy="84" r="26"/><circle cx="700" cy="96" r="30"/><circle cx="480" cy="40" r="26"/>
+          </g>
+          <!-- hojitas en la rama -->
+          <g fill="#3e8a63">
+            <ellipse cx="474" cy="152" rx="12" ry="6" transform="rotate(-30 474 152)"/>
+            <ellipse cx="486" cy="148" rx="11" ry="5" transform="rotate(20 486 148)"/>
+          </g>
+      
+          <!-- el cuervo, posado y orgulloso -->
+          <g transform="translate(548 128)">
+            <!-- cola -->
+            <path d="M22 30 L70 58 L64 64 L18 40Z" fill="#141414"/>
+            <!-- cuerpo -->
+            <ellipse cx="0" cy="18" rx="34" ry="26" fill="#1c1c1c"/>
+            <!-- ala -->
+            <path d="M-8 6 C14 2 36 16 44 40 C24 36 4 30 -12 22Z" fill="#0d0d0d"/>
+            <path d="M2 14 C18 16 30 24 38 36" stroke="#3a3a46" stroke-width="2" fill="none"/>
+            <!-- cabeza -->
+            <circle cx="-30" cy="-6" r="18" fill="#1c1c1c"/>
+            <!-- pico -->
+            <path d="M-46 -10 L-70 -4 L-46 0Z" fill="#3b3b3b"/>
+            <!-- ojo -->
+            <circle cx="-34" cy="-10" r="3.6" fill="#f6efdc"/>
+            <circle cx="-35" cy="-10" r="1.8" fill="#0d0d0d"/>
+            <!-- brillo de plumaje -->
+            <path d="M-22 -18 C-12 -14 -6 -6 -4 4" stroke="#4a4a5a" stroke-width="2" fill="none" opacity="0.8"/>
+            <!-- patas sobre la rama -->
+            <path d="M-6 42 L-8 50 M8 42 L10 50" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
+            <!-- el queso -->
+            <g transform="translate(-56 2) scale(1.45) translate(56 -2)">
+              <path d="M-66 -6 L-44 -2 L-58 14Z" fill="#e9b949" stroke="#b88a24" stroke-width="1.2" stroke-linejoin="round"/>
+              <circle cx="-56" cy="2" r="2.2" fill="#c99a2e"/>
+              <circle cx="-51" cy="5" r="1.5" fill="#c99a2e"/>
+            </g>
+          </g>
+      
+          <!-- el zorro, sentado, con el hocico hacia el cuervo -->
+          <g transform="translate(250 300)">
+            <!-- cola, detrás y a la izquierda -->
+            <path d="M-10 54 C-60 66 -100 44 -104 14 C-106 -8 -88 -14 -84 0 C-80 22 -54 36 -14 36Z" fill="url(#zorroG)"/>
+            <path d="M-104 14 C-106 -8 -88 -14 -84 0 C-92 -2 -100 4 -104 14Z" fill="#f6efdc"/>
+            <!-- cuerpo sentado -->
+            <path d="M-28 60 C-36 22 -24 -10 4 -26 C30 -36 50 -8 50 22 C50 44 46 56 40 60Z" fill="url(#zorroG)"/>
+            <!-- pecho blanco, del lado del cuervo -->
+            <path d="M18 56 C10 28 14 0 30 -14 C44 2 48 28 42 56Z" fill="#f6efdc"/>
+            <!-- patas delanteras -->
+            <rect x="20" y="22" width="10" height="40" rx="5" fill="#9c4719"/>
+            <rect x="34" y="22" width="10" height="40" rx="5" fill="#b4541f"/>
+            <ellipse cx="25" cy="61" rx="7" ry="4" fill="#2a1a10"/>
+            <ellipse cx="40" cy="61" rx="7" ry="4" fill="#2a1a10"/>
+            <!-- cabeza de perfil, alzada -->
+            <g transform="translate(26 -38) rotate(-30)">
+              <path d="M-18 -16 L-24 -46 L-4 -24Z" fill="#9c4719"/>
+              <path d="M-24 2 C-26 -16 -10 -26 6 -24 C18 -22 30 -12 48 -4 C50 -2 50 2 48 4 C38 10 24 16 6 16 C-12 18 -24 12 -24 2Z" fill="url(#zorroG)"/>
+              <path d="M-8 -20 L-2 -52 L14 -22Z" fill="#c8622a"/>
+              <path d="M-4 -24 L-1 -42 L8 -24Z" fill="#2a1a10"/>
+              <path d="M2 12 C16 14 32 10 46 4 C38 12 22 18 4 18 C-4 18 -10 16 -14 12 C-8 12 -4 12 2 12Z" fill="#f6efdc"/>
+              <path d="M8 -8 q5 -5 10 0" stroke="#2a1a10" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <circle cx="48" cy="0" r="4" fill="#2a1a10"/>
+              <path d="M30 8 q5 2 10 -1" stroke="#2a1a10" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+      
+          <!-- palabras del zorro, en el aire -->
+          <g font-family="Cormorant Garamond, Georgia, serif" font-style="italic" fill="#86673a">
+            <text x="60" y="96" font-size="28">« Hé ! bonjour,</text>
+            <text x="84" y="130" font-size="28">Monsieur du Corbeau… »</text>
+          </g>
+          <path d="M200 146 C230 170 262 200 282 232" stroke="#a5824a" stroke-width="1.6" fill="none" stroke-dasharray="4 6" stroke-linecap="round"/>
+        </g>
+        <rect x="1" y="1" width="798" height="418" rx="21" fill="none" stroke="#a5824a" stroke-opacity="0.55" stroke-width="2"/>
+      </svg>`;
 
 /* ═══ 3. LAS DIAPOSITIVAS ═══ */
 const DECK = [];
-const chip = (w, ipa, c, s, say) => `<button class="chip b" data-fx="pop" data-s="${s}" data-c="${c}" data-say="${say || w}"><span class="w">${w}</span><span class="ipa">${ipa}</span></button>`;
+const chip = (w, ipa, c, s, say) => `<button class="chip b" data-fx="pop" data-s="${s}" data-c="${c}" data-say="${say || w}"><span class="w">${w}</span>${ipa ? `<span class="ipa">${ipa}</span>` : ''}</button>`;
 const chrome = (lab, sec) => `<div class="top lbl">${lab}</div><div class="foot">Vive el francés</div><div class="foot2">${sec}</div>`;
+const titulo = (n, kicker, h, lead) => `<div class="bg"><div class="abs ghost" style="right:60px;top:-120px;font-family:var(--display);font-style:italic;font-size:820px;color:#fff;opacity:.07;line-height:1">${n}</div></div>
+   <div class="abs" style="left:120px;top:330px;width:1400px"><div class="lbl a-up">${kicker}</div>
+    <h1 class="h1 a-up d1" style="margin-top:24px">${h}</h1>
+    <p class="lead a-up d3" style="margin-top:36px">${lead}</p></div>
+   <div class="foot">Vive el francés</div>`;
 
-/* Botón de pista de audio (las pistas de la Fiche 1, en estudiantes/audio/rythme/) */
+/* Botón de pista de audio (pistas de la Fiche 1, en estudiantes/audio/rythme/) */
 const piste = (n, txt) => `<button class="btn gold" data-audio="audio/rythme/piste-${n}.mp3">▶ ${txt}</button>`;
+
+/* ═══ LE PARCOURS DES SONS · Módulo 1 (10 etapas, de las vocales a la fábula) ═══ */
+const ETAPES = [
+  ['Les voyelles', 'A · E · I · O · U'],
+  ['La combinaison', 'A · E · O'],
+  ['Les nasales', 'AN · EN · IN · UN'],
+  ['Le serpent', '[s]'],
+  ['L’abeille', '[z] · la S'],
+  ['Chut !', '[ʃ] · [ʒ]'],
+  ['Je lis', 'décoder'],
+  ['L’accent', 'le rythme'],
+  ['La syllabe', 'compter'],
+  ['La fable', 'Maître Corbeau'] ];
+const ROMAN = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'];
+const SEC = n => `Étape ${n} · ${ETAPES[n - 1][0]}`;
+
+/* título de cada etapa */
+const etapeT = (n, h, lead, notes, extra = {}) => Object.assign({ theme:'dark', trans:'circle', label:`${ROMAN[n - 1]} · ${ETAPES[n - 1][0]}`, notes,
+  html: titulo(ROMAN[n - 1], `Étape ${n} sur 10`, h, lead) + `<div class="abs etp-dots" style="left:120px;top:880px">${ETAPES.map((e, i) => `<span class="${i < n - 1 ? 'ok' : i === n - 1 ? 'cur' : ''}"></span>`).join('')}</div>` }, extra);
+
+/* felicitación y logros al cierre de cada etapa */
+const ANIMO = [
+  ['Ton effort porte déjà ses fruits.', 'Tu esfuerzo ya da frutos.'],
+  ['Pas à pas, et ça s’entend !', 'Paso a paso, ¡y ya se nota!'],
+  ['Ton oreille devient française.', 'Tu oído se está volviendo francés.'],
+  ['Chaque son conquis est à toi pour toujours.', 'Cada sonido conquistado es tuyo para siempre.'],
+  ['Tu as travaillé, et ça se voit.', 'Trabajaste, y se nota.'],
+  ['Ta bouche connaît le chemin maintenant.', 'Tu boca ya conoce el camino.'],
+  ['Tu lis tout seul : quelle fierté !', 'Lees por tu cuenta: ¡qué orgullo!'],
+  ['Tu parles avec la musique du français.', 'Hablas con la música del francés.'],
+  ['Encore un peu… la fable t’attend !', 'Un poco más… ¡la fábula te espera!'] ];
+const bravo = (n, logros, notes) => ({ theme:'dark', trans:'zoom', label:`Bravo · étape ${n}`, notes,
+  html:`<canvas class="abs confetti" width="1920" height="1080" style="left:0;top:0;pointer-events:none;z-index:5"></canvas>
+   <div class="bg"><span class="fl" style="left:1320px;top:60px;font-size:330px;--d:19s">bravo</span><span class="fl" style="left:1500px;top:640px;font-size:240px;--d:23s;--r0:6deg">✓</span></div>
+   <div class="abs" style="left:120px;top:110px;width:1680px">
+     <div class="lbl a-up" style="color:var(--oro-claro)">Étape ${n} sur 10 · ${ETAPES[n - 1][0]} · réussie</div>
+     <h1 class="h1 a-up d1" style="margin-top:14px;font-size:170px">Bravo <em class="shimmer">!</em></h1>
+     <div class="abs etp-dots big a-up d2" style="left:0;top:330px">${ETAPES.map((e, i) => `<span class="${i < n ? 'ok' : ''}" style="animation-delay:${.2 + i * .08}s">${i < n ? '✓' : i + 1}</span>`).join('')}</div>
+     <div style="position:absolute;left:0;top:450px;width:1680px;display:grid;gap:22px">
+       <div class="lbl b" data-s="1" data-fx="blur" style="color:var(--oro-claro)">Maintenant…</div>
+       ${logros.map((l, i) => `<div class="b logro" data-s="${i + 1}" data-fx="left"><span class="tick">✓</span><div><div class="lf">${l[0]}</div><div class="le">${l[1]}</div></div></div>`).join('')}
+     </div>
+     <div class="b animo" data-s="${logros.length + 1}" data-fx="pop" style="position:absolute;left:0;top:${470 + logros.length * 132}px;width:1680px">${ANIMO[n - 1][0]} <span>${ANIMO[n - 1][1]}</span></div>
+     ${n < 10 ? `<div class="b mono" data-s="${logros.length + 1}" data-fx="blur" style="position:absolute;right:0;top:20px;font-size:26px;color:var(--oro-claro);letter-spacing:.1em;text-align:right">PROCHAINE ÉTAPE<br><b style="font-family:var(--display);font-size:56px;letter-spacing:0;color:var(--crema)">${ETAPES[n][0]}</b></div>` : ''}
+   </div>
+   <div class="foot">Vive el francés</div>`,
+  enter: el => confeti(el) });
 
 /* 1 · Portada */
 DECK.push({ theme:'dark', trans:'zoom', label:'Portada',
-  notes:'Presentación progresiva del Módulo 1 para clases particulares de una hora. No se ve entera en una clase: avanza sección por sección y retoma donde quedaste (el índice permite saltar a cada sección). Recuerda la idea de partida: si sabes pronunciar las cinco vocales del español, puedes pronunciar cualquier cosa en francés.',
-  html:`<div class="bg"><span class="fl" style="left:1180px;top:80px;font-size:330px;--d:19s">ou</span><span class="fl" style="left:1500px;top:380px;font-size:260px;--d:23s">an</span>
-    <span class="fl" style="left:1050px;top:620px;font-size:220px;--d:21s">eau</span><span class="fl" style="left:1480px;top:790px;font-size:200px;--d:17s">zz</span><span class="fl" style="left:760px;top:60px;font-size:150px;--d:25s">u</span></div>
-   <div class="abs" style="left:120px;top:250px;width:1500px">
+  notes:'Presentación única del Módulo 1 (unas 10 horas de preparación fonética de base). Diez etapas, de la primera vocal a la lectura de Le Corbeau et le Renard. Cada etapa está pensada para una sesión de una hora y termina con una diapositiva de felicitación con lo que el estudiante ya logra hacer: léela con él, en voz alta, y deja que se lleve el mérito. Teclas: los números 1 a 9 saltan a las primeras diapositivas; la tecla Fin va al final; con la flecha se avanza clic a clic.',
+  html:`<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:url(img/voyelles-portada.svg) center/cover;opacity:.5"></div>
+   <div class="bg"><span class="fl" style="left:1180px;top:80px;font-size:300px;--d:19s">a e i</span><span class="fl" style="left:1500px;top:430px;font-size:260px;--d:23s;--r0:6deg">un</span>
+    <span class="fl" style="left:1050px;top:640px;font-size:220px;--d:21s">ss</span><span class="fl" style="left:1480px;top:800px;font-size:200px;--d:17s">zz</span><span class="fl" style="left:760px;top:60px;font-size:150px;--d:25s">eau</span></div>
+   <div class="abs" style="left:120px;top:230px;width:1500px">
      <div class="lbl a-up">Module 1 · Les bases du français</div>
      <h1 class="h1 a-up d1" style="margin-top:26px">Le parcours<br><em>des sons</em></h1>
      <div class="rule b" data-s="1" data-fx="wipe"></div>
-     <p class="lead b" data-s="1" style="max-width:1150px">Des voyelles une par une jusqu’au rythme de la phrase : chaque son prépare le suivant.</p></div>
+     <p class="lead b" data-s="1" style="max-width:1250px">Dix étapes, de la première voyelle… à Maître Corbeau.</p>
+     <p class="p b" data-s="2" style="margin-top:24px;font-size:38px;color:var(--oro-claro)">Si sabes pronunciar cinco vocales en español, ya puedes empezar.</p></div>
    <div class="foot">Vive el francés</div>` });
 
-/* 2 · El recorrido */
+/* 2 · Las diez etapas */
 DECK.push({ theme:'light', trans:'slide', label:'Notre voyage',
-  notes:'Muestra el mapa completo, un clic por etapa. Cada etapa se apoya en la anterior: primero las vocales sueltas, luego las que se escriben con varias letras, después las nasales, las consonantes que silban y vibran, y al final el acento y el ritmo, que es lo que hace sonar francesa una frase.',
-  html:`${chrome('Notre voyage','Plan du parcours')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:150px">Sept <em>étapes</em></h2>
-   <div class="abs" style="left:120px;right:120px;top:548px;height:10px;background:rgba(165,130,74,.25);border-radius:6px"></div>
-   <div class="abs" style="left:70px;top:440px;width:1780px;display:flex;justify-content:space-between">
-     ${[['1','Voyelles','une par une'],['2','Composées','ai · au · eau · ou'],['3','Nasales','an · on · in · un'],['4','La S siffle','[s] · le serpent'],['5','La S vibre','[z] · l’abeille'],['6','Chut !','[ʃ] · [ʒ]'],['7','Le rythme','accent · syllabes']]
-       .map((n,i)=>`<div class="b" data-fx="pop" data-s="${i+1}" style="width:230px;text-align:center"><div style="width:120px;height:120px;margin:0 auto 26px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:60px;font-weight:600;background:${i===0?'var(--oro)':'#fff'};color:${i===0?'#fff':'var(--oro)'};border:4px solid var(--oro)">${n[0]}</div>
-          <div style="font-family:var(--display);font-size:46px;font-weight:600;line-height:1">${n[1]}</div><div class="mono" style="font-size:22px;color:var(--oro2);margin-top:12px;letter-spacing:.04em">${n[2]}</div></div>`).join('')}
+  notes:'El mapa completo del módulo. Presenta el recorrido como un viaje en diez etapas: cada una termina con un «Bravo» y la lista de lo que ya sabe hacer. La meta final: leer en voz alta los primeros versos de la fábula, decodificando cada sonido. En el bloque de las vocales menciona con misterio que «una de las vocales nos va a engañar», sin explicar nada: es la semilla de la pausa dramática de la U.',
+  html:`${chrome('Le parcours des sons','Module 1 · 10 étapes')}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:130px">Notre <em>voyage</em></h2>
+   <div class="abs" style="left:120px;top:330px;width:1680px;display:grid;grid-template-columns:repeat(5,1fr);gap:34px 26px">
+     ${ETAPES.map((e, i) => `<div class="b etp-card" data-s="${i < 5 ? 1 : 2}" data-fx="pop" style="transition-delay:${(i % 5) * .1}s">
+        <div class="num${i === 9 ? ' last' : ''}">${i + 1}</div><div class="t">${e[0]}</div><div class="s">${e[1]}</div></div>`).join('')}
    </div>
-   <p class="p b" data-s="8" style="position:absolute;left:120px;top:830px;width:1600px;font-size:40px">On avance <em class="i">à ton rythme</em> : chaque séance reprend là où on s’est arrêtés.</p>` });
+   <p class="p b" data-s="3" style="position:absolute;left:120px;top:930px;width:1680px;font-size:38px">À la fin de chaque étape : <b>un bravo</b> et tout ce que tu sais faire. Le but : lire une fable <em class="i">en décodant chaque son</em>.</p>` });
+/* ═══ ÉTAPE 1 · LES VOYELLES (el contenido de «Les sons et les voyelles», con sus imágenes) ═══ */
+DECK.push(etapeT(1, 'Les cinq<br><em class="shimmer">voyelles</em>', 'A · E · I · O · U',
+  'Etapa 1 (una sesión de 60 minutos). Bienvenida: saluda con un «Bonjour !» amplio y pide que te lo devuelvan en coro; preséntate con «Je m’appelle…» e invita a cada alumno a decir su nombre. No corrijas todavía la pronunciación: el objetivo es romper el hielo. Transición: «Vamos a comprobarlo, vocal por vocal».'));
 
-/* 3 · Título vocales */
-DECK.push({ theme:'dark', trans:'circle', label:'01 · Voyelles',
-  notes:'Transición. Pregunta: «¿Cuántas vocales tiene el español?». Cinco. El francés escribe esas mismas letras, pero pronuncia muchas más. La buena noticia: casi todas se construyen a partir de las del español.',
-  html:`<div class="bg"><div class="abs ghost" style="right:60px;top:-120px;font-family:var(--display);font-style:italic;font-size:820px;color:#fff;opacity:.07;line-height:1">01</div></div>
-   <div class="abs" style="left:120px;top:330px;width:1400px"><div class="lbl a-up">Première étape</div>
-    <h1 class="h1 a-up d1" style="margin-top:24px">Les voyelles,<br><em class="shimmer">une par une</em></h1>
-    <p class="lead a-up d3" style="margin-top:36px">Cinq lettres… et beaucoup plus de sons.</p></div>
+DECK.push({ theme:'dark', trans:'zoom', label:'La promesa',
+  notes:'La promesa. Revela las vocales una a una y que el grupo las diga en voz alta, en español, con energía. Luego la frase final. El «…¿o no?» bajo la U es la semilla del imposteur: no lo expliques, solo sonríe y avanza.',
+  html:`<div class="abs" style="left:120px;top:150px;width:1680px;text-align:center">
+     <div class="lbl a-up" style="color:var(--oro-claro)">La promesa</div>
+     <p class="lead a-up d1" style="margin-top:30px">Si sabes decir estas cinco vocales en español…</p>
+     <div style="display:flex;justify-content:center;gap:70px;margin-top:60px">${['A', 'E', 'I', 'O', 'U'].map((v, i) => `<div class="b" data-s="${i + 1}" data-fx="pop" style="position:relative"><div class="vbig dk" style="font-size:230px">${v}</div>${v === 'U' ? '<div class="b mono" data-s="7" data-fx="blur" style="position:absolute;left:50%;transform:translateX(-50%);top:280px;white-space:nowrap;font-size:34px;color:var(--chu)">…¿o no?</div>' : ''}</div>`).join('')}</div>
+     <p class="lead b" data-s="6" data-fx="rise" style="margin-top:110px;font-size:64px;color:var(--oro-claro)">…ya puedes leer el francés.</p></div>
    <div class="foot">Vive el francés</div>` });
 
-/* 4 · Las vocales simples */
-DECK.push({ theme:'light', trans:'rise', label:'Les voyelles simples',
-  notes:'Un clic por vocal; pulsa cada palabra para oírla. Detente en tres: la E sin acento [ə] es relajada, casi muda; la É [e] es cerrada, con sonrisa; la È [ɛ] es abierta, con la boca más grande. La U es el sonido nuevo: di «i» y, sin mover la lengua, redondea los labios como para «u».',
-  html:`${chrome('Les voyelles simples','01 · Voyelles')}
-   <h2 class="h3 a-up" style="position:absolute;left:120px;top:140px;font-size:84px">Écoute, <em>répète</em></h2>
-   <div class="abs" style="left:120px;top:300px;width:1680px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 30px">
-     ${[['ami','[a]'],['le · petit','[ə]'],['été','[e]'],['mère · fête','[ɛ]'],['midi','[i]'],['mot · porte','[o] · [ɔ]'],['tu · rue','[y]'],['vous · jour','[u]']].map((w,i)=>chip(w[0],w[1],'voy',i+1,w[0].replace(' · ',', '))).join('')}</div>
-   <p class="p b" data-s="9" style="position:absolute;left:120px;top:830px;width:1650px;font-size:34px">Le <b>u</b> français : dis <b>« i »</b>… puis arrondis les lèvres comme pour <b>« ou »</b>, sans bouger la langue.</p>` });
+/* una vocal con sus palabras e imágenes */
+const IMG = n => `img/voyelles/${n}.jpg`;
+const vcard = (s, img, w, say, es, extra = '') => `<div class="b vcard" data-s="${s}" data-fx="rise"><div class="ph"><img src="${IMG(img)}" alt=""></div>
+   <button class="chip" data-c="cmp" data-say="${say}" style="padding:8px 22px;margin-top:16px"><span class="w" style="font-size:54px">${w}</span></button><div class="es">${es}</div>${extra}</div>`;
+const voyelle = (L, cards, notes, sub = '', extra = '') => ({ theme:'light', trans:'iris', label:`${L} comme…`, notes,
+  html:`${chrome('En français', SEC(1))}
+   <div class="abs a-up" style="left:110px;top:130px;display:flex;align-items:baseline;gap:30px"><div class="vbig" style="font-size:250px">${L}</div><div style="font-family:var(--display);font-style:italic;font-size:90px;color:var(--suave)">comme…</div></div>
+   ${sub ? `<div class="abs a-up d2" style="left:620px;top:250px;width:1180px;font-family:var(--display);font-size:46px;font-style:italic;color:var(--oro2)">${sub}</div>` : ''}
+   <div class="abs" style="left:110px;right:110px;top:470px;display:grid;grid-template-columns:repeat(${cards.length},1fr);gap:34px">${cards.join('')}</div>${extra}` });
+const V = (l, rest) => `<b style="color:var(--oro)">${l}</b>${rest}`;
 
-/* 5 · U o OU */
-DECK.push({ theme:'light', trans:'wipe', label:'Le piège · u ou ou ?',
-  notes:'Pares mínimos. Primero la palabra con U (lengua adelante, labios redondos), luego la de OU (lengua atrás, como la u española). Que los repita alternando: tu / tout, rue / roue. Si los confunde, que se toque los labios: la forma es la misma, lo que cambia es la lengua.',
-  html:`${chrome('u [y] ou ou [u] ?','01 · Voyelles')}
-   <h2 class="h3 a-up" style="position:absolute;left:120px;top:140px;font-size:84px">Un son… <em>de différence</em></h2>
-   <div class="abs" style="left:220px;top:320px;width:1480px;display:grid;grid-template-columns:1fr 1fr;gap:30px 80px">
-     ${[['tu','[ty]','tout','[tu]'],['rue','[ʁy]','roue','[ʁu]'],['dessus','[dəsy]','dessous','[dəsu]'],['vu','[vy]','vous','[vu]']].map((r,i)=>chip(r[0],r[1],'voy',i+1)+chip(r[2],r[3],'cmp',i+1)).join('')}</div>
-   <p class="p b" data-s="5" style="position:absolute;left:120px;top:850px;width:1650px;font-size:34px">Même forme des lèvres : seule <b>la langue</b> change de place.</p>` });
+DECK.push(voyelle('A', [
+  vcard(1, 'avion', V('A', 'vion'), 'avion', 'avión'),
+  vcard(2, 'amis', V('A', 'mi(e)'), 'ami', 'amigo · amiga'),
+  vcard(3, 'avocat', V('A', 'vocat'), 'avocat', 'abogado…'),
+  vcard(4, 'aguacate', V('A', 'vocat'), 'avocat', '…¡y aguacate!') ],
+  'A. Cuatro clics: avión, ami(e), abogado y, al final, el aguacate para el chiste. La A francesa es la misma que la española: primera victoria. «Ami» y «amie» suenan igual: la E final no se pronuncia. «Avocat» significa abogado… y aguacate: deja que la imagen del aguacate aparezca sola, en silencio, y espera la reacción. La T final no suena.'));
 
-/* 6 · Título vocales compuestas */
-DECK.push({ theme:'dark', trans:'circle', label:'02 · Composées',
-  notes:'Transición. En español cada letra suena; en francés muchas veces dos o tres letras juntas hacen un solo sonido. Reconocerlas es la mitad de la lectura.',
-  html:`<div class="bg"><div class="abs ghost" style="right:60px;top:-120px;font-family:var(--display);font-style:italic;font-size:820px;color:#fff;opacity:.07;line-height:1">02</div></div>
-   <div class="abs" style="left:120px;top:330px;width:1400px"><div class="lbl a-up">Deuxième étape</div>
-    <h1 class="h1 a-up d1" style="margin-top:24px">Les voyelles<br><em class="shimmer">composées</em></h1>
-    <p class="lead a-up d3" style="margin-top:36px">Deux ou trois lettres… un seul son.</p></div>
+DECK.push(voyelle('E', [
+  vcard(1, 'elephant', V('É', 'léphant'), 'éléphant', '<b class="mono" style="font-size:24px;letter-spacing:.12em">E ABIERTA</b>'),
+  vcard(2, 'je', `J${V('e', '')}`, 'je', '<b class="mono" style="font-size:24px;letter-spacing:.12em">E CERRADA</b>', '<div class="b" data-s="3" data-fx="pop" style="font-family:var(--display);font-style:italic;font-size:50px;margin-top:10px;color:var(--bosque)">je m’appelle…</div>') ],
+  'E. Solo dos caras en esta clase: abierta o cerrada. Primer clic: É abierta, como en «éléphant». Segundo clic: E cerrada, como en «je». Tercer clic: «je m’appelle…», enlazando con la presentación del inicio. Haz que alternen «é / e» exagerando la forma de los labios. Al final de palabra la E sin acento casi siempre es muda: «amie», «France».',
+  'Solo dos: abierta o cerrada. Punto.'));
+
+DECK.push(voyelle('I', [
+  vcard(1, 'ici', V('I', 'c') + V('i', ''), 'ici', 'aquí · « Vous êtes ici »'),
+  vcard(2, 'idee', V('I', 'dée'), 'idée', 'idea'),
+  vcard(3, 'illusion', V('I', 'llus') + V('i', 'on'), 'illusion', 'ilusión') ],
+  'I. Tres clics: ici, idée, illusion. Otra vocal idéntica al español. Pide una I muy tensa, con sonrisa amplia: esa posición es la base de la U francesa que viene enseguida. En «illusion» la doble L suena como una L simple. Pregunta con la ilusión óptica: «¿Qué ven, árboles o un rostro?».'));
+
+DECK.push(voyelle('O', [
+  vcard(1, 'objets', V('O', 'bj<b style="color:var(--nas)">e</b>ts'), 'objets', 'objetos · ¿qué es esto?'),
+  vcard(2, 'opportunite', V('O', 'pp') + V('o', 'rtunité'), 'opportunité', 'oportunidad'),
+  vcard(3, 'olga', V('O', 'lga'), 'Olga', 'un nombre propio') ],
+  'O. Tres clics: objets, opportunité, Olga. Pregunta al revelar la imagen: «¿Qué es esto que vemos en la pantalla? Son objetos». Con S final, en plural. Cuarto clic: la regla de la E seguida de dos consonantes, que es abierta: obj-E-ts. La T y la S finales no se pronuncian. Cuatro de cinco: el grupo debe sentir que «ya sabe». Ahora, la pausa dramática.',
+  '', `<div class="abs b" data-s="4" data-fx="pop" style="left:110px;right:110px;top:960px;text-align:center;font-family:var(--display);font-size:46px;color:var(--suave)">obj<b style="color:var(--nas)">e</b>ts : <b>E + 2 consonantes = E abierta</b></div>`));
+
+DECK.push({ theme:'dark', trans:'zoom', label:'Attention… U',
+  notes:'LA PAUSA DRAMÁTICA. Silencio de dos o tres segundos. Clic 1: aparece la U sola; mírala con desconfianza. Clic 2: «C’est un imposteur !». Pregunta: «¿Cómo creen que se pronuncia?» y deja que adivinen con la U española. Clic 3: el símbolo de prohibición cae sobre la U: no tiene nada que ver con la U española.',
+  html:`<div class="abs" style="left:0;right:0;top:110px;text-align:center"><div class="lbl a-up" style="color:var(--oro-claro)">Attention…</div></div>
+   <div class="abs b" data-s="1" data-fx="pop" style="left:0;right:0;top:170px;text-align:center"><div class="vbig dk" style="font-size:420px;display:inline-block;position:relative">U
+     <svg class="b" data-s="3" data-fx="pop" viewBox="0 0 100 100" style="position:absolute;left:50%;top:50%;width:460px;height:460px;transform:translate(-50%,-46%)"><circle cx="50" cy="50" r="44" fill="none" stroke="#e0475f" stroke-width="8"/><line x1="19" y1="81" x2="81" y2="19" stroke="#e0475f" stroke-width="8"/></svg></div></div>
+   <h1 class="h1 b" data-s="2" data-fx="rise" style="position:absolute;left:0;right:0;top:700px;text-align:center;font-size:130px">C’est un <em class="shimmer">imposteur</em> !</h1>
+   <p class="lead b" data-s="3" data-fx="blur" style="position:absolute;left:0;right:0;top:880px;text-align:center;color:#ff9fba">Prohibido pensar en la U española.</p>
    <div class="foot">Vive el francés</div>` });
 
-/* 7 · Tabla de compuestas */
-DECK.push({ theme:'light', trans:'iris', label:'Deux lettres, un son',
-  notes:'Un clic por familia. AI y EI suenan como la È abierta; AU y EAU como la O; OU es la u española; EU y ŒU son el sonido nuevo (di «e» con los labios redondos); OI suena «ua». Pulsa los ejemplos y que los repita.',
-  html:`${chrome('Les voyelles composées','02 · Composées')}
-   <h2 class="h3 a-up" style="position:absolute;left:120px;top:140px;font-size:84px">On écrit <em>deux</em>, on dit <em>un</em></h2>
-   <div class="abs" style="left:120px;top:290px;width:1680px;display:grid;grid-template-columns:repeat(5,1fr);gap:26px">
-     ${[['ai · ei','[ɛ]','lait','neige'],['au · eau','[o]','auto','beau'],['ou','[u]','jour','rouge'],['eu · œu','[ø] · [œ]','deux','sœur'],['oi','[wa]','moi','voiture']].map((f,i)=>`<div class="b" data-s="${i+1}" data-fx="pop" style="text-align:center;display:grid;gap:16px"><div style="font-family:var(--display);font-size:80px;font-weight:600;color:var(--oro);line-height:1">${f[0]}</div><div class="mono" style="font-size:38px;color:var(--oro2)">${f[1]}</div>${chip(f[2],'','cmp',i+1)}${chip(f[3],'','cmp',i+1)}</div>`).join('')}</div>
-   <p class="p b" data-s="6" style="position:absolute;left:120px;top:880px;width:1650px;font-size:34px">Le secret pour lire : <b>repérer le groupe</b> avant de prononcer les lettres.</p>` });
+DECK.push({ theme:'light', trans:'rise', label:'El secreto de la U francesa',
+  notes:'U. Guía al grupo en coro, paso a paso: una I larga y tensa, la lengua inmóvil apoyada detrás de los dientes de abajo, y los labios que se van cerrando hacia adelante. El punto de articulación se va cerrando hasta obtener la U francesa. Error típico: mover la lengua hacia atrás, y entonces sale la U española. Truco: que pongan un dedo frente a los labios como si fueran a besarlo, sin dejar de decir «i». Compara con la Ü alemana si alguien la conoce.',
+  html:`${chrome('El secreto de la U francesa', SEC(1))}
+   <div class="abs a-up" style="left:120px;top:150px"><div class="vbig" style="font-size:300px">U</div><div class="mono" style="font-size:60px;color:var(--oro2);margin-top:30px;text-align:center">[y]</div></div>
+   <div class="abs" style="left:560px;top:170px;width:1240px;display:grid;gap:26px">
+     ${[['1', 'Di una « i » española, larga:', 'iiiii'], ['2', 'No muevas la lengua:', 'se queda donde está.'], ['3', 'Cierra los labios poco a poco, redondos,', 'como para silbar.']]
+       .map((g, i) => `<div class="b card" data-s="${i + 1}" data-fx="left" style="display:grid;grid-template-columns:100px 1fr;align-items:center;gap:26px;padding:24px 34px"><div style="width:90px;height:90px;border-radius:50%;background:var(--bosque);color:#fff;display:grid;place-items:center;font-family:var(--display);font-size:56px;font-weight:600">${g[0]}</div><div style="font-size:40px;line-height:1.25">${g[1]} <b>${g[2]}</b></div></div>`).join('')}
+   </div>
+   <div class="abs b card" data-s="4" data-fx="pop" style="left:560px;top:760px;width:1240px;padding:26px 40px;display:flex;align-items:center;justify-content:space-between">
+     <div style="font-family:var(--display);font-size:62px">iiiii… → <b style="color:var(--oro)">« u » française</b> : voilà !</div>
+     <div style="display:flex;gap:14px"><button class="btn ghost" data-say="i">♪ i</button><button class="btn gold" data-say="u">♪ u</button></div></div>` });
 
-/* 8 · A leer en voz alta */
-DECK.push({ theme:'light', trans:'slide', label:'Lis à voix haute',
-  notes:'Lectura. Un clic por palabra: que la lea ella antes de que la pulses para comprobar. Si duda, pregunta: «¿Qué grupo ves?». Son palabras de uso diario que van a volver en las clases siguientes.',
-  html:`${chrome('À toi de lire','02 · Composées')}
-   <h2 class="h3 a-up" style="position:absolute;left:120px;top:140px;font-size:84px">Lis <em>à voix haute</em></h2>
-   <div class="abs" style="left:120px;top:300px;width:1680px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 30px">
-     ${['maison','beaucoup','toujours','peu','chaud','neige','voilà','bleu'].map((w,i)=>chip(w,'','cmp',i+1)).join('')}</div>` });
+DECK.push(voyelle('U', [
+  vcard(1, 'tu', `T${V('u', '')}`, 'tu', 'tú'),
+  vcard(2, 'usine', V('U', 'sine'), 'usine', 'fábrica'),
+  vcard(3, 'unique', V('U', 'nique'), 'unique', 'único · única') ],
+  'U en palabras. Recuerda que es una I española que vamos cerrando. Un clic por ejemplo: tu, usine, unique. Haz repetir pasando primero por la I: «ti… tu», «isine… usine». Escucha a cada alumno en «tu»: es la palabra más corta y la más reveladora.',
+  '≈ une « i » que vamos cerrando hasta redondear los labios'));
 
-/* 3 · Título sección nasales */
-DECK.push({ theme:'dark', trans:'circle', label:'03 · Nasales', bonus:false,
-  notes:'Minuto 4. Transición. Pregunta: «¿Qué pasó con el aire cuando dijimos an, on, in?». Dejen que adivinen que sale por la nariz. Esta sección repasa y automatiza lo que vimos en la clase anterior.',
-  html:`<div class="bg"><div class="abs ghost" style="right:60px;top:-120px;font-family:var(--display);font-style:italic;font-size:820px;color:#fff;opacity:.07;line-height:1">03</div></div>
-   <div class="abs" style="left:120px;top:330px;width:1400px"><div class="lbl a-up">Première partie</div>
-    <h1 class="h1 a-up d1" style="margin-top:24px">Les voyelles<br><em class="shimmer">nasales</em></h1>
-    <p class="lead a-up d3" style="margin-top:36px">Quand l’air passe aussi… par le nez.</p></div>
-   <div class="foot">Vive el francés</div>` });
+DECK.push({ theme:'light', trans:'zoom', label:'Cuatro amigas y una impostora',
+  notes:'Repaso. Un clic por tarjeta: que el grupo diga la vocal y la palabra antes de revelarla. Pregunta abierta: «¿Cuál es la impostora?». Cierre del bloque: «Con el español ya tenían cuatro de cinco».',
+  html:`${chrome('Récapitulons', SEC(1))}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:130px">Cuatro amigas <em>y una impostora</em></h2>
+   <div class="abs" style="left:120px;top:380px;width:1680px;display:grid;grid-template-columns:repeat(5,1fr);gap:26px">
+     ${[['A', 'avion', '= español', 0], ['É · E', 'éléphant · je', 'abierta · cerrada', 0], ['I', 'ici', '= español', 0], ['O', 'objets', '= español', 0], ['U', 'tu', 'una « i » cerrada', 1]]
+       .map((c, i) => `<div class="b card" data-s="${i + 1}" data-fx="flip" style="padding:34px 20px;text-align:center;border-top:14px solid ${c[3] ? 'var(--chu)' : 'var(--bosque)'}"><div class="vbig" style="font-size:${c[0].length > 2 ? 110 : 150}px">${c[0]}</div>
+         <div style="font-family:var(--display);font-size:46px;font-weight:600;margin-top:24px">${c[1]}</div><div class="mono" style="font-size:22px;color:${c[3] ? 'var(--chu)' : 'var(--oro2)'};margin-top:12px">${c[2]}</div></div>`).join('')}</div>` });
 
-/* 4 · Experimento del aire */
+DECK.push(bravo(1, [
+  ['Je prononce les cinq voyelles du français.', 'Pronuncio las cinco vocales del francés.'],
+  ['J’ai démasqué l’imposteur : la U française.', 'Descubrí a la impostora: la U francesa, y sé pronunciarla.'],
+  ['J’ai appris mes premiers mots : avion, ami, idée, objets, usine…', 'Aprendí mis primeras palabras en francés, con su sonido.'] ],
+  'Fin de la etapa 1. Lee los logros con el estudiante, uno por clic, y pídele que los diga él en voz alta: «Je prononce les cinq voyelles du français». Felicítalo por su nombre. Si hay tiempo, que diga tres palabras de la etapa.'));
+DECK.push(etapeT(2, 'La combinaison<br><em class="shimmer">des voyelles</em>', 'Dos vocales juntas… y un solo sonido.', 'Etapa 2. Idea clave: en español cada vocal escrita suena; en francés dos o tres vocales juntas suelen formar un solo sonido. Es como una fórmula química: A + I no da «ai», da otra cosa. El contenido, los ejemplos y el orden son los de tu ficha: A, E, O y el cuadro final.'));
+/* ── 1. LA COMBINAISON DES VOYELLES: contenido, ejemplos y orden de la ficha de Miguel ── */
+const COMBI = {
+  A: [['A + I =', 'E', '', ['Français', 'Portugais', 'Polonais'], 1], ['A + U =', 'O', '', ['Automatique', 'Automobile', 'Autorité'], 1]],
+  E: [['E + I =', 'E', '', ['Treize', 'Seize'], 0], ['E + U =', 'e', '', ['Peu', 'Feu', 'Leur'], 1], ['E + A + U =', 'O', '', ['Chapeau', 'Drapeau', 'Beaucoup'], 0]],
+  O: [['O + I =', 'WA', '', ['Moi', 'Loi', 'Toi', 'Fois'], 0], ['O + U =', 'U', 'castellana', ['Tout', 'Tous', 'Toute', 'Toutes'], 0]] };
+const filaC = (r, s) => `<div class="b crow" data-s="${s}" data-fx="left"><div class="cf">${r[0]}</div><div class="cr">${r[1]}${r[2] ? `<small>${r[2]}</small>` : ''}</div>
+  <div class="cx">${r[3].map(w => `<button class="chip" data-c="cmp" data-say="${w.toLowerCase()}" style="padding:10px 26px"><span class="w" style="font-size:52px">${w}</span></button>`).join('')}${r[4] ? '<span class="dots">…</span>' : ''}</div></div>`;
+const combi = (L, notes) => ({ theme:'light', trans:'iris', label:`Combinaison · ${L}`, notes,
+  html:`${chrome('La combinaison des voyelles',SEC(2))}
+   <div class="abs vbig a-up" style="left:0;right:0;top:70px;text-align:center">${L}</div>
+   <div class="abs" style="left:150px;right:110px;top:${COMBI[L].length > 2 ? 420 : 470}px;display:grid;gap:34px">${COMBI[L].map((r, i) => filaC(r, i + 1)).join('')}</div>` });
+
+DECK.push(combi('A', 'Minutos 3 a 5. Un clic por fila. A + I = E: Français, Portugais, Polonais… A + U = O: Automatique, Automobile, Autorité… Toca cada palabra para escucharla y que se repita en voz alta.'));
+DECK.push(combi('E', 'Minutos 5 a 7. Un clic por fila. E + I = E: Treize, Seize. E + U = e (la e de los labios redondos): Peu, Feu, Leur… E + A + U = O: Chapeau, Drapeau, Beaucoup. Toca las palabras para escucharlas.'));
+DECK.push(combi('O', 'Minutos 7 a 8. Un clic por fila. O + I = WA: Moi, Loi, Toi, Fois. O + U = la U castellana: Tout, Tous, Toute, Toutes.'));
+DECK.push({ theme:'light', trans:'slide', label:'Un son de différence · U ≠ OU',
+  notes:'Pares mínimos. Juego de oído: di una de las dos palabras al azar y que el estudiante levante la mano izquierda para U y la derecha para OU. Luego al revés: él pronuncia y tú adivinas. Demuestra que la diferencia cambia el significado: «Tu es sur la rue» no es lo mismo que «sur la roue».',
+  html:`${chrome('Paires minimales · U ≠ OU', SEC(2))}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:130px">Un son <em>de différence</em></h2>
+   <div class="abs a-up d2" style="left:120px;top:300px;width:1680px;display:grid;grid-template-columns:1fr 1fr;gap:30px;font-family:var(--mono);font-size:34px;text-align:center"><div style="color:var(--chu)">[y] · U</div><div style="color:var(--bosque)">[u] · OU</div></div>
+   <div class="abs" style="left:120px;top:370px;width:1680px;display:grid;gap:20px">
+     ${[['tu', 'tú', 'tout', 'todo'], ['vu', 'visto', 'vous', 'ustedes'], ['rue', 'calle', 'roue', 'rueda'], ['dessus', 'encima', 'dessous', 'debajo']]
+       .map((r, i) => `<div class="b" data-s="${i + 1}" data-fx="right" style="display:grid;grid-template-columns:1fr 60px 1fr;gap:20px;align-items:center">
+         <button class="chip" data-c="chu" data-say="${r[0]}" style="flex-direction:row;align-items:baseline;gap:26px;padding:14px 36px"><span class="w">${r[0]}</span><span class="ipa">${r[1]}</span></button>
+         <div style="text-align:center;font-family:var(--display);font-size:64px;color:var(--oro)">≠</div>
+         <button class="chip" data-c="sif" data-say="${r[2]}" style="flex-direction:row;align-items:baseline;gap:26px;padding:14px 36px"><span class="w">${r[2]}</span><span class="ipa">${r[3]}</span></button></div>`).join('')}</div>` });
+DECK.push({ theme:'light', trans:'zoom', label:'Combinaison · A E O',
+  notes:'Minutos 8 a 9. El cuadro final de tu ficha: un clic por vocal. Pide que diga una palabra de ejemplo para cada fórmula antes de pasar.',
+  html:`${chrome('La combinaison des voyelles',SEC(2))}
+   <div class="abs" style="left:110px;right:110px;top:120px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px">
+    ${['A', 'E', 'O'].map((L, i) => `<div class="b" data-s="${i + 1}" data-fx="rise"><div class="vbig" style="font-size:230px;text-align:center">${L}</div>
+      <div style="display:grid;gap:26px;margin-top:70px">${COMBI[L].map(r => `<div class="csum"><span class="cf">${r[0]}</span><span class="cr">${r[1]}${r[2] ? `<small>${r[2]}</small>` : ''}</span></div>`).join('')}</div></div>`).join('')}</div>` });
+DECK.push({ theme:'light', trans:'zoom', label:'Jeu · quel son ?', bonus:true,
+  notes:'Minutos 9 a 10 (bonus). Juego con las mismas palabras de tu ficha: aparece una palabra y se elige el sonido que da la combinación. Primero se lee en voz alta, luego se pulsa.',
+  html:`${chrome('Jeu · quel son ?',SEC(2))}
+   <div class="quiz abs" data-quiz="cmp" style="left:120px;right:120px;top:150px;height:800px;text-align:center"></div>` });
+
+DECK.push(bravo(2, [
+  ['Je reconnais quand deux ou trois voyelles font un seul son.', 'Reconozco cuando dos o tres vocales dan un solo sonido: A + I, E + A + U, O + I…'],
+  ['Je distingue tu et tout, rue et roue.', 'Distingo la U francesa de la OU.'],
+  ['Je lis plus de vingt mots nouveaux : beaucoup, moi, chapeau, français…', 'Leo más de veinte palabras nuevas.'] ],
+  'Fin de la etapa 2. Que el estudiante diga en voz alta cada logro y un ejemplo de cada combinación (français, automobile, treize, peu, beaucoup, moi, tout). Felicítalo: ya lee palabras que al principio parecían imposibles.'));
+DECK.push(etapeT(3, 'Les voyelles<br><em class="shimmer">nasales</em>', 'Quand l’air passe aussi… par le nez.', 'Etapa 3. Truco para empezar: que se tape la nariz y diga «a», luego «an» a la francesa. Con la nariz tapada, la nasal cambia de color: el aire quería salir por ahí. La regla número 1: AN, EN, IN, UN se pronuncian para acercarse al sonido del número «un».'));
+/* ── 2. LAS NASALES ── */
 DECK.push({ theme:'light', trans:'rise', label:'Expérience',
-  notes:'Minutos 4 a 7. Primer clic: decimos «a» y el aire sale solo por la boca (azul). Segundo clic: decimos «an» a la francesa y una parte del aire sale también por la nariz (rosa): el velo del paladar baja y abre la puerta. Tercer clic: el experimento. Que todos se pellizquen la nariz diciendo «a» (no cambia) y luego «an» (¡cambia, se ahoga!). Si cambia, es nasal.',
-  html:`${chrome('Expérience · le chemin de l’air','03 · Voyelles nasales')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:150px;width:900px">Pincez-vous<br>le <em>nez</em> !</h2>
+  notes:'Minutos 10 a 12. Primer clic: decimos «a» y el aire sale solo por la boca (azul). Segundo clic: decimos «an» y una parte del aire sale también por la nariz (rosa). Tercer clic: el experimento de la nariz pellizcada. Si el sonido cambia, es nasal.',
+  html:`${chrome('Expérience · le chemin de l’air',SEC(3))}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:150px;width:900px">Pince-toi<br>le <em>nez</em> !</h2>
    <div class="abs" style="left:120px;top:520px;width:900px;height:320px">
      <div class="b abs" data-s="1" data-until="2" data-fx="left" style="left:0;top:0;width:900px"><span class="pill" style="--c:var(--nas)">[a] · voyelle orale</span><p class="p" style="margin-top:26px">Je dis <b class="nas">« a »</b>. L’air sort <b>seulement par la bouche</b>. Si je pince mon nez… rien ne change.</p></div>
-     <div class="b abs" data-s="2" data-until="3" data-fx="left" style="left:0;top:0;width:900px"><span class="pill" style="--c:var(--chu)">[ɑ̃] · voyelle nasale</span><p class="p" style="margin-top:26px">Je dis <b class="chu">« an »</b>. L’air sort par la bouche <b>et par le nez</b> : le voile du palais s’abaisse.</p></div>
-     <div class="b abs" data-s="3" data-fx="left" style="left:0;top:0;width:900px"><span class="pill" style="--c:var(--oro)">à vous !</span><p class="p" style="margin-top:26px">Dites <b>« a »</b>, puis <b>« an »</b> en pinçant le nez. Si le son <b>change</b>, c’est une <b>nasale</b>.</p></div>
+     <div class="b abs" data-s="2" data-until="3" data-fx="left" style="left:0;top:0;width:900px"><span class="pill" style="--c:var(--chu)">voyelle nasale</span><p class="p" style="margin-top:26px">Je dis <b class="chu">« an »</b>. L’air sort par la bouche <b>et par le nez</b>.</p></div>
+     <div class="b abs" data-s="3" data-fx="left" style="left:0;top:0;width:900px"><span class="pill" style="--c:var(--oro)">à toi !</span><p class="p" style="margin-top:26px">Dis <b>« a »</b>, puis <b>« an »</b> en pinçant le nez. Si le son <b>change</b>, c’est une <b>nasale</b>.</p></div>
    </div>
    <div class="abs" style="left:1040px;top:140px">${SVG_HEAD}</div>${CSSX}` });
 
-/* 5 · La regla */
-DECK.push({ theme:'light', trans:'wipe', label:'La règle',
-  notes:'Minutos 7 a 10. La regla clave: vocal + N o M = nasal, PERO si detrás de la N viene otra vocal o la N está doble, la N se pronuncia como en español y la vocal ya no es nasal. Un clic por pareja. Pide que lean cada pareja: «bon… bonne». Cuarto clic: la regla en una frase.',
-  html:`${chrome('Vocal + N o M','03 · Voyelles nasales')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:150px">Voyelle + <em>N</em> = nasale…</h2>
-   <div class="abs" style="left:120px;top:340px;width:1680px;display:grid;gap:26px">
-     ${[['bon','[bɔ̃]','bonne','[bɔn]'],['un','[œ̃]','une','[yn]'],['plein','[plɛ̃]','pleine','[plɛn]'],['cousin','[kuzɛ̃]','cousine','[kuzin]']]
-       .map((r,i)=>`<div class="b" data-s="${i+1}" data-fx="right" style="display:grid;grid-template-columns:1fr 190px 1fr;align-items:center;gap:20px">
-         <button class="chip" data-c="nas" data-say="${r[0]}" style="flex-direction:row;align-items:baseline;gap:26px;padding:16px 36px"><span class="w">${r[0]}</span><span class="ipa">${r[1]}</span></button>
-         <div style="text-align:center;font-family:var(--display);font-size:60px;color:var(--oro);white-space:nowrap">+e →</div>
-         <button class="chip" data-c="vib" data-say="${r[2]}" style="flex-direction:row;align-items:baseline;gap:26px;padding:16px 36px"><span class="w">${r[2]}</span><span class="ipa">${r[3]}</span></button></div>`).join('')}
-   </div>
-   <div class="abs b" data-s="5" style="left:120px;top:900px;width:1680px;text-align:center;font-family:var(--display);font-size:54px"><span class="nas">nasale</span> si rien ne suit · <span class="vib">pas de nasale</span> si une voyelle suit la N, ou si la N est <em class="i">doublée</em></div>` });
+/* la ficha de Miguel: AN · EN · IN · UN */
+const FICHA = [['A','N','an','anglais','[ɑ̃glɛ]'],['E','N','en','entreprise','[ɑ̃tʁəpʁiz]'],['I','N','in','interne · international · important',''],['U','N','un','un parfum','']];
+DECK.push({ theme:'light', trans:'iris', label:'La fiche · AN EN IN UN',
+  notes:'Minutos 12 a 14. Es la ficha que ya trabajamos, ahora animada. Un clic por fila: A más N da palabras como anglais; E más N, entreprise; I más N, interne, international, important; U más N, un parfum. Toca las palabras para escucharlas. En la siguiente diapositiva viene la regla para pronunciarlas todas.',
+  html:`${chrome('Voyelle + N',SEC(3))}
+   <h2 class="h3 a-up" style="position:absolute;left:120px;top:140px;font-size:84px">Une voyelle <em>+ N</em></h2>
+   <div class="abs" style="left:120px;top:300px;width:1680px;display:grid;gap:24px">
+     ${FICHA.map((f,i)=>`<div class="b" data-s="${i+1}" data-fx="right" style="display:grid;grid-template-columns:130px 70px 130px 90px 200px 1fr;align-items:center;gap:18px">
+        <div style="height:120px;border-radius:30px;background:#fff;border:3px solid var(--oro);display:grid;place-items:center;font-family:var(--display);font-size:86px;font-weight:600;color:var(--bosque)">${f[0]}</div>
+        <div style="text-align:center;font-family:var(--display);font-size:70px;color:var(--oro)">+</div>
+        <div style="height:120px;border-radius:30px;background:linear-gradient(180deg,#12332b,var(--bosque));display:grid;place-items:center;font-family:var(--display);font-size:86px;font-weight:600;color:var(--crema)">${f[1]}</div>
+        <div style="text-align:center;font-family:var(--display);font-size:70px;color:var(--oro)">→</div>
+        <div style="font-family:var(--display);font-size:96px;font-weight:600;color:var(--nas);line-height:1">${f[2]}</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">${f[3].split(' · ').map(w=>`<button class="chip" data-c="nas" data-say="${w}" style="padding:12px 28px"><span class="w" style="font-size:52px">${w}</span></button>`).join('')}</div></div>`).join('')}</div>` });
 
-/* 6 · El mapa de las nasales (el esquema de la clase, en versión animada) */
-const VY = { A:330, E:450, I:570, O:690, U:810 }, BX = [[390,'an · en','[ɑ̃]','anglais · entre','nas'],[570,'in · ain · im','[ɛ̃]','interne · important','nas'],[690,'on · om','[ɔ̃]','bon · pont','nas'],[810,'un · um','[œ̃]','un · parfum','nas']];
-const lineas = [['A',0,1],['E',0,1],['I',1,2],['O',2,3],['U',3,4]].map(([v,bi,s])=>`<path class="ln b0" data-s="${s+2}" pathLength="1" d="M300 ${VY[v]} C640 ${VY[v]}, 860 ${BX[bi][0]}, 1040 ${BX[bi][0]}" stroke="${['#3b82c4','#2d6fb0','#4d96d8','#3b82c4'][bi]}" stroke-width="6"/>`).join('');
-DECK.push({ theme:'light', trans:'iris', label:'Les quatre nasales',
-  notes:'Minutos 10 a 13. Es el esquema que ya usamos en clase, ahora animado. Primer clic: las vocales. Segundo clic: la barra «+ N / + M». Luego un clic por sonido: AN/EN suenan igual (anglais, entre); IN, AIN, IM (interne, important); ON, OM (bon, pont); UN, UM (un, parfum). Son solo CUATRO sonidos nasales aunque se escriban de muchas maneras. Pide que el grupo diga cada sonido al aparecer.',
-  html:`${chrome('Vocal + N / M','03 · Voyelles nasales')}
-   <h2 class="h3 a-up" style="position:absolute;left:120px;top:140px;font-size:84px">Cinq voyelles, <em>quatre</em> nasales</h2>
-   <svg class="abs" style="left:0;top:0" width="1920" height="1080">${lineas}</svg>
-   ${Object.entries(VY).map(([v,y],i)=>`<div class="abs b" data-s="1" data-fx="left" style="left:140px;top:${y-58}px;width:160px;height:116px;border-radius:30px;background:#fff;border:3px solid var(--oro);display:grid;place-items:center;font-family:var(--display);font-size:92px;font-weight:600;color:var(--bosque);transition-delay:${i*.08}s">${v}</div>`).join('')}
-   <div class="abs b" data-s="2" data-fx="pop" style="left:640px;top:250px;width:150px;height:640px;border-radius:75px;background:linear-gradient(180deg,#12332b,var(--bosque));display:grid;place-items:center;color:var(--crema);font-family:var(--display);font-size:78px;line-height:1.15;text-align:center;box-shadow:0 20px 50px rgba(18,51,43,.3)">+<br>N<br>/<br>M</div>
-   ${BX.map((b,i)=>`<div class="abs b" data-s="${i+3}" data-fx="right" style="left:1040px;top:${b[0]-62}px;width:760px;height:124px;border-radius:32px;background:#fff;border:3px solid var(--nas);border-left:14px solid var(--nas);display:grid;grid-template-columns:200px 1fr;align-items:center;padding:0 30px;box-shadow:0 14px 34px rgba(59,130,196,.18)">
-      <div class="mono" style="font-size:46px;color:var(--nas);font-weight:700">${b[2]}</div><div><div style="font-family:var(--display);font-size:50px;font-weight:600;line-height:1">${b[1]}</div><div class="mono" style="font-size:23px;color:var(--oro2);margin-top:4px">${b[3]}</div></div></div>`).join('')}` });
+DECK.push({ theme:'dark', trans:'zoom', label:'Règle n° 1',
+  notes:'Minutos 14 a 16. La regla de la clase, en palabras de Miguel: la nasalidad cambia mucho según la región y el país, y aquí no favorecemos ninguna. Para acercarnos al sonido, pronunciamos todas estas combinaciones como el número 1: «un». Primer clic: el número. Segundo: las cuatro combinaciones caen hacia «un». Tercer clic: la regla escrita. El botón dice «un» para tener el modelo. ON queda aparte: se dice con los labios redondos (bon, mon, leçon), y aparece mucho en la fábula.',
+  html:`<div class="bg"><div class="abs ghost" style="right:40px;top:-160px;font-family:var(--display);font-style:italic;font-size:1000px;color:#fff;opacity:.07;line-height:1">1</div></div>
+   <div class="top lbl">Règle n° 1</div>
+   <div class="abs b" data-s="1" data-fx="pop" style="left:120px;top:170px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,#2b7d63,#12332b);border:4px solid var(--oro-claro);display:grid;place-items:center;text-align:center;box-shadow:0 0 0 30px rgba(217,189,134,.08),0 40px 90px rgba(0,0,0,.4)">
+     <div><div style="font-family:var(--display);font-size:330px;line-height:.8;color:var(--oro-claro);font-weight:600">1</div><div style="font-family:var(--display);font-style:italic;font-size:110px;color:var(--crema);margin-top:8px">un</div></div></div>
+   <div class="abs" style="left:800px;top:180px;width:1000px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+     ${['an','en','in','un'].map((w,i)=>`<div class="b" data-s="2" data-fx="flip" style="transition-delay:${i*.15}s;text-align:center"><div style="height:170px;border-radius:34px;background:rgba(255,255,255,.08);border:3px solid #8cc4f5;display:grid;place-items:center;font-family:var(--display);font-size:110px;font-weight:600;color:#8cc4f5">${w}</div><div style="font-family:var(--display);font-size:70px;color:var(--oro-claro);margin-top:6px">↓</div></div>`).join('')}
+     <div class="b" data-s="2" data-fx="blur" style="grid-column:1/-1;text-align:center;font-family:var(--display);font-style:italic;font-size:96px;color:var(--crema);transition-delay:.7s">« un »</div></div>
+   <div class="abs b" data-s="3" data-fx="blur" style="left:800px;top:660px;width:1000px">
+     <p class="lead" style="font-size:44px;color:var(--crema)">Pour s’approcher du son, on prononce <b style="color:var(--oro-claro)">AN · EN · IN · UN</b> comme le chiffre <b style="color:var(--oro-claro)">1</b>.</p>
+     <div style="display:flex;gap:18px;margin-top:30px;align-items:center"><button class="btn gold" data-say="un">▶ un</button><span class="mono" style="font-size:24px;color:#bfd6cc;letter-spacing:.04em">et ON ? les lèvres rondes : bon · mon · leçon</span></div></div>
+   <div class="foot">Vive el francés</div>` });
 
-/* 7-10 · Cada nasal, una diapositiva */
-function nasal(o){ return { theme:'light', trans:'slide', label:o.lab, notes:o.notes,
-  html:`${chrome(o.lab,'03 · Voyelles nasales')}
-   <div class="abs a-pop" style="left:120px;top:170px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#fff,${'#e3eef8'});border:3px solid var(--nas);display:grid;place-items:center;text-align:center;box-shadow:0 30px 70px rgba(59,130,196,.25)">
-     <div><div style="font-family:var(--display);font-size:${o.size||230}px;color:var(--nas);line-height:.95;font-weight:600">${o.glyph}</div><div class="mono" style="font-size:64px;color:var(--oro2);margin-top:10px">${o.ipa}</div></div></div>
-   <p class="p b" data-s="1" style="position:absolute;left:120px;top:830px;width:700px;font-size:31px">${o.tip}</p>
-   <div class="abs" style="left:860px;top:180px;width:940px;display:grid;grid-template-columns:1fr 1fr;gap:26px 28px">
-     ${o.words.map((w,i)=>chip(w[0],w[1],'nas',i+2)).join('')}</div>
-   <div class="abs b mono" data-s="8" data-fx="blur" style="left:860px;top:830px;width:940px;font-size:29px;color:var(--oro2);line-height:1.4;letter-spacing:.04em">${o.piege}</div>` }; }
-DECK.push(nasal({ lab:'Nasale · A + N / E + N', glyph:'an<br>en', ipa:'[ɑ̃]', size:210,
-  tip:'Une « a » profonde, la bouche ouverte, et l’air qui s’échappe par le nez. <b>Sans prononcer la N.</b>',
-  words:[['anglais','[ɑ̃glɛ]'],['enfant','[ɑ̃fɑ̃]'],['vent','[vɑ̃]'],['dans','[dɑ̃]'],['temps','[tɑ̃]'],['content','[kɔ̃tɑ̃]']],
-  piege:'⚠ « anglais » : la N n’existe pas toute seule. Et « content » a deux nasales différentes : on [ɔ̃] puis en [ɑ̃].',
-  notes:'Minutos 13 a 15. AN y EN suenan IGUAL. Bocas bien abiertas, aire por la nariz, sin pronunciar la N (nada de «an-n»). Un clic por palabra: que el grupo repita antes de escucharla; toca la ficha para oír la palabra. «Content» sirve de puente: dos nasales distintas en una sola palabra.' }));
-DECK.push(nasal({ lab:'Nasale · I + N · A + I + N', glyph:'in<br>ain', ipa:'[ɛ̃]', size:200,
-  tip:'La trampa : on dit « i » en espagnol. En français, c’est un <b>« è » ouvert</b>, nasalisé.',
-  words:[['matin','[matɛ̃]'],['pain','[pɛ̃]'],['plein','[plɛ̃]'],['important','[ɛ̃pɔʁtɑ̃]'],['simple','[sɛ̃pl]'],['cinq','[sɛ̃k]']],
-  piege:'⚠ « important » = [ɛ̃-pɔʁ-tɑ̃] : une nasale au début, une à la fin. IN, AIN, EIN, IM : un seul son.',
-  notes:'Minutos 15 a 17. La trampa del hispanohablante: decir «in» con la I española. Aquí es una È abierta y nasalizada (como «pen» pero por la nariz). IN, AIN, EIN e IM suenan igual. «Important» tiene dos nasales: la primera (in) y la última (ant).' }));
-DECK.push(nasal({ lab:'Nasale · O + N / O + M', glyph:'on<br>om', ipa:'[ɔ̃]', size:210,
-  tip:'Les lèvres arrondies comme pour dire « o », et le son <b>monte par le nez</b>.',
-  words:[['bon','[bɔ̃]'],['pont','[pɔ̃]'],['nom','[nɔ̃]'],['maison','[mɛzɔ̃]'],['citron','[sitʁɔ̃]'],['concert','[kɔ̃sɛʁ]']],
-  piege:'⚠ « bon » [bɔ̃] ≠ « bonne » [bɔn]. Et « maison » cache un petit [z] : on le retrouve avec l’abeille.',
-  notes:'Minutos 17 a 19. Labios redondeados, la O se va por la nariz. Recuerda la pareja bon/bonne de hace un rato. «Maison» es una pista: su S suena Z, y eso lo veremos con la abeja.' }));
-DECK.push(nasal({ lab:'Nasale · U + N / U + M', glyph:'un<br>um', ipa:'[œ̃]', size:200,
-  tip:'La plus rare. Beaucoup de Français la prononcent comme [ɛ̃] ; en Belgique, en Suisse ou au Canada on l’entend encore.',
-  words:[['un','[œ̃]'],['parfum','[paʁfœ̃]'],['lundi','[lœ̃di]'],['brun','[bʁœ̃]'],['chacun','[ʃakœ̃]'],['aucun','[okœ̃]']],
-  piege:'⚠ « un parfum » : la même nasale écrite de deux façons, UN et UM.',
-  notes:'Minutos 19 a 21. La menos frecuente. En el francés actual de Francia se confunde casi siempre con IN; en Bélgica, Suiza o Canadá se distingue. Para el nivel A1 lo importante es reconocerla al leer. «Un parfum» es el ejemplo perfecto: la misma nasal escrita UN y UM.' }));
+DECK.push({ theme:'light', trans:'wipe', label:'Attention · N + voyelle',
+  notes:'Minutos 16 a 18. El límite de la regla: si después de la N viene una vocal, o la N está doble, ya no hay nasal y la N se pronuncia como en español. Un clic por pareja: un / une, plein / pleine, bon / bonne. La última línea resume.',
+  html:`${chrome('Quand la N se prononce',SEC(3))}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:150px">Nasale… <em>ou pas ?</em></h2>
+   <div class="abs" style="left:120px;top:360px;width:1680px;display:grid;gap:26px">
+     ${[['un','une'],['plein','pleine'],['bon','bonne']].map((r,i)=>`<div class="b" data-s="${i+1}" data-fx="right" style="display:grid;grid-template-columns:1fr 190px 1fr;align-items:center;gap:20px">
+         <button class="chip" data-c="nas" data-say="${r[0]}" style="padding:16px 36px"><span class="w">${r[0]}</span><span class="ipa">nasale</span></button>
+         <div style="text-align:center;font-family:var(--display);font-size:60px;color:var(--oro);white-space:nowrap">+ e →</div>
+         <button class="chip" data-c="vib" data-say="${r[1]}" style="padding:16px 36px"><span class="w">${r[1]}</span><span class="ipa">la N se prononce</span></button></div>`).join('')}</div>
+   <div class="abs b" data-s="4" style="left:120px;top:880px;width:1680px;text-align:center;font-family:var(--display);font-size:52px"><span class="nas">nasale</span> si une consonne suit, ou rien · <span class="vib">pas de nasale</span> si une voyelle suit la N, ou si la N est <em class="i">doublée</em></div>` });
 
-/* 11 · Juego de las nasales */
-DECK.push({ theme:'light', trans:'zoom', label:'Jeu · quelle nasale ?',
-  notes:'Minutos 21 a 24. Juego: aparece una palabra y el grupo debe decidir qué nasal es. Pueden decir en voz alta antes de pulsar; el botón de altavoz la lee en francés. Sirve para detectar quién sigue diciendo «in» con la I española.',
-  html:`${chrome('Jeu · quelle nasale entendez-vous ?','03 · Voyelles nasales')}
-   <div id="quiz-nas" class="quiz abs" data-quiz="nas" style="left:120px;right:120px;top:150px;height:800px;text-align:center"></div>` });
+DECK.push({ theme:'light', trans:'zoom', label:'Jeu · nasale ou pas ?',
+  notes:'Minutos 18 a 20. Juego: ¿hay nasal en la palabra? Si la hay, se pronuncia con la regla número 1. Primero que la lea, luego pulsa.',
+  html:`${chrome('Jeu · nasale ou pas ?',SEC(3))}
+   <div class="quiz abs" data-quiz="nas" style="left:120px;right:120px;top:150px;height:800px;text-align:center"></div>` });
 
-/* 12 · Título serpiente */
-const SNAKE_PATH = 'M-120 800 C150 600 330 1000 600 800 S1060 600 1300 790 S1560 960 1780 820';
-DECK.push({ theme:'dark', trans:'wipe', label:'04 · Sifflants',
-  notes:'Minuto 24. Transición. Al primer clic suena el silbido de la serpiente (generado en vivo). Pide que todos hagan «sss» con ella. Pregunta: «¿Dónde está la lengua? ¿Vibra la garganta?» (todavía no respondemos).',
-  html:`<div class="bg"><div class="abs ghost" style="right:80px;top:-130px;font-family:var(--display);font-style:italic;font-size:820px;color:#fff;opacity:.07;line-height:1">04</div></div>
-   <svg class="abs" style="left:0;top:0" width="1920" height="1080"><defs><mask id="sm" maskUnits="userSpaceOnUse" x="-200" y="0" width="2400" height="1080"><path class="ln" data-s="1" pathLength="1" d="${SNAKE_PATH}" stroke="#fff" stroke-width="80" style="transition-duration:3.6s;transition-timing-function:cubic-bezier(.45,.05,.3,1)"/></mask><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#1f9d73"/><stop offset="1" stop-color="#0f7a57"/></linearGradient></defs>
-     <path class="ln b0" data-s="1" pathLength="1" d="${SNAKE_PATH}" stroke="url(#sg)" stroke-width="58" style="transition-duration:3.6s;transition-timing-function:cubic-bezier(.45,.05,.3,1)"/>
-     <path d="${SNAKE_PATH}" fill="none" stroke="#d9bd86" stroke-width="14" stroke-linecap="round" pathLength="1" mask="url(#sm)" style="stroke-dasharray:0.004 0.026"/></svg>
-   <div class="abs b" data-s="1" data-fx="blur" style="left:0;top:0;offset-path:path('${SNAKE_PATH}');offset-distance:0%;" id="snakehead">${SVG_SNAKE_HEAD}</div>
-   <div class="abs" style="left:120px;top:210px;width:1400px"><div class="lbl a-up">Deuxième partie</div>
-    <h1 class="h1 a-up d1" style="margin-top:24px">Le <em class="shimmer">serpent</em><br>qui siffle</h1>
-    <p class="lead a-up d3" style="margin-top:30px">Sss… sss… sss…</p></div>
-   <div class="foot">Vive el francés</div>`,
-  step:(n)=>{ if (n===1){ hiss(2.2); const h=$('#snakehead'); h.classList.remove('slither'); void h.offsetWidth; h.classList.add('slither'); } } });
+DECK.push(bravo(3, [
+  ['Je sens quand l’air passe aussi par le nez.', 'Siento cuándo el aire sale también por la nariz.'],
+  ['Je prononce AN, EN, IN, UN avec la règle n° 1.', 'Pronuncio las nasales con la regla número 1.'],
+  ['Je sais quand la N se prononce : une, bonne, fine.', 'Sé cuándo la N sí se oye.'] ],
+  'Fin de la etapa 3. Que diga los logros en voz alta y luego tres pares: un / une, bon / bonne, fin / fine. Felicítalo: las nasales son el sonido más «francés» de todos.'));
+DECK.push(etapeT(4, 'Le serpent<br><em class="shimmer">[s]</em>', 'Siffle le serpent… sans voix, juste de l’air.', 'Etapa 4. Primero la escena de cine (pantalla completa, sonido de la computadora compartido), luego los tres gestos para hacer la [s], sus cinco escrituras y el trabalenguas.'));
+/* ── 3. ESCENA DE CINE: SIFFLE LE SERPENT ── */
+DECK.push({ theme:'cine', trans:'zoom', label:'Cinéma · Siffle le serpent',
+  notes:'Minutos 20 a 26. Una pausa de cine. Al entrar, pantalla negra y el título aparece solo, letra por letra. Clic 1: sss, sss, sss, S (suena el siseo) y la selva aparece despacio, con su ambiente. Clic 2: «Le serpent qui danse» y la pequeña serpiente que baila al ritmo de vals. Clics 3 a 8: el poema, un verso por clic, en letras grandes; en verde las letras que suenan [s]. Léelo tú primero, despacio, alargando las S, y que lo repita. Al último verso suben las cigarras. Clic 9: el poema completo con los botones para escucharlo. La tecla S apaga el sonido.',
+  html:`<div class="scene b" data-s="1">${SELVA}<div class="shade"></div></div>
+   <div class="ttl b" data-s="0" data-until="2">${letras('Siffle le serpent')}</div>
+   <div class="sss b" data-s="1" data-until="2"><span>sss</span><span>sss</span><span>sss</span><span>S</span></div>
+   <canvas id="danceSnake" class="b" data-s="2" width="760" height="260"></canvas>
+   <div class="ph b" data-s="2" data-until="3"><em>Le <span class="s">s</span>erpent<br>qui dan<span class="s">s</span>e…</em></div>
+   <div class="ph b" data-s="3" data-until="4"><span class="s">S</span>iffle<br>le <span class="s">s</span>erpent,</div>
+   <div class="ph b" data-s="4" data-until="5">Le <span class="s">s</span>erpent<br>qui dan<span class="s">s</span>e,</div>
+   <div class="ph b" data-s="5" data-until="6">dan<span class="s">s</span>e et <span class="s">s</span>e<br>balan<span class="s">c</span>e,</div>
+   <div class="ph b" data-s="6" data-until="7">au <span class="s">s</span>on<br>des <span class="s">c</span>ymbales,</div>
+   <div class="ph b" data-s="7" data-until="8"><span class="s">s</span>ur un air<br>de val<span class="s">s</span>e</div>
+   <div class="ph b" data-s="8" data-until="9">que jouent<br>les <span class="s">c</span>igales.</div>
+   <div class="summary b" data-s="9" data-fx="blur"><div class="lbl" style="color:var(--oro-claro);font-size:24px;margin-bottom:18px">Le son [s]</div>
+     <span class="s">S</span>iffle le <span class="s">s</span>erpent,<br>Le <span class="s">s</span>erpent qui dan<span class="s">s</span>e,<br>Dan<span class="s">s</span>e et <span class="s">s</span>e balan<span class="s">c</span>e,<br>Au <span class="s">s</span>on des <span class="s">c</span>ymbales,<br><span class="s">S</span>ur un air de val<span class="s">s</span>e<br>Que jouent les <span class="s">c</span>igales.
+     <div class="btns"><button class="btn gold" data-act="poem">▶ Écouter</button><button class="btn ghost" data-act="hiss">▶ Sss</button></div></div>
+   <div class="foot b" data-s="9">Vive el francés</div>`,
+  leave:()=>{ pararAmbiente(); pararBaile(); pararLengua(); },
+  step:(n)=>{ if (n === 0){ setTimeout(() => { if (DECK[cur] && DECK[cur].label.startsWith('Cinéma · Siffle') && step === 0) hiss(1.6, .14); }, 1400); }
+    if (n === 1){ [0, .9, 1.8].forEach(d => setTimeout(() => hiss(.7, .3), d * 1000)); setTimeout(() => hiss(1.8, .34), 2900); if (!AMB){ ambiente('selva'); lenguaSonora(); } }
+    if (n >= 2 && !danceRAF) bailar($('#danceSnake'));
+    if (n >= 2 && !AMB){ ambiente('selva'); lenguaSonora(); }
+    if (n === 8) cigarras(.16); if (n === 9) cigarras(.05); } });
 
-/* 13 · El poema de la serpiente */
-const P = (s) => s;
-DECK.push({ theme:'dark', trans:'slide', label:'Siffle le serpent',
-  notes:'Minutos 24 a 28. «Sss Sss Sss» aparece con el silbido. Luego el poema, una línea por clic. Las letras en verde son las que suenan [s]: S, C delante de e/i, y la S doble. Léelo tú primero muy despacio alargando las S; luego en coro. Ojo: en la hoja original aparece «Au sons des cymbales»; aquí está corregido a «Au son des cymbales» (un solo sonido, singular).',
-  html:`${chrome('Poème · le son [s]','04 · Sons sifflants')}
-   <div class="abs b" data-s="1" data-fx="blur" style="left:1130px;top:120px;font-family:var(--display);font-size:200px;line-height:1;color:var(--oro-claro);font-style:italic"><span class="hs sss" style="padding:0 14px">Sss</span><br><span class="hs sss" style="animation-delay:.3s;padding:0 14px">Sss</span></div>
-   <div class="abs" style="left:120px;top:150px;width:1100px;font-family:var(--display);font-size:92px;line-height:1.28">
-     <div class="b" data-s="2" data-fx="left"><i class="hs">S</i>iffle le <i class="hs">s</i>erpent</div>
-     <div class="b" data-s="3" data-fx="left">Le <i class="hs">s</i>erpent qui dan<i class="hs">s</i>e,</div>
-     <div class="b" data-s="4" data-fx="left">Dan<i class="hs">s</i>e et <i class="hs">s</i>e balan<i class="hs">c</i>e,</div>
-     <div class="b" data-s="5" data-fx="left">Au <i class="hs">s</i>on des <i class="hs">c</i>ymbales,</div>
-     <div class="b" data-s="6" data-fx="left"><i class="hs">S</i>ur un air de val<i class="hs">s</i>e</div>
-     <div class="b" data-s="7" data-fx="left">Que jouent les <i class="hs">c</i>igales</div></div>
-   <div class="abs b" data-s="8" data-fx="pop" style="left:1180px;top:640px;display:flex;gap:18px;align-items:center"><button class="btn gold" data-act="poem">▶ Écouter le poème</button><button class="btn ghost" style="color:var(--crema)" data-act="hiss">▶ Sss</button></div>
-   <div class="abs b mono" data-s="8" style="left:1180px;top:780px;width:620px;font-size:25px;color:#bfd6cc;line-height:1.5">En vert : ce qui sonne <span class="hs">[s]</span> — la S, la C devant e / i, la S doublée.</div>`,
-  step:(n)=>{ if (n===1) hiss(1.9); } });
-
-/* 14 · Cómo se hace [s] */
 DECK.push({ theme:'light', trans:'rise', label:'Comment faire [s] ?',
   notes:'Minutos 28 a 31. Tres gestos: 1) sonreír, dientes casi juntos; 2) la punta de la lengua detrás de los dientes de abajo; 3) soplar un hilo de aire estrecho. Pide que pongan la mano en la garganta: NO vibra. A la derecha, el micrófono ve un ruido sin forma: sin voz, solo aire.',
-  html:`${chrome('Comment faire [s] ?','04 · Sons sifflants')}
+  html:`${chrome('Comment faire [s] ?',SEC(4))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:150px">Trois gestes <em>pour siffler</em></h2>
    <div class="abs" style="left:120px;top:370px;width:1000px;display:grid;gap:26px">
      ${[['1','Sourire','Les dents presque fermées, les lèvres étirées.'],['2','La langue','La pointe derrière les dents du bas, immobile.'],['3','Le souffle','Un filet d’air étroit… et la gorge <b>ne vibre pas</b>.']]
@@ -468,7 +993,7 @@ DECK.push({ theme:'light', trans:'rise', label:'Comment faire [s] ?',
 /* 15 · Cinco maneras de escribir [s] */
 DECK.push({ theme:'light', trans:'flip', label:'Cinq écritures',
   notes:'Minutos 31 a 34. El mismo sonido [s] se escribe de cinco formas. Un clic por ficha. Cuando salga la última, pregunta qué tienen en común (todas suenan igual). Ojo con la Ç (c con cedilla): solo existe para que la C suene [s] delante de a, o, u. «Attention» suena «atansión»: la T de -tion suena [s].',
-  html:`${chrome('Le son [s] s’écrit…','04 · Sons sifflants')}
+  html:`${chrome('Le son [s] s’écrit…',SEC(4))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:150px">Cinq écritures,<br>un <em class="sif" style="color:var(--sif)">seul son</em></h2>
    <div class="abs" style="left:120px;top:520px;width:1680px;display:grid;grid-template-columns:repeat(5,1fr);gap:24px">
      ${[['s','sac · soleil','au début d’un mot'],['ss','poisson · classe','entre deux voyelles'],['c','merci · cinéma','devant e, i'],['ç','garçon · ça','devant a, o, u'],['-tion','attention · nation','la T se prononce [s]']]
@@ -479,7 +1004,7 @@ DECK.push({ theme:'light', trans:'flip', label:'Cinq écritures',
 /* 16 · Palabras con [s] y trabalenguas */
 DECK.push({ theme:'light', trans:'slide', label:'Mots et virelangue',
   notes:'Minutos 34 a 37. Fichas de palabras: toca cada una para oírla. Después el trabalenguas (en francés, «virelangue»): primero lento, luego rápido. Es un juego: nadie lo dice perfecto a la primera. «Si six scies scient six cyprès…» tiene doce [s] seguidos; si llegan a decirlo, ya dominan la serpiente.',
-  html:`${chrome('Mots avec [s] · virelangue','04 · Sons sifflants')}
+  html:`${chrome('Mots avec [s] · virelangue',SEC(4))}
    <div class="abs" style="left:120px;top:150px;width:1680px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
      ${[['soleil','[sɔlɛj]'],['merci','[mɛʁsi]'],['garçon','[gaʁsɔ̃]'],['français','[fʁɑ̃sɛ]'],['poisson','[pwasɔ̃]'],['classe','[klas]'],['cinéma','[sinema]'],['attention','[atɑ̃sjɔ̃]']].map((w,i)=>chip(w[0],w[1],'sif',Math.floor(i/4)+1)).join('')}</div>
    <div class="abs b card" data-s="3" data-fx="pop" style="left:120px;top:610px;width:1680px;padding:40px 54px">
@@ -487,37 +1012,47 @@ DECK.push({ theme:'light', trans:'slide', label:'Mots et virelangue',
      <div style="font-family:var(--display);font-size:78px;line-height:1.18;margin:14px 0 24px;font-style:italic">« Si <i class="hs">s</i>ix <i class="hs">sc</i>ies <i class="hs">sc</i>ient <i class="hs">s</i>ix <i class="hs">c</i>yprès,<br><i class="hs">s</i>ix cent <i class="hs">s</i>ix <i class="hs">sc</i>ies <i class="hs">sc</i>ient <i class="hs">s</i>ix cent <i class="hs">s</i>ix <i class="hs">c</i>yprès. »</div>
      <div style="display:flex;gap:18px"><button class="btn" data-act="twister-slow">▶ Lent</button><button class="btn gold" data-act="twister-fast">▶ Rapide</button><span class="mono" style="font-size:24px;color:var(--oro2);align-self:center;margin-left:14px">¿Cuántas veces sin trabarse?</span></div></div>` });
 
-/* 17 · Título abeja */
-const BEE_PATH = 'M-220 760 C120 260 480 1000 820 520 S1340 120 1500 560 S1780 880 1450 840';
-DECK.push({ theme:'dark', trans:'iris', label:'05 · Vibrants',
-  notes:'Minuto 37. Transición. Al primer clic vuela la abeja con su zumbido (generado en vivo). Pide que hagan «zzz» con ella y que pongan la mano en la garganta: ahora SÍ vibra. Es la gran pregunta de esta sección: ¿qué cambió respecto a la serpiente?',
-  html:`<div class="bg"><div class="abs ghost" style="right:60px;top:-130px;font-family:var(--display);font-style:italic;font-size:820px;color:#fff;opacity:.07;line-height:1">05</div></div>
-   <svg class="abs" style="left:0;top:0" width="1920" height="1080"><path class="ln" data-s="1" pathLength="1" d="${BEE_PATH}" stroke="#d9bd86" stroke-width="5" style="stroke-dasharray:.01 .02;stroke-dashoffset:0;opacity:0" id="beetrail"/></svg>
-   <div class="abs b" data-s="1" data-fx="pop" style="right:140px;top:560px;width:300px;transform-origin:bottom center">${SVG_ROSE.replace('width="420" height="560"','width="300" height="400"')}</div>
-   <div class="abs" id="beebox" style="left:0;top:0;offset-path:path('${BEE_PATH}');offset-distance:0%;opacity:0"><div class="wob">${SVG_BEE}</div></div>
-   <div class="abs" style="left:120px;top:210px;width:1400px"><div class="lbl a-up">Troisième partie</div>
-    <h1 class="h1 a-up d1" style="margin-top:24px">L’<em class="shimmer">abeille</em><br>qui vibre</h1>
-    <p class="lead a-up d3" style="margin-top:30px">Zzz… zzz… zzz…</p></div>
-   <div class="foot">Vive el francés</div>${CSSX}`,
-  step:(n)=>{ if (n===1){ buzz(4.6); const b=$('#beebox'); b.style.opacity=1; b.classList.remove('fly'); void b.offsetWidth; b.classList.add('fly'); } } });
+DECK.push(bravo(4, [
+  ['Je siffle comme le serpent : [s].', 'Silbo como la serpiente: el sonido [s], sin voz.'],
+  ['Je connais les cinq écritures du [s] : s, ss, c, ç, -tion.', 'Conozco las cinco formas de escribir [s].'],
+  ['Je dis un virelangue !', '¡Digo un trabalenguas en francés!'] ],
+  'Fin de la etapa 4. Que lea los logros y repita una última vez el trabalenguas, aunque se trabe: el mérito es intentarlo.'));
+DECK.push(etapeT(5, 'L’abeille<br><em class="shimmer">[z] et la S</em>', 'La même bouche… avec la voix.', 'Etapa 5. La abeja: el mismo gesto que la serpiente, pero con voz (la mano en la garganta vibra). Luego las reglas de la S: cuándo suena [s], cuándo suena [z], y la liaison.'));
+/* ── ESCENA DE CINE: L'ABEILLE ── */
+const DEW = [[150,118],[262,96],[300,206],[176,250],[214,160],[118,206],[330,140]];
+DECK.push({ theme:'cine', trans:'zoom', label:'Cinéma · Une abeille',
+  notes:'Minutos 26 a 30. La misma pausa de cine, ahora con la abeja y su zumbido [z]. Al entrar, pantalla negra y aparece «Zzzzzz…». Clic 1: la luz de la mañana, la rosa y la abeja que llega volando. Clic 2: «Une abeille se pose» (la abeja se posa). Clic 3: «sur une belle rose». Clic 4: «et vient l’arroser…» (caen gotas). Clic 5: «Laquelle ?». Clic 6: «La rosée !» (brilla el rocío). Clic 7: el texto completo; en ámbar las S que suenan [z], todas entre dos vocales. Mano en la garganta: aquí sí vibra.',
+  html:`<div class="scene b" data-s="1" style="background:radial-gradient(circle at 74% 30%,#7a4a10 0%,#2c1606 36%,#0b0602 76%)">
+     <div class="sunray"></div>
+     ${Array.from({ length: 16 }, (_, i) => `<i class="bokeh" style="left:${(i * 241 + 80) % 1850}px;top:${(i * 173 + 60) % 980}px;width:${60 + (i * 37) % 140}px;height:${60 + (i * 37) % 140}px;--bl:${4 + i % 4 * 3}px;--d:${24 + i % 6 * 5}s;animation-delay:${-i * 2}s;opacity:${.25 + (i % 4) * .12}"></i>`).join('')}
+     <div class="abs glow-rose" data-s="3" style="left:1100px;top:200px">${SVG_ROSE.replace('width="420" height="560"', 'width="640" height="853"')}</div>
+     <svg class="abs dew" data-s="6" style="left:1100px;top:200px" width="640" height="853" viewBox="0 0 420 560">${DEW.map((d, i) => `<circle cx="${d[0]}" cy="${d[1]}" r="${5 + i % 3 * 2}" fill="rgba(220,240,255,.55)" stroke="#fff" stroke-width="1"/><circle class="g" cx="${d[0] - 2}" cy="${d[1] - 2}" r="2.2" fill="#fff" style="animation-delay:${i * .35}s"/>`).join('')}</svg>
+     <div class="abs rain rainbox" data-s="4" data-until="6" style="left:1180px;top:60px;width:480px;height:400px">${Array.from({ length: 9 }, (_, i) => `<i class="drop" style="left:${(i * 53) % 460}px;top:${(i * 41) % 120}px;animation-delay:${i * .27}s"></i>`).join('')}</div>
+     <div class="shade" style="background:linear-gradient(90deg,rgba(0,0,0,.8) 0,rgba(0,0,0,.5) 34%,rgba(0,0,0,0) 60%),radial-gradient(ellipse at 66% 40%,transparent 40%,rgba(0,0,0,.85) 100%)"></div></div>
+   <div id="beeCine"><div class="wob">${SVG_BEE}</div></div>
+   <div class="ttl b" data-s="0" data-until="2" style="color:#ffd166">${letras('Zzzzzz…', 1.2, .14)}</div>
+   <div class="ph b" data-s="2" data-until="3">Une abeille<br>se po<span class="z">s</span>e</div>
+   <div class="ph b" data-s="3" data-until="4">sur une<br>belle ro<span class="z">s</span>e</div>
+   <div class="ph b" data-s="4" data-until="5">et vient<br>l’arro<span class="z">s</span>er…</div>
+   <div class="ph b" data-s="5" data-until="6"><em>Laquelle ?</em></div>
+   <div class="ph b" data-s="6" data-until="7">La ro<span class="z">s</span>ée !</div>
+   <div class="summary b" data-s="7" data-fx="blur"><div class="lbl" style="color:var(--oro-claro);font-size:24px;margin-bottom:18px">Le son [z]</div>
+     Une abeille se po<span class="z">s</span>e<br>sur une belle ro<span class="z">s</span>e<br>et vient l’arro<span class="z">s</span>er.<br><em style="color:var(--oro-claro)">Laquelle ?</em><br>La ro<span class="z">s</span>ée !
+     <div class="btns"><button class="btn gold" data-act="bee">▶ Écouter</button><button class="btn ghost" data-act="buzz">▶ Zzz</button></div></div>
+   <div class="foot b" data-s="7">Vive el francés</div>${CSSX}`,
+  leave:()=>{ pararAmbiente(); },
+  step:(n)=>{ const b = $('#beeCine'); if (!b) return;
+    if (n === 0){ b.className = ''; setTimeout(() => { if (DECK[cur] && DECK[cur].label.startsWith('Cinéma · Une') && step === 0) buzz(2.2); }, 1200); }
+    if (n === 1){ b.className = ''; void b.offsetWidth; b.className = 'in'; buzz(4.8); if (!AMB) ambiente('jardin'); }
+    if (n === 2){ b.className = ''; void b.offsetWidth; b.className = 'land'; buzz(2.4); setTimeout(() => { if (b.className === 'land') b.className = 'still'; }, 2700); }
+    if (n >= 1 && !AMB) ambiente('jardin');
+    if (n >= 3 && b.className === '') b.className = 'still';
+    if (n === 6) speak('La rosée !', .8); } });
 
-/* 18 · El texto de la abeja */
-DECK.push({ theme:'light', trans:'slide', label:'Une abeille…',
-  notes:'Minutos 37 a 40. Cinco clics, una línea cada uno. Las letras en ámbar zumban: son las S que suenan [z]. Observa: «pose», «rose», «arroser», «rosée» tienen una S entre dos vocales y suena Z. «La rosée !» es la respuesta al acertijo «Laquelle ?». Léelo muy despacio alargando las Z y que el grupo lo repita con la mano en la garganta.',
-  html:`${chrome('Texte · le son [z]','05 · Sons vibrants')}
-   <div class="abs" style="left:120px;top:170px;width:1100px;font-family:var(--display);font-size:100px;line-height:1.3">
-     <div class="b" data-s="1" data-fx="left">Une abeille <i class="hs" style="background:none;color:inherit">se</i> po<i class="hz buzz">s</i>e</div>
-     <div class="b" data-s="2" data-fx="left">sur une belle ro<i class="hz buzz">s</i>e</div>
-     <div class="b" data-s="3" data-fx="left">et vient l’arro<i class="hz buzz">s</i>er.</div>
-     <div class="b" data-s="4" data-fx="left" style="font-style:italic;color:var(--oro)">Laquelle ?</div>
-     <div class="b" data-s="5" data-fx="pop" style="transform-origin:left center">La ro<i class="hz buzz">s</i>ée !</div></div>
-   <div class="abs b" data-s="5" data-fx="pop" style="left:1400px;top:300px">${SVG_ROSE}</div>
-   <div class="abs b" data-s="6" data-fx="blur" style="left:120px;top:870px;width:1160px"><button class="btn gold" data-act="bee">▶ Écouter</button> <span class="mono" style="font-size:25px;color:var(--oro2);margin-left:18px">Entre deux voyelles, la S devient <b class="vib">Z</b>.</span></div>${CSSX}` });
-
-/* 19 · Serpiente contra abeja: qué cambia */
+/* serpiente contra abeja */
 DECK.push({ theme:'dark', trans:'zoom', label:'La seule différence',
-  notes:'Minutos 40 a 44. La diapositiva central de la clase. Izquierda: la serpiente [s], sin voz: el micrófono ve ruido sin forma. Derecha: la abeja [z], con voz: el micrófono ve ruido con un pulso regular (las ondas de la garganta). La boca, la lengua y los dientes están EXACTAMENTE en la misma posición. Lo único que cambia: ¿vibra la garganta? Pide mano en la garganta alternando sss-zzz-sss-zzz. Pulsa los botones para oír cada sonido.',
-  html:`${chrome('Même bouche, même position','05 · Sons vibrants')}
+  notes:'Minutos 30 a 32. Después de las dos escenas, la pregunta clave: la boca, la lengua y los dientes están en la misma posición. Lo único que cambia es si la garganta vibra. Mano en la garganta alternando sss, zzz, sss, zzz. Pulsa los botones para oír cada sonido.',
+  html:`${chrome('Même bouche, même position',SEC(5))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px;font-size:92px">Qu’est-ce qui <em>change</em> ?</h2>
    <div class="abs b" data-s="1" data-fx="left" style="left:120px;top:310px;width:780px;height:560px;border-radius:40px;background:rgba(255,255,255,.06);border:2px solid rgba(91,227,179,.5);padding:30px 36px;text-align:center">
      <div style="font-family:var(--display);font-size:140px;line-height:1;color:#5be3b3;font-weight:600">[s]</div><div class="mono" style="font-size:27px;color:#bfd6cc;margin-bottom:12px">le serpent · sans voix</div>
@@ -525,27 +1060,37 @@ DECK.push({ theme:'dark', trans:'zoom', label:'La seule différence',
    <div class="abs b" data-s="2" data-fx="right" style="left:1020px;top:310px;width:780px;height:560px;border-radius:40px;background:rgba(255,255,255,.06);border:2px solid rgba(255,209,102,.6);padding:30px 36px;text-align:center">
      <div style="font-family:var(--display);font-size:140px;line-height:1;color:#ffd166;font-weight:600">[z]</div><div class="mono" style="font-size:27px;color:#bfd6cc;margin-bottom:12px">l’abeille · avec voix</div>
      <div style="height:230px"><canvas class="scope" data-scope="voiced" width="900" height="300"></canvas></div><button class="btn gold" data-act="buzz" style="margin-top:16px;font-size:26px;padding:14px 34px">▶ Zzz</button></div>
-   <div class="abs b" data-s="3" data-fx="blur" style="left:120px;top:900px;width:1680px;text-align:center;font-family:var(--display);font-size:50px;font-style:italic;color:var(--oro-claro)">Mettez la main sur la gorge : <span style="color:#5be3b3">sss</span> — rien · <span style="color:#ffd166">zzz</span> — ça vibre !</div>`,
+   <div class="abs b" data-s="3" data-fx="blur" style="left:120px;top:900px;width:1680px;text-align:center;font-family:var(--display);font-size:50px;font-style:italic;color:var(--oro-claro)">La main sur la gorge : <span style="color:#5be3b3">sss</span>, rien · <span style="color:#ffd166">zzz</span>, ça vibre !</div>`,
   scopes:true });
 
-/* 20 · Cuándo la S se vuelve Z */
-DECK.push({ theme:'light', trans:'wipe', label:'Quand la S devient Z',
-  notes:'Minutos 44 a 47. Tres situaciones en que suena [z]. 1) Una S sencilla ENTRE DOS VOCALES: rose, maison, musée, église, cousin. 2) La letra Z misma: zéro, zoo, onze, douze. 3) La liaison: al unir una palabra que acaba en S o X con otra que empieza por vocal: les amis [le-zami], vous avez [vu-zave], deux enfants [dø-zɑ̃fɑ̃]. Y la advertencia final: SS siempre suena [s] (poisson), una sola S entre vocales suena [z] (poison).',
-  html:`${chrome('S entre vocales = Z','05 · Sons vibrants')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:150px">Trois façons<br>de faire <em>[z]</em></h2>
-   <div class="abs" style="left:120px;top:420px;width:1680px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
-     <div class="b card" data-s="1" data-fx="flip" style="padding:34px 38px;border-top:12px solid var(--vib)"><div class="mono" style="font-size:25px;color:var(--oro2)">1 · une seule S entre deux voyelles</div>
-       <div style="font-family:var(--display);font-size:60px;line-height:1.14;margin-top:12px">ro<i class="hz">s</i>e<br>mai<i class="hz">s</i>on<br>mu<i class="hz">s</i>ée<br>cou<i class="hz">s</i>in</div></div>
-     <div class="b card" data-s="2" data-fx="flip" style="padding:34px 38px;border-top:12px solid var(--vib)"><div class="mono" style="font-size:25px;color:var(--oro2)">2 · la lettre Z</div>
-       <div style="font-family:var(--display);font-size:60px;line-height:1.14;margin-top:12px"><i class="hz">z</i>éro<br><i class="hz">z</i>oo<br>on<i class="hz">z</i>e<br>dou<i class="hz">z</i>e</div></div>
-     <div class="b card" data-s="3" data-fx="flip" style="padding:34px 38px;border-top:12px solid var(--vib)"><div class="mono" style="font-size:25px;color:var(--oro2)">3 · la liaison</div>
-       <div style="font-family:var(--display);font-size:56px;line-height:1.22;margin-top:12px">le<i class="hz">s</i> amis<br>vou<i class="hz">s</i> avez<br>deu<i class="hz">x</i> enfants<br><span class="mono" style="font-size:24px;color:var(--oro2)">on les relie avec [z]</span></div></div></div>
-   <div class="abs b" data-s="4" data-fx="pop" style="left:120px;top:925px;width:1680px;text-align:center;font-family:var(--display);font-size:50px"><span style="color:var(--sif)">poi<b>ss</b>on</span> [s] <span style="color:var(--oro)">≠</span> <span style="color:var(--vib)">poi<b>s</b>on</span> [z] <span class="mono" style="font-size:25px;color:var(--oro2);margin-left:14px">SS = toujours [s]</span></div>` });
+/* ── 4. LAS REGLAS DE LA S ── */
+DECK.push({ theme:'light', trans:'wipe', label:'Les règles de la S',
+  notes:'Minutos 32 a 35. Cuatro reglas, un clic cada una, con palabras de la fábula. 1) S al principio o junto a una consonante: serpiente [s] (sans, semblez, ses). 2) SS siempre serpiente (laisse, poisson). 3) Una sola S entre dos vocales: abeja [z] (rose, maison, plaisir). «saisit» tiene las dos: la primera S es serpiente, la segunda está entre vocales y es abeja. 4) S final: muda (près, pas, mots, bois)… salvo en la liaison, donde suena [z].',
+  html:`${chrome('Quatre règles',SEC(5))}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px;font-size:96px">La S et <em>ses voisines</em></h2>
+   <div class="abs" style="left:120px;top:330px;width:1680px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px">
+     ${[['1','S au début','ou près d’une consonne','sif','[s]','<i class="hs">s</i>ans<br><i class="hs">s</i>emblez<br>per<i class="hs">s</i>onne'],
+        ['2','SS','toujours','sif','[s]','lai<i class="hs">ss</i>e<br>poi<i class="hs">ss</i>on<br>cla<i class="hs">ss</i>e'],
+        ['3','voyelle + S + voyelle','une seule S','vib','[z]','ro<i class="hz">s</i>e<br>mai<i class="hz">s</i>on<br><i class="hs">s</i>ai<i class="hz">s</i>it'],
+        ['4','S à la fin','muette… sauf liaison','oro','( )','prè<i class="hm">s</i><br>pa<i class="hm">s</i><br>boi<i class="hm">s</i>']]
+       .map((r,i)=>`<div class="b card" data-s="${i+1}" data-fx="flip" style="padding:30px 32px;border-top:12px solid var(--${r[3]})"><div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-family:var(--display);font-size:64px;font-weight:600;color:var(--${r[3]})">${r[0]}</div><div class="mono" style="font-size:40px;color:var(--${r[3]});font-weight:700">${r[4]}</div></div>
+          <div style="font-family:var(--display);font-size:44px;font-weight:600;line-height:1.05">${r[1]}</div><div class="mono" style="font-size:21px;color:var(--oro2);margin-top:8px">${r[2]}</div>
+          <div style="font-family:var(--display);font-size:56px;line-height:1.2;margin-top:18px">${r[5]}</div></div>`).join('')}</div>
+   <div class="abs b" data-s="5" data-fx="pop" style="left:120px;top:900px;width:1680px;text-align:center;font-family:var(--display);font-size:50px"><span style="color:var(--sif)">poi<b>ss</b>on</span> [s] <span style="color:var(--oro)">≠</span> <span style="color:var(--vib)">poi<b>s</b>on</span> [z] <span class="mono" style="font-size:25px;color:var(--oro2);margin-left:14px">un pescado · un veneno</span></div>` });
 
-/* 21 · Pares mínimos */
-DECK.push({ theme:'light', trans:'slide', label:'Un son de différence',
-  notes:'Minutos 47 a 50. Pares mínimos: una sola letra cambia el significado. Toca cada ficha para oír la palabra. ¡Cuidado con «poison / poisson»! (veneno / pescado). Juego: di una palabra al azar y que el grupo levante la mano izquierda para [s] (serpiente) y la derecha para [z] (abeja). Después un alumno dice la palabra y los demás adivinan.',
-  html:`${chrome('Paires minimales · [s] ou [z] ?','05 · Sons vibrants')}
+DECK.push({ theme:'light', trans:'slide', label:'La liaison',
+  notes:'Minutos 35 a 37. La liaison: una consonante final muda «despierta» cuando la palabra siguiente empieza por vocal (o por H muda). La S y la X se despiertan como abeja [z]. Dos ejemplos vienen de la fábula (vous‿êtes, des‿hôtes); les‿amis y deux‿enfants son de todos los días. La N también se enlaza: un‿arbre, en el primer verso. Un clic por ejemplo; toca para escuchar.',
+  html:`${chrome('La liaison',SEC(5))}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px;font-size:96px">La S se <em>réveille</em></h2>
+   <p class="p a-up d1" style="position:absolute;left:120px;top:280px;width:1600px">S ou X à la fin + voyelle au début du mot suivant → on relie avec <b class="vib">[z]</b>.</p>
+   <div class="abs" style="left:120px;top:410px;width:1680px;display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px">
+     ${[['vou<i class="hz">s</i>‿êtes','vous êtes','dans la fable'],['de<i class="hz">s</i>‿hôtes','des hôtes','dans la fable'],['le<i class="hz">s</i>‿amis','les amis',''],['deu<i class="hz">x</i>‿enfants','deux enfants','']]
+       .map((r,i)=>`<button class="b chip" data-s="${i+1}" data-fx="pop" data-c="vib" data-say="${r[1]}" style="padding:22px 40px"><span class="w" style="font-size:76px">${r[0]}</span><span class="ipa">${r[2] || '&nbsp;'}</span></button>`).join('')}</div>
+   <div class="abs b card" data-s="5" data-fx="blur" style="left:120px;top:830px;width:1680px;padding:26px 46px;font-family:var(--display);font-size:50px">Et la N ? <b class="nas">u<i class="hn">n</i>‿arbre</b> : la nasale garde son son… et la N passe au mot suivant.</div>` });
+
+DECK.push({ theme:'light', trans:'slide', label:'Un son de différence', bonus:true,
+  notes:'Minutos 37 a 38 (bonus). Pares mínimos: una sola S cambia el significado. Toca cada ficha para oír la palabra. Juego: di una palabra al azar y que levante la mano izquierda para la serpiente [s] y la derecha para la abeja [z].',
+  html:`${chrome('Paires minimales · [s] ou [z] ?',SEC(5))}
    <div class="abs" style="left:120px;top:140px;width:1680px;display:grid;grid-template-columns:1fr 1fr;gap:12px 60px;font-family:var(--display)">
      <div style="text-align:center;font-size:70px;color:var(--sif);font-weight:600">le serpent · [s]</div><div style="text-align:center;font-size:70px;color:var(--vib);font-weight:600">l’abeille · [z]</div></div>
    <div class="abs" style="left:120px;top:270px;width:1680px;display:grid;gap:20px">
@@ -554,35 +1099,90 @@ DECK.push({ theme:'light', trans:'slide', label:'Un son de différence',
          <button class="chip" data-c="sif" data-say="${r[0]}" style="flex-direction:row;align-items:baseline;gap:22px;padding:14px 34px"><span class="w">${r[0]}</span><span class="ipa">${r[1]}</span><span class="mono" style="font-size:22px;color:var(--oro2);margin-left:auto;margin-right:46px">${r[2]}</span></button>
          <button class="chip" data-c="vib" data-say="${r[3]}" style="flex-direction:row;align-items:baseline;gap:22px;padding:14px 34px"><span class="w">${r[3]}</span><span class="ipa">${r[4]}</span><span class="mono" style="font-size:22px;color:var(--oro2);margin-left:auto;margin-right:46px">${r[5]}</span></button></div>`).join('')}</div>` });
 
-/* 22 · Juego serpiente o abeja */
 DECK.push({ theme:'light', trans:'zoom', label:'Jeu · serpent ou abeille ?',
-  notes:'Minutos 50 a 54. Juego de cierre de la sección: aparece una palabra y deben decidir si lleva el sonido de la serpiente [s] o el de la abeja [z]. Primero que lo digan con la mano en la garganta y luego pulsan. Anota quién gana. Los aciertos suben el marcador.',
-  html:`${chrome('Jeu · [s] ou [z] ?','05 · Sons vibrants')}
-   <div id="quiz-sz" class="quiz abs" data-quiz="sz" style="left:120px;right:120px;top:150px;height:800px;text-align:center"></div>${CSSX}` });
+  notes:'Minutos 38 a 40. Juego de cierre de la S, con palabras de la fábula: ¿serpiente [s] o abeja [z]? Primero con la mano en la garganta, luego pulsa.',
+  html:`${chrome('Jeu · [s] ou [z] ?',SEC(5))}
+   <div class="quiz abs" data-quiz="sz" style="left:120px;right:120px;top:150px;height:800px;text-align:center"></div>${CSSX}` });
 
-/* 23 · Título bonus chuintantes */
-DECK.push({ theme:'dark', trans:'circle', label:'06 · Chut !', bonus:true,
-  notes:'BONUS (si hay tiempo; con la tecla B se salta). Chut ! es el gesto del dedo en los labios: es el sonido [ʃ] (ch). Su pareja con voz es [ʒ] (j). Es la misma historia de la serpiente y la abeja: misma posición, sin voz / con voz, pero con los labios hacia adelante.',
-  html:`<div class="bg"><div class="abs ghost" style="right:60px;top:-130px;font-family:var(--display);font-style:italic;font-size:820px;color:#fff;opacity:.07;line-height:1">06</div></div>
-   <div class="abs" style="left:120px;top:260px;width:1400px"><div class="lbl a-up">Bonus · si on a le temps</div>
-    <h1 class="h1 a-up d1" style="margin-top:24px"><em class="shimmer">Chut</em> !</h1>
-    <p class="lead a-up d3" style="margin-top:30px">Les lèvres en avant : [ʃ] et [ʒ].</p></div>
-   <div class="foot">Vive el francés</div>` });
+DECK.push(bravo(5, [
+  ['Je vibre comme l’abeille : [z].', 'Vibro como la abeja: el sonido [z], con voz.'],
+  ['Je sais quand la S devient Z : entre deux voyelles.', 'Sé cuándo la S suena Z.'],
+  ['Je relie les mots : les‿amis, vous‿êtes.', 'Hago el enlace entre palabras, la liaison.'] ],
+  'Fin de la etapa 5. Que diga los logros y tres palabras con la abeja: rose, maison, zéro. Felicítalo: la diferencia entre serpiente y abeja cambia el sentido de las palabras, y ya la domina.'));
+DECK.push(etapeT(6, 'Chut !<br><em class="shimmer">[ʃ] et [ʒ]</em>', 'Les lèvres en avant, comme pour un bisou.', 'Etapa 6. El gesto del dedo en los labios: «chut!». Es la misma historia que la serpiente y la abeja (sin voz / con voz), pero con los labios hacia adelante.'));
+DECK.push({ theme:'light', trans:'rise', label:'Comment faire [ʃ] [ʒ]',
+  notes:'Minutos 28 a 33. Clic 1: [ʃ] se hace como la [s] pero con la lengua un poco más atrás y los labios redondeados y hacia adelante; sin voz. Clic 2: [ʒ] es lo mismo con voz (la garganta vibra), como la «ll» rioplatense de «calle». Clic 3: las grafías. Error típico de hispanohablantes: decir «ch» como en «chocolate» en español [tʃ]; en francés no hay golpe de la T, es un soplo continuo.',
+  html:`${chrome('Comment faire « chut » ?',SEC(6))}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">Le même geste, <em>deux sons</em></h2>
+   <div class="abs b card" data-s="1" data-fx="right" style="left:120px;top:330px;width:820px;padding:34px 44px">
+     <div class="mono" style="font-size:120px;color:var(--chu);font-weight:700;line-height:1">[ʃ]</div>
+     <p class="p" style="font-size:34px;margin-top:14px">Lèvres en avant, langue un peu en arrière, <b>sans voix</b>. Un souffle continu : « chhhh ».</p>
+     <p class="p" style="font-size:30px;margin-top:10px;color:var(--oro2)">On écrit <b>ch</b> : chat, chocolat, dimanche.</p></div>
+   <div class="abs b card" data-s="2" data-fx="right" style="left:980px;top:330px;width:820px;padding:34px 44px">
+     <div class="mono" style="font-size:120px;color:var(--vib);font-weight:700;line-height:1">[ʒ]</div>
+     <p class="p" style="font-size:34px;margin-top:14px">Le même geste, <b>avec la voix</b> : la gorge vibre. « jjjj ».</p>
+     <p class="p" style="font-size:30px;margin-top:10px;color:var(--oro2)">On écrit <b>j</b>, <b>g</b> devant e, i, y, et <b>ge</b> devant a, o : jour, rouge, girafe, mangeons.</p></div>
+   <div class="abs b" data-s="3" data-fx="pop" style="left:120px;top:830px;width:1680px;font-family:var(--display);font-size:44px;font-style:italic;color:var(--chu)">⚠ « ch » français ≠ « ch » espagnol : pas de petit « t » au début. Chhh, pas tch !</div>` });
 
-/* 24 · Chuintantes */
-DECK.push({ theme:'light', trans:'rise', label:'[ʃ] et [ʒ]', bonus:true,
-  notes:'BONUS. [ʃ] se escribe CH (chat, chocolat, chercher, chut); [ʒ] se escribe J, o G delante de e/i (je, jour, rouge, manger, girafe). Es el mismo par «sin voz / con voz» de s-z, pero con los labios proyectados hacia adelante, como para decir «chut». Pares con la serpiente: chou/sous, chaud/seau, chant/sang.',
-  html:`${chrome('Sons chuintants · bonus','06 · Chut !')}
-   <div class="abs b" data-s="1" data-fx="left" style="left:120px;top:150px;width:800px"><div class="pill" style="--c:var(--chu)">sans voix</div><div style="font-family:var(--display);font-size:150px;color:var(--chu);line-height:1;font-weight:600;margin:6px 0 10px">ch <span class="mono" style="font-size:80px;color:var(--oro2)">[ʃ]</span></div>
-     <div class="cu" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">${[['chat','[ʃa]'],['chocolat','[ʃɔkɔla]'],['chercher','[ʃɛʁʃe]'],['chut','[ʃyt]']].map((w,i)=>chip(w[0],w[1],'chu',1)).join('').replace(/ b"/g,'"').replace(/data-fx="pop" data-s="1" /g,'')}</div></div>
-   <div class="abs b" data-s="2" data-fx="right" style="left:1000px;top:150px;width:800px"><div class="pill" style="--c:var(--chu)">avec voix</div><div style="font-family:var(--display);font-size:150px;color:var(--chu);line-height:1;font-weight:600;margin:6px 0 10px">j · g <span class="mono" style="font-size:80px;color:var(--oro2)">[ʒ]</span></div>
-     <div class="cu" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">${[['je','[ʒə]'],['jour','[ʒuʁ]'],['rouge','[ʁuʒ]'],['manger','[mɑ̃ʒe]'],['girafe','[ʒiʁaf]']].map((w,i)=>chip(w[0],w[1],'chu',2)).join('').replace(/ b"/g,'"').replace(/data-fx="pop" data-s="2" /g,'')}</div></div>
-   <div class="abs b" data-s="3" data-fx="blur" style="left:120px;top:935px;width:1680px;text-align:center;font-family:var(--display);font-size:48px"><span class="sif">sous [su]</span> → <span class="chu">chou [ʃu]</span> &nbsp;·&nbsp; <span class="sif">seau [so]</span> → <span class="chu">chaud [ʃo]</span> &nbsp;·&nbsp; <span class="sif">sang [sɑ̃]</span> → <span class="chu">chant [ʃɑ̃]</span></div>` });
+DECK.push({ theme:'light', trans:'slide', label:'Mots [ʃ] [ʒ]',
+  notes:'Minutos 33 a 38. Toca cada ficha para oírla y que repita. Rosa = [ʃ] sin voz; ámbar = [ʒ] con voz. Con la mano en la garganta.',
+  html:`${chrome('Mots avec [ʃ] et [ʒ]',SEC(6))}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">On <em>écoute</em> et on répète</h2>
+   <div class="abs" style="left:120px;top:330px;width:1680px;display:flex;flex-wrap:wrap;gap:24px">
+     ${chip('chat','[ʃa]','chu',1)}${chip('chocolat','[ʃɔkɔla]','chu',1)}${chip('chercher','[ʃɛʁʃe]','chu',1)}${chip('dimanche','[dimɑ̃ʃ]','chu',1)}${chip('machine','[maʃin]','chu',1)}
+     ${chip('jour','[ʒuʁ]','vib',2)}${chip('rouge','[ʁuʒ]','vib',2)}${chip('girafe','[ʒiʁaf]','vib',2)}${chip('manger','[mɑ̃ʒe]','vib',2)}${chip('bonjour','[bɔ̃ʒuʁ]','vib',2)}</div>` });
+
+DECK.push({ theme:'light', trans:'slide', label:'Paires [ʃ] [ʒ]',
+  notes:'Minutos 38 a 42. Pares mínimos: chou (col) / joue (mejilla); bouche (boca) / bouge (se mueve); cache (esconde) / cage (jaula); hache (hacha) / âge (edad). La boca no cambia: solo la voz.',
+  html:`${chrome('Un son de différence',SEC(6))}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">Sans voix, <em>avec voix</em></h2>
+   <div class="abs" style="left:120px;top:320px;width:1680px;display:grid;gap:22px">
+     ${[['chou','[ʃu] · col','joue','[ʒu] · mejilla'],['bouche','[buʃ] · boca','bouge','[buʒ] · se mueve'],['cache','[kaʃ] · esconde','cage','[kaʒ] · jaula'],['hache','[aʃ] · hacha','âge','[aʒ] · edad']]
+       .map((r,i)=>`<div class="b" data-s="${i+1}" data-fx="right" style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+         <button class="chip" data-c="chu" data-say="${r[0]}" style="flex-direction:row;align-items:baseline;gap:26px;padding:16px 36px"><span class="w">${r[0]}</span><span class="ipa">${r[1]}</span></button>
+         <button class="chip" data-c="vib" data-say="${r[2]}" style="flex-direction:row;align-items:baseline;gap:26px;padding:16px 36px"><span class="w">${r[2]}</span><span class="ipa">${r[3]}</span></button></div>`).join('')}</div>` });
+
+DECK.push({ theme:'light', trans:'zoom', label:'Jeu · [ʃ] ou [ʒ] ?',
+  notes:'Minutos 42 a 47. Que diga la palabra con la mano en la garganta y luego elija.',
+  html:`${chrome('Jeu · [ʃ] ou [ʒ] ?',SEC(6))}
+   <div class="quiz abs" data-quiz="cj" style="left:120px;right:120px;top:150px;height:800px;text-align:center"></div>${CSSX}` });
+
+DECK.push({ theme:'light', trans:'slide', label:'Virelangue [ʃ]',
+  notes:'Minutos 47 a 50. El trabalenguas más famoso de Francia. Lento, luego rápido. Archiduchesse = archiduquesa; sèches = secas.',
+  html:`${chrome('Virelangue',SEC(6))}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">Le plus célèbre <em>de France</em></h2>
+   <div class="abs b card" data-s="1" data-fx="blur" style="left:120px;top:340px;width:1680px;padding:40px 60px">
+     <div style="font-family:var(--display);font-size:80px;line-height:1.3">Les <i class="hc">ch</i>au<i class="hs">ss</i>ettes de l’ar<i class="hc">ch</i>idu<i class="hc">ch</i>e<i class="hs">ss</i>e<br>sont-elles <i class="hs">s</i>è<i class="hc">ch</i>es ? Ar<i class="hc">ch</i>i-<i class="hs">s</i>è<i class="hc">ch</i>es !</div>
+     <div style="display:flex;gap:18px;margin-top:30px"><button class="btn ghost" data-say="Les chaussettes de l'archiduchesse sont-elles sèches ? Archi-sèches !">♪ Écouter</button></div></div>` });
+
+DECK.push(bravo(6, [
+  ['Je prononce [ʃ] et [ʒ], sans « tch ».', 'Pronuncio [ʃ] y [ʒ] con los labios hacia adelante.'],
+  ['Je distingue chou et joue, cache et cage.', 'Distingo el mismo gesto sin voz y con voz.'],
+  ['Je dis le virelangue le plus célèbre de France.', 'Digo el trabalenguas más famoso de Francia.'] ],
+  'Fin de la etapa 6. Que lea los logros y diga una vez más «Les chaussettes de l’archiduchesse…». Felicítalo: ya tiene todas las consonantes difíciles.'));
+DECK.push(etapeT(7, 'Je lis<br><em class="shimmer">tout seul</em>', 'Tous les sons ensemble : on décode.', 'Etapa 7. Lectoescritura: juntamos todo lo aprendido. Primero el reto de lectura con vocales, combinaciones y nasales; luego el gran cuadro de las familias de sonidos y las frases con serpiente, abeja y chut. Siempre: leer en silencio, leer en voz alta, decodificar.'));
+DECK.push({ theme:'light', trans:'slide', label:'Le défi · lecture',
+  notes:'El primer reto de lectura (con lo de las etapas 1 a 3). Primero lectura individual en silencio, 30 segundos; luego en voz alta. Deja que se equivoque: la siguiente diapositiva decodifica cada sonido. Traducción: «Tú y yo amamos mucho el pan francés» y «Un niño importante entra en una fábrica». Atención a la trampa de la frase 2: «une» no es nasal.',
+  html:`${chrome('Le défi · lecture en voz alta', SEC(7))}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">À vous <em>de lire</em> !</h2>
+   <div class="abs" style="left:120px;top:380px;width:1680px;display:grid;gap:30px">
+     ${['Toi et moi, nous aimons beaucoup le pain français.', 'Un enfant important entre dans une usine.'].map((f, i) => `<div class="b card" data-s="${i + 1}" data-fx="right" style="display:grid;grid-template-columns:1fr 90px;align-items:center;padding:30px 50px"><div style="font-family:var(--display);font-size:72px;line-height:1.15">${f}</div><button class="btn ghost" style="padding:14px 22px;font-size:34px" data-say="${f}">♪</button></div>`).join('')}</div>` });
+const VC = t => `<i class="hv">${t}</i>`, NS = t => `<i class="hn">${t}</i>`;
+DECK.push({ theme:'light', trans:'zoom', label:'Tout ce que vous savez déjà',
+  notes:'Decodificación. Las frases aparecen coloreadas: dorado = combinación de vocales, azul = nasal, rosa = la U francesa. Un clic por frase y por línea de sonidos; vuelve a leerlas juntos. Mensaje: no hubo ni un solo sonido que no conociera ya. Esa era la promesa del principio.',
+  html:`${chrome('Le décodage', SEC(7))}
+   <div class="abs" style="left:120px;top:140px;display:flex;gap:30px;font-family:var(--mono);font-size:26px;letter-spacing:.06em"><span class="hv">combinaison</span><span class="hn">nasale</span><span class="hc">u [y]</span></div>
+   <div class="abs" style="left:120px;top:250px;width:1680px;display:grid;gap:26px">
+     <div class="b card" data-s="1" data-fx="blur" style="padding:26px 50px"><div style="font-family:var(--display);font-size:68px;line-height:1.25">T${VC('oi')} et m${VC('oi')}, n${VC('ou')}s ${VC('ai')}m${NS('on')}s b${VC('eau')}c${VC('ou')}p le p${NS('ain')} fr${NS('an')}ç${VC('ai')}s.</div>
+       <div class="b mono" data-s="2" data-fx="blur" style="font-size:24px;color:var(--oro2);margin-top:10px">oi [wa] · oi [wa] · ou [u] · ai [ɛ] · on [ɔ̃] · eau [o] · ou [u] · ain [ɛ̃] · an [ɑ̃] · ai [ɛ]</div></div>
+     <div class="b card" data-s="3" data-fx="blur" style="padding:26px 50px"><div style="font-family:var(--display);font-size:68px;line-height:1.25">${NS('Un')} ${NS('en')}f${NS('an')}t ${NS('im')}port${NS('an')}t ${NS('en')}tre d${NS('an')}s <span style="text-decoration:underline wavy var(--chu);text-underline-offset:12px">une</span> <i class="hc">u</i>sine.</div>
+       <div class="b mono" data-s="4" data-fx="blur" style="font-size:24px;color:var(--oro2);margin-top:10px">un [œ̃] · en [ɑ̃] · an [ɑ̃] · im [ɛ̃] · an [ɑ̃] · en [ɑ̃] · an [ɑ̃] · une : pas de nasale ! · u [y]</div></div></div>
+   <div class="abs b" data-s="5" data-fx="pop" style="left:120px;top:900px;width:1680px;text-align:center;font-family:var(--display);font-size:50px;font-style:italic;color:var(--oro)">Pas un seul son nouveau : tout était déjà dans vos oreilles.</div>` });
 
 /* 25 · El gran cuadro */
 DECK.push({ theme:'light', trans:'flip', label:'Le grand tableau',
   notes:'Minutos 54 a 56. Resumen de las cuatro familias, con su color, su símbolo y tres palabras. Un clic por familia. Pide que cada alumno diga una palabra de cada familia. Mensaje: cuatro familias, un mismo método: escuchar, imitar, recomenzar.',
-  html:`${chrome('Tout ce que nous savons','Récapitulatif')}
+  html:`${chrome('Tout ce que nous savons',SEC(7))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px;font-size:96px">Quatre <em>familles</em> de sons</h2>
    <div class="abs" style="left:120px;top:340px;width:1680px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px">
      ${[['nas','[ɑ̃] [ɛ̃] [ɔ̃] [œ̃]','Les nasales','l’air par le nez','enfant · pain · bon · un'],['sif','[s]','Le serpent','sans voix','sac · merci · poisson'],['vib','[z]','L’abeille','avec voix','rose · maison · zéro'],['chu','[ʃ] [ʒ]','Chut !','lèvres en avant','chat · jour · rouge']]
@@ -598,7 +1198,7 @@ const FR = [
   'Chut ! Les enfants chantent dans la maison.' ];
 DECK.push({ theme:'light', trans:'slide', label:'À vous de lire !',
   notes:'Minutos 56 a 58. Primero lectura en silencio, 30 segundos. Luego voluntarios en voz alta. Deja que se equivoquen: la siguiente diapositiva decodifica cada sonido con color. Pulsa el altavoz si quieres oír la frase.',
-  html:`${chrome('À vous de lire !','Défi final')}
+  html:`${chrome('À vous de lire !',SEC(7))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">À vous <em>de lire</em> !</h2>
    <div class="abs" style="left:120px;top:330px;width:1680px;display:grid;gap:22px">
      ${FR.map((f,i)=>`<div class="b card" data-s="${i+1}" data-fx="right" style="display:grid;grid-template-columns:1fr 90px;align-items:center;padding:22px 50px"><div style="font-family:var(--display);font-size:68px;line-height:1.1">${f}</div><button class="btn ghost" style="padding:14px 22px;font-size:34px" data-say="${f}">♪</button></div>`).join('')}</div>` });
@@ -611,25 +1211,23 @@ const DEC = [
   '<i class="hc">Ch</i>ut ! Le<i class="hz">s</i> <i class="hn">en</i>f<i class="hn">an</i>ts <i class="hc">ch</i><i class="hn">an</i>tent d<i class="hn">ans</i> la mai<i class="hz">s</i><i class="hn">on</i>.' ];
 DECK.push({ theme:'light', trans:'zoom', label:'Décodage',
   notes:'Minutos 58 a 59. Las mismas frases, ahora con los sonidos en color: azul = nasal, verde = serpiente [s], ámbar = abeja [z], rosa = chut [ʃ]/[ʒ]. Un clic por frase. Mensaje final: no hay nada que no hayan aprendido hoy.',
-  html:`${chrome('Tout ce que vous savez déjà','Décodage')}
+  html:`${chrome('Tout ce que vous savez déjà',SEC(7))}
    <div class="abs" style="left:120px;top:140px;display:flex;gap:30px;font-family:var(--mono);font-size:26px;letter-spacing:.06em">
      <span class="hn">nasale</span><span class="hs">[s] serpent</span><span class="hz">[z] abeille</span><span class="hc">[ʃ] [ʒ] chut</span></div>
    <div class="abs" style="left:120px;top:270px;width:1680px;display:grid;gap:22px">
      ${DEC.map((f,i)=>`<div class="b card" data-s="${i+1}" data-fx="blur" style="padding:22px 50px"><div style="font-family:var(--display);font-size:66px;line-height:1.2">${f}</div></div>`).join('')}</div>
    <div class="abs b" data-s="5" data-fx="pop" style="left:120px;top:925px;width:1680px;text-align:center;font-family:var(--display);font-size:50px;font-style:italic;color:var(--oro)">Rien de nouveau… tout était déjà dans vos oreilles.</div>` });
 
+DECK.push(bravo(7, [
+  ['Je reconnais toutes les familles de sons.', 'Reconozco todas las familias de sonidos: vocales, nasales, serpiente, abeja y chut.'],
+  ['Je lis des phrases entières à voix haute.', 'Leo frases completas en voz alta.'],
+  ['Je décode chaque son, tout seul.', 'Descifro cada sonido por mi cuenta.'] ],
+  'Fin de la etapa 7. Momento clave: ya lee solo. Que diga los logros en voz alta y relea su frase favorita. Felicítalo de forma especial: es la mitad del camino hacia la fábula.'));
+DECK.push(etapeT(8, 'L’accent<br><em class="shimmer">et le rythme</em>', 'Le français a une musique très régulière.', 'Etapa 8. Objetivo: adquirir la acentuación del francés. Los hispanohablantes suelen poner demasiados acentos en una frase; aquí aprendemos a dejar solo uno, al final de cada grupo. Las pistas de audio suenan con un clic.'));
 /* ═══ C · ACENTO, RITMO Y SILABACIÓN (Fiche 1) ═══ */
-DECK.push({ theme:'dark', trans:'circle', label:'07 · Le rythme',
-  notes:'Minuto 55. Transición al bloque de la Fiche 1. Objetivo: adquirir el ritmo, la silabación y la acentuación del francés. Los hispanohablantes suelen poner demasiados acentos en una frase; hoy aprendemos a dejar solo uno al final de cada grupo.',
-  html:`<div class="bg"><div class="abs ghost" style="right:60px;top:-120px;font-family:var(--display);font-style:italic;font-size:820px;color:#fff;opacity:.07;line-height:1">07</div></div>
-   <div class="abs" style="left:120px;top:330px;width:1500px"><div class="lbl a-up">Troisième partie · Fiche 1</div>
-    <h1 class="h1 a-up d1" style="margin-top:24px">L’accent, le rythme<br><em class="shimmer">et la syllabation</em></h1>
-    <p class="lead a-up d3" style="margin-top:36px">Le français a une musique très régulière.</p></div>
-   <div class="foot">Vive el francés</div>` });
-
 DECK.push({ theme:'light', trans:'rise', label:'L’accent : toujours à la fin',
   notes:'Minutos 55 a 60. La explicación central. Clic 1: en español el acento cambia de lugar según la palabra (CA-sa, ca-FÉ, MÉ-di-co). Clic 2: en francés el acento cae SIEMPRE en la última sílaba pronunciada: mai-SON, ca-FÉ, mé-de-CIN. Clic 3: y no es un golpe fuerte, sino una sílaba un poco más larga, sin emoción. Clic 4: error típico: acentuar cada palabra como en español. En francés, todas las sílabas iguales y solo la última se alarga.',
-  html:`${chrome('Où tombe l’accent ?','07 · Accent et rythme')}
+  html:`${chrome('Où tombe l’accent ?',SEC(8))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">L’accent tombe <em>à la fin</em></h2>
    <div class="abs b card" data-s="1" data-fx="right" style="left:120px;top:330px;width:820px;padding:30px 44px">
      <div class="mono" style="font-size:28px;color:var(--oro2);letter-spacing:.12em">EN ESPAGNOL · ÇA BOUGE</div>
@@ -642,7 +1240,7 @@ DECK.push({ theme:'light', trans:'rise', label:'L’accent : toujours à la fin'
 
 DECK.push({ theme:'light', trans:'slide', label:'Activité 1 · Les pays',
   notes:'Minutos 60 a 70. Actividad 1 de la ficha, en tres escuchas antes de ver nada. Clic 1: primera escucha sin leer, ¿cuántos países reconocen? Clic 2: segunda escucha, que anoten los que reconocen. Clic 3: tercera escucha, que verifiquen sus notas. Clics 4 a 6: la corrección, los 25 países con la sílaba acentuada en dorado; luego repetir uno por uno, sin emoción, como quien lee una lista. Fíjate en Danemark, Portugal, Luxembourg: en español el acento va en otro lugar.',
-  html:`${chrome('Activité 1 · Piste 1','07 · Accent et rythme')}
+  html:`${chrome('Activité 1 · Piste 1',SEC(8))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">L’Europe <em>à la française</em></h2>
    <div class="abs" style="left:120px;top:330px;width:1680px">
      ${[['1<sup>re</sup> écoute', 'Écoutez sans rien écrire. Combien de pays reconnaissez-vous ?'], ['2<sup>e</sup> écoute', 'Notez les pays que vous reconnaissez.'], ['3<sup>e</sup> écoute', 'Vérifiez vos notes… puis on corrige ensemble !']]
@@ -655,7 +1253,7 @@ DECK.push({ theme:'light', trans:'slide', label:'Activité 1 · Les pays',
 
 DECK.push({ theme:'light', trans:'wipe', label:'Activité 2 · Le groupe grandit',
   notes:'Minutos 67 a 75. Actividad 2. Explicación: el acento no es de la palabra sino del GRUPO. Cuando el grupo crece, el acento se desplaza al final. Marquen el ritmo con la mano en la mesa: 1-2-3, 1-2-3-4, 1-2-3-4-5, y luego la frase con el mismo golpe. Un solo aliento por frase. Pista 2.',
-  html:`${chrome('Activité 2 · Piste 2','07 · Accent et rythme')}
+  html:`${chrome('Activité 2 · Piste 2',SEC(8))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">L’accent <em>se déplace</em></h2>
    <div class="abs" style="left:120px;top:300px;width:1680px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
      ${[['J’ai deux <b>chats</b>.','J’ai deux beaux <b>chats</b>.','J’ai deux beaux chats <b>gris</b>.'],['J’aime mar<b>cher</b>.','J’aime bien mar<b>cher</b>.','J’aime bien marcher <b>vite</b>.'],['Il vient <b>voir</b>.','Il vient voir <b>Jean</b>.','Il vient revoir Jean-<b>Paul</b>.']]
@@ -667,7 +1265,7 @@ DECK.push({ theme:'light', trans:'wipe', label:'Activité 2 · Le groupe grandit
 
 DECK.push({ theme:'light', trans:'slide', label:'Activité 3 · Même longueur',
   notes:'Minutos 75 a 85. Actividad 3: grupos del mismo largo. Un clic por columna: ritmo de 2, de 3, de 4, de 5 sílabas. Que repita después de la pista marcando las sílabas con los dedos. Observa en la columna de 3: «je n’crois pas»: la e de «ne» desaparece al hablar, y eso cambia el número de sílabas.',
-  html:`${chrome('Activité 3 · Piste 3','07 · Accent et rythme')}
+  html:`${chrome('Activité 3 · Piste 3',SEC(8))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">Le même <em>nombre de pas</em></h2>
    <div class="abs" style="left:120px;top:290px;width:1680px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
      ${[['2','ta-TA',['bonjour','merci','pardon','demain','il dort']],['3','ta-ta-TA',['aujourd’hui','mercredi','ça va bien','à bientôt','je n’sais pas']],['4','ta-ta-ta-TA',['j’ai essayé','j’ai étudié','c’est terminé','j’ai entendu','je n’ai rien dit']],['5','ta-ta-ta-ta-TA',['elle a essayé','il a tout compris','j’ai bien réfléchi','c’est très important','on a tout donné']]]
@@ -676,9 +1274,15 @@ DECK.push({ theme:'light', trans:'slide', label:'Activité 3 · Même longueur',
          ${c[2].map(w=>`<button class="chip" data-c="nas" data-say="${w}" style="display:block;width:100%;margin-top:10px;padding:10px 18px"><span class="w" style="font-size:40px">${w}</span></button>`).join('')}</div>`).join('')}</div>
    <div class="abs" style="left:120px;top:960px">${piste(3,'Piste 3 · les rythmes')}</div>` });
 
+DECK.push(bravo(8, [
+  ['Je sais où tombe l’accent : toujours à la fin.', 'Sé dónde cae el acento: siempre al final del grupo.'],
+  ['Je reconnais les pays d’Europe à l’oral.', 'Reconozco los países de Europa al oído.'],
+  ['Je parle avec la musique du français.', 'Hablo con la música del francés: todas las sílabas iguales, la última más larga.'] ],
+  'Fin de la etapa 8. Que lea los logros marcando el ritmo con la mano, con el acento al final de cada frase. Felicítalo: ya no habla francés con música española.'));
+DECK.push(etapeT(9, 'La syllabe<br><em class="shimmer">française</em>', 'On découpe, on compte, on enchaîne.', 'Etapa 9. Silabación: la sílaba abierta, el encadenamiento, la e muda y los grupos de soplo. Luego las actividades 4 a 7 y el juego de las sílabas.'));
 DECK.push({ theme:'light', trans:'rise', label:'La syllabe française',
   notes:'Minutos 85 a 90. Explicación antes de la Actividad 4. Clic 1: la sílaba francesa tiende a ser abierta, consonante más vocal: ma-ri, pe-tit. Clic 2: las palabras se encadenan: la consonante final se pega a la vocal siguiente (il‿a → i-la; vous‿avez → vou-za-vez). Clic 3: la e muda: se puede pronunciar o no, y eso cambia el número de sílabas. Ejemplo de la ficha: «Je m’appelle Julie Manon» = 7 sílabas (je-ma-pelle-ju-lie-ma-non) o 6 si la e no se pronuncia (jma-pelle…). Clic 4: los grupos de soplo: 3 + 4, o 2 + 4.',
-  html:`${chrome('Compter les syllabes','07 · Syllabation')}
+  html:`${chrome('Compter les syllabes',SEC(9))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">Comment on <em>découpe</em></h2>
    <div class="abs" style="left:120px;top:310px;width:1680px;display:grid;gap:22px">
      <div class="b card" data-s="1" data-fx="right" style="padding:24px 44px;font-size:40px"><b>Syllabe ouverte :</b> consonne + voyelle. <span class="mono" style="color:var(--oro)">ma-ri · pe-tit · ca-fé</span></div>
@@ -700,7 +1304,7 @@ const SYL = [
   ['Il m’a promis de rester ici s’il faisait beau.','il-ma-pro-mis-de-res-ter-i-ci / sil-fai-sait-beau','13'] ];
 DECK.push({ theme:'light', trans:'slide', label:'Activité 4 · Compter',
   notes:'Minutos 90 a 98. Actividad 4. Pista 4: escuchar cada frase y anotar el número de sílabas, luego los grupos de soplo. Un clic revela el conteo de cada frase. Los números dependen de la e muda: se aceptan las dos versiones. Corrección: la ficha dice «un douche»; lo correcto es «une douche».',
-  html:`${chrome('Activité 4 · Piste 4','07 · Syllabation')}
+  html:`${chrome('Activité 4 · Piste 4',SEC(9))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:120px">Combien de <em>syllabes</em> ?</h2>
    <div class="abs" style="left:120px;top:260px;width:1680px;display:grid;grid-template-columns:1fr 1fr;gap:14px 40px">
      ${SYL.map((s,i)=>`<div class="card" style="padding:14px 26px"><div style="font-family:var(--display);font-size:36px;line-height:1.2"><b class="mono" style="color:var(--oro2);font-size:24px">${'abcdefghij'[i]}.</b> ${s[0]}</div>
@@ -709,7 +1313,7 @@ DECK.push({ theme:'light', trans:'slide', label:'Activité 4 · Compter',
 
 DECK.push({ theme:'light', trans:'wipe', label:'Activité 5 · À l’envers',
   notes:'Minutos 98 a 104. Actividad 5: el corte regresivo. Se pronuncia la frase empezando por la ÚLTIMA sílaba y se van añadiendo hacia atrás, así la última siempre queda acentuada. Clics 1 a 5: el ejemplo de la ficha. Clic 6: las seis frases para que lo haga ella.',
-  html:`${chrome('Activité 5 · Découpage régressif','07 · Syllabation')}
+  html:`${chrome('Activité 5 · Découpage régressif',SEC(9))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">On commence <em>par la fin</em></h2>
    <div class="abs" style="left:120px;top:300px;width:900px;font-family:var(--display);font-size:56px;line-height:1.45;text-align:right">
      ${['diante','tu-diante','té-tu-diante','lè-té-tu-diante','e-lè-té-tu-diante'].map((l,i)=>`<div class="b" data-s="${i+1}" data-fx="right">${l.replace(/diante/,'<b style="color:var(--oro)">diante</b>')}</div>`).join('')}
@@ -720,7 +1324,7 @@ DECK.push({ theme:'light', trans:'wipe', label:'Activité 5 · À l’envers',
 
 DECK.push({ theme:'light', trans:'zoom', label:'Activité 6 · La comptine',
   notes:'Minutos 104 a 108. Actividad 6. Pista 5: la cancioncita infantil. Marcar el ritmo con las palmas: cada verso tiene el mismo pulso y el acento cae al final (trois, bois, six, cerises…). Primero escuchar, luego cantarla juntos. Si hay tiempo, la pista extra trae dos canciones tradicionales más.',
-  html:`${chrome('Activité 6 · Piste 5','07 · Rythme')}
+  html:`${chrome('Activité 6 · Piste 5',SEC(9))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">Rythmez <em>la comptine</em> 👏</h2>
    <div class="abs b card" data-s="1" data-fx="blur" style="left:120px;top:310px;width:1680px;padding:36px 60px;display:grid;grid-template-columns:1fr 1fr;gap:20px 80px;font-family:var(--display);font-size:56px;line-height:1.4">
      <div>Un, deux, <b style="color:var(--oro)">trois</b><br>Nous irons au <b style="color:var(--oro)">bois</b></div>
@@ -731,7 +1335,7 @@ DECK.push({ theme:'light', trans:'zoom', label:'Activité 6 · La comptine',
 
 DECK.push({ theme:'light', trans:'rise', label:'Activité 7 · Le sens',
   notes:'Minutos 108 a 112. Actividad 7: el ritmo cambia el sentido. Clic por par. 1) Me había ido hacía mucho y me esperaban / Me había ido; hacía mucho que me esperaban. 2) Solo los niños cansados dejaron de jugar / Todos los niños, que estaban cansados, dejaron de jugar. 3) No quiero morir tonto / No quiero morir, ¡imbécil! 4) Trabaja tan bien que lo logró / Trabaja; por eso lo logró. La pista 6 no venía con los audios: léelas tú marcando la pausa. Clic 5: que ella invente dos sentidos para cada frase de la parte B (ejemplos: «Maxime, va manger ton dessert» / «Maxime va manger ton dessert»; «Non, ce n’est pas le gâteau…» / «Non ce n’est pas le gâteau…»).',
-  html:`${chrome('Activité 7 · Rythme et sens','07 · Rythme')}
+  html:`${chrome('Activité 7 · Rythme et sens',SEC(9))}
    <h2 class="h2 a-up" style="position:absolute;left:120px;top:120px">Une virgule, <em>un autre sens</em></h2>
    <div class="abs" style="left:120px;top:250px;width:1680px;display:grid;gap:16px">
      ${[['J’étais parti depuis longtemps, on m’attendait.','J’étais parti, depuis longtemps on m’attendait.'],['Les enfants qui étaient fatigués s’arrêtèrent de jouer.','Les enfants, qui étaient fatigués, s’arrêtèrent de jouer.'],['Je ne veux pas mourir imbécile !','Je ne veux pas mourir, imbécile !'],['Il travaille si bien qu’il a réussi.','Il travaille, si bien qu’il a réussi.']]
@@ -740,33 +1344,147 @@ DECK.push({ theme:'light', trans:'rise', label:'Activité 7 · Le sens',
 
 DECK.push({ theme:'light', trans:'zoom', label:'Jeu · combien de syllabes ?',
   notes:'Minutos 112 a 115. Juego de cierre: contar las sílabas marcando con los dedos, luego elegir. Todas salen de la Actividad 3.',
-  html:`${chrome('Jeu · combien de syllabes ?','07 · Syllabation')}
+  html:`${chrome('Jeu · combien de syllabes ?',SEC(9))}
    <div class="quiz abs" data-quiz="syl" style="left:120px;right:120px;top:150px;height:800px;text-align:center"></div>${CSSX}` });
+DECK.push(bravo(9, [
+  ['Je compte les syllabes d’une phrase.', 'Cuento las sílabas de una frase.'],
+  ['Je relie les mots : il‿a → i-la.', 'Encadeno las palabras como un francés.'],
+  ['Je rythme une comptine.', 'Le doy ritmo a una canción infantil.'] ],
+  'Fin de la etapa 9. Que lea los logros y cante la comptine una última vez. Anuncia la última etapa con entusiasmo: «Ahora, la fábula».'));
+/* ── 5. LE CORBEAU ET LE RENARD ── */
+const FABLE = ['Maître Corbeau, sur un arbre perché,', 'Tenait en son bec un fromage.', 'Maître Renard, par l’odeur alléché,', 'Lui tint à peu près ce langage :',
+  '« Hé ! bonjour, Monsieur du Corbeau.', 'Que vous êtes joli ! que vous me semblez beau !', 'Sans mentir, si votre ramage', 'Se rapporte à votre plumage,', 'Vous êtes le Phénix des hôtes de ces bois. »',
+  'À ces mots le Corbeau ne se sent pas de joie ;', 'Et pour montrer sa belle voix,', 'Il ouvre un large bec, laisse tomber sa proie.', 'Le Renard s’en saisit, et dit : « Mon bon Monsieur,',
+  'Apprenez que tout flatteur', 'Vit aux dépens de celui qui l’écoute :', 'Cette leçon vaut bien un fromage, sans doute. »', 'Le Corbeau, honteux et confus,', 'Jura, mais un peu tard, qu’on ne l’y prendrait plus.'];
+DECK.push(Object.assign(etapeT(10, 'Le Corbeau<br><em class="shimmer">et le Renard</em>', 'Jean de La Fontaine', 'Etapa 10, la meta del módulo: Le Corbeau et le Renard, de La Fontaine. Pregunta qué ve en la ilustración: el cuervo, el queso, el zorro que mira desde abajo. Todo lo aprendido en las nueve etapas sirve aquí: escuchar, cazar los sonidos, decodificar verso por verso y leer.'), {}));
+DECK[DECK.length - 1].html = DECK[DECK.length - 1].html.replace('width:1400px', 'width:920px') + `<div class="abs a-fade d2" style="left:1080px;top:300px;width:720px;border-radius:36px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45);border:3px solid rgba(217,189,134,.5)">${FABLE_SVG}</div>`;
+/* la caza de sonidos sobre los cuatro primeros versos (capas acumulativas) */
+const W = (t, c) => `<span class="w ${c}">${t}</span>`;
+const HUNT = [
+  `${W('M','')}${W('aî','c-cmp c-eo')}${W('tr','')}${W('e','c-mu')} ${W('C','')}${W('or','')}${W('b','')}${W('eau','c-cmp')}, ${W('s','c-s')}${W('ur','')} ${W('un','c-nas')} ${W('arbr','')}${W('e','c-mu')} ${W('p','')}${W('e','c-eo')}${W('rch','')}${W('é','c-ef')},`,
+  `${W('T','')}${W('e','')}${W('n','')}${W('ai','c-cmp c-eo')}${W('t','c-mu')} ${W('en','c-nas')} ${W('s','c-s')}${W('on','c-nas')} ${W('b','')}${W('e','c-eo')}${W('c','')} ${W('un','c-nas')} ${W('fromag','')}${W('e','c-mu')}.`,
+  `${W('M','')}${W('aî','c-cmp c-eo')}${W('tr','')}${W('e','c-mu')} ${W('Re','')}${W('nar','')}${W('d','c-mu')}, ${W('par','')} ${W('l’od','')}${W('eu','c-cmp')}${W('r','')} ${W('all','')}${W('é','c-ef')}${W('ch','')}${W('é','c-ef')},`,
+  `${W('L','')}${W('ui','')} ${W('t','')}${W('in','c-nas')}${W('t','c-mu')} ${W('à','')} ${W('p','')}${W('eu','c-cmp')} ${W('pr','')}${W('è','c-eo')}${W('s','c-mu')} ${W('c','c-s')}${W('e','')} ${W('l','')}${W('an','c-nas')}${W('gag','')}${W('e','c-mu')} :`];
+DECK.push({ theme:'light', trans:'zoom', label:'La chasse aux sons',
+  notes:'Minutos 44 a 47. Los cuatro primeros versos (la primera parte de la fábula). Cada clic enciende una familia de sonidos: 1) combinación de vocales (dorado), 2) nasales (azul), 3) serpiente [s] (verde), 4) la E abierta (rosa) y la E cerrada (verde oscuro), 5) letras mudas (tachadas). Antes de cada clic, pregunta: «¿Dónde ves una combinación? ¿Dónde hay una nasal?». Que las encuentre primero.',
+  html:`${chrome('Étape 2 · identifier les sons',SEC(10))}
+   <h2 class="h3 a-up" style="position:absolute;left:120px;top:130px;font-size:84px">La chasse <em>aux sons</em></h2>
+   <i class="mk k1" data-s="1"></i><i class="mk k2" data-s="2"></i><i class="mk k3" data-s="3"></i><i class="mk k4" data-s="4"></i><i class="mk k5" data-s="5"></i>
+   <div class="abs legend" style="left:120px;top:260px;width:1680px">
+     <span class="b" data-s="1" data-fx="pop" style="background:color-mix(in srgb,var(--oro) 26%,transparent);color:var(--oro2)">combinaison des voyelles</span>
+     <span class="b" data-s="2" data-fx="pop" style="background:color-mix(in srgb,var(--nas) 22%,transparent);color:var(--nas)">nasales · règle n° 1</span>
+     <span class="b" data-s="3" data-fx="pop" style="background:color-mix(in srgb,var(--sif) 22%,transparent);color:var(--sif)">[s] serpent</span>
+     <span class="b" data-s="4" data-fx="pop" style="box-shadow:inset 0 -8px 0 color-mix(in srgb,var(--chu) 45%,transparent)">E ouvert [ɛ]</span>
+     <span class="b" data-s="4" data-fx="pop" style="box-shadow:inset 0 -8px 0 color-mix(in srgb,var(--bosque) 45%,transparent)">E fermé [e]</span>
+     <span class="b" data-s="5" data-fx="pop" style="text-decoration:line-through;color:#8a9a93">lettres muettes</span></div>
+   <div class="abs hunt card" style="left:120px;top:350px;width:1680px;padding:34px 56px;font-family:var(--display);font-size:74px;line-height:1.5">${HUNT.join('<br>')}</div>` });
 
-DECK.push({ theme:'light', trans:'slide', label:'À retenir',
-  notes:'Minutos 115 a 118. Lo que se lleva hoy y cómo practicar en casa: volver a escuchar las pistas en esta presentación, grabarse en el ejercicio de las vocales de su espacio. Próxima clase: la R.',
-  html:`${chrome('À retenir','Bilan')}
-   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">Ce que vous <em>emportez</em></h2>
-   <div class="abs" style="left:120px;top:320px;width:1680px;display:grid;gap:22px">
-     ${['<b>[s] / [z]</b> et <b>[ʃ] / [ʒ]</b> : même bouche, la voix fait la différence.','<b>L’accent</b> tombe sur la dernière syllabe du groupe, sans insistance.','<b>Le rythme</b> est régulier : toutes les syllabes égales, la dernière un peu plus longue.','<b>Les syllabes</b> s’enchaînent, et le « e » muet peut disparaître.']
-       .map((t,i)=>`<div class="b card" data-s="${i+1}" data-fx="right" style="padding:24px 44px;font-size:42px">${t}</div>`).join('')}</div>` });
+/* decodificación verso por verso, al estilo de la clase */
+function decode(o){ const n = o.steps.length;
+  return { theme:'light', trans:'slide', label:o.lab, notes:o.notes,
+    html:`${chrome(o.lab,'05 · La fable · décodage')}
+     <div class="abs verse" style="left:120px;top:230px;width:1680px">${o.verse}</div>
+     ${o.steps.map((s,i)=>`<div class="b card ex" data-s="${i+1}" data-until="${i+2}" data-fx="right"><div class="g">${s[0]}<small>${s[1]}</small></div><div class="t">${s[2]}</div></div>`).join('')}
+     <div class="res b" data-s="${n+1}" data-fx="blur"><div class="lbl" style="margin-bottom:22px">je lis</div><div class="syl">${o.syl}</div>
+       <div style="margin-top:44px;display:flex;gap:18px;justify-content:center"><button class="btn gold" data-say="${o.say}">▶ Écouter le vers</button></div></div>` }; }
+const sg = (k, t, mute) => `<span class="sg${mute ? ' mute' : ''}" data-s="${k}" data-until="${k + 1}">${t}</span>`;
+const lk = (k) => `<span class="sg lk" data-s="${k}" data-until="${k + 1}"> </span>`;
 
-DECK.push({ theme:'dark', trans:'zoom', label:'Merci',
-  notes:'Minutos 118 a 120. Cierre. «Merci beaucoup»: el acento en «coup». Anuncia la próxima: el R, la reina de los sonidos.',
-  html:`<canvas id="confetti" width="1920" height="1080" class="abs" style="left:0;top:0;pointer-events:none"></canvas>
-   <div class="abs" style="left:120px;top:250px;width:1500px">
-     <h1 class="h1 a-up" style="font-size:190px">Merci beau<em class="shimmer">coup</em> !</h1>
-     <div class="b" data-s="1" data-fx="blur" style="font-family:var(--display);font-style:italic;font-size:78px;color:var(--oro-claro);margin-top:6px">À bien<u>tôt</u></div>
-     <div class="rule b" data-s="1" data-fx="wipe"></div>
-     <p class="lead b" data-s="2" style="margin-top:20px">Prochaine étape : <em class="i" style="color:var(--oro-claro)">le R, la reine des sons</em>.</p></div>
+DECK.push(decode({ lab:'Vers 1 · Maître Corbeau',
+  verse:`${sg(1,'Maî')}${sg(2,'tre',1)} ${sg(3,'Corb')}${sg(4,'eau')}, ${sg(5,'sur')}${lk(6)}${sg(7,'un')}${lk(8)}${sg(9,'arbre')} ${sg(10,'per')}${sg(11,'ché')},`,
+  steps:[['AÎ','[ɛ]','Identifico la combinación <b>A + I</b> (aquí con acento circunflejo): me da el sonido <b>E</b>, abierta.'],
+    ['TRE','( e )','En la sílaba <b>TRE</b>, la <b>E final sin tilde no se pronuncia</b>. Hago énfasis en la última consonante visible, la <b>R</b>. Esta palabra me da el sonido <b>maître</b>.'],
+    ['COR','[kɔʁ]','<b>O</b> abierta y <b>R</b> gutural, desde el fondo de la garganta.'],
+    ['EAU','[o]','Identifico <b>E + A + U</b>: tres letras, <b>un solo sonido O</b>. Corbeau.'],
+    ['SUR','[syʁ]','La <b>U</b> francesa: la posición de la <b>I</b> con los labios redondos y cerrados. <b>R</b> gutural.'],
+    ['R ‿ UN','','La R se une a la vocal que sigue: <b>su‿run</b>. Las palabras se encadenan, sin cortes.'],
+    ['UN','règle n° 1','Nasal <b>UN</b>: la pronuncio como el número <b>1</b>.'],
+    ['N ‿ A','liaison','<b>Liaison</b>: la N de <b>un</b> pasa a <b>arbre</b>: un‿narbre.'],
+    ['ARBRE','( e )','<b>AR</b> y <b>BRE</b>: la E final es muda, apoyo la voz en la <b>R</b> final.'],
+    ['PER','[ɛ]','<b>Perché</b> tiene dos E. La primera no tiene tilde, pero va seguida de <b>dos consonantes</b> (R y CH): es <b>abierta</b>.'],
+    ['CHÉ','[e]','<b>CH</b> suena como «chut» [ʃ]. La segunda E lleva <b>tilde aguda</b> (é): es la E <b>cerrada</b>, como la española.']],
+  syl:'Maî·tr<span class="hm">e</span> Cor·beau, <i>|</i> su·r‿un‿ar·br<span class="hm">e</span> <i>|</i> per·ché', say:'Maître Corbeau, sur un arbre perché,',
+  notes:'Minutos 47 a 50. Decodificación al estilo de la clase: cada clic ilumina un trozo del verso y explica qué identifico y qué sonido me da. Deja que diga primero qué ve. Último clic: el verso entero por sílabas, con las letras mudas en gris, y el botón para escucharlo.' }));
+
+DECK.push(decode({ lab:'Vers 2 · Tenait en son bec',
+  verse:`${sg(1,'Te')}${sg(2,'nait')}${lk(3)}${sg(4,'en')} ${sg(5,'son')} ${sg(6,'bec')} ${sg(7,'un')} ${sg(8,'fromage')}.`,
+  steps:[['TE','[tə]','<b>TE</b>: E sin tilde al final de la sílaba. Es una E <b>suave</b>, muy corta.'],
+    ['AIT','[ɛ]','<b>A + I</b> me da la <b>È abierta</b>. La <b>T final</b> no se pronuncia: tenai(t).'],
+    ['T ‿ EN','opcional','Puedo enlazar la T con la palabra siguiente: tenai‿t‿en. Es opcional; en la poesía se suele hacer.'],
+    ['EN','règle n° 1','Nasal <b>EN</b>: la pronuncio como el número <b>1</b>.'],
+    ['SON','[s] + ON','<b>S</b> al principio: la serpiente [s]. <b>ON</b>: la nasal de los labios redondos.'],
+    ['BEC','[bɛk]','E sin tilde antes de una consonante que se pronuncia: <b>abierta</b>. La <b>C final sí suena</b> (C, R, F, L).'],
+    ['UN','règle n° 1','Otra vez <b>UN</b>, como el número 1.'],
+    ['FROMAGE','( e )','<b>O</b> abierta, <b>GE</b> suena [ʒ] como en «je», y la <b>E final es muda</b>: apoyo la voz en la G.']],
+  syl:'Te·nai<span class="hm">t</span> en son bec <i>|</i> un fro·mag<span class="hm">e</span>', say:'Tenait en son bec un fromage.',
+  notes:'Minutos 50 a 52. Mismo método. Aquí aparecen las dos clases de E: la suave de «te» y la abierta de «bec». Recuerda la regla número 1 para EN y UN; ON queda con los labios redondos.' }));
+
+DECK.push(decode({ lab:'Vers 3 · Maître Renard',
+  verse:`${sg(1,'Maître')} ${sg(2,'Re')}${sg(3,'nard')}, ${sg(4,'par')} ${sg(5,'l’o')}${sg(6,'deur')} ${sg(7,'allé')}${sg(8,'ché')},`,
+  steps:[['MAÎTRE','[mɛtʁ]','Ya lo conoces: <b>A + I</b> me da la È abierta y la <b>E final es muda</b>.'],
+    ['RE','[ʁə]','<b>R</b> gutural y <b>E</b> sin tilde al final de la sílaba: E <b>suave</b>.'],
+    ['NARD','( d )','<b>AR</b> con R gutural. La <b>D final</b> no se pronuncia: Renar(d).'],
+    ['PAR','[paʁ]','A clara y <b>R final</b> que sí suena.'],
+    ['L’O','[lɔ]','La L con apóstrofo se une a la palabra siguiente: <b>l’odeur</b>. O abierta.'],
+    ['EU + R','[œ]','<b>E + U</b> seguido de R: una E con los labios redondos y la boca más abierta.'],
+    ['ALLÉ','[ale]','<b>LL</b> suena como una sola L. <b>É</b> con tilde aguda: cerrada.'],
+    ['CHÉ','[ʃe]','<b>CH</b> como «chut» y otra <b>É cerrada</b>. Alléché: dos E cerradas.']],
+  syl:'Maî·tr<span class="hm">e</span> Re·nar<span class="hm">d</span>, <i>|</i> par l’o·deur <i>|</i> al·lé·ché', say:'Maître Renard, par l’odeur alléché,',
+  notes:'Minutos 52 a 54. El zorro entra en escena. Señala el paralelo con el primer verso: Maître Corbeau, Maître Renard. Aquí trabajamos EU con R y las dos É cerradas de alléché.' }));
+
+DECK.push(decode({ lab:'Vers 4 · Lui tint à peu près',
+  verse:`${sg(1,'Lui')} ${sg(2,'tint')}${lk(3)}${sg(4,'à')} ${sg(5,'peu')} ${sg(6,'près')} ${sg(7,'ce')} ${sg(8,'lan')}${sg(9,'gage')} :`,
+  steps:[['UI','[ɥi]','<b>UI</b>: la U francesa que se desliza hacia la I, en una sola sílaba.'],
+    ['TINT','règle n° 1','Nasal <b>IN</b>: como el número 1. La <b>T final</b> es muda.'],
+    ['T ‿ À','liaison','Puedo enlazar: tin‿t‿à. Es la liaison de la poesía.'],
+    ['À','[a]','La A con acento grave: es una A normal. El acento solo distingue «à» de «a».'],
+    ['PEU','[ø]','<b>E + U</b> sin R detrás: labios redondos, boca más cerrada.'],
+    ['PRÈS','[ɛ]','<b>È</b> con tilde grave: <b>abierta</b>. La <b>S final</b> es muda.'],
+    ['CE','[sə]','<b>C</b> delante de E suena como la serpiente [s]. E suave.'],
+    ['LAN','règle n° 1','Nasal <b>AN</b>: como el número 1.'],
+    ['GAGE','( e )','<b>GA</b> y <b>GE</b>: la G delante de E suena [ʒ]. La <b>E final</b> es muda.']],
+  syl:'Lui tin<span class="hm">t</span> à peu prè<span class="hm">s</span> <i>|</i> ce lan·gag<span class="hm">e</span>', say:'Lui tint à peu près ce langage :',
+  notes:'Minutos 54 a 56. Último verso de la primera parte. Tres nasales con la regla número 1 (tint, lan… y en el verso anterior en, un) y la C que suena serpiente delante de E.' }));
+
+DECK.push({ theme:'light', trans:'zoom', label:'À toi de lire !',
+  notes:'Minutos 56 a 58. Lectura final: Lectura de los cuatro versos seguidos. Primero se escucha el modelo y luego se lee en voz alta. Felicita cada sonido bien decodificado. Si quieres que lo practique en casa, la grabadora de la fábula está en la página Le Corbeau et le Renard.',
+  html:`${chrome('Étape 3 · lire',SEC(10))}
+   <h2 class="h2 a-up" style="position:absolute;left:120px;top:140px">À toi <em>de lire</em> !</h2>
+   <div class="abs card a-fade d1" style="left:120px;top:330px;width:1680px;padding:40px 60px;font-family:var(--display);font-size:78px;line-height:1.4">${FABLE.slice(0,4).join('<br>')}</div>
+   <div class="abs b" data-s="1" data-fx="pop" style="left:120px;top:900px;display:flex;gap:18px"><button class="btn gold" data-act="fable1">▶ Écouter le modèle</button><button class="btn ghost" data-act="stop">■</button></div>` });
+
+DECK.push({ theme:'dark', trans:'zoom', label:'Félicitations !',
+  notes:'Cierre del módulo. Un clic por cada etapa: los diez sellos se encienden uno a uno. Léelos con el estudiante, en voz alta, y deja que él diga lo que ya sabe hacer. Mensaje final: empezó con cinco vocales y termina leyendo a La Fontaine. Felicítalo por su nombre y por su constancia.',
+  html:`<canvas class="abs confetti" width="1920" height="1080" style="left:0;top:0;pointer-events:none;z-index:5"></canvas>
+   <div class="abs" style="left:120px;top:90px;width:1680px;text-align:center">
+     <div class="lbl a-up" style="color:var(--oro-claro)">Module 1 · Le parcours des sons · terminé</div>
+     <h1 class="h1 a-up d1" style="margin-top:16px;font-size:150px">Félicitations <em class="shimmer">!</em></h1>
+     <p class="lead a-up d2" style="margin-top:6px">Tu as terminé les dix étapes. <span style="color:var(--oro-claro)">Terminaste las diez etapas.</span></p></div>
+   <div class="abs" style="left:120px;top:420px;width:1680px;display:grid;grid-template-columns:repeat(5,1fr);gap:26px 24px">
+     ${[['Les voyelles', 'A E I O U'], ['La combinaison', 'ai · eau · oi · ou'], ['Les nasales', 'an · en · in · un'], ['Le serpent', '[s]'], ['L’abeille', '[z] · la S'], ['Chut !', '[ʃ] · [ʒ]'], ['Je lis', 'je décode'], ['L’accent', 'à la fin'], ['La syllabe', 'ta-ta-TA'], ['La fable', 'Maître Corbeau']]
+       .map((e, i) => `<div class="b sello" data-s="${i + 1}" data-fx="pop"><div class="n">✓</div><div class="t">${e[0]}</div><div class="s">${e[1]}</div></div>`).join('')}</div>
+   <p class="lead b" data-s="11" data-fx="rise" style="position:absolute;left:120px;top:900px;width:1680px;text-align:center;font-size:52px">Tu as commencé avec cinq voyelles… <em style="color:var(--oro-claro)">tu lis La Fontaine.</em></p>
    <div class="foot">Vive el francés</div>`,
-  step:(n)=>{ if (n===1) confeti(); } });
+  enter: el => confeti(el), step: n => { if (n === 11) confeti(slides[cur]); } });
+/* cierre */
+DECK.push({ theme:'dark', trans:'zoom', label:'Merci',
+  notes:'Cierre del módulo: «Merci beaucoup». Recuerda los sonidos: merci lleva la serpiente, beaucoup la combinación E + A + U y la OU, bientôt una nasal. Lo que sigue: el resto de la fábula y el curso de su nivel.',
+  html:`<canvas id="confetti" width="1920" height="1080" class="abs" style="left:0;top:0;pointer-events:none"></canvas>
+   <div class="bg"><span class="fl" style="left:1180px;top:90px;font-size:300px;--d:19s">s·z</span><span class="fl" style="left:1420px;top:520px;font-size:260px;--d:23s">un</span></div>
+   <div class="abs" style="left:120px;top:250px;width:1500px">
+     <h1 class="h1 a-up" style="font-size:190px">Merci <em class="shimmer">beaucoup</em> !</h1>
+     <div class="b" data-s="1" data-fx="blur" style="font-family:var(--display);font-style:italic;font-size:78px;color:var(--oro-claro);margin-top:6px">À bientôt</div>
+     <div class="rule b" data-s="1" data-fx="wipe"></div>
+     <p class="lead b" data-s="2" style="max-width:1300px">Et maintenant : <em class="i" style="color:var(--oro-claro)">la suite de la fable… et de ton français !</em></p></div>
+   <div class="foot">Vive el francés</div>`,
+  step:(n)=>{ if (n === 1) confeti(); } });
+
 
 /* ═══ 4. MOTOR: pasos, transiciones, interacciones ═══ */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const stage = $('#stage'); let cur = -1, step = 0, skipBonus = false, anim = null;
 /* partículas de fondo en las diapositivas oscuras */
-const GLIFOS = ['a', 'u', 'ou', 'eau', 'an', 'on', 's', 'z', 'ch', 'j', '♪'];
+const GLIFOS = ['a', 'é', 'u', 'ou', 'eau', 'oi', 'ai', 'eau', 'un', 'an', 's', 'z', 'ss', 'ou', 'oi', 'é'];
 function particulas(){ let h = ''; for (let i = 0; i < 9; i++){ const g = GLIFOS[(i * 3) % GLIFOS.length];
   h += `<span class="fl" style="left:${(i * 211) % 1800}px;top:${(i * 137) % 900}px;font-size:${90 + (i * 47) % 160}px;--d:${15 + (i * 3) % 14}s;--dx:${30 + i * 9}px;--dy:${-30 - i * 12}px">${g}</span>`; } return h; }
 stage.innerHTML = DECK.map((d, i) => `<section class="slide ${d.theme}" data-i="${i}" data-trans="${d.trans}">${d.theme === 'dark' && !/class="bg"/.test(d.html) ? `<div class="bg">${particulas()}</div>` : ''}${d.html}</section>`).join('');
@@ -792,8 +1510,8 @@ function siguiente(){ const d = DECK[cur]; if (step < d.max){ step++; render(); 
   let n = cur + 1; while (skipBonus && DECK[n] && DECK[n].bonus) n++; if (n < DECK.length) ir(n, 0); }
 function anterior(){ if (step > 0){ step--; render(); return; } let n = cur - 1; while (skipBonus && DECK[n] && DECK[n].bonus) n--; if (n >= 0) ir(n, DECK[n].max); }
 function disparar(i, n){ const d = DECK[i]; if (d.step) d.step(n); }
-function iniciar(i){ if (DECK[i].scopes) iniciarScopes(slides[i]); if (/data-quiz/.test(DECK[i].html)) $$('.quiz', slides[i]).forEach(q => { if (!q.dataset.ready) montarQuiz(q); }); }
-function detener(i){ if (DECK[i].scopes) detenerScopes(); }
+function iniciar(i){ if (DECK[i].enter) DECK[i].enter(slides[i]); if (DECK[i].scopes) iniciarScopes(slides[i]); if (/data-quiz/.test(DECK[i].html)) $$('.quiz', slides[i]).forEach(q => { if (!q.dataset.ready) montarQuiz(q); }); }
+function detener(i){ if (DECK[i].leave) DECK[i].leave(slides[i]); if (DECK[i].scopes) detenerScopes(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
 
 /* escala 1920×1080 al tamaño de la ventana */
 function escalar(){ const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%,-50%) scale(${k})`; }
@@ -810,23 +1528,24 @@ function iniciarScopes(el){ detenerScopes(); const cs = $$('canvas.scope', el); 
 function detenerScopes(){ if (scopeRAF) cancelAnimationFrame(scopeRAF); scopeRAF = null; }
 
 /* confeti */
-function confeti(){ const c = $('#confetti'); if (!c) return; const g = c.getContext('2d'), P = [], col = ['#d9bd86', '#1f9d73', '#3b82c4', '#cf5b7d', '#ffd166', '#f3eee2'];
+function confeti(root){ const c = (root && $('canvas.confetti', root)) || $('#confetti'); if (!c) return; const g = c.getContext('2d'), P = [], col = ['#d9bd86', '#1f9d73', '#3b82c4', '#cf5b7d', '#ffd166', '#f3eee2'];
   for (let i = 0; i < 220; i++) P.push({ x: Math.random() * 1920, y: -Math.random() * 900, vx: (Math.random() - .5) * 5, vy: 3 + Math.random() * 6, s: 10 + Math.random() * 16, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: col[i % col.length] });
   let f = 0; const tick = () => { g.clearRect(0, 0, 1920, 1080); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); });
     if (++f < 420) requestAnimationFrame(tick); else g.clearRect(0, 0, 1920, 1080); }; tick(); }
 
 /* juegos de opción múltiple (nasales y S / Z) */
 const QUIZ = {
-  nas: { titulo: 'Quelle nasale ?', color: 'nas', opts: [['a', 'an · en'], ['i', 'in · ain'], ['o', 'on'], ['u', 'un']],
-    items: [['vent', '[vɑ̃]', 'a'], ['pain', '[pɛ̃]', 'i'], ['bon', '[bɔ̃]', 'o'], ['parfum', '[paʁfœ̃]', 'u'], ['lundi', '[lœ̃di]', 'u'], ['maison', '[mɛzɔ̃]', 'o'], ['matin', '[matɛ̃]', 'i'], ['temps', '[tɑ̃]', 'a']] },
-  sz: { titulo: 'Serpent ou abeille ?', color: 'vib', opts: [['s', '🐍  [s]'], ['z', '🐝  [z]']],
-    items: [['sac', '[sak]', 's'], ['zéro', '[zeʁo]', 'z'], ['rose', '[ʁoz]', 'z'], ['classe', '[klas]', 's'], ['maison', '[mɛzɔ̃]', 'z'], ['merci', '[mɛʁsi]', 's'], ['musée', '[myze]', 'z'], ['garçon', '[gaʁsɔ̃]', 's']] },
-  sz2: { titulo: 'Serpent ou abeille ?', color: 'vib', opts: [['s', '🐍  [s]'], ['z', '🐝  [z]']],
-    items: [['cousin', '[kuzɛ̃]', 'z'], ['coussin', '[kusɛ̃]', 's'], ['désert', '[dezɛʁ]', 'z'], ['dessert', '[desɛʁ]', 's'], ['église', '[egliz]', 'z'], ['leçon', '[ləsɔ̃]', 's'], ['onze', '[ɔ̃z]', 'z'], ['nation', '[nasjɔ̃]', 's']] },
   cj: { titulo: '[ʃ] ou [ʒ] ?', color: 'chu', opts: [['c', '🤫  [ʃ]'], ['j', '🐝  [ʒ]']],
     items: [['chou', '[ʃu]', 'c'], ['joue', '[ʒu]', 'j'], ['manger', '[mɑ̃ʒe]', 'j'], ['dimanche', '[dimɑ̃ʃ]', 'c'], ['girafe', '[ʒiʁaf]', 'j'], ['chercher', '[ʃɛʁʃe]', 'c'], ['rouge', '[ʁuʒ]', 'j'], ['cache', '[kaʃ]', 'c']] },
+
   syl: { titulo: 'Combien de syllabes ?', color: 'nas', opts: [['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']],
-    items: [['bonjour', 'bon-jour', '2'], ['aujourd’hui', 'au-jour-d’hui', '3'], ['j’ai étudié', 'j’ai-é-tu-dié', '4'], ['il a tout compris', 'i-la-tout-com-pris', '5'], ['à bientôt', 'à-bien-tôt', '3'], ['c’est terminé', 'c’est-ter-mi-né', '4'], ['merci', 'mer-ci', '2'], ['elle a essayé', 'e-lla-e-ssa-yé', '5']] } };
+    items: [['bonjour', 'bon-jour', '2'], ['aujourd’hui', 'au-jour-d’hui', '3'], ['j’ai étudié', 'j’ai-é-tu-dié', '4'], ['il a tout compris', 'i-la-tout-com-pris', '5'], ['à bientôt', 'à-bien-tôt', '3'], ['c’est terminé', 'c’est-ter-mi-né', '4'], ['merci', 'mer-ci', '2'], ['elle a essayé', 'e-lla-e-ssa-yé', '5']] },
+  cmp: { titulo: 'Quel son ?', color: 'oro', opts: [['E', 'E'], ['O', 'O'], ['e', 'e'], ['WA', 'WA'], ['U', 'U castellana']],
+    items: [['Polonais', 'A + I = E', 'E'], ['Automobile', 'A + U = O', 'O'], ['Seize', 'E + I = E', 'E'], ['Feu', 'E + U = e', 'e'], ['Drapeau', 'E + A + U = O', 'O'], ['Loi', 'O + I = WA', 'WA'], ['Toute', 'O + U = U', 'U'], ['Treize', 'E + I = E', 'E'], ['Autorité', 'A + U = O', 'O'], ['Fois', 'O + I = WA', 'WA']] },
+  nas: { titulo: 'Nasale ou pas ?', color: 'nas', opts: [['n', 'nasale · « un »'], ['p', 'la N se prononce']],
+    items: [['anglais', 'an + consonne → nasale', 'n'], ['une', 'n + e → la N se prononce', 'p'], ['important', 'im · an → nasales', 'n'], ['bonne', 'nn + e → la N se prononce', 'p'], ['parfum', 'um à la fin → nasale', 'n'], ['entreprise', 'en + consonne → nasale', 'n'], ['pleine', 'n + e → la N se prononce', 'p'], ['international', 'in + t → nasale', 'n']] },
+  sz: { titulo: 'Serpent ou abeille ?', color: 'vib', opts: [['s', '🐍  [s]'], ['z', '🐝  [z]']],
+    items: [['sans', 'S au début → [s]', 's'], ['rose', 'S entre voyelles → [z]', 'z'], ['laisse', 'SS → [s]', 's'], ['maison', 'S entre voyelles → [z]', 'z'], ['vous êtes', 'liaison → [z]', 'z'], ['sent', 'S au début → [s]', 's'], ['des hôtes', 'liaison → [z]', 'z'], ['poisson', 'SS → [s]', 's']] } };
 function montarQuiz(q){ const D = QUIZ[q.dataset.quiz]; q.dataset.ready = 1; let i = 0, pts = 0, resp = false; const col = `var(--${D.color})`;
   const pinta = () => { const it = D.items[i];
     q.innerHTML = `<div class="mono" style="font-size:26px;color:var(--oro2);letter-spacing:.16em">${D.titulo.toUpperCase()} · ${i + 1} / ${D.items.length} · ${pts} ✓</div>
@@ -844,27 +1563,15 @@ function montarQuiz(q){ const D = QUIZ[q.dataset.quiz]; q.dataset.ready = 1; let
   pinta(); }
 
 /* clics en botones, fichas y el avance general */
-/* Pistas de audio de la Fiche 1: un clic reproduce, otro clic detiene. */
-/* El botón dice en todo momento si la pista suena; si el navegador la bloquea,
-   un aviso lo dice en pantalla (en clase no sonaron y nadie supo por qué). En
-   Zoom o Teams, el sonido solo llega si se comparte con «sonido del equipo». */
-let pista = null;
-const etiqueta = b => b.dataset.txt || (b.dataset.txt = b.textContent.replace(/^[▶■]\s*/, ''));
-function marcar(b, sonando){ b.textContent = (sonando ? '■ ' : '▶ ') + etiqueta(b); b.classList.toggle('say', sonando); }
-document.addEventListener('click', e => { const b = e.target.closest('[data-audio]'); if (!b) return;
-  e.stopPropagation(); e.preventDefault();
-  if (pista && pista.dataset === b.dataset.audio && !pista.a.paused){ pista.a.pause(); marcar(b, false); return; }
-  if (pista){ pista.a.pause(); if (pista.b) marcar(pista.b, false); }
-  const a = new Audio(b.dataset.audio); pista = { a, b, dataset: b.dataset.audio };
-  a.addEventListener('ended', () => marcar(b, false));
-  a.addEventListener('error', () => { marcar(b, false); toast('No se pudo cargar el audio: revisa la conexión'); });
-  a.play().then(() => marcar(b, true)).catch(() => { marcar(b, false); toast('El navegador bloqueó el audio: vuelve a hacer clic'); }); }, true);
 stage.addEventListener('click', e => {
   const chipEl = e.target.closest('.chip'); if (chipEl){ chipEl.classList.remove('say'); void chipEl.offsetWidth; chipEl.classList.add('say'); speak(chipEl.dataset.say); return; }
   const act = e.target.closest('[data-act]'); if (act){ const a = act.dataset.act;
     if (a === 'hiss') hiss(1.8); else if (a === 'buzz') buzz(1.8);
     else if (a === 'poem') speak('Siffle le serpent. Le serpent qui danse, danse et se balance, au son des cymbales, sur un air de valse que jouent les cigales.', .72);
     else if (a === 'bee') speak('Une abeille se pose sur une belle rose et vient l’arroser. Laquelle ? La rosée !', .72);
+    else if (a === 'fable') leer(FABLE, .78);
+    else if (a === 'fable1') leer(FABLE.slice(0, 4), .74);
+    else if (a === 'stop'){ if ('speechSynthesis' in window) speechSynthesis.cancel(); }
     else if (a === 'twister-slow') speak('Si six scies scient six cyprès, six cent six scies scient six cent six cyprès.', .6);
     else if (a === 'twister-fast') speak('Si six scies scient six cyprès, six cent six scies scient six cent six cyprès.', 1.15);
     const r = act.parentElement; if (a === 'buzz'){ } return; }
