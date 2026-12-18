@@ -372,7 +372,7 @@ if(FAM){
 
 /* Textos de la interfaz en el idioma de la versión */
 var UI=FAM?{
-  kick:'Vive el francés · Navidad 2026',pour:NOM?'Una carta <em>para usted</em>':'Una carta <em>para ustedes</em>',
+  kick:'Vive el francés · Navidad 2026',pour:NOM?'Una carta <em>para usted, '+(D.dr?'doctor ':'')+NOM+'</em>':'Una carta <em>para ustedes</em>',
   ouvrir:'Abrir la carta',son:'Suba el volumen: tiene música ♪',passer:'Saltar',sous:'Feliz Navidad y próspero 2027',
   titre2:'Feliz Navidad',prec:'Anterior',suiv:'Siguiente',relire:'Volver a ver',musique:'Música',
   coupe:'Silenciar la música',remet:'Activar la música'
@@ -391,6 +391,8 @@ document.getElementById('note-son').textContent=UI.son;
 document.getElementById('passer').textContent=UI.passer;
 document.getElementById('sous').textContent=UI.sous;
 document.getElementById('prec').setAttribute('aria-label',UI.prec);
+document.getElementById('sceau').setAttribute('aria-label',UI.ouvrir);
+document.getElementById('son').setAttribute('aria-label',UI.coupe);
 document.getElementById('suiv').setAttribute('aria-label',UI.suiv);
 if(FAM){document.getElementById('carte-titre').innerHTML='Joyeux Noël<span class="es">Feliz Navidad</span>';document.title='Feliz Navidad · Vive el francés';}
 
@@ -616,7 +618,7 @@ $('sceau').addEventListener('click',ouvrir);$('ouvrir').addEventListener('click'
 passer.addEventListener('click',fermerRideaux);
 
 /* Escenario de frases */
-var theatre=$('theatre'),lettre=$('lettre'),points=$('points'),EL=[],cur=-1,auto=null,fini=false;
+var theatre=$('theatre'),lettre=$('lettre'),points=$('points'),EL=[],cur=-1,auto=null,tOn=null,fini=false;
 P.forEach(function(p,i){
   var d=document.createElement('div');d.className='phrase '+p.c;
   if(p.c==='sig'||p.c==='salut'){d.innerHTML=p.t;}
@@ -629,17 +631,17 @@ P.forEach(function(p,i){
 function duree(i){var txt=P[i].t.replace(/<[^>]+>/g,'');return Math.min(9000,2600+txt.length*52);}
 function aller(i){
   if(i<0||i>=P.length)return;
-  clearTimeout(auto);
+  clearTimeout(auto);clearTimeout(tOn);
   if(cur>=0){var o=EL[cur];o.classList.remove('on');o.classList.add('sort');setTimeout(function(){o.classList.remove('sort');},900);}
-  cur=i;var el=EL[i];setTimeout(function(){el.classList.add('on');},cur===0?0:450);
+  cur=i;var el=EL[i];tOn=setTimeout(function(){el.classList.add('on');},cur===0?0:450);
   Array.prototype.forEach.call(points.children,function(p,k){p.className=k<i?'vu':(k===i?'ici':'');});
   $('prec').disabled=i===0;
   if(P[i].c==='voeu'){setTimeout(function(){var r=theatre.getBoundingClientRect();gerbe(r.left+r.width/2,r.top+r.height/2,70,.8);},900);}
   auto=setTimeout(function(){ if(i<P.length-1)aller(i+1); else finir(); },duree(i));
 }
 function finir(){
-  if(fini)return;fini=true;clearTimeout(auto);
-  if(cur>=0)EL[cur].classList.remove('on');
+  if(fini)return;fini=true;clearTimeout(auto);clearTimeout(tOn);
+  EL.forEach(function(e){e.classList.remove('on','sort');});
   var h='';L.forEach(function(gr){var cls=P[gr[0]].c;h+='<p class="'+cls+'">'+gr.map(function(i){return P[i].t;}).join(' ')+'</p>';});
   h+='<div class="actions"><button id="relire">'+UI.relire+'</button></div>';
   lettre.innerHTML=h;lettre.scrollTop=0;
