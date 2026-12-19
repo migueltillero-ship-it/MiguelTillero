@@ -123,18 +123,16 @@ body:not(.flou) .inviter{opacity:1}
 .note-son{font-family:var(--sans);font-size:11.5px;color:rgba(243,236,223,.55);letter-spacing:.02em}
 
 /* ---------- El pliegue (la carta se despliega) ---------- */
-#pli{position:fixed;left:50%;top:50%;z-index:20;transform-origin:50% 50%;pointer-events:none;visibility:hidden}
-#pli .p{position:absolute;left:0;width:100%;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.5,0,.2,1)}
+#pli{position:fixed;left:0;top:0;z-index:20;transform-origin:0 0;pointer-events:none;visibility:hidden;perspective:2200px;perspective-origin:50% 0;transform-style:preserve-3d}
+#pli .p{position:absolute;left:0;width:100%;transform-style:preserve-3d;transform-origin:50% 0;transition:transform .62s cubic-bezier(.45,0,.25,1)}
+#pli .p .p{top:100%}
 #pli .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 #pli .f.dos{transform:rotateX(180deg)}
-#pli .f.dos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(80,55,30,.10))}
-#pli .p.haut{transform-origin:50% 100%;z-index:3}
-#pli .p.bas{transform-origin:50% 0;z-index:2}
-#pli .p.milieu{z-index:1}
-#pli.plie .p.haut{transform:perspective(1600px) rotateX(-179.5deg)}
-#pli.plie .p.bas{transform:perspective(1600px) rotateX(179.5deg)}
-#pli .ombre-pli{position:absolute;inset:0;box-shadow:0 1px 1px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.45),0 40px 80px rgba(0,0,0,.4);transition:top 1.25s cubic-bezier(.5,0,.2,1),bottom 1.25s cubic-bezier(.5,0,.2,1)}
-
+#pli .f.dos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(80,55,30,.10),rgba(255,255,255,.06))}
+#pli .f.av::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(80,55,30,.05),rgba(0,0,0,0) 12%,rgba(0,0,0,0) 88%,rgba(80,55,30,.06))}
+#pli .ombre-pli{position:absolute;left:0;top:0;width:100%;box-shadow:0 1px 1px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.45),0 40px 80px rgba(0,0,0,.4);transition:height .62s cubic-bezier(.45,0,.25,1)}
+.dedans{overflow:hidden}
+.dedans .mini{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
 /* ---------- La carta ---------- */
 #page{position:relative;z-index:15;min-height:100svh;padding:clamp(28px,7vh,72px) 0 clamp(120px,18vh,180px);display:flex;justify-content:center;visibility:hidden}
 #page.vis{visibility:visible}
@@ -534,46 +532,68 @@ var env=$('env'),seuil=$('seuil'),pli=$('pli'),page=$('page'),lettre=$('lettre')
 var ouvert=false,ecrit=-1,minuteurE=null,fini=false,mainUtil=0;
 function attendre(ms){return new Promise(function(r){setTimeout(r,ms);});}
 
+function clone(dy){
+  var c=lettre.cloneNode(true);c.removeAttribute('id');
+  [].forEach.call(c.querySelectorAll('[id]'),function(n){n.removeAttribute('id');});
+  c.style.cssText='position:absolute;left:0;top:'+(-dy)+'px;margin:0;box-shadow:none;transform:none';
+  return c;
+}
+var PLI=null;
 function construirePli(){
-  var w=lettre.offsetWidth,h=lettre.offsetHeight,tiers=h/3;
-  pli.innerHTML='';pli.style.width=w+'px';pli.style.height=h+'px';pli.style.marginLeft=(-w/2)+'px';pli.style.marginTop=(-h/2)+'px';
-  var s=Math.min(1,(innerHeight*.74)/tiers,(innerWidth*.9)/w);
-  pli.style.transform='translateY(30px) scale('+s*.96+')';pli.style.opacity='0';
-  var om=document.createElement('div');om.className='ombre-pli';om.style.top=tiers+'px';om.style.bottom=tiers+'px';pli.appendChild(om);
-  ['haut','milieu','bas'].forEach(function(nom,k){
-    var p=document.createElement('div');p.className='p '+nom;p.style.top=(k*tiers)+'px';p.style.height=tiers+'px';
-    var av=document.createElement('div');av.className='f';
-    var cl=lettre.cloneNode(true);cl.removeAttribute('id');cl.style.boxShadow='none';cl.style.position='absolute';cl.style.left='0';cl.style.top=(-k*tiers)+'px';cl.style.margin='0';
-    [].forEach.call(cl.querySelectorAll('[id]'),function(n){n.removeAttribute('id');});
-    av.appendChild(cl);
-    var dos=document.createElement('div');dos.className='f dos papier';dos.style.backgroundPosition='0 '+(-k*tiers)+'px';
-    p.appendChild(av);p.appendChild(dos);pli.appendChild(p);
-  });
-  pli.classList.add('plie');
-  return {s:s,om:om,tiers:tiers};
+  // Pliego en acordeón: cada panel tiene la proporción de la carta dentro del sobre
+  var w=lettre.offsetWidth,h=lettre.offsetHeight,dd=env.querySelector('.dedans');
+  var asp=dd.offsetWidth/dd.offsetHeight,n=Math.max(3,Math.round(h/(w/asp))),ph=h/n;
+  pli.innerHTML='';pli.style.width=w+'px';pli.style.height=h+'px';
+  var om=document.createElement('div');om.className='ombre-pli';om.style.height=ph+'px';pli.appendChild(om);
+  var parent=pli,panels=[];
+  for(var k=0;k<n;k++){
+    var p=document.createElement('div');p.className='p';p.style.height=ph+'px';if(k===0)p.style.top='0';
+    var av=document.createElement('div');av.className='f av papier';av.appendChild(clone(k*ph));
+    var dos=document.createElement('div');dos.className='f dos papier';dos.style.backgroundPosition='0 '+(-k*ph)+'px';
+    p.appendChild(av);p.appendChild(dos);
+    if(k>0)p.style.transform='rotateX('+(k%2?-179:179)+'deg)';
+    parent.appendChild(p);parent=p;panels.push(p);
+  }
+  PLI={n:n,ph:ph,w:w,om:om,panels:panels};
+}
+function preparerDedans(){
+  var dd=env.querySelector('.dedans');dd.innerHTML='';
+  var m=document.createElement('div');m.className='mini';m.appendChild(clone(0));
+  m.style.width=lettre.offsetWidth+'px';m.style.transform='scale('+(dd.offsetWidth/lettre.offsetWidth)+')';
+  dd.appendChild(m);
 }
 
 function ouvrir(){
   if(ouvert)return;ouvert=true;
   lancerMusique();
   if(REDUIT){seuil.classList.add('parti');montrerLettre(true);return;}
+  preparerDedans();
   env.classList.add('ouvre');
   attendre(560).then(function(){env.classList.add('derriere');return attendre(700);})
-  .then(function(){env.classList.add('sort');return attendre(1250);})
+  .then(function(){env.classList.add('sort');return attendre(1350);})
   .then(function(){
-    seuil.classList.add('parti');seuil.style.transform='translateY(10vh) scale(.94)';
-    var P=construirePli();pli.style.visibility='visible';
-    pli.style.transition='transform 1.3s cubic-bezier(.2,.7,.2,1),opacity 1s ease';
-    requestAnimationFrame(function(){requestAnimationFrame(function(){pli.style.opacity='1';pli.style.transform='scale('+P.s+')';});});
-    return attendre(1300).then(function(){return P;});
+    construirePli();
+    var dd=env.querySelector('.dedans'),r0=dd.getBoundingClientRect(),r1=lettre.getBoundingClientRect();
+    var sc=dd.offsetWidth/PLI.w;
+    pli.style.left=r1.left+'px';pli.style.top=r1.top+'px';
+    pli.style.transition='none';
+    pli.style.transform='translate('+(r0.left-r1.left+(r0.width-dd.offsetWidth*Math.cos(.028))/2)+'px,'+(r0.top-r1.top)+'px) scale('+sc+') rotate(-1.6deg)';
+    pli.style.visibility='visible';dd.style.visibility='hidden';
+    seuil.classList.add('parti');seuil.style.transform='translateY(14vh) scale(.94)';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      pli.style.transition='transform 1.5s cubic-bezier(.4,0,.15,1)';pli.style.transform='none';
+    });});
+    return attendre(1500);
   })
-  .then(function(P){
-    pli.querySelector('.haut').style.transform='perspective(1600px) rotateX(0deg)';P.om.style.top='0px';
-    return attendre(1100).then(function(){return P;});
-  })
-  .then(function(P){
-    pli.querySelector('.bas').style.transform='perspective(1600px) rotateX(0deg)';P.om.style.bottom='0px';
-    return attendre(1450);
+  .then(function(){
+    var k=1;
+    function deplie(){
+      if(k>=PLI.n){return;}
+      PLI.panels[k].style.transform='rotateX(0deg)';PLI.om.style.height=((k+1)*PLI.ph)+'px';
+      k++;setTimeout(deplie,400);
+    }
+    deplie();
+    return attendre(400*(PLI.n-1)+700);
   })
   .then(function(){montrerLettre(false);});
 }
@@ -586,18 +606,9 @@ function montrerLettre(direct){
     ETAPES.forEach(function(e){revele(e,true);});
     $('titre').style.backgroundPosition='30% 0';fini=true;montrerAction();return;
   }
-  // FLIP: la carta real ocupa el lugar exacto del pliego, luego vuelve a su sitio
-  var a=pli.getBoundingClientRect(),b=lettre.getBoundingClientRect();
-  var sx=a.width/b.width;
-  lettre.style.transition='none';
-  lettre.style.transform='translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale('+sx+')';
   pli.style.visibility='hidden';
-  requestAnimationFrame(function(){requestAnimationFrame(function(){
-    lettre.style.transition='transform 1.6s cubic-bezier(.35,0,.15,1)';
-    lettre.style.transform='none';
-  });});
-  setTimeout(function(){$('titre').classList.add('brille');},1300);
-  setTimeout(function(){action.textContent=UI.tout;montrerAction();suivant();},2600);
+  setTimeout(function(){$('titre').classList.add('brille');},200);
+  setTimeout(function(){action.textContent=UI.tout;montrerAction();suivant();},1400);
 }
 function montrerAction(){action.hidden=false;requestAnimationFrame(function(){action.classList.add('vis');});if(fini)action.textContent=UI.relire;}
 
