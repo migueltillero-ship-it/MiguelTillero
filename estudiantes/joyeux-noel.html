@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Joyeux Noël · Une lettre de Miguel">
 <meta property="og:description" content="Une lettre de Noël, avec toute ma gratitude. Ouvre-la avec le son.">
-<meta property="og:image" content="https://migueltillero-ship-it.github.io/MiguelTillero/estudiantes/img/joyeux-noel-apercu.jpg">
+<meta property="og:image" content="https://migueltillero-ship-it.github.io/MiguelTillero/estudiantes/img/joyeux-noel-apercu.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="%23061A13"/><text x="50" y="66" font-family="Georgia,serif" font-size="46" fill="%23C9A96E" text-anchor="middle">MT</text></svg>'>
@@ -267,6 +267,7 @@ var D=leer();
 var FAM=D.t==='f';            // versión para las familias, en español
 var NUEVO=D.v==='n';          // alguien que empieza en enero
 var SOBRIO=D.sb===1;          // carta cordial y breve
+var PRIVE=D.pv===1;           // clase particular: sin fecha de regreso
 var NOM=esc((D.n||'').toString().slice(0,40));
 var FEM=D.g==='f';
 var NB='\u202F';              // espacio fino antes de : ; ! ? (tipografía francesa)
@@ -313,7 +314,7 @@ if(FAM){
     par('t','En estas fechas de luz, de encuentro y de gratitud, quiero detenerme un momento para darle las gracias de todo corazón.');
     if(NUEVO){
       par('t','Gracias por confiarme el aprendizaje de '+(nombres||'sus hijos')+'. Es un honor que hayan elegido comenzar este camino conmigo.',
-              'Estoy deseando empezar en enero y acompañar'+obj+' con todo mi cariño y mi dedicación.');
+              'Estoy deseando empezar'+(PRIVE?'':' en enero')+' y acompañar'+obj+' con todo mi cariño y mi dedicación.');
     }else{
       par('t','Gracias por confiarme el aprendizaje de '+(nombres||'sus hijos')+'. Sé lo valioso que es lo que pone en mis manos.');
       if(PERSO_F[D.k]&&nombres){var pf=PERSO_F[D.k](nombres);par.apply(null,['t'].concat(pf));}
@@ -345,7 +346,8 @@ if(FAM){
   par('t',"Que ces fêtes soient un temps de douceur et de réflexion, de paix et de prospérité.",
           T("Que ta maison se remplisse de rires, de tendresse et de la chaleur de ceux que tu aimes.","Que vos maisons se remplissent de rires, de tendresse et de la chaleur de ceux que vous aimez."),
           T("Et que la nouvelle année t'apporte la joie, la santé et la belle audace d'aller toujours plus loin.","Et que la nouvelle année vous apporte la joie, la santé et la belle audace d'aller toujours plus loin."));
-  par('t',NUEVO?"J'ai hâte de te retrouver en janvier pour faire ensemble nos premiers pas.":T("J'ai hâte de te retrouver en janvier pour continuer ensemble ce beau chemin.","J'ai hâte de vous retrouver en janvier pour continuer ensemble ce beau chemin."));
+  var quand=PRIVE?'très bientôt':'en janvier';
+  par('t',NUEVO?"J'ai hâte de te retrouver "+quand+" pour faire ensemble nos premiers pas.":T("J'ai hâte de te retrouver "+quand+" pour continuer ensemble ce beau chemin.","J'ai hâte de vous retrouver "+quand+" pour continuer ensemble ce beau chemin."));
   par('voeu',"Joyeux Noël et très belle année 2027"+NB+"!");
   CIERRE='De tout cœur,';
 }
@@ -630,7 +632,7 @@ function suivre(e){
   if(Date.now()-mainUtil<5000)return;
   var el=e.seing?seing:e.ws[e.ws.length-1];
   var r=el.getBoundingClientRect();
-  if(r.bottom>innerHeight*.7)scrollBy({top:r.bottom-innerHeight*.55,behavior:'smooth'});
+  if(r.bottom>innerHeight*.8)scrollBy({top:r.bottom-innerHeight*.62,behavior:'smooth'});
 }
 function terminer(){
   fini=true;action.textContent=UI.relire;
