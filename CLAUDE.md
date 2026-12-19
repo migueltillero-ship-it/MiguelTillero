@@ -47,6 +47,13 @@ botón de copiar:
   `template_sp4hl5f`) **y además** guardan la solicitud en la tabla
   `prospectos` antes de intentar el correo, para que una caída del envío no
   pierda al prospecto.
+- La **ficha exprés** (`registro/alta.html`) solo guarda el prospecto, sin
+  cuenta. Al aprobarla en `admin.html` («Aprobar e invitar»), la función
+  `supabase/functions/invitar-prospecto` le manda la invitación de Supabase
+  Auth: la persona elige su contraseña en `restablecer.html?bienvenida=1` y
+  entra a `mi-espacio.html` sin pasar por Inscríbete. La clave de servicio vive
+  solo en la función, nunca en una página. Pruebas: `node
+  --experimental-strip-types supabase/functions/invitar-prospecto/prueba.mjs`.
 
 ## Sistema visual «Atelier Privé de Français»
 

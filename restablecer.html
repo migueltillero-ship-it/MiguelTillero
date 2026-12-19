@@ -346,15 +346,16 @@
   <img class="banda-img" src="assets/images/hero-escritorio.jpg" alt="" width="1200" height="800" decoding="async">
   <div class="container">
     <p class="eyebrow" data-es="Mi espacio" data-fr="Mon espace" data-en="My space">Mi espacio</p>
-    <p class="banda-cita" data-es="Elige tu nueva contraseña." data-fr="Choisissez votre nouveau mot de passe." data-en="Choose your new password.">Elige tu nueva contraseña.</p>
+    <p class="banda-cita" id="rb-cita" data-es="Elige tu nueva contraseña." data-fr="Choisissez votre nouveau mot de passe." data-en="Choose your new password.">Elige tu nueva contraseña.</p>
   </div>
 </section>
 <section id="lite" class="z10 lite-section" data-page="contacto">
   <div class="container">
 <div class="lite-main">
     <div class="card">
-        <span class="eyebrow">Mi espacio</span>
-        <h1>Elige tu nueva contraseña</h1>
+        <span class="eyebrow" data-es="Mi espacio" data-fr="Mon espace" data-en="My space">Mi espacio</span>
+        <h1 id="rb-titulo" data-es="Elige tu nueva contraseña" data-fr="Choisissez votre nouveau mot de passe" data-en="Choose your new password">Elige tu nueva contraseña</h1>
+        <p id="rb-intro" class="lede" style="display:none;"></p>
 
         <div id="msg-estado" class="msg"></div>
 
@@ -368,8 +369,35 @@
                 <input type="password" id="pass2" required minlength="6" autocomplete="new-password">
             </div>
             <p class="hint">Mínimo 6 caracteres.</p>
-            <button type="submit" class="btn-gold" id="btn-guardar"><i class="fa-solid fa-key"></i> Guardar contraseña</button>
+            <button type="submit" class="btn-gold" id="btn-guardar"><i class="fa-solid fa-key"></i> <span id="rb-boton" data-es="Guardar contraseña" data-fr="Enregistrer le mot de passe" data-en="Save password">Guardar contraseña</span></button>
         </form>
+        <script>
+        /* Versión de bienvenida. El correo de invitación (prospectos de la
+           ficha exprés aprobados en el panel) trae ?bienvenida=1: la persona
+           no está cambiando una contraseña olvidada, está eligiendo la
+           primera. Se cambian los textos antes de que i18n.js los pinte en
+           el idioma elegido. */
+        (function () {
+          var esBienvenida = /[?&]bienvenida=1\b/.test(location.search) || /type=invite/.test(location.hash);
+          window.MT_BIENVENIDA = esBienvenida;
+          if (!esBienvenida) return;
+          function poner(id, es, fr, en) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.setAttribute('data-es', es); el.setAttribute('data-fr', fr); el.setAttribute('data-en', en);
+            el.textContent = es;
+            el.style.display = '';
+          }
+          poner('rb-cita', 'Te damos la bienvenida.', 'Bienvenue dans votre espace.', 'Welcome to your space.');
+          poner('rb-titulo', 'Crea tu contraseña', 'Créez votre mot de passe', 'Create your password');
+          poner('rb-intro',
+            'Ya tienes tu espacio de estudiante. Elige una contraseña y entras directo a él.',
+            'Votre espace est prêt. Choisissez un mot de passe et vous y entrez tout de suite.',
+            'Your student space is ready. Choose a password and you go straight in.');
+          poner('rb-boton', 'Entrar a mi espacio', 'Entrer dans mon espace', 'Go to my space');
+          document.title = 'Bienvenida · Miguel Tillero';
+        })();
+        </script>
 
         <a href="login.html" class="back-link">Volver a iniciar sesión</a>
     </div>
@@ -612,6 +640,24 @@
 const msgEl = document.getElementById('msg-estado');
 const form = document.getElementById('form-nueva');
 
+/* Mensajes de la versión de bienvenida, en el idioma que tenga elegido. */
+function textoBienvenida(clave) {
+    var lang = (document.documentElement.lang || 'es').slice(0, 2);
+    var t = {
+        caducado: {
+            es: 'Este enlace de bienvenida ya caducó. Escríbeme por WhatsApp o desde «¿Olvidaste tu contraseña?» en la página de entrada y te llega uno nuevo.',
+            fr: 'Ce lien de bienvenue a expiré. Écrivez-moi sur WhatsApp ou passez par « Mot de passe oublié ? » sur la page de connexion pour en recevoir un nouveau.',
+            en: 'This welcome link has expired. Message me on WhatsApp or use "Forgot your password?" on the sign-in page to get a new one.'
+        },
+        listo: {
+            es: '¡Listo! Te llevo a tu espacio.',
+            fr: 'C\'est fait ! Je vous emmène dans votre espace.',
+            en: 'All set! Taking you to your space.'
+        }
+    };
+    return (t[clave] && (t[clave][lang] || t[clave].es)) || '';
+}
+
 function mostrarMsg(texto, tipo) {
     msgEl.textContent = texto;
     msgEl.className = 'msg ' + tipo;
@@ -635,7 +681,9 @@ async function comprobarEnlace() {
         }
         await new Promise(r => setTimeout(r, 400));
     }
-    mostrarMsg('Este enlace ya no es válido o ha caducado. Vuelve a "¿Olvidaste tu contraseña?" en la pantalla de acceso para pedir uno nuevo.', 'error');
+    mostrarMsg(window.MT_BIENVENIDA
+        ? textoBienvenida('caducado')
+        : 'Este enlace ya no es válido o ha caducado. Vuelve a "¿Olvidaste tu contraseña?" en la pantalla de acceso para pedir uno nuevo.', 'error');
 }
 
 form.addEventListener('submit', async (e) => {
@@ -656,6 +704,13 @@ form.addEventListener('submit', async (e) => {
         return;
     }
     form.style.display = 'none';
+    if (window.MT_BIENVENIDA) {
+        /* La sesión de la invitación ya está abierta: no hace falta volver a
+           escribir la contraseña recién elegida. */
+        mostrarMsg(textoBienvenida('listo'), 'ok');
+        setTimeout(() => { window.location.href = 'mi-espacio.html'; }, 1800);
+        return;
+    }
     mostrarMsg('Contraseña actualizada. Ya puedes entrar con ella.', 'ok');
     setTimeout(() => { window.location.href = 'login.html'; }, 2500);
 });
