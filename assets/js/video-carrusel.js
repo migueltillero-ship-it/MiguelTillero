@@ -147,7 +147,27 @@
       });
       anterior.disabled = activo === 0;
       siguiente.disabled = activo === slides.length - 1;
+      ajustarAltura();
     }
+
+    /* En el teléfono, los vídeos verticales son mucho más altos que los
+       horizontales y la fila entera tomaba la altura del más alto: bajo una
+       tarjeta horizontal quedaba un hueco vacío enorme. Ahí la fila adopta la
+       altura de la tarjeta que se está viendo (la vecina asoma recortada). */
+    var telefono = window.matchMedia('(max-width: 640px)');
+    var alturaPendiente = null;
+    function ajustarAltura() {
+      if (!telefono.matches) { track.style.height = ''; return; }
+      if (alturaPendiente) cancelAnimationFrame(alturaPendiente);
+      alturaPendiente = requestAnimationFrame(function () {
+        var s = slides[activo];
+        if (!s) return;
+        var estilo = getComputedStyle(track);
+        track.style.height = (s.offsetHeight + parseFloat(estilo.paddingTop) + parseFloat(estilo.paddingBottom)) + 'px';
+      });
+    }
+    window.addEventListener('resize', ajustarAltura);
+    if (telefono.addEventListener) telefono.addEventListener('change', ajustarAltura);
 
     anterior.addEventListener('click', function () { irA(activo - 1); });
     siguiente.addEventListener('click', function () { irA(activo + 1); });
@@ -224,7 +244,10 @@
         return r.json();
       })
       .then(function (datos) {
-        var videos = (datos && datos.videos || []).filter(function (v) { return v && v.archivo; });
+        /* data-omitir: archivos que esa página ya muestra en otro lugar
+           (en Inicio, el vídeo de «Así son mis clases»), para no repetirlo. */
+        var omitir = (contenedor.dataset.omitir || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+        var videos = (datos && datos.videos || []).filter(function (v) { return v && v.archivo && omitir.indexOf(v.archivo) === -1; });
         return Promise.all(videos.map(function (v) { return existe(v.archivo); }))
           .then(function (resultados) {
             return videos.filter(function (v, i) { return resultados[i]; });

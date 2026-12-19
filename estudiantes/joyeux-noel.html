@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08180F">
+<title>Joyeux Noël · Vive el francés</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joyeux Noël · Une lettre de Miguel">
+<meta property="og:description" content="Une lettre de Noël, avec toute ma gratitude. Ouvre-la avec le son.">
+<meta property="og:image" content="https://migueltillero-ship-it.github.io/MiguelTillero/estudiantes/img/joyeux-noel-apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="%23061A13"/><text x="50" y="66" font-family="Georgia,serif" font-size="46" fill="%23C9A96E" text-anchor="middle">MT</text></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&family=Mrs+Saint+Delafield&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/noel/papier.jpg">
+<link rel="preload" as="image" href="img/noel/velours.jpg">
+<link rel="preload" as="image" href="img/noel/cachet.png">
+<link rel="stylesheet" href="../assets/css/atelier-tokens.css">
+<style>
+/* ===========================================================================
+   JOYEUX NOËL · una carta de verdad, para alumnos y familias
+   ---------------------------------------------------------------------------
+   Idea: una mesa de terciopelo esmeralda a la luz de una vela. Sobre ella, un
+   sobre de papel de algodón cerrado con lacre bordó y el monograma MT. Al
+   romper el sello, la carta sale del sobre, se despliega en tres pliegues y
+   se escribe sola, frase por frase, en tinta azul noche. El título va en pan
+   de oro que capta la luz; la firma se traza a mano al final.
+   Texturas (papel, terciopelo, lacre, abeto) generadas para esta página,
+   sin fotos de terceros. El destinatario llega en el enlace (?c=, JSON en
+   base64url): el repositorio público no guarda el nombre de nadie.
+   Música: melodía de «Jingle Bells / Vive le vent» (J. L. Pierpont, 1857,
+   dominio público), sintetizada con Web Audio, sin letra.
+   =========================================================================== */
+:root{
+  --velours:#0B2219; --nuit:#06130D;
+  --coton:#F3ECDF; --coton-ombre:#E2D8C6;
+  --encre:#1F2B40; --encre-douce:#47536A;
+  --or-1:#7A5A26; --or-2:#B8924E; --or-3:#F1DFAE; --or-4:#C9A96E;
+  --cire:#701422;
+  --flamme:1;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --caps:'Cormorant SC','Cormorant Garamond',Georgia,serif;
+  --main:'Mrs Saint Delafield','Snell Roundhand',cursive;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--nuit);-webkit-text-size-adjust:100%}
+body{min-height:100svh;color:var(--coton);font-family:var(--serif);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.fige{overflow:hidden;height:100svh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--or-4);outline-offset:4px;border-radius:6px}
+
+/* ---------- La mesa ---------- */
+.mesa{position:fixed;inset:0;z-index:0;background:#0B2219 url(img/noel/velours.jpg) repeat;background-size:512px;overflow:hidden}
+.mesa::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(130% 90% at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.82) 100%)}
+.vela{position:absolute;inset:-20%;pointer-events:none;opacity:calc(.55 + .45*var(--flamme));mix-blend-mode:screen;
+  background:radial-gradient(48% 40% at 26% 18%,rgba(255,176,96,.30),rgba(255,150,70,.10) 45%,rgba(255,140,60,0) 70%)}
+.sapin{position:absolute;pointer-events:none;width:min(78vw,640px);filter:blur(2.2px) drop-shadow(0 18px 22px rgba(0,0,0,.6)) brightness(.78);opacity:0;transition:opacity 2.4s ease}
+.sapin.a{top:-9%;right:-24%;transform:rotate(-8deg) scaleX(-1)}
+.sapin.b{bottom:-14%;left:-26%;transform:rotate(172deg) scaleX(-1);filter:blur(3.4px) drop-shadow(0 18px 22px rgba(0,0,0,.6)) brightness(.6)}
+#lueurs,#flocons{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#lueurs{z-index:1}
+#flocons{z-index:40}
+.mise-au-point{position:fixed;inset:0;z-index:0;transition:filter 2.6s cubic-bezier(.2,.7,.2,1)}
+body.flou .mise-au-point{filter:blur(14px) brightness(.4)}
+body.flou .sapin{opacity:0}
+body:not(.flou) .sapin{opacity:1}
+
+/* ---------- El umbral: el sobre ---------- */
+#seuil{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4.5vh,40px);padding:24px;
+  transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.6,0,.2,1)}
+#seuil.parti{opacity:0;pointer-events:none}
+.signe{font-family:var(--sans);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(201,169,110,.78);opacity:0;transform:translateY(6px);transition:opacity 1.6s ease .9s,transform 1.6s ease .9s}
+body:not(.flou) .signe{opacity:1;transform:none}
+.scene3d{perspective:1300px;width:min(86vw,500px);aspect-ratio:1.42/1;position:relative;opacity:0;transform:translateY(16px) rotate(-1.6deg);transition:opacity 1.8s ease .3s,transform 2.2s cubic-bezier(.2,.7,.2,1) .3s}
+body:not(.flou) .scene3d{opacity:1;transform:rotate(-1.6deg)}
+.env{position:absolute;inset:0;transform-style:preserve-3d;border-radius:3px;
+  box-shadow:0 1px 1px rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.45),0 34px 70px rgba(0,0,0,.45)}
+.papier{background-color:var(--coton);background-image:url(img/noel/papier.jpg);background-size:384px}
+.env-fond{position:absolute;inset:0;border-radius:3px;background-color:#E6DCCA;background-image:linear-gradient(180deg,rgba(60,40,20,.28),rgba(60,40,20,.06) 55%),url(img/noel/papier.jpg);background-size:auto,384px}
+.dedans{position:absolute;left:6%;right:6%;top:7%;height:80%;border-radius:2px;
+  box-shadow:0 -2px 6px rgba(0,0,0,.12);transition:transform 1.3s cubic-bezier(.45,0,.2,1)}
+.dedans::after{content:"";position:absolute;left:0;right:0;top:33%;height:5px;background:linear-gradient(rgba(0,0,0,0),rgba(70,50,30,.10),rgba(255,255,255,.35),rgba(0,0,0,0))}
+.poche{position:absolute;inset:0;pointer-events:none}
+.poche>div{position:absolute;inset:0}
+.pan{position:absolute;inset:0}
+.pan.g{clip-path:polygon(0 0,51% 55%,0 100%)}
+.pan.d{clip-path:polygon(100% 0,49% 55%,100% 100%)}
+.pan.g::after,.pan.d::after,.pan.b::after{content:"";position:absolute;inset:0}
+.pan.g::after{background:linear-gradient(100deg,rgba(255,250,240,.10),rgba(90,60,30,.07))}
+.pan.d::after{background:linear-gradient(260deg,rgba(80,55,30,.10),rgba(80,55,30,.03))}
+.ombre-b{position:absolute;inset:0;filter:drop-shadow(0 -1.5px 1.6px rgba(60,40,20,.22))}
+.pan.b{clip-path:polygon(0 100%,3% 96%,47% 47%,53% 47%,97% 96%,100% 100%)}
+.pan.b::after{background:linear-gradient(0deg,rgba(255,250,240,.08),rgba(90,60,30,.06))}
+.ombre-g,.ombre-d{position:absolute;inset:0;filter:drop-shadow(1px 0 1.2px rgba(60,40,20,.16))}
+.ombre-d{filter:drop-shadow(-1px 0 1.2px rgba(60,40,20,.16))}
+.nom-env{position:absolute;left:0;right:9%;top:76%;text-align:right;font-family:var(--main);color:var(--encre);font-size:clamp(28px,8.2vw,46px);line-height:1;transform:rotate(-4deg);opacity:.9;pointer-events:none;
+  text-shadow:0 0 .5px rgba(31,43,64,.6)}
+.rabat{position:absolute;left:0;right:0;top:0;height:100%;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.55,0,.25,1);z-index:3}
+.rabat .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0 0,100% 0,52% 60%,48% 60%)}
+.ombre-r{position:absolute;inset:0;filter:drop-shadow(0 2px 2px rgba(50,30,15,.28));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rabat .face.ext::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,252,245,.14),rgba(110,80,45,.10))}
+.rabat .face.int{transform:rotateY(180deg);background-color:#E9E0CF;background-image:url(img/noel/papier.jpg);background-size:384px}
+.rabat .face.int::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(80,55,30,.22),rgba(80,55,30,.05))}
+.cachet{position:absolute;left:50%;top:60%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%) translateZ(1px) rotate(-8deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:50%;
+  filter:drop-shadow(0 3px 3px rgba(40,5,10,.45)) drop-shadow(0 1px 1px rgba(0,0,0,.4));transition:transform .35s ease}
+.cachet img{width:100%;height:100%;display:block;pointer-events:none}
+.cachet:hover{transform:translate(-50%,-50%) translateZ(1px) rotate(-8deg) scale(1.04)}
+.cachet:active{transform:translate(-50%,-50%) translateZ(1px) rotate(-8deg) scale(.95)}
+.env.ouvre .rabat{transform:rotateX(178deg)}
+.env.derriere .rabat{z-index:0}
+.env.sort .dedans{transform:translateY(-58%)}
+.inviter{display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;transition:opacity 1.4s ease 1.4s}
+body:not(.flou) .inviter{opacity:1}
+#ouvrir{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--coton);padding:13px 26px;border-radius:999px;
+  border:1px solid rgba(201,169,110,.55);background:rgba(6,19,13,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s,border-color .3s}
+#ouvrir:hover{background:rgba(201,169,110,.14);border-color:var(--or-4)}
+.note-son{font-family:var(--sans);font-size:11.5px;color:rgba(243,236,223,.55);letter-spacing:.02em}
+
+/* ---------- El pliegue (la carta se despliega) ---------- */
+#pli{position:fixed;left:0;top:0;z-index:20;transform-origin:0 0;pointer-events:none;visibility:hidden;perspective:2200px;perspective-origin:50% 0;transform-style:preserve-3d}
+#pli .p{position:absolute;left:0;width:100%;transform-style:preserve-3d;transform-origin:50% 0;transition:transform .62s cubic-bezier(.45,0,.25,1)}
+#pli .p .p{top:100%}
+#pli .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+#pli .f.dos{transform:rotateX(180deg)}
+#pli .f.dos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(80,55,30,.10),rgba(255,255,255,.06))}
+#pli .f.av::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(80,55,30,.05),rgba(0,0,0,0) 12%,rgba(0,0,0,0) 88%,rgba(80,55,30,.06))}
+#pli .ombre-pli{position:absolute;left:0;top:0;width:100%;box-shadow:0 1px 1px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.45),0 40px 80px rgba(0,0,0,.4);transition:height .62s cubic-bezier(.45,0,.25,1)}
+.dedans{overflow:hidden}
+.dedans .mini{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+/* ---------- La carta ---------- */
+#page{position:relative;z-index:15;min-height:100svh;padding:clamp(28px,7vh,72px) 0 clamp(120px,18vh,180px);display:flex;justify-content:center;visibility:hidden}
+#page.vis{visibility:visible}
+.lettre{position:relative;width:min(88vw,640px);color:var(--encre);padding:clamp(34px,8vw,68px) clamp(26px,7.5vw,66px) clamp(40px,8vw,64px);border-radius:1px;transform-origin:0 0;
+  box-shadow:0 1px 1px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.45),0 40px 80px rgba(0,0,0,.4)}
+.lettre::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 70% at 12% 0%,rgba(255,214,160,.16),rgba(255,214,160,0) 60%),linear-gradient(180deg,rgba(0,0,0,0) 70%,rgba(70,50,30,.07))}
+.pliure{position:absolute;left:0;right:0;height:6px;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),rgba(70,50,30,.085) 45%,rgba(255,255,255,.45) 58%,rgba(0,0,0,0))}
+.pliure.u{top:calc(33.333% - 3px)}.pliure.v{top:calc(66.666% - 3px)}
+.entete{text-align:center;position:relative}
+.mono{font-family:var(--caps);font-weight:600;font-size:22px;letter-spacing:.06em;color:#E9E0CF;
+  text-shadow:-1px -1px 0 rgba(255,255,255,.75),1px 1px 1px rgba(90,65,35,.30),0 0 0 rgba(0,0,0,0)}
+.mono span{display:inline-block;padding:7px 10px;border:1px solid rgba(255,255,255,.0);border-radius:50%;
+  box-shadow:inset 1px 1px 1px rgba(90,65,35,.22),inset -1px -1px 0 rgba(255,255,255,.7)}
+.titre{font-family:var(--caps);font-weight:500;font-size:clamp(34px,9.6vw,58px);letter-spacing:.14em;line-height:1.05;margin:18px 0 0;padding-left:.14em;
+  background:linear-gradient(100deg,var(--or-1) 0%,var(--or-2) 22%,var(--or-3) 34%,var(--or-4) 46%,#8C6A30 62%,#DCC285 76%,var(--or-1) 100%);background-size:260% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 -.5px 0 rgba(90,60,20,.35))}
+.titre.brille{animation:feuille 2.8s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes feuille{from{background-position:100% 0}to{background-position:0 0}}
+.date{font-family:var(--serif);font-style:italic;font-size:clamp(15px,3.9vw,17.5px);color:var(--encre-douce);text-align:right;margin:clamp(26px,6vw,40px) 0 clamp(20px,5vw,30px)}
+.corps p{font-size:clamp(17.5px,4.6vw,21px);line-height:1.62;margin:0 0 .9em;text-wrap:pretty;hyphens:manual}
+.corps p.salut{font-style:italic;font-size:clamp(19px,5vw,23px);margin-bottom:.8em}
+.corps p.t{text-indent:1.6em}
+.corps p.voeu{font-style:italic;text-align:center;margin:1.3em 0 1.1em}
+.m{opacity:0;filter:blur(2.5px);transition:opacity 1.1s ease,filter 1.1s ease;}
+.m.e{opacity:1;filter:none}
+.fin{margin-top:1.4em;text-align:right;padding-right:4%}
+.fin .formule{font-style:italic;font-size:clamp(17.5px,4.6vw,21px)}
+.fin .seing{display:inline-block;font-family:var(--main);font-size:clamp(54px,15vw,82px);line-height:1.1;color:var(--encre);margin-top:.05em;
+  clip-path:inset(0 100% 0 0);transition:clip-path 2.2s cubic-bezier(.45,.1,.3,1)}
+.fin .seing.e{clip-path:inset(0 -10% 0 0)}
+.fin .nom-tape{display:block;font-family:var(--caps);font-size:13px;letter-spacing:.2em;color:var(--encre-douce);margin-top:2px}
+.pied{margin-top:clamp(34px,7vw,52px);text-align:center;font-family:var(--sans);font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(125,95,47,.75)}
+
+/* ---------- Mandos ---------- */
+.mandos{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom));pointer-events:none}
+.mandos button{pointer-events:auto}
+#son{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,169,110,.5);background:rgba(8,24,16,.82);box-shadow:0 6px 18px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .8s}
+#son.vis{opacity:1}
+#son i{display:flex;gap:3px;align-items:flex-end;height:14px}
+#son i b{width:2px;background:var(--or-4);border-radius:1px;animation:eq 1.1s ease-in-out infinite}
+#son i b:nth-child(2){animation-delay:-.4s}#son i b:nth-child(3){animation-delay:-.75s}
+#son.muet i b{animation:none;height:3px!important}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+#action{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--coton);padding:12px 18px;border-radius:999px;border:1px solid rgba(201,169,110,.5);background:rgba(8,24,16,.82);box-shadow:0 6px 18px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .8s}
+#action.vis{opacity:1}
+
+@media (prefers-reduced-motion: reduce){
+  .m,.fin .seing,.mise-au-point,.scene3d,.signe,.inviter{transition:none!important}
+  .titre.brille{animation:none;background-position:30% 0}
+}
+</style>
+</head>
+<body class="flou fige">
+<div class="mise-au-point" aria-hidden="true">
+  <div class="mesa">
+    <div class="vela" id="vela"></div>
+    <img class="sapin a" src="img/noel/sapin.png" alt="">
+    <img class="sapin b" src="img/noel/sapin.png" alt="">
+  </div>
+</div>
+<canvas id="lueurs" aria-hidden="true"></canvas>
+
+<section id="seuil" aria-labelledby="ouvrir">
+  <p class="signe">Miguel Tillero · Vive el francés</p>
+  <div class="scene3d">
+    <div class="env" id="env">
+      <div class="env-fond"></div>
+      <div class="dedans papier"></div>
+      <div class="poche">
+        <div class="ombre-g"><div class="pan g papier"></div></div>
+        <div class="ombre-d"><div class="pan d papier"></div></div>
+        <div class="ombre-b"><div class="pan b papier"></div></div>
+      </div>
+      <div class="nom-env" id="nom-env"></div>
+      <div class="rabat">
+        <div class="ombre-r"><div class="face ext papier"></div></div>
+        <div class="face int"></div>
+        <button class="cachet" id="cachet" type="button"><img src="img/noel/cachet.png" alt=""></button>
+      </div>
+    </div>
+  </div>
+  <div class="inviter">
+    <button id="ouvrir" type="button">Ouvrir la lettre</button>
+    <p class="note-son" id="note-son"></p>
+  </div>
+</section>
+
+<div id="pli" aria-hidden="true"></div>
+
+<main id="page">
+  <article class="lettre papier" id="lettre">
+    <div class="pliure u"></div><div class="pliure v"></div>
+    <header class="entete">
+      <div class="mono" aria-hidden="true"><span>MT</span></div>
+      <h1 class="titre" id="titre">Joyeux Noël</h1>
+    </header>
+    <p class="date" id="date">Décembre 2026</p>
+    <div class="corps" id="corps"></div>
+    <div class="fin" id="fin"></div>
+    <p class="pied">Vive el francés</p>
+  </article>
+</main>
+
+<canvas id="flocons" aria-hidden="true"></canvas>
+<div class="mandos">
+  <button id="son" type="button" aria-label="Couper la musique"><i><b></b><b></b><b></b></i></button>
+  <button id="action" type="button" hidden></button>
+</div>
+
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ======================================================================
+   1 · Destinatario (llega en el enlace, nunca en el archivo)
+   ====================================================================== */
+function leer(){
+  try{
+    var c=new URLSearchParams(location.search).get('c');
+    if(!c) return {};
+    c=c.replace(/-/g,'+').replace(/_/g,'/');while(c.length%4)c+='=';
+    var bin=atob(c),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes))||{};
+  }catch(e){return {};}
+}
+var D=leer();
+var FAM=D.t==='f';            // versión para las familias, en español
+var NUEVO=D.v==='n';          // alguien que empieza en enero
+var SOBRIO=D.sb===1;          // carta cordial y breve
+var NOM=esc((D.n||'').toString().slice(0,40));
+var FEM=D.g==='f';
+var NB='\u202F';              // espacio fino antes de : ; ! ? (tipografía francesa)
+
+/* Frases personales, sin nombres: la clave viaja en el enlace. */
+var PERSO={
+  kt:"Notre conversation sur Noël dans ta culture m'a beaucoup touché, et je garde en mémoire la joie avec laquelle tu découvres chaque nouveau son du français."
+};
+var PERSO_F={
+  ai:function(H){return [
+    "Su dedicación es admirable. Cada vez que llega con "+H+" a clase, veo a una mamá presente, entregada y atenta a cada uno de sus pasos.",
+    H+" tiene la suerte de crecer con ese ejemplo, y estoy seguro de que mucho de lo que ha logrado este año lleva también su huella.",
+    "Hoy quiero reconocérselo con todo mi cariño."];},
+  ll:function(H){return [
+    "Gracias por estar siempre tan pendiente de "+H+" y por su calidez, que se siente en cada detalle.",
+    "Guardo con mucho cariño aquella velada en que "+H+" vino a clase en persona y compartimos un convivio con pan compuesto. Fue una noche muy agradable, de esas que se quedan en la memoria.",
+    "Desde entonces seguimos en línea, y es una alegría acompañar a "+H+" en cada clase."];}
+};
+
+/* ======================================================================
+   2 · Los textos: G es una lista de párrafos; cada párrafo, una lista de
+       frases. Cada frase se escribe sola, palabra por palabra.
+   ====================================================================== */
+var G=[],CIERRE,FIRMA_NOMBRE='';
+function par(cls){var p={cls:cls||'t',f:[].slice.call(arguments,1)};G.push(p);return p;}
+
+if(FAM){
+  document.documentElement.lang='es';
+  var h=(D.h||[]).slice(0,4).map(function(x){return esc(String(x).slice(0,30));}),hf=D.hg==='f',pl=h.length>1;
+  var nombres=h.length?h.join(' y '):'';
+  var aNombres=h.map(function(x){return 'a '+x;}).join(' y ');
+  var obj=pl?(hf?'las':'los'):(hf?'la':'lo');
+  FIRMA_NOMBRE='Miguel Tillero';
+  if(SOBRIO){
+    par('salut',(D.pg==='m'?'Estimado ':'Estimada ')+(D.dr?'doctor ':'')+NOM+':');
+    par('t','En estas fechas de encuentro y de buenos deseos, quiero hacerle llegar un saludo muy cordial.');
+    par('t','Gracias por la confianza que ha depositado en mí para acompañar '+(aNombres||'a sus hijos')+' en su aprendizaje del francés.',
+            'Ha sido un gusto trabajar con '+(pl?'ellos':(hf?'ella':'él'))+' este año, y '+obj+' espero en enero para seguir avanzando.');
+    par('t','Que estas fiestas sean un tiempo de paz, de descanso y de unión familiar, y que el año nuevo llegue con salud y prosperidad.');
+    par('voeu','¡Feliz Navidad y un próspero 2027!');
+    CIERRE='Con mis mejores deseos,';
+  }else{
+    par('salut',NOM?((D.pg==='m'?'Querido ':'Querida ')+NOM+':'):'Queridas familias:');
+    par('t','En estas fechas de luz, de encuentro y de gratitud, quiero detenerme un momento para darle las gracias de todo corazón.');
+    if(NUEVO){
+      par('t','Gracias por confiarme el aprendizaje de '+(nombres||'sus hijos')+'. Es un honor que hayan elegido comenzar este camino conmigo.',
+              'Estoy deseando empezar en enero y acompañar'+obj+' con todo mi cariño y mi dedicación.');
+    }else{
+      par('t','Gracias por confiarme el aprendizaje de '+(nombres||'sus hijos')+'. Sé lo valioso que es lo que pone en mis manos.');
+      if(PERSO_F[D.k]&&nombres){var pf=PERSO_F[D.k](nombres);par.apply(null,['t'].concat(pf));}
+    }
+    par('t','Que estas fiestas sean un tiempo de reflexión y de paz, de unión familiar y de mucha alegría.',
+            'Que el año nuevo llegue lleno de prosperidad, de salud y de motivos para sonreír en familia.');
+    par('voeu','¡Feliz Navidad y un muy próspero 2027!');
+    CIERRE='Con todo mi cariño y mi agradecimiento,';
+  }
+}else{
+  var tu=!!NOM;
+  function T(a,b){return tu?a:b;}
+  par('salut',NOM?((FEM?'Chère ':'Cher ')+NOM+','):'Chers élèves,');
+  par('t','Voici revenu le temps des lumières, des retrouvailles et des vœux sincères.',
+          T("Avant que l'année ne s'achève, je voulais simplement te dire merci.","Avant que l'année ne s'achève, je voulais simplement vous dire merci."));
+  if(NUEVO){
+    par('t',"Merci pour ta confiance"+NB+": c'est un cadeau précieux, et j'y suis profondément sensible.",
+            "Merci d'avoir choisi de commencer avec moi cette belle aventure qu'est le français.",
+            "Je sais déjà que ce chemin sera beau, parce qu'il commence avec ta confiance et ta curiosité.");
+  }else{
+    par('t',T("Merci pour ta confiance, ce cadeau précieux que tu m'offres à chaque cours.","Merci pour votre confiance, ce cadeau précieux que vous m'offrez à chaque cours."),
+            T("Merci pour ton affection, ta bonne humeur et ta générosité, qui rendent nos rencontres si belles.","Merci pour votre affection, votre bonne humeur et votre générosité, qui rendent nos rencontres si belles."));
+    var pp=par('t',T("Cette année, j'ai vu tes efforts et ta constance"+NB+": ces petits pas qui, mis bout à bout, deviennent un vrai chemin.","Cette année, j'ai vu vos efforts et votre constance"+NB+": ces petits pas qui, mis bout à bout, deviennent un vrai chemin."),
+            T("Chaque son que tu apprivoises, chaque mot que tu oses, chaque phrase que tu construis me rend fier de toi.","Chaque son que vous apprivoisez, chaque mot que vous osez, chaque phrase que vous construisez me rend fier de vous."));
+    if(tu&&PERSO[D.k])pp.f.push(PERSO[D.k]);
+    par('t',T("Mais au-delà de la langue, c'est ta qualité humaine qui me touche"+NB+": ta curiosité, ta sensibilité, ta façon d'être.","Mais au-delà de la langue, c'est votre qualité humaine qui me touche"+NB+": votre curiosité, votre sensibilité, votre façon d'être."),
+            T("Tu donnes tout son sens à mon métier.","Vous donnez tout son sens à mon métier."));
+  }
+  par('t',"Que ces fêtes soient un temps de douceur et de réflexion, de paix et de prospérité.",
+          T("Que ta maison se remplisse de rires, de tendresse et de la chaleur de ceux que tu aimes.","Que vos maisons se remplissent de rires, de tendresse et de la chaleur de ceux que vous aimez."),
+          T("Et que la nouvelle année t'apporte la joie, la santé et la belle audace d'aller toujours plus loin.","Et que la nouvelle année vous apporte la joie, la santé et la belle audace d'aller toujours plus loin."));
+  par('t',NUEVO?"J'ai hâte de te retrouver en janvier pour faire ensemble nos premiers pas.":T("J'ai hâte de te retrouver en janvier pour continuer ensemble ce beau chemin.","J'ai hâte de vous retrouver en janvier pour continuer ensemble ce beau chemin."));
+  par('voeu',"Joyeux Noël et très belle année 2027"+NB+"!");
+  CIERRE='De tout cœur,';
+}
+
+var UI=FAM?{
+  ouvrir:'Abrir la carta',son:'Suba el volumen: tiene música ♪',tout:'Ver todo',relire:'Volver a leer',
+  coupe:'Silenciar la música',remet:'Activar la música',titre:'Feliz Navidad',date:'Diciembre de 2026',
+  env:NOM?((D.dr?'Doctor ':'')+NOM):'Para ustedes'
+}:{
+  ouvrir:'Ouvrir la lettre',son:(NOM?'Monte le son':'Montez le son')+NB+': il y a de la musique ♪',tout:'Tout afficher',relire:'Relire la lettre',
+  coupe:'Couper la musique',remet:'Remettre la musique',titre:'Joyeux Noël',date:'Décembre 2026',
+  env:NOM||'Pour vous'
+};
+if(FAM)document.title='Feliz Navidad · Vive el francés';
+$('ouvrir').textContent=UI.ouvrir;
+$('cachet').setAttribute('aria-label',UI.ouvrir);
+$('note-son').textContent=UI.son;
+$('titre').textContent=UI.titre;
+$('date').textContent=UI.date;
+$('nom-env').innerHTML=UI.env;
+$('son').setAttribute('aria-label',UI.coupe);
+
+/* Construir la carta: cada palabra en su span, invisible hasta escribirse. */
+var ETAPES=[];// cada etapa: lista de spans de una frase (o la firma)
+function mots(txt){
+  var span=document.createElement('span');
+  span.innerHTML=txt.split(' ').map(function(w){return '<span class="m">'+w+'</span>';}).join(' ');
+  return span;
+}
+var corps=$('corps');
+G.forEach(function(p){
+  var el=document.createElement('p');el.className=p.cls;
+  p.f.forEach(function(txt,i){if(i)el.appendChild(document.createTextNode(' '));var s=mots(txt);el.appendChild(s);ETAPES.push({ws:[].slice.call(s.querySelectorAll('.m')),n:txt.length});});
+  corps.appendChild(el);
+});
+var fin=$('fin');
+var formule=mots(CIERRE);formule.className='formule';fin.appendChild(formule);
+ETAPES.push({ws:[].slice.call(formule.querySelectorAll('.m')),n:CIERRE.length});
+fin.appendChild(document.createElement('br'));
+var seing=document.createElement('span');seing.className='seing';seing.textContent='Miguel';fin.appendChild(seing);
+ETAPES.push({seing:true});
+if(FIRMA_NOMBRE){var nt=document.createElement('span');nt.className='nom-tape m';nt.textContent=FIRMA_NOMBRE;fin.appendChild(nt);ETAPES.push({ws:[nt],n:8});}
+
+/* ======================================================================
+   3 · Luz de vela, lucecitas desenfocadas y copos
+   ====================================================================== */
+var REDUIT=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DPR=Math.min(2,window.devicePixelRatio||1),W=0,H=0;
+var cl=$('lueurs'),xl=cl.getContext('2d'),cf=$('flocons'),xf=cf.getContext('2d');
+var lumieres=[],flocons=[];
+function taille(){
+  W=innerWidth;H=innerHeight;
+  [cl,cf].forEach(function(c){c.width=W*DPR;c.height=H*DPR;c.getContext('2d').setTransform(DPR,0,0,DPR,0,0);});
+  lumieres=[];
+  var e=Math.min(W,H)/800;
+  function guirlande(ax,ay,bx,by,cx,cy,n){
+    for(var i=0;i<n;i++){var t=i/(n-1),x=(1-t)*(1-t)*ax+2*(1-t)*t*cx+t*t*bx,y=(1-t)*(1-t)*ay+2*(1-t)*t*cy+t*t*by;
+      lumieres.push({x:x*W+(Math.random()-.5)*10,y:y*H+(Math.random()-.5)*10,r:(10+Math.random()*26)*Math.max(.7,e),h:30+Math.random()*12,l:58+Math.random()*14,ph:Math.random()*6.3,v:.4+Math.random()*.7});}
+  }
+  guirlande(.55,1.06,1.06,.52,.92,.98,10);
+  guirlande(-.06,.30,.34,-.06,.06,.04,8);
+  flocons=[];for(var j=0;j<(W<600?22:36);j++)flocons.push(flocon(true));
+}
+function flocon(d){var z=Math.random();return {x:Math.random()*W,y:d?Math.random()*H:-20,z:z,r:1+z*z*6,v:.15+z*.55,o:.18+z*.4,ph:Math.random()*6.3};}
+var t0=performance.now(),bruitV=0;
+function boucle(now){
+  var t=(now-t0)/1000;
+  // vela: parpadeo suave, nunca brusco
+  bruitV+=((Math.sin(t*2.1)*.5+Math.sin(t*5.3+1)*.3+Math.sin(t*11.7)*.2)*.5+.5-bruitV)*.08;
+  $('vela').style.setProperty('--flamme',(.78+bruitV*.22).toFixed(3));
+  xl.clearRect(0,0,W,H);xl.globalCompositeOperation='lighter';
+  lumieres.forEach(function(L){
+    var a=(.78+.22*Math.sin(t*L.v+L.ph));
+    var g=xl.createRadialGradient(L.x,L.y,0,L.x,L.y,L.r*2.6);
+    g.addColorStop(0,'hsla('+L.h+',100%,60%,'+(.10*a)+')');g.addColorStop(1,'hsla('+L.h+',100%,55%,0)');
+    xl.fillStyle=g;xl.beginPath();xl.arc(L.x,L.y,L.r*2.6,0,6.283);xl.fill();
+    g=xl.createRadialGradient(L.x,L.y,0,L.x,L.y,L.r);
+    g.addColorStop(0,'hsla('+L.h+',100%,'+L.l+'%,'+(.30*a)+')');
+    g.addColorStop(.8,'hsla('+L.h+',100%,'+L.l+'%,'+(.34*a)+')');
+    g.addColorStop(.93,'hsla('+L.h+',100%,'+(L.l+10)+'%,'+(.42*a)+')');
+    g.addColorStop(1,'hsla('+L.h+',100%,'+L.l+'%,0)');
+    xl.fillStyle=g;xl.beginPath();xl.arc(L.x,L.y,L.r,0,6.283);xl.fill();
+  });
+  xf.clearRect(0,0,W,H);
+  flocons.forEach(function(f,i){
+    f.y+=f.v;f.x+=Math.sin(t*.4+f.ph)*.25*f.z;
+    if(f.y>H+20){flocons[i]=flocon(false);return;}
+    var g=xf.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);
+    g.addColorStop(0,'rgba(255,255,255,'+f.o+')');g.addColorStop(f.z>.7?.25:.6,'rgba(255,255,255,'+f.o*.5+')');g.addColorStop(1,'rgba(255,255,255,0)');
+    xf.fillStyle=g;xf.beginPath();xf.arc(f.x,f.y,f.r,0,6.283);xf.fill();
+  });
+  requestAnimationFrame(boucle);
+}
+taille();addEventListener('resize',function(){taille();});
+if(!REDUIT)requestAnimationFrame(boucle);else{boucle(t0);}
+
+/* ======================================================================
+   5 · Música: «Vive le vent» (Jingle Bells, dominio público) en caja de
+   música con bajo suave, acordes y cascabeles. Se programa por adelantado
+   y se repite con una pausa.
+   ====================================================================== */
+var AC=null,master=null,rev=null,jouant=false,muet=false,prochain=0,idx=0,minuteur=null;
+var NOTE={D4:62,E4:64,'F#4':66,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76,_:0};
+function m(s){return s.split(' ').map(function(x){var a=x.split(':');return [NOTE[a[0]],parseFloat(a[1]||1)];});}
+var refA=m('B4 B4 B4:2 B4 B4 B4:2 B4 D5 G4:1.5 A4:.5 B4:4 C5 C5 C5:1.5 C5:.5 C5 B4 B4 B4:.5 B4:.5 B4 A4 A4 B4 A4:2 D5:2');
+var refB=m('B4 B4 B4:2 B4 B4 B4:2 B4 D5 G4:1.5 A4:.5 B4:4 C5 C5 C5:1.5 C5:.5 C5 B4 B4 B4:.5 B4:.5 D5 D5 C5 A4 G4:4');
+var cou1=m('D4 B4 A4 G4 D4:3 D4:.5 D4:.5 D4 B4 A4 G4 E4:4 E4 C5 B4 A4 F#4:4 D5 D5 C5 A4 B4:4');
+var cou2=m('D4 B4 A4 G4 D4:4 D4 B4 A4 G4 E4:3 E4 E4 C5 B4 A4 D5 D5 D5 D5 E5 D5 C5 A4 G4:2 D5:2');
+var ACC={G:[43,59,62,67],C:[48,60,64,67],D:[50,62,66,69],A:[45,61,64,69],Am:[45,60,64,69],E:[40,59,64,68]};
+var hRefA='G G G G C G A D'.split(' '),hRefB='G G G G C G D G'.split(' ');
+var hC1='G G G C C D D G'.split(' '),hC2='G G G C C D D G'.split(' ');
+var MEL=[].concat(refA,refB,cou1,cou2,refA,refB),HAR=[].concat(hRefA,hRefB,hC1,hC2,hRefA,hRefB);
+var BEAT=.46,EV=[];
+(function construire(){
+  var t=0;MEL.forEach(function(n){EV.push({t:t,type:'m',f:n[0],d:n[1]});t+=n[1];});
+  HAR.forEach(function(c,b){for(var i=0;i<4;i++){EV.push({t:b*4+i,type:i%2?'c':'b',ch:ACC[c]});EV.push({t:b*4+i,type:'s',fort:i%2===0});if(i<3)EV.push({t:b*4+i+.5,type:'s',fort:false,leger:true});}});
+  EV.sort(function(a,b){return a.t-b.t;});
+  EV.total=t+4;
+})();
+function hz(n){return 440*Math.pow(2,(n-69)/12);}
+function preparer(){
+  if(AC)return true;
+  var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return false;
+  AC=new Ctx();master=AC.createGain();master.gain.value=0;
+  var comp=AC.createDynamicsCompressor();master.connect(comp);comp.connect(AC.destination);
+  rev=AC.createConvolver();var len=AC.sampleRate*2.6,ir=AC.createBuffer(2,len,AC.sampleRate);
+  for(var c=0;c<2;c++){var dch=ir.getChannelData(c);for(var i=0;i<len;i++)dch[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);}
+  rev.buffer=ir;var rg=AC.createGain();rg.gain.value=.42;rev.connect(rg);rg.connect(master);
+  bruit=AC.createBuffer(1,AC.sampleRate*.25,AC.sampleRate);var bd=bruit.getChannelData(0);for(var j=0;j<bd.length;j++)bd[j]=Math.random()*2-1;
+  return true;
+}
+var bruit;
+function voix(f,t,dur,gain,type,partiels){
+  var out=AC.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(gain,t+.006);out.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  out.connect(master);out.connect(rev);
+  (partiels||[[1,1]]).forEach(function(p){var o=AC.createOscillator();o.type=type||'sine';o.frequency.value=f*p[0];
+    var g=AC.createGain();g.gain.setValueAtTime(p[1],t);g.gain.exponentialRampToValueAtTime(.0001,t+dur*(p[2]||1));o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.05);});
+}
+function grelot(t,fort){
+  var s=AC.createBufferSource();s.buffer=bruit;var hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=7200;
+  var bp=AC.createBiquadFilter();bp.type='peaking';bp.frequency.value=9500;bp.gain.value=8;
+  var g=AC.createGain();var v=fort?.05:.022;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+(fort?.16:.08));
+  s.connect(hp);hp.connect(bp);bp.connect(g);g.connect(master);g.connect(rev);s.start(t);s.stop(t+.2);
+}
+function jouerEv(e,t){
+  if(e.type==='m'&&e.f){voix(hz(e.f+12),t,Math.max(1.4,e.d*BEAT*2.2),.19,'sine',[[1,1],[2,.32,.5],[3.01,.12,.25],[5.2,.05,.12]]);}
+  else if(e.type==='b'){voix(hz(e.ch[0]),t,BEAT*1.9,.2,'triangle');}
+  else if(e.type==='c'){e.ch.slice(1).forEach(function(n,i){voix(hz(n),t+i*.012,BEAT*1.6,.045,'sine',[[1,1],[2,.2,.4]]);});}
+  else if(e.type==='s'){grelot(t,e.fort);}
+}
+function planifier(){
+  if(!jouant)return;
+  var horizon=AC.currentTime+.8;
+  while(true){
+    if(idx>=EV.length){prochain+=EV.total*BEAT;idx=0;}
+    var e=EV[idx],t=prochain+e.t*BEAT;
+    if(t>horizon)break;
+    if(t>=AC.currentTime-.02)jouerEv(e,t);
+    idx++;
+  }
+}
+function lancerMusique(){
+  if(!preparer())return;
+  if(AC.state==='suspended')AC.resume();
+  if(jouant)return;
+  jouant=true;idx=0;prochain=AC.currentTime+.35;
+  master.gain.cancelScheduledValues(AC.currentTime);master.gain.setValueAtTime(0,AC.currentTime);master.gain.linearRampToValueAtTime(muet?0:.85,AC.currentTime+2.5);
+  minuteur=setInterval(planifier,120);planifier();
+  btnSon.classList.add('vis');
+}
+var btnSon=document.getElementById('son');
+btnSon.addEventListener('click',function(){
+  if(!AC){muet=false;lancerMusique();return;}
+  muet=!muet;var n=AC.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(muet?0:.85,n+.6);
+  btnSon.classList.toggle('muet',muet);btnSon.setAttribute('aria-label',muet?UI.remet:UI.coupe);
+});
+document.addEventListener('visibilitychange',function(){if(!AC)return;if(document.hidden)AC.suspend();else if(jouant)AC.resume();});
+
+
+/* ======================================================================
+   6 · La función: el sobre se abre, la carta se despliega y se escribe
+   ====================================================================== */
+var env=$('env'),seuil=$('seuil'),pli=$('pli'),page=$('page'),lettre=$('lettre'),action=$('action');
+var ouvert=false,ecrit=-1,minuteurE=null,fini=false,mainUtil=0;
+function attendre(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+function clone(dy){
+  var c=lettre.cloneNode(true);c.removeAttribute('id');
+  [].forEach.call(c.querySelectorAll('[id]'),function(n){n.removeAttribute('id');});
+  c.style.cssText='position:absolute;left:0;top:'+(-dy)+'px;margin:0;box-shadow:none;transform:none';
+  return c;
+}
+var PLI=null;
+function construirePli(){
+  // Pliego en acordeón: cada panel tiene la proporción de la carta dentro del sobre
+  var w=lettre.offsetWidth,h=lettre.offsetHeight,dd=env.querySelector('.dedans');
+  var asp=dd.offsetWidth/dd.offsetHeight,n=Math.max(3,Math.round(h/(w/asp))),ph=h/n;
+  pli.innerHTML='';pli.style.width=w+'px';pli.style.height=h+'px';
+  var om=document.createElement('div');om.className='ombre-pli';om.style.height=ph+'px';pli.appendChild(om);
+  var parent=pli,panels=[];
+  for(var k=0;k<n;k++){
+    var p=document.createElement('div');p.className='p';p.style.height=ph+'px';if(k===0)p.style.top='0';
+    var av=document.createElement('div');av.className='f av papier';av.appendChild(clone(k*ph));
+    var dos=document.createElement('div');dos.className='f dos papier';dos.style.backgroundPosition='0 '+(-k*ph)+'px';
+    p.appendChild(av);p.appendChild(dos);
+    if(k>0)p.style.transform='rotateX('+(k%2?-179:179)+'deg)';
+    parent.appendChild(p);parent=p;panels.push(p);
+  }
+  PLI={n:n,ph:ph,w:w,om:om,panels:panels};
+}
+function preparerDedans(){
+  var dd=env.querySelector('.dedans');dd.innerHTML='';
+  var m=document.createElement('div');m.className='mini';m.appendChild(clone(0));
+  m.style.width=lettre.offsetWidth+'px';m.style.transform='scale('+(dd.offsetWidth/lettre.offsetWidth)+')';
+  dd.appendChild(m);
+}
+
+function ouvrir(){
+  if(ouvert)return;ouvert=true;
+  lancerMusique();
+  if(REDUIT){seuil.classList.add('parti');montrerLettre(true);return;}
+  preparerDedans();
+  env.classList.add('ouvre');
+  attendre(560).then(function(){env.classList.add('derriere');return attendre(700);})
+  .then(function(){env.classList.add('sort');return attendre(1350);})
+  .then(function(){
+    construirePli();
+    var dd=env.querySelector('.dedans'),r0=dd.getBoundingClientRect(),r1=lettre.getBoundingClientRect();
+    var sc=dd.offsetWidth/PLI.w;
+    pli.style.left=r1.left+'px';pli.style.top=r1.top+'px';
+    pli.style.transition='none';
+    pli.style.transform='translate('+(r0.left-r1.left+(r0.width-dd.offsetWidth*Math.cos(.028))/2)+'px,'+(r0.top-r1.top)+'px) scale('+sc+') rotate(-1.6deg)';
+    pli.style.visibility='visible';dd.style.visibility='hidden';
+    seuil.classList.add('parti');seuil.style.transform='translateY(14vh) scale(.94)';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      pli.style.transition='transform 1.5s cubic-bezier(.4,0,.15,1)';pli.style.transform='none';
+    });});
+    return attendre(1500);
+  })
+  .then(function(){
+    var k=1;
+    function deplie(){
+      if(k>=PLI.n){return;}
+      PLI.panels[k].style.transform='rotateX(0deg)';PLI.om.style.height=((k+1)*PLI.ph)+'px';
+      k++;setTimeout(deplie,400);
+    }
+    deplie();
+    return attendre(400*(PLI.n-1)+700);
+  })
+  .then(function(){montrerLettre(false);});
+}
+
+function montrerLettre(direct){
+  document.body.classList.remove('fige');
+  page.classList.add('vis');scrollTo(0,0);
+  if(direct){
+    pli.style.visibility='hidden';
+    ETAPES.forEach(function(e){revele(e,true);});
+    $('titre').style.backgroundPosition='30% 0';fini=true;montrerAction();return;
+  }
+  pli.style.visibility='hidden';
+  setTimeout(function(){$('titre').classList.add('brille');},200);
+  setTimeout(function(){action.textContent=UI.tout;montrerAction();suivant();},1400);
+}
+function montrerAction(){action.hidden=false;requestAnimationFrame(function(){action.classList.add('vis');});if(fini)action.textContent=UI.relire;}
+
+function revele(e,vite){
+  if(e.seing){seing.classList.add('e');if(vite)seing.style.transition='none';return 2300;}
+  e.ws.forEach(function(w,j){w.style.transitionDelay=vite?'0ms':(j*72)+'ms';w.classList.add('e');});
+  return e.ws.length*72+900;
+}
+function suivant(){
+  clearTimeout(minuteurE);
+  ecrit++;
+  if(ecrit>=ETAPES.length){terminer();return;}
+  var e=ETAPES[ecrit],d=revele(e,false);
+  suivre(e);
+  var pause=e.seing?600:Math.min(2600,500+e.n*13);
+  minuteurE=setTimeout(suivant,d+pause);
+}
+function suivre(e){
+  if(Date.now()-mainUtil<5000)return;
+  var el=e.seing?seing:e.ws[e.ws.length-1];
+  var r=el.getBoundingClientRect();
+  if(r.bottom>innerHeight*.7)scrollBy({top:r.bottom-innerHeight*.55,behavior:'smooth'});
+}
+function terminer(){
+  fini=true;action.textContent=UI.relire;
+  setTimeout(function(){$('titre').classList.remove('brille');void $('titre').offsetWidth;$('titre').classList.add('brille');},800);
+}
+function toutAfficher(){
+  clearTimeout(minuteurE);
+  for(var i=ecrit<0?0:ecrit;i<ETAPES.length;i++)revele(ETAPES[i],true);
+  ecrit=ETAPES.length;terminer();
+}
+function relire(){
+  fini=false;ecrit=-1;
+  [].forEach.call(lettre.querySelectorAll('.m'),function(w){w.style.transitionDelay='0ms';w.classList.remove('e');});
+  seing.style.transition='none';seing.classList.remove('e');void seing.offsetWidth;seing.style.transition='';
+  scrollTo({top:0,behavior:'smooth'});action.textContent=UI.tout;
+  setTimeout(suivant,1400);
+}
+action.addEventListener('click',function(){fini?relire():toutAfficher();});
+lettre.addEventListener('click',function(){if(!fini&&ecrit>=0)suivant();});
+['wheel','touchmove'].forEach(function(ev){addEventListener(ev,function(){mainUtil=Date.now();},{passive:true});});
+
+$('cachet').addEventListener('click',ouvrir);
+$('ouvrir').addEventListener('click',ouvrir);
+addEventListener('keydown',function(e){
+  if(!ouvert&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ouvrir();return;}
+  if(ouvert&&!fini&&ecrit>=0&&(e.key==='ArrowRight'||e.key===' ')){e.preventDefault();suivant();}
+});
+
+/* Puesta en foco al llegar, como al abrir los ojos frente a la mesa */
+function enfoque(){setTimeout(function(){document.body.classList.remove('flou');},REDUIT?0:250);}
+if(document.fonts&&document.fonts.ready){Promise.race([document.fonts.ready,attendre(1800)]).then(enfoque);}else enfoque();
+})();
+</script>
+</body>
+</html>

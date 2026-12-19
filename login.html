@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<link rel="stylesheet" href="assets/css/sitio.css?v=atelier3">
+<link rel="stylesheet" href="assets/css/sitio.css?v=movil2">
 <link rel="stylesheet" href="assets/css/fondos.css?v=atelier1">
 <link rel="stylesheet" href="assets/css/ajustes.css?v=atelier1">
 <style>
@@ -180,7 +180,7 @@
 </script>
 
 <!-- Sistema de Internacionalización (i18n) -->
-<script src="assets/js/i18n.js"></script>
+<script src="assets/js/i18n.js?v=movil1"></script>
 
 <style>
 /* VIDEO 4K Y BOTONES */
@@ -215,7 +215,7 @@
   overlay.setAttribute('data-activo', '1');
 })();
 </script>
-<script>try { if(sessionStorage.getItem('introVisto') === 'true') { document.write('<style>#video-intro { display: none !important; }</style>'); } } catch (e) {}</script>
+<script>try { if((sessionStorage.getItem('introVisto') || localStorage.getItem('introVisto')) === 'true') { document.write('<style>#video-intro { display: none !important; }</style>'); } } catch (e) {}</script>
 
 <a class="skip-link" href="#saltar-al-contenido" id="skip-link"
    data-es="Saltar al contenido" data-fr="Aller au contenu" data-en="Skip to content">Saltar al contenido</a>
@@ -322,7 +322,7 @@
     <button class="hamburger" onclick="toggleMob()" aria-label="Menú"><i class="fa fa-bars"></i></button>
   </div>
 </nav>
-<section class="banda-foto compacta bajo-nav completa z10" data-page="contacto" style="--fondo:url('../images/galeria/z1-045.jpg');">
+<section class="banda-foto compacta bajo-nav completa sin-foto-movil z10" data-page="contacto" style="--fondo:url('../images/galeria/z1-045.jpg');">
   <img class="banda-img" src="assets/images/galeria/z1-045.jpg" alt="" width="800" height="600" decoding="async">
   <div class="container">
     <p class="eyebrow" data-es="Mi espacio" data-fr="Mon espace" data-en="My space">Mi espacio</p>
@@ -337,11 +337,11 @@
       <div id="aviso-config" class="msg error" style="display:none;"></div>
       <form id="form-login">
         <div class="form-field">
-          <label data-es="Correo electrónico" data-fr="Adresse e-mail" data-en="Email">Correo electrónico</label>
+          <label for="login-email" data-es="Correo electrónico" data-fr="Adresse e-mail" data-en="Email">Correo electrónico</label>
           <input type="email" id="login-email" required autocomplete="email">
         </div>
         <div class="form-field">
-          <label data-es="Contraseña" data-fr="Mot de passe" data-en="Password">Contraseña</label>
+          <label for="login-password" data-es="Contraseña" data-fr="Mot de passe" data-en="Password">Contraseña</label>
           <input type="password" id="login-password" required autocomplete="current-password">
         </div>
         <button type="submit" class="lg-entrar" id="btn-login"><i class="fa-solid fa-right-to-bracket"></i> <span data-es="Entrar" data-fr="Entrer" data-en="Sign in">Entrar</span></button>
@@ -504,7 +504,7 @@
 <!-- CURSOR PERSONALIZADO (antes del script para que no sean null) -->
 <div id="cursor-dot"></div>
 <div id="cursor-ring"></div>
-<script src="assets/js/sitio-comun.js?v=1" defer></script>
+<script src="assets/js/sitio-comun.js?v=movil1" defer></script>
 <script>document.addEventListener('DOMContentLoaded', function(){ if (window.SitePages && !window.location.hash) window.SitePages.show('contacto', null, false); });</script>
 <script>
 /* Alterna entre la vista movil responsiva y una vista de escritorio

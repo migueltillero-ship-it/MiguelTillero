@@ -182,7 +182,8 @@ async function pickExam(){
   const { data } = await sb.from('examenes_claves').select('clave').eq('examen_id', exam.id).maybeSingle();
   key = (data && data.clave) || {};
   const M = MAX();
-  $('#h-co').textContent = 'CO /' + M.co; $('#h-ce').textContent = 'CE /' + M.ce;
+  const L = conf().etiquetas || {};
+  $('#h-co').textContent = (L.co || 'CO') + ' /' + M.co; $('#h-ce').textContent = (L.ce || 'CE') + ' /' + M.ce;
   $('#h-pe').textContent = 'PE /' + M.pe; $('#h-tot').textContent = 'Total /' + (M.co + M.ce + M.pe);
   paintExam(); load();
   clearInterval(poll); poll = setInterval(() => { if($('#auto').checked && $('#drawer').classList.contains('hidden')) load(); }, 20000);
@@ -269,7 +270,7 @@ function analyze(r){
     if(w.typed < w.finalLen * 0.9) F(15, 'El texto final es más largo que lo tecleado: entró texto sin teclear');
   }
   const txt = (r.respuestas && r.respuestas.pe2 || '').toLowerCase();
-  const adv = ['je suis allé','je suis allée','j\'ai mangé','j\'ai visité','nous avons','hier','je vais aller','cependant','néanmoins','toutefois','en outre','par ailleurs','ainsi que','afin de','lorsque','dont','bien que','que je sois','que nous puissions','auquel','laquelle','lequel','j\'aurais','nous aurions','il faudrait','désormais','notamment'].filter(m => new RegExp('(^|[^a-zà-ÿ])' + m.replace(/'/g,"['’]") + '([^a-zà-ÿ]|$)').test(txt));
+  const adv = (conf().avanzadas || ['je suis allé','je suis allée','j\'ai mangé','j\'ai visité','nous avons','hier','je vais aller','cependant','néanmoins','toutefois','en outre','par ailleurs','ainsi que','afin de','lorsque','dont','bien que','que je sois','que nous puissions','auquel','laquelle','lequel','j\'aurais','nous aurions','il faudrait','désormais','notamment']).filter(m => new RegExp('(^|[^a-zà-ÿ])' + m.replace(/'/g,"['’]") + '([^a-zà-ÿ]|$)').test(txt));
   if(adv.length) F(Math.min(15, adv.length*5), `Estructuras que aún no se ven en el curso: «${adv.join('», «')}» (posible IA o ayuda externa)`);
   const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
   if(words > 130) F(5, `Texto muy largo para la consigna (${words} palabras)`);
@@ -363,6 +364,15 @@ const CONF = {
     pe1t: 'reformuler',
     pe1: [['pe1a','Ce qui / ce que'],['pe1b','Double comparatif'],['pe1c','Plutôt que'],['pe1d','Tellement… que'],['pe1e','Pourvu que + subjonctif']],
     rub: [['consigne','Respect de la consigne (article, titre, 200–250 mots)',2],['argumentation','Argumentation : position claire, au moins deux arguments, prise en compte d’un argument opposé',5],['exemples','Illustration par des exemples pertinents',2],['coherence','Cohérence et cohésion (plan, paragraphes, connecteurs)',3],['lexique','Étendue et maîtrise du lexique (goût, stéréotypes, registre)',3],['morpho','Morphosyntaxe (structures du cycle, subjonctif, accords)',5]]
+  },
+  // Repaso individual de 3º (La Salle). La primera columna es "Langue" (gramática, vocabulario y sonidos), no comprensión oral.
+  // El passé composé y el futur proche son justo lo que se pide, así que no cuentan como estructuras avanzadas.
+  'lasalle-3-revision-individuelle': {
+    etiquetas: { co:'Langue', ce:'CE' },
+    pe1t: 'cinq phrases',
+    pe1: [['pe1a','Nom et âge'],['pe1b','Ville et nationalité'],['pe1c','Hier (passé composé)'],['pe1d','Ce week-end (futur proche)'],['pe1e','J’adore… je déteste…']],
+    rub: [['consigne','Respect de la consigne (60 à 90 mots, saluer, question, prendre congé)',3],['presenter','Se présenter (nom, âge, ville, goûts)',4],['passe','Passé composé : au moins 3 verbes (auxiliaire, participe, accord avec être)',6],['futur','Futur proche : au moins 2 verbes (aller conjugué + infinitif)',5],['lexique','Lexique du week-end et des loisirs',3],['morpho','Cohérence et orthographe (connecteurs, accents, accords)',4]],
+    avanzadas: ['cependant','néanmoins','toutefois','en outre','par ailleurs','afin de','lorsque','dont','bien que','que je sois','que nous puissions','auquel','laquelle','lequel','j\'aurais','nous aurions','il faudrait','désormais','notamment','j\'étais','nous étions','je voudrais','si j\'avais']
   }
 };
 const conf = () => CONF[exam && exam.id] || CONF['a14-chez-les-moreau'];
@@ -396,7 +406,7 @@ function openDetail(id){
     </dl></div>
   </div>
   <div class="box"><h3>Línea de tiempo</h3><div class="tl">${r.ev.map(e => `<div><span class="tm">${fmtT(e.t - r.t0)}</span><span class="${BAD.test(e.k) ? 'bad' : ''}">${EVLBL[e.k] || esc(e.k)}</span><span class="hint">${esc(evDetail(e))}</span></div>`).join('')}</div></div>
-  <div class="box"><h3>CO ${r.co ?? '—'}/${MAX().co} · CE ${r.ce ?? '—'}/${MAX().ce} <span class="hint">(corrección automática en el servidor)</span></h3><div class="items">${items}</div></div>
+  <div class="box"><h3>${(conf().etiquetas || {}).co || 'CO'} ${r.co ?? '—'}/${MAX().co} · ${(conf().etiquetas || {}).ce || 'CE'} ${r.ce ?? '—'}/${MAX().ce} <span class="hint">(corrección automática en el servidor)</span></h3><div class="items">${items}</div></div>
 
   <div class="box"><h3>PE · Ejercicio 1: ${conf().pe1t} <span class="hint" id="pe1t"></span></h3>
     ${conf().pe1.map(([q,l]) => `<div class="rb"><span><span class="hint">${l}:</span> <b>${esc(resp[q] || '—')}</b></span>

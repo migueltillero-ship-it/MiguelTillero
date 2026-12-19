@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lettre au Père Noël · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=3"></script>
+<style>
+/* ===========================================================================
+   LETTRE AU PÈRE NOËL · actividad autónoma de Navidad (inicio, Módulo 1)
+   ---------------------------------------------------------------------------
+   Pensada para quien empieza: lee una carta modelo, aprende las palabras de
+   Navidad, las partes de una carta, un / une / des con «je voudrais» y los
+   sonidos del Módulo 1 dentro de palabras navideñas. Al final escribe su
+   propia carta guiada en seis bloques y la envía al profesor.
+   Cada etapa explica antes de practicar y deja su resultado en fichas_avance
+   (clave «a1-pere-noel»). La carta va también al muro del grupo (pregunta
+   «lettre-pere-noel»). Sin datos personales: la página es una plantilla.
+   =========================================================================== */
+:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;
+  --rojo:#9e2f3c;--azul:#2e6f95;--ok:#0d7f57;--ko:#b4473a;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.6;
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed;min-height:100vh}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+.hero{position:relative;overflow:hidden;color:#f4efe2;padding:26px 16px 22px;
+  background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.neige{position:absolute;inset:0;pointer-events:none}
+.neige i{position:absolute;top:-12px;color:rgba(255,255,255,.8);font-style:normal;animation:cae linear infinite}
+@keyframes cae{to{transform:translateY(190px) rotate(200deg);opacity:.1}}
+@media (prefers-reduced-motion:reduce){.neige{display:none}}
+.in{max-width:900px;margin:0 auto;position:relative}
+.pill{display:inline-block;padding:.25rem .8rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;color:var(--gold2);letter-spacing:.18em;font-size:.66rem;font-weight:600;text-transform:uppercase}
+.hero h1{font-weight:300;font-size:clamp(1.9rem,5.5vw,2.8rem);margin:.35rem 0 0;color:#fff}
+.hero h1 em{color:var(--gold2)}
+.prog{position:sticky;top:0;z-index:5;background:rgba(238,244,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prog .in{padding:9px 16px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips span{flex:none;font-size:.74rem;font-weight:700;padding:.28rem .7rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.chips span.on{background:var(--em);color:#fff;border-color:var(--em)}
+.chips span.hecha{background:#e3f1ea;color:var(--em2);border-color:rgba(13,127,87,.35)}
+.barra{height:6px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em2),var(--gold));transition:width .5s}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 70px}
+.pant{display:none;animation:entra .45s cubic-bezier(.2,.8,.2,1)}
+.pant.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid rgba(165,130,74,.38);border-radius:20px;padding:22px;box-shadow:0 14px 40px rgba(20,45,32,.10);margin-top:14px}
+.kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.h2{font-size:clamp(1.8rem,5vw,2.5rem);margin:.3rem 0 .6rem}
+.h2 em{color:var(--gold)}
+.card p{text-align:justify;margin:.5rem 0}
+.tabla{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tabla div{border-radius:14px;padding:10px 14px;background:#f7faf7;border:1px solid var(--line)}
+.tabla b{display:block;font-family:var(--display);font-size:1.55rem;line-height:1.15;color:var(--c,var(--em))}
+.tabla span{font-size:.82rem;color:var(--muted)}
+.ojo{border-left:4px solid var(--gold);background:#fffaf0;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.btn{font:600 .95rem var(--sans);border:0;border-radius:999px;padding:.7rem 1.3rem;cursor:pointer;background:var(--em);color:#fff;display:inline-flex;align-items:center;gap:.4rem}
+.btn.gold{background:var(--gold)}
+.btn.rojo{background:var(--rojo)}
+.btn.borde{background:#fff;color:var(--em);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+a.voz{color:var(--em2);text-decoration:underline dotted;cursor:pointer}
+/* carta (papel) */
+.papel{position:relative;margin:16px 0;padding:26px 26px 22px;border-radius:6px;background:
+  repeating-linear-gradient(transparent 0 33px,rgba(46,111,149,.13) 33px 34px),linear-gradient(#fffdf6,#fbf4e3);
+  border:1px solid rgba(165,130,74,.35);box-shadow:0 10px 26px rgba(70,50,20,.12);font:italic 500 1.32rem/34px var(--display);color:#2a2116}
+.papel::before{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
+  background:repeating-linear-gradient(135deg,var(--rojo) 0 14px,#fff 14px 22px,var(--azul) 22px 36px,#fff 36px 44px);
+  -webkit-mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);padding:6px;opacity:.85}
+.papel p{margin:0;text-align:left}
+.papel .sello{position:absolute;top:14px;right:16px;font:normal 600 .62rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rojo);
+  border:2px dashed var(--rojo);border-radius:8px;padding:6px 8px;transform:rotate(6deg);text-align:center;line-height:1.3;background:rgba(255,255,255,.7)}
+.glosa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.glosa div{font-size:.85rem;border-radius:12px;background:#f7faf7;border:1px solid var(--line);padding:6px 10px}
+.glosa b{font-family:var(--display);font-size:1.1rem;color:var(--em)}
+/* ejercicio */
+.ej-num{text-align:center;color:var(--muted);font-weight:700;font-size:.85rem;letter-spacing:.12em}
+.ej-pregunta{text-align:center;font-family:var(--display);font-size:clamp(1.6rem,6vw,2.6rem);margin:10px 0 2px;line-height:1.15}
+.ej-pregunta.emoji{font-size:clamp(3.6rem,14vw,5.2rem);line-height:1.1}
+.ej-pregunta small{display:block;font-family:var(--sans);font-size:.95rem;color:var(--muted);margin-top:6px}
+.ej-input{display:block;margin:16px auto 0;width:min(100%,260px);font:500 1.8rem var(--display);text-align:center;padding:.5rem 1rem;border-radius:16px;border:2px solid var(--line);outline:none}
+.ej-input:focus{border-color:var(--gold)}
+.ej-input.ok{border-color:var(--ok);background:#eef7f1}.ej-input.ko{border-color:var(--ko);background:#fbefed}
+.opciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.opciones button{font:500 1.25rem var(--display);padding:.5rem 1.1rem;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.opciones button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opciones button.ko{background:#fbefed;border-color:var(--ko);opacity:.7}
+.fb{text-align:center;min-height:3.2em;margin-top:12px;font-size:1rem}
+.fb .bien{color:var(--ok);font-weight:700}.fb .mal{color:var(--ko);font-weight:700}
+.centro{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:10px}
+/* taller de la carta */
+.bloques{display:grid;gap:12px;margin-top:14px}
+.bloque{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fbfdfb}
+.bloque.lleno{border-color:rgba(13,127,87,.45);background:#f1f8f4}
+.bloque h3{font-size:1.25rem;display:flex;align-items:center;gap:8px}
+.bloque h3 .n{font:700 .72rem var(--sans);background:var(--em);color:#fff;border-radius:999px;width:22px;height:22px;display:inline-grid;place-items:center}
+.bloque.lleno h3 .n{background:var(--ok)}
+.bloque .ayuda{font-size:.85rem;color:var(--muted);margin:2px 0 8px}
+.trozos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.trozos button{font:500 1.02rem var(--display);padding:.22rem .7rem;border-radius:999px;border:1px solid rgba(165,130,74,.45);background:#fffaf0;cursor:pointer;color:#3b2c12}
+.trozos button:hover{background:#f6ead0}
+.bloque textarea{width:100%;min-height:64px;font:400 1.15rem/1.5 var(--display);padding:8px 12px;border-radius:12px;border:2px solid var(--line);resize:vertical;outline:none}
+.bloque textarea:focus{border-color:var(--gold)}
+.regalos{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0 10px}
+.regalos button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px 2px;cursor:pointer;font:500 .95rem var(--display);line-height:1.2}
+.regalos button span{display:block;font-size:1.5rem}
+.contador{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.contador span{font-size:.82rem;font-weight:700;border-radius:999px;padding:.25rem .8rem;background:#f3f6f3;color:var(--muted)}
+.contador span.ok{background:#e3f1ea;color:var(--em2)}
+/* balance */
+.res{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-top:12px}
+.res .b2{height:10px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden;grid-column:1/-1}
+.res .b2 i{display:block;height:100%;background:var(--c)}
+.reco{margin-top:14px}
+.reco p{border-left:4px solid var(--gold);background:#fffaf0;border-radius:12px;padding:10px 14px;margin:8px 0;text-align:left}
+@media (max-width:640px){.tabla,.glosa{grid-template-columns:1fr 1fr}.regalos{grid-template-columns:repeat(3,1fr)}.papel{font-size:1.18rem;padding:22px 18px}}
+@media print{.hero,.prog,.no-imp,.bloques,.contador,.fila{display:none!important}body{background:#fff}.card{box-shadow:none;border:0}.papel{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="neige" id="neige" aria-hidden="true"></div><div class="in">
+  <span class="pill" lang="fr">Noël · Atelier d’écriture</span>
+  <h1 lang="fr">Ma lettre au <em>Père Noël</em></h1>
+</div></header>
+<div class="prog"><div class="in"><div class="chips" id="chips"></div><div class="barra"><i id="barra"></i></div></div></div>
+<main class="wrap" id="wrap"></main>
+
+<script>
+/* ── Contenido ─────────────────────────────────────────────────────────── */
+const ETAPAS = [
+  { id:'lire', chip:'1 · Leer una carta', c:'var(--em)' },
+  { id:'mots', chip:'2 · Las palabras', c:'var(--rojo)' },
+  { id:'parties', chip:'3 · Las partes', c:'var(--azul)' },
+  { id:'articles', chip:'4 · un, une, des', c:'var(--em2)' },
+  { id:'sons', chip:'5 · Los sonidos', c:'var(--gold)' },
+  { id:'lettre', chip:'6 · Mi carta', c:'var(--rojo)' }
+];
+
+const MODELO = [
+  'Cher Père Noël,',
+  'Je m’appelle Sophie. J’habite à Lyon et je suis professeure.',
+  'Cette année, j’ai été assez sage : je travaille beaucoup et j’étudie l’espagnol !',
+  'Pour Noël, je voudrais un livre de cuisine et une écharpe rouge. J’aimerais aussi un voyage au Mexique.',
+  'Pour ma famille, je voudrais la santé et beaucoup de joie. Pour mon chat Minou, des croquettes !',
+  'Merci beaucoup, Père Noël. Joyeux Noël !',
+  'Gros bisous,',
+  'Sophie'
+];
+
+/* opcion: [enunciado, pista, respuesta, opciones propias (opcional), lo que se oye al responder (opcional)]
+   escribir: [frase con ___, pista, respuesta] */
+const PARTES = ['Saludo','Me presento','Cómo me porté','Lo que pido','Para los demás','Despedida'];
+const SONES = ['[o] como en «eau»','[ɛ̃] nasal, como en «vin»','[wa] como en «moi»','[ɛ] abierta, como en «mère»'];
+const EJ = {
+  lire: { tipo:'opcion', items:[
+    ['Sophie habite à…','¿Dónde vive Sophie?','Lyon',['Paris','Lyon','Mexico'],'Sophie habite à Lyon.'],
+    ['Cette année, Sophie a été…','¿Cómo se portó este año?','assez sage',['très sage','assez sage','pas sage'],'Cette année, Sophie a été assez sage.'],
+    ['Sophie étudie…','¿Qué idioma estudia?','l’espagnol',['le français','l’anglais','l’espagnol'],'Sophie étudie l’espagnol.'],
+    ['Pour Noël, elle voudrait…','¿Qué pide para ella?','un livre et une écharpe',['un vélo et une montre','un livre et une écharpe','des chocolats'],'Pour Noël, elle voudrait un livre et une écharpe.'],
+    ['Elle aimerait aussi…','¿Qué más le gustaría?','un voyage au Mexique',['un voyage au Mexique','un chat','des fleurs'],'Elle aimerait aussi un voyage au Mexique.'],
+    ['Pour sa famille, elle voudrait…','¿Qué desea para su familia?','la santé et la joie',['un sapin','la santé et la joie','un ordinateur'],'Pour sa famille, elle voudrait la santé et la joie.'],
+    ['Les croquettes sont pour…','¿Para quién son las croquetas?','son chat Minou',['sa mère','son chat Minou','le Père Noël'],'Les croquettes sont pour son chat Minou.']] },
+  mots: { tipo:'opcion', emoji:true, items:[
+    ['🎄','¿Cómo se dice?','le sapin',['le sapin','la neige','le cadeau']],
+    ['🎁','¿Cómo se dice?','un cadeau',['une étoile','un cadeau','une bougie']],
+    ['❄️','¿Cómo se dice?','la neige',['la neige','le renne','la joie']],
+    ['⭐','¿Cómo se dice?','une étoile',['une cloche','une écharpe','une étoile']],
+    ['🦌','¿Cómo se dice?','un renne',['un renne','un sapin','un livre']],
+    ['🕯️','¿Cómo se dice?','une bougie',['une montre','une bougie','une fleur']],
+    ['🔔','¿Cómo se dice?','une cloche',['une cloche','une étoile','une bûche']],
+    ['🧣','¿Cómo se dice?','une écharpe',['un vélo','une écharpe','des chocolats']],
+    ['🍫','¿Cómo se dice?','des chocolats',['des fleurs','des cadeaux','des chocolats']],
+    ['🎅','¿Quién es?','le Père Noël',['le Père Noël','le professeur','le renne']]] },
+  parties: { tipo:'opcion', opts:PARTES, items:[
+    ['Cher Père Noël,','¿En qué parte de la carta va?','Saludo'],
+    ['J’habite à Montréal.','¿En qué parte de la carta va?','Me presento'],
+    ['Cette année, j’ai été très sage.','¿En qué parte de la carta va?','Cómo me porté'],
+    ['Je voudrais un vélo.','¿En qué parte de la carta va?','Lo que pido'],
+    ['Pour ma mère, j’aimerais des fleurs.','¿En qué parte de la carta va?','Para los demás'],
+    ['Gros bisous,','¿En qué parte de la carta va?','Despedida'],
+    ['Je m’appelle Lucie.','¿En qué parte de la carta va?','Me presento'],
+    ['J’aimerais aussi un parfum.','¿En qué parte de la carta va?','Lo que pido'],
+    ['Joyeux Noël !','¿En qué parte de la carta va?','Despedida']] },
+  articles: { tipo:'escribir', items:[
+    ['Je voudrais ___ livre.','livre es masculino','un'],
+    ['Je voudrais ___ écharpe.','écharpe es femenino','une'],
+    ['J’aimerais ___ chocolats.','chocolats está en plural','des'],
+    ['Je voudrais ___ voyage à Paris.','voyage es masculino','un'],
+    ['J’aimerais ___ montre.','montre es femenino','une'],
+    ['Pour ma mère, je voudrais ___ fleurs.','fleurs está en plural','des'],
+    ['Je voudrais ___ vélo rouge.','vélo es masculino','un'],
+    ['J’aimerais ___ bougie.','bougie es femenino','une'],
+    ['Pour mes amis, je voudrais ___ cadeaux.','cadeaux está en plural','des'],
+    ['Je voudrais ___ ordinateur.','ordinateur es masculino','un']] },
+  sons: { tipo:'opcion', opts:SONES, items:[
+    ['un cadeau','Fíjate en «eau»',SONES[0]],
+    ['le sapin','Fíjate en «in»',SONES[1]],
+    ['une étoile','Fíjate en «oi»',SONES[2]],
+    ['la neige','Fíjate en «ei»',SONES[3]],
+    ['la joie','Fíjate en «oi»',SONES[2]],
+    ['Noël','Fíjate en la «ë» con diéresis',SONES[3]],
+    ['le matin','Fíjate en «in»',SONES[1]],
+    ['un gâteau','Fíjate en «eau»',SONES[0]]] }
+};
+
+const EXPL = {
+  lire: `<div class="kicker">Etapa 1 · Leer una carta</div><h2 class="h2">La carta de <em>Sophie</em></h2>
+    <p>Sophie es una profesora de Lyon que, como muchos adultos en Francia, le escribe al Père Noël con humor. Lee su carta despacio y pulsa <b>Escuchar</b> para oírla. No hace falta entender cada palabra: busca quién es, qué pide y para quién.</p>
+    <div class="papel" lang="fr"><div class="sello">Pôle<br>Nord</div>${MODELO.map(l => `<p>${l}</p>`).join('')}</div>
+    <div class="fila no-imp" style="margin-top:0"><button class="btn borde" id="b-oir">🔊 Escuchar la carta</button></div>
+    <div class="glosa" lang="fr">
+      <div><b>sage</b><br>portarse bien</div><div><b>je voudrais</b><br>quisiera</div><div><b>j’aimerais</b><br>me gustaría</div>
+      <div><b>une écharpe</b><br>una bufanda</div><div><b>la santé</b><br>la salud</div><div><b>gros bisous</b><br>muchos besos</div></div>
+    <div class="ojo"><b>Dato curioso:</b> en Francia, desde 1962, el correo (La Poste) contesta las cartas que la gente le manda al Père Noël.</div>`,
+  mots: `<div class="kicker">Etapa 2 · Las palabras</div><h2 class="h2">El vocabulario <em>de Noël</em></h2>
+    <p>Estas son las palabras que vas a necesitar. Pulsa cada una para oírla. Aprende cada palabra <b>con su artículo</b> (le, la, un, une): en francés el artículo te dice si la palabra es masculina o femenina, y eso lo vas a usar en la etapa 4.</p>
+    <div class="tabla" lang="fr" style="--c:var(--rojo)">
+      <div><b>🎄 <a class="voz" data-voz="le sapin">le sapin</a></b><span>el árbol de Navidad</span></div>
+      <div><b>🎁 <a class="voz" data-voz="un cadeau">un cadeau</a></b><span>un regalo</span></div>
+      <div><b>❄️ <a class="voz" data-voz="la neige">la neige</a></b><span>la nieve</span></div>
+      <div><b>⭐ <a class="voz" data-voz="une étoile">une étoile</a></b><span>una estrella</span></div>
+      <div><b>🦌 <a class="voz" data-voz="un renne">un renne</a></b><span>un reno</span></div>
+      <div><b>🕯️ <a class="voz" data-voz="une bougie">une bougie</a></b><span>una vela</span></div>
+      <div><b>🔔 <a class="voz" data-voz="une cloche">une cloche</a></b><span>una campana</span></div>
+      <div><b>🧣 <a class="voz" data-voz="une écharpe">une écharpe</a></b><span>una bufanda</span></div>
+      <div><b>🍫 <a class="voz" data-voz="des chocolats">des chocolats</a></b><span>chocolates</span></div></div>
+    <div class="ojo"><b>Error típico:</b> decir «un neige» o «le étoile». Delante de vocal, le y la se vuelven <b>l’</b>: <span lang="fr">l’étoile, l’écharpe</span>.</div>`,
+  parties: `<div class="kicker">Etapa 3 · Las partes</div><h2 class="h2">Una carta tiene <em>seis partes</em></h2>
+    <p>Toda carta al Père Noël sigue el mismo camino. Si conoces las partes y una o dos frases para cada una, ya puedes escribir la tuya.</p>
+    <div class="tabla" lang="fr" style="--c:var(--azul)">
+      <div><b>1 · Cher Père Noël,</b><span>Saludo. Con coma al final.</span></div>
+      <div><b>2 · Je m’appelle…</b><span>Me presento: j’habite à…, je suis…, j’aime…</span></div>
+      <div><b>3 · Cette année, j’ai été sage.</b><span>Cómo me porté este año.</span></div>
+      <div><b>4 · Je voudrais…</b><span>Lo que pido para mí. También j’aimerais…</span></div>
+      <div><b>5 · Pour ma famille…</b><span>Mis deseos para los demás.</span></div>
+      <div><b>6 · Joyeux Noël ! Gros bisous,</b><span>Despedida y mi nombre.</span></div></div>
+    <div class="ojo"><b>Je voudrais</b> (quisiera) y <b>j’aimerais</b> (me gustaría) son las dos formas amables de pedir algo. Apréndelas como bloques: no hace falta conjugarlas.</div>
+    <div class="ojo"><b>Error típico:</b> escribir «je quiero» a la española con «je veux». Je veux existe, pero suena exigente; en una carta se pide con <b>je voudrais</b>.</div>`,
+  articles: `<div class="kicker">Etapa 4 · un, une, des</div><h2 class="h2">¿Qué pides? <em>Un, une o des</em></h2>
+    <p>Después de <b>je voudrais</b> o <b>j’aimerais</b> va lo que pides, con su artículo. El artículo depende de la palabra: <b>un</b> si es masculina, <b>une</b> si es femenina y <b>des</b> si son varias cosas, sean masculinas o femeninas.</p>
+    <div class="tabla" lang="fr" style="--c:var(--em2)">
+      <div><b>un livre</b><span>masculino: un libro</span></div><div><b>une montre</b><span>femenino: un reloj</span></div><div><b>des fleurs</b><span>plural: unas flores</span></div></div>
+    <div class="ojo"><b>Ojo con el género:</b> no siempre coincide con el español. <span lang="fr">Une montre</span> es femenino, pero en español decimos «un reloj». Por eso cada palabra se aprende con su artículo.</div>
+    <div class="ojo"><b>Pista de pronunciación:</b> <span lang="fr">un</span> es una nasal; en <span lang="fr">une</span> la n suena. Y <span lang="fr">des</span> se dice [de], como «de» en español.</div>
+    <p lang="fr">Escribe solo el artículo: <b>un</b>, <b>une</b> o <b>des</b>.</p>`,
+  sons: `<div class="kicker">Etapa 5 · Los sonidos</div><h2 class="h2">Los sonidos del Módulo 1, <em>en Navidad</em></h2>
+    <p>Las palabras de Navidad están llenas de los sonidos que ya trabajamos en clase. Cuando reconoces las letras, sabes cómo suena la palabra aunque nunca la hayas oído.</p>
+    <div class="tabla" lang="fr" style="--c:var(--gold)">
+      <div><b>eau · au → [o]</b><span>cadeau, gâteau</span></div><div><b>in · ain → [ɛ̃]</b><span>sapin, matin (nasal: no se pronuncia la n)</span></div>
+      <div><b>oi → [wa]</b><span>étoile, joie</span></div><div><b>ei · è · ë → [ɛ]</b><span>neige, mère, Noël</span></div></div>
+    <div class="ojo"><b>La diéresis de Noël:</b> los dos puntos sobre la ë indican que la o y la e se pronuncian por separado: <a class="voz" data-voz="Noël">No‑ël</a>, nunca «nol».</div>
+    <p>Pulsa para oír: <span lang="fr"><a class="voz" data-voz="un cadeau">cadeau</a> · <a class="voz" data-voz="le sapin">sapin</a> · <a class="voz" data-voz="une étoile">étoile</a> · <a class="voz" data-voz="la neige">neige</a></span></p>`
+};
+
+const RECO = {
+  lire:'Vuelve a leer la carta de Sophie en voz alta, con el audio, y subraya las frases que quieras usar en la tuya.',
+  mots:'Haz tarjetas con un dibujo de un lado y la palabra con su artículo del otro: le sapin, un cadeau, la neige…',
+  parties:'Copia las seis frases de la etapa 3 en orden; son el esqueleto de cualquier carta.',
+  articles:'Escribe una lista de cinco cosas que te gustaría recibir, cada una con un, une o des. Si dudas del género, búscalo.',
+  sons:'Lee en voz alta: cadeau, sapin, étoile, neige, Noël. Grábate y compara con el audio.',
+  lettre:'Termina los seis bloques de tu carta y envíala: tu profesor te la devuelve corregida.'
+};
+
+/* Taller de la carta: seis bloques con frases listas para tocar */
+const BLOQUES = [
+  { id:'salut', t:'Saludo', ayuda:'Elige cómo saludar.', trozos:['Cher Père Noël,','Bonjour Père Noël !','Mon cher Père Noël,'] },
+  { id:'moi', t:'Me presento', ayuda:'Dos o tres frases: tu nombre, dónde vives, qué haces o qué te gusta. Completa los puntos suspensivos.',
+    trozos:['Je m’appelle … .','J’habite à … .','Je suis étudiante.','Je suis étudiant.','J’aime … .','J’étudie le français.'] },
+  { id:'sage', t:'Cómo me porté', ayuda:'¿Fuiste sage este año? Puedes contar algo que hiciste.',
+    trozos:['Cette année, j’ai été très sage.','Cette année, j’ai été assez sage.','Cette année, j’ai été presque toujours sage !','Je travaille beaucoup.','J’étudie beaucoup.'] },
+  { id:'souhaits', t:'Lo que pido', ayuda:'Usa je voudrais o j’aimerais y toca los regalos de abajo para añadirlos.', regalos:true,
+    trozos:['Je voudrais','J’aimerais','J’aimerais aussi','et'] },
+  { id:'autres', t:'Para los demás', ayuda:'Un deseo para tu familia, tus amigos… o el mundo.',
+    trozos:['Pour ma famille, je voudrais','Pour mes amis, j’aimerais','Pour le monde, je voudrais la paix.','la santé','la joie','beaucoup d’amour'] },
+  { id:'fin', t:'Despedida', ayuda:'Da las gracias, despídete y firma con tu nombre.',
+    trozos:['Merci beaucoup, Père Noël !','Joyeux Noël !','Gros bisous,','Je t’embrasse,'] }
+];
+const REGALOS = [['📚','un livre'],['✈️','un voyage'],['🚲','un vélo'],['🧣','une écharpe'],['⌚','une montre'],['🌹','des fleurs'],
+  ['🍫','des chocolats'],['💻','un ordinateur'],['🧴','un parfum'],['🎧','des écouteurs'],['🏖️','des vacances'],['🐶','un chien']];
+
+/* ── Estado y utilidades ──────────────────────────────────────────────── */
+const $ = s => document.querySelector(s);
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const CLAVE = 'a1-pere-noel';
+const lee = (k, d) => { try { const v = localStorage.getItem('pn-' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } };
+const guarda = (k, v) => { try { localStorage.setItem('pn-' + k, JSON.stringify(v)); } catch(e){} };
+const sinAcentos = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+const limpia = s => String(s || '').trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+let R = lee('res', {});
+let pos = lee('pos', 'inicio');
+
+function hablar(t){ if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .88;
+  const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); }
+function activaVoces(raiz){ raiz.querySelectorAll('[data-voz]').forEach(a => a.onclick = e => { e.preventDefault(); hablar(a.dataset.voz); }); }
+
+/* Copos de nieve en la cabecera (decorativos) */
+(function(){ const n = $('#neige'); if (!n) return; let h = '';
+  for (let i = 0; i < 26; i++) h += `<i style="left:${Math.random()*100}%;font-size:${8 + Math.random()*10}px;animation-duration:${6 + Math.random()*8}s;animation-delay:${-Math.random()*10}s">❄</i>`;
+  n.innerHTML = h; })();
+
+async function guardarEtapa(id, bien, total, texto){
+  R[id] = { bien, total }; guarda('res', R); pintaChips();
+  if (!sb) return; try {
+    const { data: s } = await sb.auth.getSession(); if (!s || !s.session) return;
+    await sb.from('fichas_avance').upsert({ estudiante_id: s.session.user.id, clave: CLAVE, ficha: 'pere-noel', ejercicio: id, bien, total, texto: texto || null, actualizado: new Date().toISOString() },
+      { onConflict: 'estudiante_id,clave,ficha,ejercicio' });
+  } catch(e){}
+}
+
+function pintaChips(){
+  const idx = ETAPAS.findIndex(e => pos.split(':')[0] === e.id);
+  $('#chips').innerHTML = ETAPAS.map((e, i) => `<span class="${i === idx ? 'on' : (R[e.id] ? 'hecha' : '')}">${e.chip}</span>`).join('');
+  const hechas = ETAPAS.filter(e => R[e.id]).length;
+  $('#barra').style.width = (pos === 'balance' ? 100 : Math.round(hechas / ETAPAS.length * 100)) + '%';
+}
+function ir(p){ pos = p; guarda('pos', p); pintaChips(); pinta(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+/* ── Pantallas ────────────────────────────────────────────────────────── */
+function pinta(){
+  const w = $('#wrap');
+  if (pos === 'inicio') return pintaInicio(w);
+  if (pos === 'balance') return pintaBalance(w);
+  const [id, fase] = pos.split(':');
+  if (id === 'lettre') return pintaCarta(w);
+  if (fase === 'expl') { w.innerHTML = `<section class="pant on"><div class="card">${EXPL[id]}<div class="fila"><button class="btn" id="b-prac">A practicar →</button></div></div></section>`;
+    $('#b-prac').onclick = () => ir(id + ':ej');
+    if ($('#b-oir')) $('#b-oir').onclick = () => hablar(MODELO.join(' '));
+    activaVoces(w); return; }
+  pintaEjercicio(w, id);
+}
+
+function pintaInicio(w){
+  w.innerHTML = `<section class="pant on"><div class="card">
+    <div class="kicker">Práctica en autonomía · unos 40 minutos</div>
+    <h2 class="h2">Este año, escríbele <em>al Père Noël</em> en francés</h2>
+    <p>Vas a leer la carta de una francesa, aprender las palabras de Navidad, descubrir cómo se pide algo con amabilidad y, al final, escribir tu propia carta paso a paso. Cada etapa empieza con una explicación corta y sigue con una práctica que se corrige al momento y te deja oír la forma correcta.</p>
+    <div class="tabla">
+      <div><b>1</b><span>Leer una carta · 7 min</span></div><div><b>2</b><span>Las palabras · 6 min</span></div><div><b>3</b><span>Las partes · 5 min</span></div>
+      <div><b>4</b><span>un, une, des · 6 min</span></div><div><b>5</b><span>Los sonidos · 5 min</span></div><div><b>6</b><span>Mi carta · 12 min</span></div></div>
+    <div class="ojo">Entra con tu cuenta antes de empezar: así tu avance queda guardado y tu carta le llega a tu profesor.</div>
+    <div class="fila"><button class="btn rojo" id="b-ini">${Object.keys(R).length ? 'Seguir donde lo dejé →' : 'Empezar →'}</button>
+      ${Object.keys(R).length ? '<button class="btn borde" id="b-cero">Empezar de cero</button>' : ''}</div></div></section>`;
+  $('#b-ini').onclick = () => { const sig = ETAPAS.find(e => !R[e.id]); ir(sig ? sig.id + (sig.id === 'lettre' ? '' : ':expl') : 'balance'); };
+  if ($('#b-cero')) $('#b-cero').onclick = () => { R = {}; guarda('res', R); ir('lire:expl'); };
+}
+
+function pintaEjercicio(w, id){
+  const D = EJ[id], et = ETAPAS.find(e => e.id === id);
+  let i = 0, bien = 0, respondido = false;
+  const siguienteEtapa = () => { const k = ETAPAS.findIndex(e => e.id === id), sig = ETAPAS[k + 1]; return sig.id === 'lettre' ? 'lettre' : sig.id + ':expl'; };
+  function item(){
+    const it = D.items[i], opts = it[3] || D.opts;
+    const pregunta = D.tipo === 'escribir'
+      ? `<div class="ej-pregunta" lang="fr" style="color:${et.c}">${esc(it[0]).replace('___', '<u>&nbsp;&nbsp;…&nbsp;&nbsp;</u>')}<small>${esc(it[1])}</small></div>
+         <input class="ej-input" id="resp" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="un, une, des">`
+      : `<div class="ej-pregunta${D.emoji ? ' emoji' : ''}" ${D.emoji ? 'role="img" aria-label="Imagen de Navidad"' : 'lang="fr"'} style="color:${et.c}">${esc(it[0])}<small>${esc(it[1])}</small></div>
+         <div class="opciones" ${id === 'parties' ? '' : 'lang="fr"'}>${opts.map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+    w.innerHTML = `<section class="pant on"><div class="card">
+      <div class="ej-num">${et.chip.toUpperCase()} · ${i + 1} / ${D.items.length} · ${bien} ✓</div>${pregunta}
+      <div class="fb" id="fb"></div>
+      <div class="centro">${D.tipo === 'escribir' ? '<button class="btn" id="b-ver">Comprobar</button>' : ''}<button class="btn gold" id="b-sig" style="display:none">${i + 1 < D.items.length ? 'Siguiente →' : 'Ver mi resultado →'}</button></div>
+      <div class="centro"><button class="btn borde" id="b-expl">Volver a la explicación</button></div></div></section>`;
+    respondido = false;
+    $('#b-expl').onclick = () => ir(id + ':expl');
+    $('#b-sig').onclick = () => { if (i + 1 < D.items.length){ i++; item(); } else fin(); };
+    if (D.tipo === 'escribir'){
+      const inp = $('#resp'); inp.focus();
+      const frase = it[0].replace('___', it[2]);
+      const comprobar = () => { if (respondido) { $('#b-sig').click(); return; } const v = limpia(inp.value); if (!v) return; respondido = true;
+        const ok = v === limpia(it[2]);
+        if (ok) bien++;
+        inp.classList.add(ok ? 'ok' : 'ko'); inp.readOnly = true;
+        $('#fb').innerHTML = ok ? `<span class="bien">¡Bien!</span> <span lang="fr">${esc(frase)}</span>`
+          : `<span class="mal">No es así.</span> Es <b lang="fr">${esc(frase)}</b>`;
+        hablar(frase);
+        $('#b-ver').style.display = 'none'; $('#b-sig').style.display = ''; };
+      $('#b-ver').onclick = comprobar;
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') comprobar(); });
+    } else {
+      document.querySelectorAll('.opciones button').forEach(b => b.onclick = () => { if (respondido) return; respondido = true;
+        const ok = b.dataset.o === it[2]; if (ok) bien++;
+        b.classList.add(ok ? 'ok' : 'ko'); if (!ok) document.querySelectorAll('.opciones button').forEach(x => { if (x.dataset.o === it[2]) x.classList.add('ok'); });
+        $('#fb').innerHTML = ok ? '<span class="bien">¡Bien!</span>' : `<span class="mal">No es así.</span> Era <b ${id === 'parties' ? '' : 'lang="fr"'}>${esc(it[2])}</b>`;
+        hablar(it[4] || (D.emoji ? it[2] : it[0]));
+        $('#b-sig').style.display = ''; });
+    }
+  }
+  function fin(){
+    guardarEtapa(id, bien, D.items.length);
+    const pct = Math.round(bien * 100 / D.items.length);
+    w.innerHTML = `<section class="pant on"><div class="card" style="text-align:center">
+      <div class="kicker">${et.chip}</div><h2 class="h2">${bien} / ${D.items.length}</h2>
+      <p style="text-align:center">${pct >= 80 ? '¡Muy bien! Ya lo dominas: pasa a la siguiente etapa.' : pct >= 50 ? 'Vas bien. Si quieres, vuelve a la explicación y repite la práctica antes de seguir.' : 'Te conviene un repaso: vuelve a la explicación y repite la práctica.'}</p>
+      <div class="fila" style="justify-content:center"><button class="btn borde" id="b-rep">Repetir</button><button class="btn" id="b-sig2">Siguiente etapa →</button></div></div></section>`;
+    $('#b-rep').onclick = () => ir(id + ':expl');
+    $('#b-sig2').onclick = () => ir(siguienteEtapa());
+  }
+  item();
+}
+
+/* Etapa 6: la carta, bloque por bloque, con vista previa en papel */
+function pintaCarta(w){
+  const B = lee('carta', {});
+  w.innerHTML = `<section class="pant on"><div class="card">
+    <div class="kicker">Etapa 6 · Mi carta</div><h2 class="h2">Ahora escribe <em>la tuya</em></h2>
+    <p>Rellena los seis bloques. Toca las frases doradas para añadirlas y completa los puntos suspensivos con tus palabras. Puedes escribir libremente, cambiar todo y añadir lo que quieras: es tu carta. Abajo la ves tomar forma en papel.</p>
+    <div class="bloques">${BLOQUES.map((b, k) => `<div class="bloque" id="bl-${b.id}">
+      <h3><span class="n">${k + 1}</span>${b.t}</h3><div class="ayuda">${b.ayuda}</div>
+      <div class="trozos" lang="fr">${b.trozos.map(t => `<button type="button" data-b="${b.id}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+      ${b.regalos ? `<div class="regalos" lang="fr">${REGALOS.map(r => `<button type="button" data-b="${b.id}" data-t="${esc(r[1])}"><span aria-hidden="true">${r[0]}</span>${esc(r[1])}</button>`).join('')}</div>` : ''}
+      <textarea id="tx-${b.id}" lang="fr" rows="2" placeholder="${esc(b.trozos[0])}">${esc(B[b.id] || '')}</textarea></div>`).join('')}</div>
+    <div class="contador"><span id="k-bl">0 / 6 bloques</span><span id="k-pide">Pides algo con je voudrais o j’aimerais</span><span id="k-art">Usas un, une o des</span></div>
+    <div class="kicker" style="margin-top:18px">Así va tu carta</div>
+    <div class="papel" id="vista" lang="fr"><div class="sello">Pôle<br>Nord</div><div id="vista-txt"></div></div>
+    <div class="fila"><button class="btn borde" id="b-oir">🔊 Escuchar mi carta</button><button class="btn borde" id="b-imp">🖨️ Imprimirla</button></div>
+    <div class="fila"><button class="btn rojo" id="b-env">Enviar a mi profesor ✉️</button><span id="estado" style="color:var(--muted)"></span></div>
+    <div class="fila"><button class="btn borde" id="b-bal">Ver mi balance →</button></div></div></section>`;
+
+  let activo = 'salut';
+  const tx = id => $('#tx-' + id);
+  const texto = () => BLOQUES.map(b => tx(b.id).value.trim()).filter(Boolean);
+  const revisar = () => {
+    const datos = {}; BLOQUES.forEach(b => datos[b.id] = tx(b.id).value); guarda('carta', datos);
+    const llenos = BLOQUES.filter(b => { const v = tx(b.id).value.replace(/…/g, '').trim(); const lleno = v.split(/\s+/).filter(Boolean).length >= 2; $('#bl-' + b.id).classList.toggle('lleno', lleno); return lleno; }).length;
+    const todo = ' ' + limpia(texto().join(' ')).replace(/[.,!?;:«»"]/g, ' ') + ' ';
+    const pide = /voudrais|aimerais/.test(todo), art = / (un|une|des) /.test(todo);
+    $('#k-bl').textContent = llenos + ' / 6 bloques'; $('#k-bl').classList.toggle('ok', llenos === 6);
+    $('#k-pide').classList.toggle('ok', pide); $('#k-art').classList.toggle('ok', art);
+    $('#vista-txt').innerHTML = texto().map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('') || '<p style="opacity:.45">Cher Père Noël,…</p>';
+    return { llenos, pide, art };
+  };
+  /* Inserta el trozo en el bloque, donde está el cursor si es ese bloque, o al final */
+  const insertar = (id, t) => {
+    const el = tx(id), v = el.value;
+    let a = v.length, z = v.length;
+    if (activo === id && typeof el.selectionStart === 'number') { a = el.selectionStart; z = el.selectionEnd; }
+    const antes = v.slice(0, a), despues = v.slice(z);
+    const sep = antes && !/\s$/.test(antes) ? ' ' : '';
+    el.value = antes + sep + t + (despues && !/^\s/.test(despues) ? ' ' : '') + despues;
+    const cur = (antes + sep + t).length;
+    const p = el.value.indexOf('…', a);
+    el.focus();
+    if (p !== -1 && p < cur) el.setSelectionRange(p, p + 1); else el.setSelectionRange(cur, cur);
+    activo = id; revisar(); hablar(t.replace(/…/g, ''));
+  };
+  BLOQUES.forEach(b => { tx(b.id).addEventListener('input', revisar); tx(b.id).addEventListener('focus', () => activo = b.id); });
+  w.querySelectorAll('[data-t]').forEach(x => x.onclick = () => insertar(x.dataset.b, x.dataset.t));
+  revisar();
+
+  $('#b-oir').onclick = () => hablar(texto().join(' ').replace(/…/g, ''));
+  $('#b-imp').onclick = () => window.print();
+  $('#b-bal').onclick = () => ir('balance');
+  $('#b-env').onclick = async () => {
+    const k = revisar(), carta = texto().join('\n');
+    if (k.llenos < 4 || carta.length < 60){ $('#estado').textContent = 'Completa al menos cuatro bloques antes de enviarla.'; return; }
+    if (/…/.test(carta)){ $('#estado').textContent = 'Te quedan puntos suspensivos (…) por completar.'; return; }
+    $('#estado').textContent = 'Enviando…';
+    await guardarEtapa('lettre', k.llenos + (k.pide ? 1 : 0) + (k.art ? 1 : 0), 8, carta.slice(0, 4000));
+    let ok = false;
+    if (sb) try {
+      const { data: s } = await sb.auth.getSession();
+      if (s && s.session){
+        const { data: ins } = await sb.from('inscripciones').select('grupo_id').eq('estudiante_id', s.session.user.id).eq('estado', 'activa').order('created_at', { ascending: false }).limit(1);
+        const g = ins && ins[0] && ins[0].grupo_id;
+        if (g){ const { error } = await sb.from('lluvia_ideas').insert({ grupo_id: g, pregunta: 'lettre-pere-noel', estudiante_id: s.session.user.id, texto: carta.slice(0, 4000) }); ok = !error; }
+      }
+    } catch(e){}
+    $('#estado').textContent = ok ? '¡Enviada! Tu profesor la va a leer y te la devuelve corregida. Joyeux Noël !' : 'Quedó guardada en tu avance; si no le llega, mándasela por WhatsApp.';
+    if (!ok && sb){ try { const { data: s2 } = await sb.auth.getSession(); if (!s2 || !s2.session) $('#estado').textContent = 'No has iniciado sesión: tu carta quedó guardada en este navegador. Recarga la página, inicia sesión y vuelve a enviarla.'; } catch(e){} }
+  };
+}
+
+function pintaBalance(w){
+  const filas = ETAPAS.map(e => { const r = R[e.id]; const pct = r ? Math.round(r.bien * 100 / r.total) : 0;
+    return `<span>${e.chip}</span><b>${r ? r.bien + ' / ' + r.total : '·'}</b><div class="b2" style="--c:${e.c}"><i style="width:${pct}%"></i></div>`; }).join('');
+  const flojas = ETAPAS.filter(e => !R[e.id] || R[e.id].bien / R[e.id].total < .8);
+  w.innerHTML = `<section class="pant on"><div class="card">
+    <div class="kicker">Balance</div><h2 class="h2">Tu <em>recorrido</em></h2>
+    <div class="res">${filas}</div>
+    <div class="reco"><div class="kicker" style="margin-top:16px">Para seguir mejorando</div>
+      ${flojas.length ? flojas.map(e => `<p>${RECO[e.id]}</p>`).join('') : '<p>¡Excelente trabajo en todas las etapas! Lee tu carta en voz alta una vez más: ya puedes presentarte, pedir con amabilidad y desear algo bonito en francés.</p>'}</div>
+    <div class="fila"><button class="btn borde" id="b-ini">Volver al inicio</button><button class="btn rojo" id="b-carta">Ir a mi carta</button></div></div></section>`;
+  $('#b-ini').onclick = () => ir('inicio');
+  $('#b-carta').onclick = () => ir('lettre');
+}
+
+/* Lo resuelto sin sesión se queda en el navegador; al volver con sesión se sube solo */
+async function revisaSesion(){
+  let s = null;
+  if (sb) try { s = (await sb.auth.getSession()).data.session; } catch(e){}
+  if (!s) return;
+  const B = lee('carta', {}), carta = BLOQUES.map(b => (B[b.id] || '').trim()).filter(Boolean).join('\n');
+  for (const id of Object.keys(R)){
+    const r = R[id]; if (!r) continue;
+    try { await sb.from('fichas_avance').upsert({ estudiante_id: s.user.id, clave: CLAVE, ficha: 'pere-noel', ejercicio: id, bien: r.bien, total: r.total,
+      texto: id === 'lettre' && carta ? carta.slice(0, 4000) : null, actualizado: new Date().toISOString() },
+      { onConflict: 'estudiante_id,clave,ficha,ejercicio' }); } catch(e){}
+  }
+}
+
+pintaChips(); pinta(); revisaSesion();
+</script>
+</body>
+</html>

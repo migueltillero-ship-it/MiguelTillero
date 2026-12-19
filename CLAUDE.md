@@ -114,7 +114,7 @@ importa: cómo va su hijo o su hija.
   apreciaciones del ciclo.
 - **Nada de listas de tareas ni de tono administrativo.** Se escribe como se
   habla a la salida de clase.
-- Si hace falta algo de ellos —un correo, una cuenta—, se pide explicando
+- Si hace falta algo de ellos (un correo, una cuenta), se pide explicando
   para qué les sirve a ellos, no por qué lo necesita la plataforma.
 - **Cuando algo falló de nuestro lado, se dice primero.** Si un recordatorio
   no llegó porque faltaba un dato, eso se cuenta antes de mencionar lo que
@@ -191,6 +191,46 @@ las páginas se muestran con los saltos de párrafo respetados y justificados.
   de una decisión, no lo que ya dice el código.
 - Verificar en un navegador real antes de dar algo por hecho, y decir qué se
   comprobó.
+- **Sin guiones largos (—) en ningún texto**: ni en páginas, ni en mensajes,
+  ni en correos, ni en estas notas. Se usan comas, paréntesis o dos puntos.
+
+## Al escribir a los alumnos
+
+- Mensajes **naturales, cariñosos y cercanos**, como se habla en clase. Sin
+  horas exactas al minuto ni detalles técnicos de la plataforma.
+- **Nada de lenguaje negativo** ni frases que insinúen desorden o confusión
+  («para que no te enredes», «para evitar problemas»). Se dice lo que sí se
+  hace, en positivo.
+- El único WhatsApp de Miguel es **el que ya muestra el sitio**. Cualquier otro
+  número que aparezca en chats o notas no es suyo y no se usa.
+
+## Sobre Miguel
+
+- Miguel **ya no es director de la Alianza Francesa**. No se le propone nada
+  para la Alianza ni se usa ese título en ninguna parte; de ese tema solo se
+  tocan los documentos que él mismo pida.
+
+## Clases: libro, fonética y registro
+
+- **La planificación y las presentaciones siguen la secuencia del libro**, en
+  su orden, e incluyen todo texto, audio y vídeo que el libro trae para esa
+  parte. No se saltan ni se reordenan actividades.
+- **Regla nasal de Miguel:** AN, EN, IN y UN se enseñan y se pronuncian todas
+  como «un» (una sola nasal abierta). No se favorece ninguna nasalidad
+  regional ni se introduce la distinción entre ellas. Al hablar de las
+  nasales no se menciona ON.
+- **Todas las clases van en el Google Calendar del Gmail de Miguel.** Tras
+  cada clase se registra, sin excepción: asistencia, si se dio o se postergó,
+  cambios de fecha u hora, contenido trabajado y tarea. Ese registro sirve
+  para preparar actividades complementarias; la planificación no se toca por
+  eso.
+
+## Club Vendredi entre amis
+
+- **La temática del club es espontánea.** No se programan temas por adelantado
+  ni hay tarea automática de los miércoles: al terminar cada club, Miguel dice
+  lo que se hizo y lo del viernes siguiente, y eso es lo que se prepara.
+- El sitio del club vive en otro repositorio (VendrediEntreAmis).
 
 ## Actividades: formato inmersivo, de diapositiva
 
