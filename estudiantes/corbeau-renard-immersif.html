@@ -61,6 +61,7 @@ h1 em{color:var(--at-gold); font-style:italic}
 .frase .p.ve{opacity:1; transform:none}
 .liaison{display:none; color:var(--at-gold); font-weight:600}
 .con-liaisons .liaison{display:inline}
+.con-liaisons .esp{display:none}
 .traduccion{font-size:0.95rem; color:var(--at-ink-on-dark-soft); font-style:italic; margin:0.4rem auto 0; max-width:52ch; min-height:1.5em;}
 
 .ayudas{display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap; margin:1rem 0 0.4rem;}
@@ -161,7 +162,8 @@ h1 em{color:var(--at-gold); font-style:italic}
  * quiere, la fábula entera de corrido.
  *
  * Con ?vista=1 la página funciona sin cuenta y no guarda nada: sirve para que
- * Miguel la pruebe o la proyecte en clase.
+ * Miguel la pruebe o la proyecte en clase. Con &frase=5 abre esa frase, y con
+ * &fin la felicitación.
  */
 const EJERCICIO = 'corbeau-renard-frases';
 const PARAMS = new URLSearchParams(location.search);
@@ -305,10 +307,11 @@ function hablar(t){
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .78;
     const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch(e){}
 }
+const LIAISON = '<span class="esp"> </span><span class="liaison">‿</span>';
 function textoPlano(versos){ return versos.join(' ').replace(/‿/g, ' '); }
 function versoHTML(v){
   // cada palabra entra por separado; la liaison queda como signo que se puede mostrar
-  return v.split(' ').map(p => '<span class="p">' + p.replace(/‿/g, '<span class="liaison">‿</span></span> <span class="p">') + '</span>').join(' ');
+  return v.split(' ').map(p => '<span class="p">' + p.replace(/‿/g, LIAISON) + '</span>').join(' ');
 }
 
 /* ── Progreso ── */
@@ -519,7 +522,7 @@ function enteraPantalla(){
     <p class="eyebrow">El reto final · sin obligación</p>
     <h1>La fable <em>entière</em></h1>
     <p class="lead">De «Maître Corbeau» hasta «ne l’y prendrait plus», sin prisa. Respira en cada punto y deja que la historia se cuente sola.</p>
-    <div class="fabula-entera" id="frase">${FRASES.map(f => f.versos.map(v => '<span class="verso">' + v.replace(/‿/g, '<span class="liaison">‿</span>') + '</span>').join('')).join('')}</div>
+    <div class="fabula-entera" id="frase">${FRASES.map(f => f.versos.map(v => '<span class="verso">' + v.replace(/‿/g, LIAISON) + '</span>').join('')).join('')}</div>
     <div class="ayudas"><button class="chip" id="ver-liaisons" aria-pressed="false"><i class="fa-solid fa-link"></i> Liaisons</button></div>
     <div id="grab"></div>
     <div class="navegar"><button class="btn fantasma" id="atras"><i class="fa-solid fa-arrow-left"></i> Volver</button><span></span><span></span></div>
@@ -542,7 +545,13 @@ el('pantalla-completa').onclick = () => {
 
 /* ── Arranque ── */
 async function iniciar(){
-  if (VISTA){ portada(); return; }
+  if (VISTA){
+    const n = parseInt(PARAMS.get('frase'), 10);
+    if (PARAMS.has('fin')){ FRASES.forEach((f, k) => { validadas[itemDe(k)] = { vista:true }; }); final(); }
+    else if (n >= 1 && n <= FRASES.length) frase(n - 1);
+    else portada();
+    return;
+  }
   if (typeof supabaseConfigurado === 'undefined' || !supabaseConfigurado){
     esc.innerHTML = '<div class="pantalla"><p class="aviso">La plataforma no responde en este momento. Prueba de nuevo en un rato.</p></div>'; return; }
   const contexto = await requerirSesion();
