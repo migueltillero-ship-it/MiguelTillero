@@ -113,8 +113,8 @@ h1 em{color:var(--at-gold); font-style:italic}
   border:1px solid var(--at-gold-line); border-radius:var(--at-radius-sm); padding:0.7rem 0.9rem}
 .logros i{color:var(--at-gold); margin-top:0.25rem}
 .fabula-entera{font-family:var(--at-font-display); font-size:clamp(1.15rem,2.6vw,1.5rem); line-height:1.55;
-  text-align:left; max-width:34ch; margin:0 auto; color:#FFFDF8}
-.fabula-entera .verso{display:block}
+  text-align:left; max-width:44ch; margin:0 auto; color:#FFFDF8}
+.fabula-entera .verso{display:block; padding-left:1.4em; text-indent:-1.4em}
 .confeti{position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden}
 .confeti i{position:absolute; top:-20px; width:9px; height:14px; border-radius:2px; animation:cae linear forwards}
 @keyframes cae{to{transform:translateY(110vh) rotate(720deg); opacity:.2}}
@@ -388,7 +388,7 @@ function siguiente(){
 }
 
 /* ── La grabadora: grabar, escucharse, repetir sin límite y validar ── */
-function grabadora(caja, item, alValidar, textoValidar){
+function grabadora(caja, item, alValidar, textoValidar, invitacion){
   if (!navigator.mediaDevices || !window.MediaRecorder){
     caja.innerHTML = '<p class="aviso">Este navegador no deja grabar audio. Ábrela en Chrome o Safari actualizados; desde el teléfono también funciona.</p>';
     return;
@@ -396,7 +396,7 @@ function grabadora(caja, item, alValidar, textoValidar){
   caja.innerHTML = `<div class="grabadora aparece">
     <button class="micro invita" id="micro" aria-label="Grabar"><i class="fa-solid fa-microphone"></i></button>
     <div class="nivel oculto" id="nivel">${'<span></span>'.repeat(14)}</div>
-    <p class="estado" id="estado">Cuando quieras, toca el micrófono y lee la frase en voz alta.</p>
+    <p class="estado" id="estado">${invitacion || 'Cuando quieras, toca el micrófono y lee la frase en voz alta.'}</p>
     <audio id="escucha" class="oculto"></audio>
     <div class="botones oculto" id="tras">
       <button class="btn fantasma" id="escuchar"><i class="fa-solid fa-headphones"></i> Escucharme</button>
@@ -534,7 +534,7 @@ function enteraPantalla(){
       <p class="lead">La fábula entera, con tu voz. Es un trabajo precioso: Miguel la escucha con calma y te escribe.</p>
       <div class="botones"><a class="btn grande" href="mon-espace.html"><i class="fa-solid fa-house"></i> Volver a mi espacio</a></div></section>`;
     confeti();
-  }, 'Me gusta así, guardarla');
+  }, 'Me gusta así, guardarla', 'Cuando quieras, toca el micrófono y cuéntanos la fábula entera.');
 }
 
 /* ── Pantalla completa ── */
