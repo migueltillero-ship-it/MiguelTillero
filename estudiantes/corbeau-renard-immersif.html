@@ -55,7 +55,7 @@ h1 em{color:var(--at-gold); font-style:italic}
 
 /* La frase: grande, en Cormorant, aparece palabra a palabra */
 .frase{font-family:var(--at-font-display); font-size:clamp(1.7rem,4.6vw,3rem); line-height:1.3;
-  margin:0 auto 0.4rem; max-width:24ch; color:#FFFDF8;}
+  margin:0 auto 0.4rem; max-width:32ch; color:#FFFDF8; text-wrap:balance;}
 .frase .verso{display:block}
 .frase .p{display:inline-block; opacity:0; transform:translateY(6px); transition:opacity .35s ease, transform .35s ease;}
 .frase .p.ve{opacity:1; transform:none}
@@ -164,7 +164,18 @@ h1 em{color:var(--at-gold); font-style:italic}
  * Miguel la pruebe o la proyecte en clase.
  */
 const EJERCICIO = 'corbeau-renard-frases';
-const VISTA = new URLSearchParams(location.search).has('vista');
+const PARAMS = new URLSearchParams(location.search);
+const VISTA = PARAMS.has('vista');
+/* Solo para las pruebas automáticas (?vista=1&prueba=1): un tono en lugar
+   del micrófono, para recorrer la actividad entera en un navegador sin
+   micrófono. Nunca guarda nada, porque solo funciona junto con la vista. */
+const PRUEBA = VISTA && PARAMS.has('prueba');
+function pedirMicro(){
+  if (!PRUEBA) return navigator.mediaDevices.getUserMedia({ audio:true });
+  const a = new (window.AudioContext || window.webkitAudioContext)();
+  const o = a.createOscillator(), d = a.createMediaStreamDestination(); o.connect(d); o.start();
+  return Promise.resolve(d.stream);
+}
 
 /* La fábula (1668, dominio público), en doce frases. Cada verso es una línea;
    «‿» marca las liaisons obligatorias, que se ven con el botón. */
@@ -311,13 +322,13 @@ function progreso(){
 /* ── Pantallas ── */
 function portada(){
   const hecho = progreso();
-  const saludo = nombre() ? nombre() + ', ' : '';
+  const saludo = nombre() ? nombre() + ', y' : 'Y';
   esc.innerHTML = `<section class="pantalla portada">
     ${VISTA ? '<p class="aviso info">Vista previa: todo funciona, pero nada se guarda.</p>' : ''}
     <p class="eyebrow">Jean de La Fontaine · 1668</p>
     <h1>Le Corbeau <em>et le Renard</em></h1>
     <div class="vineta">${vineta('bonjour', 'El zorro saluda al cuervo, que tiene un queso en el pico')}</div>
-    <p class="lead">${saludo}ya leíste la fábula entera en clase. Ahora le pones tu voz, frase por frase: escuchas, grabas, te escuchas y repites hasta que te guste. Cuando la frase te suene bien, la validas y pasas a la siguiente.</p>
+    <p class="lead">${saludo}a leíste la fábula entera en clase. Ahora le pones tu voz, frase por frase: escuchas, grabas, te escuchas y repites hasta que te guste. Cuando la frase te suene bien, la validas y pasas a la siguiente.</p>
     <div class="reglas">
       <div class="regla"><b>Las finales callan</b><p>La consonante final casi nunca suena: <em>perché, bec, mots, bois</em>.</p></div>
       <div class="regla"><b>La liaison</b><p>Si la palabra siguiente empieza por vocal, a veces despierta: <em>vous‿êtes, des‿hôtes, un‿arbre</em>. El botón las muestra.</p></div>
@@ -411,7 +422,7 @@ function grabadora(caja, item, alValidar, textoValidar){
   micro.onclick = async () => {
     if (rec && rec.state === 'recording'){ rec.stop(); return; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
-    try { flujo = await navigator.mediaDevices.getUserMedia({ audio:true }); }
+    try { flujo = await pedirMicro(); }
     catch(e){ estado.textContent = 'No pude usar el micrófono. Revisa que el navegador tenga permiso y vuelve a tocarlo.'; return; }
     trozos = []; inicio = Date.now();
     rec = new MediaRecorder(flujo);
