@@ -1,0 +1,79 @@
+/* Reglamento ilustrado · folleto digital del sistema Atelier.
+   Portada en terciopelo esmeralda, lectura en marfil, iconos en círculos de
+   oro. Una idea por tarjeta y frases cortas: se tiene que entender de un
+   vistazo, incluso en el teléfono. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; font-family:var(--at-font-body); color:var(--at-ink); background:var(--at-paper-light); line-height:1.6;}
+.saltar{position:absolute; left:-999px; top:0; background:var(--at-gold); color:var(--at-emerald-950); padding:.6rem 1rem; z-index:10;}
+.saltar:focus{left:1rem;}
+.oculto{display:none !important;}
+
+.portada{background:var(--at-velvet); color:var(--at-ink-on-dark); padding:0 clamp(1rem,5vw,3rem) clamp(2.5rem,7vw,4.5rem);}
+.barra{display:flex; justify-content:space-between; align-items:center; padding:1.2rem 0; max-width:1100px; margin:0 auto;}
+.marca{font-family:var(--at-font-display); font-size:1.5rem; color:var(--at-ink-on-dark); text-decoration:none;}
+.enlace-texto{color:var(--at-gold); font-size:.85rem; text-decoration:none; border-bottom:1px solid var(--at-gold-line);}
+.portada-texto{max-width:900px; margin:clamp(1.5rem,5vw,3rem) auto 0; text-align:center;}
+.sello{display:inline-block; padding:.4rem 1rem; border:1px solid var(--at-gold-line); border-radius:var(--at-radius-pill);
+  font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--at-gold);}
+.portada h1{font-family:var(--at-font-display); font-weight:300; font-size:clamp(2.3rem,6.5vw,4rem); line-height:1.08; margin:1.1rem 0 .8rem;}
+.portada h1 em{color:var(--at-gold); font-style:italic;}
+.entrada{color:var(--at-ink-on-dark-soft); font-size:1.05rem; max-width:620px; margin:0 auto 2rem;}
+
+.selectores{display:flex; flex-wrap:wrap; gap:1rem 2rem; justify-content:center;}
+.selector{border:0; margin:0; padding:0;}
+.selector legend{font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--at-gold); margin:0 auto .6rem;}
+.opciones{display:flex; gap:.4rem; flex-wrap:wrap; justify-content:center;}
+.opciones input{position:absolute; opacity:0; pointer-events:none;}
+.opciones span{display:inline-flex; align-items:center; min-height:var(--at-tap-min); padding:.5rem 1.1rem; border-radius:var(--at-radius-pill);
+  border:1px solid var(--at-gold-line); color:var(--at-ink-on-dark); cursor:pointer; transition:background .2s, color .2s;}
+.opciones input:checked + span{background:var(--at-gold-brush); color:var(--at-emerald-950); border-color:transparent; font-weight:600;}
+.opciones input:focus-visible + span{outline:2px solid var(--at-gold-soft); outline-offset:3px;}
+
+main{max-width:1100px; margin:0 auto; padding:clamp(1.5rem,5vw,3rem) clamp(1rem,4vw,2rem) 3rem;}
+.bloque{margin-bottom:clamp(2.5rem,6vw,4rem);}
+.rotulo{font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--at-gold-ink); margin:0 0 .3rem;}
+.bloque h2{font-family:var(--at-font-display); font-weight:400; font-size:clamp(1.7rem,3.8vw,2.4rem); margin:0 0 1.5rem; line-height:1.15;}
+
+.icono{display:inline-flex; align-items:center; justify-content:center; width:64px; height:64px; border-radius:50%;
+  font-size:1.9rem; background:var(--at-paper); border:1px solid var(--at-gold-line); box-shadow:var(--at-shadow-card);}
+
+/* El recorrido: ocho pasos en fila (en el teléfono, en columna) unidos por un filete. */
+.recorrido{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem 1rem; counter-reset:paso;}
+.recorrido .paso{position:relative; text-align:center; padding:0 .4rem; counter-increment:paso;
+  animation:aparecer .5s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i) * 70ms);}
+.recorrido .paso b{display:block; font-family:var(--at-font-display); font-size:1.3rem; font-weight:600; margin:.7rem 0 .2rem;}
+.recorrido .paso b::before{content:counter(paso) ". "; color:var(--at-gold-ink);}
+.recorrido .paso small{color:var(--at-ink-soft); font-size:.88rem;}
+@media (max-width:760px){
+  .recorrido{grid-template-columns:1fr; gap:1rem;}
+  .recorrido .paso{display:grid; grid-template-columns:64px 1fr; column-gap:1rem; text-align:left; align-items:center;}
+  .recorrido .paso .icono{grid-row:span 2;}
+  .recorrido .paso b{margin:0;}
+}
+
+.tarjetas{display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:1rem;}
+.tarjeta{background:#fff; border:1px solid rgba(18,33,27,.08); border-radius:var(--at-radius-md); padding:1.4rem 1.3rem 1.2rem;
+  box-shadow:var(--at-shadow-card); animation:aparecer .45s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i) * 50ms);}
+.tarjeta h3{font-family:var(--at-font-display); font-size:1.35rem; font-weight:600; margin:.9rem 0 .3rem; line-height:1.2;}
+.tarjeta p{margin:0; color:var(--at-ink-soft); font-size:.93rem;}
+
+.aceptar{background:var(--at-velvet); color:var(--at-ink-on-dark); border-radius:var(--at-radius-lg); padding:clamp(1.6rem,5vw,3rem);}
+.aceptar .rotulo{color:var(--at-gold);}
+.acto{display:flex; gap:.8rem; align-items:flex-start; margin:0 0 1rem; cursor:pointer; font-size:1rem;}
+.acto input{width:22px; height:22px; margin-top:.15rem; accent-color:var(--at-gold); flex:none;}
+.nota{color:var(--at-ink-on-dark-soft); font-size:.9rem;}
+.hecho{font-size:1.1rem;}
+.btn{display:inline-flex; align-items:center; justify-content:center; min-height:var(--at-tap-min); padding:.75rem 1.8rem; border:0; border-radius:var(--at-radius-pill);
+  background:var(--at-gold-brush); color:var(--at-emerald-950); font:600 1rem var(--at-font-body); text-decoration:none; cursor:pointer; margin-top:.5rem;}
+.btn:hover{background:var(--at-gold-brush-hover);}
+.btn:disabled{opacity:.45; cursor:not-allowed;}
+.btn.linea{background:transparent; color:var(--at-gold); border:1px solid var(--at-gold-line);}
+.aviso{margin-top:1rem; padding:.8rem 1rem; border-radius:var(--at-radius-sm);}
+.aviso.error{background:rgba(201,169,110,.12); border:1px solid var(--at-gold-line);}
+
+.pie{text-align:center; padding:2rem 1rem 3rem; color:var(--at-ink-soft); font-size:.85rem;}
+.pie a{color:var(--at-gold-ink);}
+
+@keyframes aparecer{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){ .tarjeta, .recorrido .paso{animation:none;} }
