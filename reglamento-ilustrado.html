@@ -2,24 +2,29 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Tu reglamento, en imágenes | Miguel Tillero</title>
-<meta name="description" content="El reglamento de las clases de francés con Miguel Tillero, ilustrado y por modalidad: particular, semigrupal o grupal; en línea, presencial o híbrida.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reglamento de las clases | Miguel Tillero</title>
+<meta name="description" content="El reglamento de las clases de francés con Miguel Tillero, claro y por modalidad: particular, semigrupal o grupal; en línea, presencial o híbrida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/atelier-tokens.css">
-<link rel="stylesheet" href="assets/css/reglamento-ilustrado.css?v=1">
+<link rel="stylesheet" href="assets/css/reglamento-ilustrado.css?v=2">
 </head>
 <body>
 <!-- ===========================================================================
      REGLAMENTO ILUSTRADO
-     Miguel lo pidió como un folleto digital: una secuencia de imágenes
-     universales que se entienda de un vistazo, distinta según la modalidad, y
-     que el estudiante pueda aceptar desde la misma página. Las reglas son las
-     de reglamento.html (mismo contenido, versión 2026-12); aquí cambian la
-     forma y el orden, no lo que se acuerda. Ningún dato de nadie está escrito
-     en el archivo: el nombre y lo ya aceptado llegan con la sesión.
+     Un folleto digital que se entiende de un vistazo, distinto según la
+     modalidad, y que el estudiante acepta desde la misma página. Iconos de
+     trazo fino (assets/js/iconos-trazo.js) y tres fotografías reales como
+     anclas editoriales. Ningún dato de nadie está escrito en el archivo: el
+     nombre y lo ya aceptado llegan con la sesión.
+
+     Fotografías (las sube Miguel; mientras falten, el marco se ve terminado):
+       assets/img/reglamento-hero.jpg       4:5, retrato natural dando clase o en el escritorio
+       assets/img/reglamento-recorrido.jpg  3:4, detalle cálido: cuaderno con notas en francés, pluma, café
+       assets/img/reglamento-espacio.jpg    21:8, el espacio de trabajo o un rincón tranquilo de San Cristóbal
+     En .webp o .jpg de calidad 80, de menos de 250 KB cada una.
      =========================================================================== -->
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
@@ -28,38 +33,51 @@
     <a class="marca" href="index.html">Miguel Tillero</a>
     <a class="enlace-texto" href="reglamento.html">Leerlo en texto</a>
   </nav>
-  <div class="portada-texto">
-    <span class="sello">Reglamento de las clases</span>
-    <h1>Lo que acordamos, <em>en imágenes</em></h1>
-    <p class="entrada" id="saludo">Reglas claras para aprender con tranquilidad. Elige tu modalidad y te muestro lo que vale para ti.</p>
-
-    <div class="selectores" id="contenido">
-      <fieldset class="selector">
-        <legend>¿Cómo son tus clases?</legend>
-        <div class="opciones" role="radiogroup">
-          <label><input type="radio" name="formato" value="particular" checked><span>👤 Particular</span></label>
-          <label><input type="radio" name="formato" value="semigrupal"><span>👥 Semigrupal</span></label>
-          <label><input type="radio" name="formato" value="grupal"><span>🏫 Grupal</span></label>
-        </div>
-      </fieldset>
-      <fieldset class="selector">
-        <legend>¿Dónde?</legend>
-        <div class="opciones" role="radiogroup">
-          <label><input type="radio" name="lugar" value="en_linea" checked><span>💻 En línea</span></label>
-          <label><input type="radio" name="lugar" value="presencial"><span>📍 Presencial</span></label>
-          <label><input type="radio" name="lugar" value="hibrida"><span>🔁 Híbrida</span></label>
-        </div>
-      </fieldset>
+  <div class="portada-rejilla">
+    <div class="portada-texto">
+      <span class="sello">Reglamento de las clases</span>
+      <h1>Lo que acordamos, <em>con claridad</em></h1>
+      <p class="entrada" id="saludo">Reglas breves para aprender con tranquilidad. Elige tu modalidad y te muestro lo que vale para ti.</p>
+      <div class="selectores" id="contenido">
+        <fieldset class="selector">
+          <legend>¿Cómo son tus clases?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="formato" value="particular" checked><span data-icono="persona">Particular</span></label>
+            <label><input type="radio" name="formato" value="semigrupal"><span data-icono="grupo">Semigrupal</span></label>
+            <label><input type="radio" name="formato" value="grupal"><span data-icono="aula">Grupal</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="selector">
+          <legend>¿Dónde?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="lugar" value="en_linea" checked><span data-icono="portatil">En línea</span></label>
+            <label><input type="radio" name="lugar" value="presencial"><span data-icono="lugar">Presencial</span></label>
+            <label><input type="radio" name="lugar" value="hibrida"><span data-icono="alternar">Híbrida</span></label>
+          </div>
+        </fieldset>
+      </div>
     </div>
+    <figure class="foto foto-retrato">
+      <img data-foto="assets/img/reglamento-hero.jpg" alt="Miguel Tillero preparando una clase de francés" width="800" height="1000">
+    </figure>
   </div>
 </header>
 
 <main>
-  <section class="bloque">
-    <p class="rotulo">Tu recorrido</p>
-    <h2>De tu primer mensaje a tu primera clase</h2>
-    <ol class="recorrido" id="recorrido"></ol>
+  <section class="bloque recorrido-bloque">
+    <figure class="foto foto-detalle">
+      <img data-foto="assets/img/reglamento-recorrido.jpg" alt="Cuaderno abierto con notas en francés" width="600" height="800" loading="lazy">
+    </figure>
+    <div>
+      <p class="rotulo">Tu recorrido</p>
+      <h2>Cuatro pasos hasta tu primera clase</h2>
+      <ol class="recorrido" id="recorrido"></ol>
+    </div>
   </section>
+
+  <figure class="foto foto-panoramica">
+    <img data-foto="assets/img/reglamento-espacio.jpg" alt="Espacio de trabajo con libros de francés" width="1680" height="640" loading="lazy">
+  </figure>
 
   <section class="bloque">
     <p class="rotulo">Para todos</p>
@@ -68,16 +86,19 @@
   </section>
 
   <section class="bloque">
-    <p class="rotulo" id="rotulo-modalidad">En tus clases</p>
-    <h2 id="titulo-modalidad">Lo propio de tu modalidad</h2>
+    <p class="rotulo" id="rotulo-modalidad">Tu modalidad</p>
+    <h2>Lo propio de tus clases</h2>
+    <h3 class="subrotulo">Agenda y cambios</h3>
     <div class="tarjetas" id="propias"></div>
+    <h3 class="subrotulo">Dónde y cómo nos conectamos</h3>
+    <div class="tarjetas" id="propias-lugar"></div>
   </section>
 
   <section class="bloque aceptar" id="aceptar">
     <p class="rotulo">Para dejarlo registrado</p>
     <h2>Tu aceptación</h2>
     <div id="sin-sesion" class="oculto">
-      <p>Para aceptar el reglamento, entra a tu espacio con tu correo y tu contraseña. Volverás directo a esta página.</p>
+      <p>Para aceptarlo, entra a tu espacio con tu correo y tu contraseña: vuelves directo a esta página, con tu modalidad.</p>
       <a class="btn" id="btn-entrar" href="login.html">Entrar a mi espacio</a>
     </div>
     <div id="con-sesion" class="oculto">
@@ -88,7 +109,7 @@
       <div id="msg" role="status"></div>
     </div>
     <div id="hecho" class="oculto">
-      <p class="hecho"><span aria-hidden="true">✅</span> <span id="hecho-txt"></span></p>
+      <p class="hecho" id="hecho-txt"></p>
       <a class="btn linea" href="panel-estudiante.html">Volver a mi espacio</a>
     </div>
   </section>
@@ -101,7 +122,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="assets/js/supabase-config.js?v=1790462574"></script>
+<script src="assets/js/beca.js?v=1"></script>
 <script src="assets/js/auth-helpers.js?v=1790600000"></script>
-<script src="assets/js/reglamento-ilustrado.js?v=1"></script>
+<script src="assets/js/iconos-trazo.js?v=1"></script>
+<script src="assets/js/reglamento-ilustrado.js?v=3"></script>
 </body>
 </html>

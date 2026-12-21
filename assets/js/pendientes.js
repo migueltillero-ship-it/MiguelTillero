@@ -41,7 +41,7 @@
     if (p.contrato_pendiente) l.push(['Aceptar tu acuerdo de aprendizaje', 'Tu plan de clases particulares; incluye el reglamento y la autorización de imagen.', 'contrato.html']);
     var cubiertos = (p.grupos_sin_acuerdo || []).length || p.contrato_pendiente;
     if (!cubiertos && (!p.reglamento || !p.imagen)) {
-      l.push(['Confirmar el reglamento y el uso de tu imagen', 'Dos confirmaciones breves que se piden antes de empezar las clases.', 'acuerdo-grupo.html']);
+      l.push(['Confirmar el reglamento y el uso de tu imagen', 'Dos confirmaciones breves que se piden antes de empezar las clases.', 'reglamento-ilustrado.html']);
     }
     return l;
   }

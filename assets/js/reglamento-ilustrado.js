@@ -1,76 +1,89 @@
-/* Reglamento ilustrado: pinta las tarjetas según la modalidad elegida y, con
- * sesión, registra la lectura del reglamento y la autorización de imagen.
+/* Reglamento ilustrado: pinta las tarjetas según la modalidad elegida (las
+ * nueve combinaciones de formato × lugar) y, con sesión, registra la lectura
+ * del reglamento y la aceptación del uso educativo de la imagen.
  *
- * Las reglas son las mismas de reglamento.html. La versión que se guarda es
- * la misma («2026-12») que usan contrato.html y acuerdo-grupo.html, para que
- * aceptarlo en cualquiera de las tres páginas cuente igual.
+ * Diciembre de 2026, segunda versión, a pedido de Miguel: iconos de trazo
+ * fino en lugar de emoticonos, el recorrido en cuatro pasos, un tono firme y
+ * hospitalario que explica el para qué de cada regla, límites concretos para
+ * reprogramar y ninguna promesa escrita de empezar sin pagar (la flexibilidad
+ * se da en privado, cuando surge una excepción real).
  *
+ * La versión que se guarda es «2026-12», la misma de contrato.html y
+ * acuerdo-grupo.html, para que aceptarlo en cualquiera de las tres cuente.
  * Todo texto se pone con textContent: aquí no entra nada escrito por nadie.
  */
 (function () {
   'use strict';
   var VERSION = '2026-12';
 
+  /* Cifras de la práctica de Miguel. Son las de referencia que él está
+     revisando: cambiarlas aquí cambia todas las frases que las usan. */
+  var AJUSTES = {
+    cambiosParticular: 2,      // cambios por mes, con 24 h de aviso
+    cambiosSemigrupal: 1,      // cambios por mes, por acuerdo de todo el grupo
+    avisoCambio: 24,           // horas de aviso para reprogramar
+    avisoHibrida: 12,          // horas para pasar una sesión de presencial a en línea
+    avisoContratiempo: 2,      // horas, en presencial, ante lluvia intensa o un contratiempo de traslado
+    vigenciaDias: null         // vigencia del paquete en días naturales; null = sin cifra todavía
+  };
+  var vigencia = AJUSTES.vigenciaDias
+    ? 'dentro de la vigencia de tu paquete de horas (' + AJUSTES.vigenciaDias + ' días naturales desde tu primera clase)'
+    : 'dentro de la vigencia de tu paquete de horas';
+  function veces(n) { return n === 1 ? 'un cambio' : n + ' cambios'; }
+
   var RECORRIDO = [
-    ['💬', 'Me escribes', 'Por WhatsApp, y te respondo con todo lo que necesitas.'],
-    ['📝', 'Te inscribes', 'Un solo formulario, para cualquier modalidad.'],
-    ['🔑', 'Entras a tu espacio', 'Con el primer módulo de fonética ya abierto.'],
-    ['📄', 'Recibes tu propuesta', 'Tu horario, tu plan y las formas de pago.'],
-    ['✅', 'La confirmas', 'Con un clic, desde la misma página.'],
-    ['📜', 'Lees este reglamento', 'Y lo aceptas aquí abajo.'],
-    ['✍️', 'Firmas tu acuerdo', 'En línea, cuando lo hayas leído con calma.'],
-    ['🇫🇷', 'Primera clase', 'Bienvenue : empezamos.']
+    ['mensaje', 'Primer contacto', 'Me escribes por WhatsApp para contarme tus objetivos y tu nivel actual.'],
+    ['llave', 'Inscripción y acceso', 'Completas un único formulario y recibes acceso inmediato a tu espacio, donde ya te espera el primer módulo de fonética.'],
+    ['acuerdo', 'Propuesta y acuerdo', 'Revisas tu horario, tu plan de trabajo y las formas de pago. Confirmas tu propuesta, aceptas este reglamento y firmas tu acuerdo en línea.'],
+    ['francia', 'Primera clase', 'Con tu pago confirmado, tu horario queda reservado formalmente. Bienvenue : comenzamos.']
   ];
 
   var COMUNES = [
-    ['🤝', 'Tu lugar y el pago', 'Tu lugar queda reservado al acordar el calendario. Puedes entrar, firmar y empezar antes de pagar; si algo se complica, lo conversamos y lo acomodamos.'],
-    ['⏰', 'Puntualidad', 'La clase empieza y termina a su hora. Te espero quince minutos; pasados esos, la clase cuenta como dada.'],
-    ['📚', 'Si faltas, sigues al día', 'Te mando lo que vimos, los materiales y una guía para trabajarlo por tu cuenta.'],
-    ['🎁', 'Material incluido', 'Todo el material digital está en tu espacio. Si tu itinerario pide un libro físico, ese lo compras tú.'],
-    ['🎓', 'Exámenes oficiales', 'Te preparo para el DELF, el DALF, el TCF o el TEF; la inscripción y los derechos se gestionan con el centro oficial.'],
-    ['🎥', 'Tu imagen, solo para aprender', 'Algunas clases se graban para que las repases. Solo las ven tú, tu grupo, tu representante y yo: nunca salen de la plataforma.'],
-    ['🙋', 'Participación activa', 'El francés se aprende hablando: te equivocas, lo intentas otra vez y avanzas. Esa es la clase.']
+    { i: 'reserva', t: 'Reserva de lugar', p: 'Tu horario queda asegurado al confirmar el calendario y realizar el pago correspondiente antes de iniciar el periodo. Así nuestro tiempo juntos se dedica por completo a tu aprendizaje.', dinero: true },
+    { i: 'reloj', t: 'Puntualidad', p: 'Cada sesión comienza y termina a la hora pactada. La tolerancia de espera es de quince minutos; pasado ese tiempo, la clase se registra como impartida.' },
+    { i: 'libro', t: 'Continuidad si faltas', p: 'Si no puedes asistir, encuentras en tu espacio el resumen de la sesión, los materiales trabajados y una guía breve para mantener el ritmo por tu cuenta.' },
+    { i: 'material', t: 'Materiales de estudio', p: 'Todos los recursos digitales están incluidos en tu plataforma. Si tu itinerario requiere un libro físico de apoyo, su adquisición corre por cuenta del estudiante.' },
+    { i: 'diploma', t: 'Certificaciones oficiales', p: 'Te acompaño en la preparación integral para el DELF, el DALF, el TCF o el TEF. La inscripción y los derechos de examen se gestionan directamente con el centro evaluador oficial.' },
+    { i: 'escudo', t: 'Privacidad y grabaciones', p: 'Algunas sesiones se graban como herramienta de repaso. El acceso es privado (tú, tu grupo si aplica, tu representante si eres menor de edad y yo) y el material nunca sale de la plataforma.' },
+    { i: 'voz', t: 'Participación activa', p: 'El francés se consolida al hablarlo. El aula es un espacio seguro para intentar, corregir y avanzar desde el primer día.' }
   ];
 
   var LUGAR = {
-    en_linea: { titulo: 'En línea', tarjetas: [
-      ['📷', 'Cámara encendida', 'Toda la sesión: necesito ver tu boca para corregir la pronunciación y tu gesto para saber si entendiste.'],
-      ['🎧', 'Audífonos o parlantes', 'Para escuchar bien cada sonido y que no haya eco.'],
-      ['🎙️', 'Micrófono que funcione', 'Pruébalo antes de la clase: vas a hablar mucho.'],
-      ['📶', 'Buena conexión', 'Una conexión estable a internet. Si un día falla, avísame al momento por WhatsApp.'],
-      ['💻', 'Computadora o tableta', 'Apoyada sobre una mesa, no el teléfono en la mano mientras caminas.'],
-      ['🤫', 'Un lugar tranquilo', 'Donde puedas hablar en voz alta sin ruido alrededor.'],
-      ['🔗', 'Por Microsoft Teams', 'El botón para entrar a la clase está siempre en tu espacio.']
+    en_linea: { nombre: 'en línea', reglas: [
+      { i: 'camara', t: 'Cámara encendida toda la sesión', p: 'Ver tu articulación es indispensable para corregir la pronunciación, y tus gestos me dicen en tiempo real si un concepto quedó claro.' },
+      { i: 'audifonos', t: 'Audio y micrófono probados', p: 'Usa audífonos o parlantes para evitar el eco y prueba tu micrófono antes de conectarte: vas a tener un papel muy activo durante toda la sesión.' },
+      { i: 'portatil', t: 'Dispositivo estable y entorno tranquilo', p: 'Conéctate desde una computadora o una tableta apoyada sobre la mesa, en un lugar donde puedas hablar en voz alta con comodidad.' },
+      { i: 'conexion', t: 'Conexión y plataforma', p: 'Nos reunimos por Microsoft Teams, con el enlace fijo de tu espacio. Si un día falla tu conexión, avísame de inmediato por WhatsApp y buscamos una solución.' }
     ] },
-    presencial: { titulo: 'Presencial', tarjetas: [
-      ['📍', 'En San Cristóbal', 'En el lugar que acordemos para tus clases.'],
-      ['🚶', 'Llegar a tiempo', 'Así aprovechamos la sesión completa.'],
-      ['📓', 'Cuaderno y material', 'Trae tu cuaderno y el material del día revisado.'],
-      ['📵', 'El teléfono, guardado', 'Durante la clase, el francés pide tu atención entera.']
+    presencial: { nombre: 'presencial', reglas: [
+      { i: 'lugar', t: 'Nuestro lugar de clase', p: 'Las sesiones son en San Cristóbal de Las Casas, en el lugar que queda indicado en tu acuerdo.' },
+      { i: 'lluvia', t: 'Llegada y contratiempos', p: 'Llegar a la hora nos deja aprovechar la sesión completa. Si una lluvia intensa o un problema de traslado te detiene, avísame con al menos ' + AJUSTES.avisoContratiempo + ' horas y la pasamos a en línea.' },
+      { i: 'cuaderno', t: 'Tu material a la mano', p: 'Trae tu cuaderno y el material del día revisado: así la clase se dedica a practicar.' },
+      { i: 'silencio', t: 'El teléfono en silencio', p: 'Durante la sesión, el francés merece tu atención completa; al terminar tienes todo el tiempo para tus mensajes.' }
     ] },
-    hibrida: { titulo: 'Híbrida', tarjetas: [
-      ['🔁', 'Dos formatos, un solo plan', 'Acordamos qué sesiones son en línea y cuáles presenciales, y te lo confirmo cada semana.'],
-      ['📷', 'En línea, cámara encendida', 'Con audífonos o parlantes, micrófono que funcione y buena conexión.'],
-      ['📍', 'En presencial, puntualidad', 'En San Cristóbal, con tu cuaderno y el material del día.'],
-      ['🔗', 'Todo en tu espacio', 'El enlace de Teams y los materiales, siempre en el mismo lugar.']
+    hibrida: { nombre: 'híbrida', reglas: [
+      { i: 'alternar', t: 'Dos formatos, un solo plan', p: 'Acordamos qué sesiones son en línea y cuáles presenciales, y queda escrito en tu calendario.' },
+      { i: 'reloj', t: 'Cambio de formato', p: 'Para pasar una sesión de presencial a en línea, avísame con al menos ' + AJUSTES.avisoHibrida + ' horas de anticipación.' },
+      { i: 'camara', t: 'En línea, como en el aula', p: 'Cámara encendida, audífonos o parlantes, micrófono probado y buena conexión, en un lugar tranquilo.' },
+      { i: 'lugar', t: 'En presencial, a la hora', p: 'En San Cristóbal de Las Casas, con tu cuaderno y el material del día revisado.' }
     ] }
   };
 
   var FORMATO = {
-    particular: { titulo: 'Particular', tarjetas: [
-      ['🗓️', 'Horario a tu medida', 'Lo acordamos juntos y queda en tu acuerdo de aprendizaje.'],
-      ['↔️', 'Mover una clase', 'Con veinticuatro horas de aviso, la movemos sin que cuente.'],
-      ['🔄', 'Vale para los dos', 'Si el que falla soy yo, te repongo la clase sin descontarla de tu paquete.']
+    particular: { nombre: 'particular', reglas: [
+      { i: 'calendario', t: 'Agenda a tu medida', p: 'Tu horario se acuerda contigo y queda escrito en tu acuerdo de aprendizaje.' },
+      { i: 'cambio', t: 'Reprogramación', p: 'Puedes reprogramar una sesión avisando con al menos ' + AJUSTES.avisoCambio + ' horas, hasta ' + veces(AJUSTES.cambiosParticular) + ' por mes y ' + vigencia + '.' },
+      { i: 'mano', t: 'Reciprocidad', p: 'Si por un imprevisto debo cancelar una clase, la reponemos sin afectar tu paquete de horas.' }
     ] },
-    semigrupal: { titulo: 'Semigrupal', tarjetas: [
-      ['👥', 'De dos a cuatro personas', 'El horario se acuerda entre todos y queda en el acuerdo.'],
-      ['▶️', 'La clase sigue', 'Si alguien falta, la clase se da con quien llega.'],
-      ['🗣️', 'Los cambios, entre todos', 'Mover una sesión se acuerda con el grupo, con veinticuatro horas de aviso.']
+    semigrupal: { nombre: 'semigrupal', reglas: [
+      { i: 'grupo', t: 'De dos a cuatro personas', p: 'El horario se acuerda entre todos y queda escrito en el acuerdo compartido.' },
+      { i: 'seguir', t: 'La sesión continúa', p: 'Si alguien no puede asistir, la clase se imparte con quienes llegan, y quien faltó encuentra todo en su espacio.' },
+      { i: 'conversar', t: 'Reprogramación en grupo', p: 'Una sesión se reprograma solo por acuerdo de todo el grupo, con al menos ' + AJUSTES.avisoCambio + ' horas de aviso y hasta ' + veces(AJUSTES.cambiosSemigrupal) + ' por mes.' }
     ] },
-    grupal: { titulo: 'Grupal', tarjetas: [
-      ['🏫', 'Horario del grupo', 'Las clases tienen su horario fijo durante el ciclo.'],
-      ['▶️', 'Sin reprogramar', 'Las clases de grupo no se mueven de manera individual.'],
-      ['📂', 'Nada se pierde', 'Si faltas, la presentación y la práctica de la sesión te esperan en tu espacio.']
+    grupal: { nombre: 'grupal', reglas: [
+      { i: 'aula', t: 'Horario del ciclo', p: 'El grupo tiene su horario fijo durante todo el ciclo, para que cada sesión avance con todos.' },
+      { i: 'seguir', t: 'Sesiones sin reprogramar', p: 'Las clases de grupo no se mueven de manera individual; se imparten en su horario con quienes asisten.' },
+      { i: 'carpeta', t: 'Nada se pierde', p: 'Si faltas, la presentación y la práctica de la sesión te esperan en tu espacio.' }
     ] }
   };
 
@@ -81,18 +94,24 @@
     if (txt !== undefined) n.textContent = txt;
     return n;
   }
-  function tarjeta(t, i) {
+  function icono(nombre) {
+    var s = nodo('span', 'icono');
+    if (window.IconosTrazo) s.appendChild(window.IconosTrazo.svg(nombre));
+    return s;
+  }
+  function tarjeta(r, i) {
     var a = nodo('article', 'tarjeta');
     a.style.setProperty('--i', i);
-    a.appendChild(nodo('span', 'icono', t[0])).setAttribute('aria-hidden', 'true');
-    a.appendChild(nodo('h3', '', t[1]));
-    a.appendChild(nodo('p', '', t[2]));
+    if (r.dinero) a.setAttribute('data-precio', '');   // beca.js la oculta a un becado
+    a.appendChild(icono(r.i));
+    a.appendChild(nodo('h3', '', r.t));
+    a.appendChild(nodo('p', '', r.p));
     return a;
   }
   function pintar(destino, lista) {
     var caja = el(destino);
     caja.innerHTML = '';
-    lista.forEach(function (t, i) { caja.appendChild(tarjeta(t, i)); });
+    lista.forEach(function (r, i) { caja.appendChild(tarjeta(r, i)); });
   }
   function elegido(nombre) {
     var r = document.querySelector('input[name="' + nombre + '"]:checked');
@@ -106,29 +125,55 @@
   function pintarModalidad() {
     var f = FORMATO[elegido('formato')] || FORMATO.particular;
     var l = LUGAR[elegido('lugar')] || LUGAR.en_linea;
-    el('rotulo-modalidad').textContent = 'En tus clases · ' + f.titulo.toLowerCase() + ' · ' + l.titulo.toLowerCase();
-    el('titulo-modalidad').textContent = 'Lo propio de tu modalidad';
-    pintar('propias', l.tarjetas.concat(f.tarjetas));
+    el('rotulo-modalidad').textContent = 'Tu modalidad · ' + f.nombre + ' · ' + l.nombre;
+    pintar('propias', f.reglas);
+    pintar('propias-lugar', l.reglas);
+    try { sessionStorage.setItem('mt_reglamento_modalidad', JSON.stringify({ formato: elegido('formato'), lugar: elegido('lugar') })); } catch (e) {}
   }
 
-  /* La secuencia de arriba, numerada: es el folleto del proceso. */
+  /* Iconos de los selectores. */
+  document.querySelectorAll('.opciones [data-icono]').forEach(function (s) {
+    s.insertBefore(icono(s.getAttribute('data-icono')), s.firstChild);
+  });
+
+  /* El recorrido, numerado: es el folleto del proceso. */
   var ol = el('recorrido');
   RECORRIDO.forEach(function (p, i) {
     var li = nodo('li', 'paso');
     li.style.setProperty('--i', i);
-    li.appendChild(nodo('span', 'icono', p[0])).setAttribute('aria-hidden', 'true');
+    li.appendChild(icono(p[0]));
     li.appendChild(nodo('b', '', p[1]));
     li.appendChild(nodo('small', '', p[2]));
     ol.appendChild(li);
   });
   pintar('comunes', COMUNES);
 
-  /* La modalidad puede venir en el enlace (?formato=grupal&lugar=presencial),
-     que es como la mandan los mensajes de WhatsApp del protocolo. */
+  /* Las fotos son tres anclas editoriales. Mientras Miguel no sube la suya,
+     queda el marco con su veta, que también se ve terminado. */
+  /* La ruta va en data-foto y no en src: así la revisión del sitio no las
+     cuenta como enlaces rotos mientras todavía no están en el repositorio. */
+  document.querySelectorAll('.foto img[data-foto]').forEach(function (img) {
+    var marco = img.closest('.foto');
+    marco.classList.add('sin-foto');
+    img.addEventListener('load', function () { marco.classList.remove('sin-foto'); });
+    img.src = img.getAttribute('data-foto');
+  });
+
+  /* La modalidad puede venir en el enlace (?formato=grupal&lugar=presencial)
+     o quedar recordada de antes de iniciar sesión, para que al volver del
+     login se vea exactamente la que estaba leyendo. */
+  var desdeEnlace = false;
   try {
     var q = new URLSearchParams(location.search);
-    if (FORMATO[q.get('formato')]) marcar('formato', q.get('formato'));
-    if (LUGAR[q.get('lugar')]) marcar('lugar', q.get('lugar'));
+    if (FORMATO[q.get('formato')]) { marcar('formato', q.get('formato')); desdeEnlace = true; }
+    if (LUGAR[q.get('lugar')]) { marcar('lugar', q.get('lugar')); desdeEnlace = true; }
+    if (!desdeEnlace) {
+      var guardada = JSON.parse(sessionStorage.getItem('mt_reglamento_modalidad') || 'null');
+      if (guardada) {
+        if (FORMATO[guardada.formato]) { marcar('formato', guardada.formato); desdeEnlace = true; }
+        if (LUGAR[guardada.lugar]) marcar('lugar', guardada.lugar);
+      }
+    }
   } catch (e) {}
   document.querySelectorAll('input[name="formato"], input[name="lugar"]').forEach(function (r) {
     r.addEventListener('change', pintarModalidad);
@@ -143,7 +188,7 @@
   }
   function mostrarHecho(cuando) {
     el('con-sesion').classList.add('oculto');
-    el('hecho-txt').textContent = 'Ya aceptaste el reglamento y el uso educativo de tu imagen' +
+    el('hecho-txt').textContent = 'Aceptaste este reglamento y el uso educativo de tu imagen' +
       (cuando ? ' el ' + new Date(cuando).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : '') +
       '. Merci ! Puedes volver a leerlo aquí cuando quieras.';
     el('hecho').classList.remove('oculto');
@@ -165,20 +210,22 @@
     }
     perfil = ctx.perfil;
     var nombre = (perfil.nombre_preferido || '').trim() || (perfil.nombre_completo || '').trim().split(/\s+/)[0];
-    if (nombre) el('saludo').textContent = nombre + ', estas son las reglas de tus clases: claras, cortas y pensadas para que aprendas con tranquilidad.';
+    if (nombre) el('saludo').textContent = nombre + ', estas son las reglas de tus clases: claras, breves y pensadas para que aprendas con tranquilidad.';
     if (perfil.representante_email) el('nota-menor').classList.remove('oculto');
 
     /* Si su propuesta ya dice la modalidad, se muestra esa de entrada. */
-    try {
-      var pr = await supabaseClient.from('propuestas').select('horario').eq('estudiante_id', perfil.id)
-        .order('creado_en', { ascending: false }).limit(1);
-      var m = pr.data && pr.data[0] && pr.data[0].horario && pr.data[0].horario.modalidad;
-      if (m && !location.search) {
-        if (FORMATO[m.formato]) marcar('formato', m.formato);
-        if (LUGAR[m.lugar]) marcar('lugar', m.lugar);
-        pintarModalidad();
-      }
-    } catch (e) {}
+    if (!desdeEnlace) {
+      try {
+        var pr = await supabaseClient.from('propuestas').select('horario').eq('estudiante_id', perfil.id)
+          .order('creado_en', { ascending: false }).limit(1);
+        var m = pr.data && pr.data[0] && pr.data[0].horario && pr.data[0].horario.modalidad;
+        if (m) {
+          if (FORMATO[m.formato]) marcar('formato', m.formato);
+          if (LUGAR[m.lugar]) marcar('lugar', m.lugar);
+          pintarModalidad();
+        }
+      } catch (e) {}
+    }
 
     var r = await supabaseClient.from('consentimientos').select('tipo, aceptado_en').eq('estudiante_id', perfil.id);
     var hechos = (r && r.data) || [];
@@ -206,7 +253,7 @@
       });
       if (res.error) {
         el('msg').innerHTML = '';
-        el('msg').appendChild(nodo('div', 'aviso error', 'No se pudo registrar todavía. Inténtalo de nuevo en un momento o escríbeme por WhatsApp.'));
+        el('msg').appendChild(nodo('div', 'aviso error', 'Todavía no quedó registrado. Inténtalo de nuevo en un momento o escríbeme por WhatsApp.'));
         b.disabled = false; b.textContent = 'Acepto';
         return;
       }

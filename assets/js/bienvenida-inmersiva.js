@@ -37,7 +37,7 @@
       { kicker: 'Una gran decisión', titulo: 'Aprender francés de la mano de un especialista', texto: 'Trece años enseñando francés, ahora contigo: cada clase pensada para ti.' },
       { kicker: 'Nuestro compromiso', titulo: 'Desde hoy, en las mejores condiciones', texto: 'Con la mejor disposición y de la manera más adaptada a lo que necesitas.' },
       o.momento === 'propuesta'
-        ? { kicker: 'Lo que sigue', titulo: 'Tu reglamento y tu acuerdo', texto: 'Léelos con calma en tu espacio. Y cuando hagas tu pago, me mandas el comprobante: nada de esto condiciona tus clases.', final: true }
+        ? { kicker: 'Lo que sigue', titulo: 'Tu reglamento y tu acuerdo', texto: 'Léelos con calma en tu espacio. Con tu pago confirmado, tu horario queda reservado formalmente y comenzamos.', final: true }
         : { kicker: 'Lo que sigue', titulo: 'Tu espacio ya está abierto', texto: 'Confirma tu correo y entra: el primer módulo de fonética te espera. En estos días te llega tu propuesta.', final: true }
     ];
   }
