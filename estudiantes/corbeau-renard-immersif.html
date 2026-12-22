@@ -313,6 +313,7 @@ let perfil = null;
 const validadas = {};       // item -> fila de «grabaciones»
 let actual = 0;
 const esc = document.getElementById('escenario');
+new MutationObserver(() => window.scrollTo(0, 0)).observe(esc, { childList: true });
 function el(id){ return document.getElementById(id); }
 function nombre(){
   if (!perfil) return '';
@@ -532,7 +533,7 @@ function final(){
     </ul>
     <p class="lead">${entera ? 'También grabaste la fábula completa. Miguel escuchará tus grabaciones y te dejará sus comentarios.' : 'Miguel escuchará tus grabaciones y te dejará sus comentarios. Y si te animas, te espera un último reto, totalmente opcional: la fábula completa, de principio a fin.'}</p>
     <div class="botones">
-      <button class="btn grande" id="reto"><i class="fa-solid fa-microphone-lines"></i> ${entera ? 'Grabar otra vez la fábula entera' : 'Grabar la fábula entera'}</button>
+      <button class="btn grande" id="reto"><i class="fa-solid fa-microphone-lines"></i> ${entera ? 'Grabar otra vez la fábula completa' : 'Grabar la fábula completa'}</button>
       <a class="btn fantasma grande" href="mon-espace.html"><i class="fa-solid fa-house"></i> Volver a mi espacio</a>
     </div>
     <p style="margin-top:1.2rem"><button class="chip" id="repasar"><i class="fa-solid fa-list-ol"></i> Repasar una frase</button></p>
