@@ -45,7 +45,8 @@ button{font:inherit}
 .eyebrow{font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--at-gold); margin:0 0 0.6rem;}
 h1{font-family:var(--at-font-display); font-weight:300; font-size:clamp(2.4rem,7vw,4.6rem); line-height:1.05; margin:0 0 0.8rem;}
 h1 em{color:var(--at-gold); font-style:italic}
-.lead{font-size:clamp(1rem,2.2vw,1.18rem); color:var(--at-ink-on-dark-soft); max-width:60ch; margin:0 auto 1.4rem;}
+.lead{font-size:clamp(1rem,2.2vw,1.18rem); color:var(--at-ink-on-dark-soft); max-width:60ch; margin:0 auto 1.4rem;
+  text-align:justify; text-align-last:center; hyphens:auto; -webkit-hyphens:auto; text-wrap:pretty;}
 
 /* La viñeta de cada frase */
 .vineta{width:min(560px, 100%); margin:0 auto 1.2rem;}
@@ -55,14 +56,24 @@ h1 em{color:var(--at-gold); font-style:italic}
 
 /* La frase: grande, en Cormorant, aparece palabra a palabra */
 .frase{font-family:var(--at-font-display); font-size:clamp(1.7rem,4.6vw,3rem); line-height:1.3;
-  margin:0 auto 0.4rem; max-width:32ch; color:#FFFDF8; text-wrap:balance;}
-.frase .verso{display:block}
+  margin:0 auto 0.4rem; color:#FFFDF8;}
+/* Los versos, como en las ediciones de La Fontaine: alineados a la izquierda
+   en un bloque centrado, con sangría según la medida (12, 10 u 8 sílabas). */
+.frase{display:inline-block; text-align:left; max-width:100%}
+.frase .verso{display:block; padding-left:1.2em; text-indent:-1.2em}
+.verso.m10{margin-left:1.2em}
+.verso.m8{margin-left:2.4em}
 .frase .p{display:inline-block; opacity:0; transform:translateY(6px); transition:opacity .35s ease, transform .35s ease;}
 .frase .p.ve{opacity:1; transform:none}
 .liaison{display:none; color:var(--at-gold); font-weight:600}
+.liaison.f{color:#9FD9BF; font-weight:400}
 .con-liaisons .liaison{display:inline}
 .con-liaisons .esp{display:none}
-.traduccion{font-size:0.95rem; color:var(--at-ink-on-dark-soft); font-style:italic; margin:0.4rem auto 0; max-width:52ch; min-height:1.5em;}
+.leyenda{display:none; font-size:0.82rem; color:var(--at-ink-on-dark-soft); margin:0.5rem 0 0}
+.leyenda b{color:var(--at-gold); font-weight:600}
+.leyenda b.f{color:#9FD9BF}
+.con-liaisons + .leyenda, .leyenda.ve{display:block}
+.traduccion{font-size:0.95rem; color:var(--at-ink-on-dark-soft); font-style:italic; margin:0.4rem auto 0; max-width:52ch; min-height:1.5em; text-wrap:balance;}
 
 .ayudas{display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap; margin:1rem 0 0.4rem;}
 .chip{background:rgba(246,242,234,.06); border:1px solid var(--at-gold-line); color:var(--at-ink-on-dark);
@@ -103,7 +114,7 @@ h1 em{color:var(--at-gold); font-style:italic}
 .reglas{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0.9rem; text-align:left; margin:1.2rem 0 1.6rem}
 .regla{background:rgba(246,242,234,.05); border:1px solid var(--at-gold-line); border-radius:var(--at-radius-md); padding:1rem 1.1rem}
 .regla b{display:block; font-family:var(--at-font-display); font-size:1.3rem; font-weight:600; color:var(--at-gold); margin-bottom:0.2rem}
-.regla p{margin:0; font-size:0.92rem; color:var(--at-ink-on-dark-soft)}
+.regla p{margin:0; font-size:0.92rem; color:var(--at-ink-on-dark-soft); text-align:justify; hyphens:auto; -webkit-hyphens:auto}
 .regla em{color:var(--at-ink-on-dark); font-style:italic}
 
 /* La felicitación */
@@ -112,7 +123,7 @@ h1 em{color:var(--at-gold); font-style:italic}
 .logros li{display:flex; gap:0.7rem; align-items:flex-start; background:rgba(246,242,234,.05);
   border:1px solid var(--at-gold-line); border-radius:var(--at-radius-sm); padding:0.7rem 0.9rem}
 .logros i{color:var(--at-gold); margin-top:0.25rem}
-.fabula-entera{font-family:var(--at-font-display); font-size:clamp(1.15rem,2.6vw,1.5rem); line-height:1.55;
+.fabula-entera{font-family:var(--at-font-display); font-size:clamp(1.15rem,2.6vw,1.5rem); line-height:1.55; display:block; width:fit-content;
   text-align:left; max-width:44ch; margin:0 auto; color:#FFFDF8}
 .fabula-entera .verso{display:block; padding-left:1.4em; text-indent:-1.4em}
 .confeti{position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden}
@@ -179,32 +190,37 @@ function pedirMicro(){
   return Promise.resolve(d.stream);
 }
 
-/* La fábula (1668, dominio público), en doce frases. Cada verso es una línea;
-   «‿» marca las liaisons obligatorias, que se ven con el botón. */
+/* La fábula (1668, dominio público), en doce frases. Cada verso es una línea,
+   con su medida (12, 10 u 8 sílabas) para la sangría.
+   Liaisons, revisadas verso por verso con las reglas de la dicción:
+   «‿» obligatoria (determinante o pronombre ante vocal: un‿arbre, vous‿êtes,
+   des‿hôtes); «_» facultativa, la que se hace al recitar verso (tenait_en,
+   tint_à, bien_un, honteux_et, mais_un). No hay liaison tras «et», ni ante
+   consonante (aux dépens, mots le), ni tras pausa (saisit, et). */
 const FRASES = [
-  { versos:['Maître Corbeau, sur un‿arbre perché,', 'Tenait en son bec un fromage.'],
+  { versos:['Maître Corbeau, sur un‿arbre perché,', 'Tenait_en son bec un fromage.'], med:[10,8],
     es:'El señor Cuervo, posado en un árbol, tenía en el pico un queso.', vineta:'perche' },
-  { versos:['Maître Renard, par l’odeur alléché,', 'Lui tint à peu près ce langage :'],
+  { versos:['Maître Renard, par l’odeur alléché,', 'Lui tint_à peu près ce langage :'], med:[10,8],
     es:'El señor Zorro, atraído por el olor, le habló más o menos así:', vineta:'odeur' },
-  { versos:['« Hé ! bonjour, Monsieur du Corbeau.'],
+  { versos:['« Hé ! bonjour, Monsieur du Corbeau.'], med:[8],
     es:'«¡Eh! Buenos días, señor del Cuervo.', vineta:'bonjour' },
-  { versos:['Que vous‿êtes joli ! que vous me semblez beau !'],
+  { versos:['Que vous‿êtes joli ! que vous me semblez beau !'], med:[12],
     es:'¡Qué bonito es usted! ¡Qué hermoso me parece!', vineta:'joli' },
-  { versos:['Sans mentir, si votre ramage', 'Se rapporte à votre plumage,'],
+  { versos:['Sans mentir, si votre ramage', 'Se rapporte à votre plumage,'], med:[8,8],
     es:'Sin mentir, si su canto está a la altura de su plumaje,', vineta:'ramage' },
-  { versos:['Vous‿êtes le Phénix des‿hôtes de ces bois. »'],
+  { versos:['Vous‿êtes le Phénix des‿hôtes de ces bois. »'], med:[12],
     es:'usted es el Fénix de los habitantes de estos bosques.»', vineta:'phenix' },
-  { versos:['À ces mots le Corbeau ne se sent pas de joie ;'],
+  { versos:['À ces mots le Corbeau ne se sent pas de joie ;'], med:[12],
     es:'Al oír estas palabras, el Cuervo no cabe en sí de alegría;', vineta:'joie' },
-  { versos:['Et pour montrer sa belle voix,', 'Il ouvre un large bec, laisse tomber sa proie.'],
+  { versos:['Et pour montrer sa belle voix,', 'Il ouvre un large bec, laisse tomber sa proie.'], med:[8,12],
     es:'y para lucir su bella voz, abre bien el pico y deja caer su presa.', vineta:'chute' },
-  { versos:['Le Renard s’en saisit, et dit : « Mon bon Monsieur,'],
+  { versos:['Le Renard s’en saisit, et dit : « Mon bon Monsieur,'], med:[12],
     es:'El Zorro la atrapa y dice: «Mi buen señor,', vineta:'saisit' },
-  { versos:['Apprenez que tout flatteur', 'Vit aux dépens de celui qui l’écoute :'],
+  { versos:['Apprenez que tout flatteur', 'Vit aux dépens de celui qui l’écoute :'], med:[8,10],
     es:'aprenda que todo adulador vive a costa de quien lo escucha:', vineta:'flatteur' },
-  { versos:['Cette leçon vaut bien un fromage, sans doute. »'],
+  { versos:['Cette leçon vaut bien_un fromage, sans doute. »'], med:[10],
     es:'esta lección bien vale un queso, sin duda.»', vineta:'lecon' },
-  { versos:['Le Corbeau, honteux et confus,', 'Jura, mais un peu tard, qu’on ne l’y prendrait plus.'],
+  { versos:['Le Corbeau, honteux_et confus,', 'Jura, mais_un peu tard, qu’on ne l’y prendrait plus.'], med:[8,12],
     es:'El Cuervo, avergonzado y confundido, juró, aunque un poco tarde, que no lo volverían a engañar.', vineta:'honte' }
 ];
 const ITEM_ENTERA = 'La fable entière';
@@ -308,10 +324,16 @@ function hablar(t){
     const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch(e){}
 }
 const LIAISON = '<span class="esp"> </span><span class="liaison">‿</span>';
-function textoPlano(versos){ return versos.join(' ').replace(/‿/g, ' '); }
+const LIAISON_F = '<span class="esp"> </span><span class="liaison f">‿</span>';
+function enlaces(t){ return t.replace(/‿/g, LIAISON).replace(/_/g, LIAISON_F); }
+const LEYENDA = '<p class="leyenda"><b>‿</b> obligatoria, siempre se hace. <b class="f">‿</b> se hace al recitar.</p>';
+function versoBloque(v, m, conPalabras){
+  return '<span class="verso m' + (m || 12) + '">' + (conPalabras ? versoHTML(v) : enlaces(v)) + '</span>';
+}
+function textoPlano(versos){ return versos.join(' ').replace(/[‿_]/g, ' '); }
 function versoHTML(v){
   // cada palabra entra por separado; la liaison queda como signo que se puede mostrar
-  return v.split(' ').map(p => '<span class="p">' + p.replace(/‿/g, LIAISON) + '</span>').join(' ');
+  return v.split(' ').map(p => '<span class="p">' + enlaces(p) + '</span>').join(' ');
 }
 
 /* ── Progreso ── */
@@ -331,12 +353,12 @@ function portada(){
     <p class="eyebrow">Jean de La Fontaine · 1668</p>
     <h1>Le Corbeau <em>et le Renard</em></h1>
     <div class="vineta">${vineta('bonjour', 'El zorro saluda al cuervo, que tiene un queso en el pico')}</div>
-    <p class="lead">${saludo}a leíste la fábula entera en clase. Ahora le pones tu voz, frase por frase: escuchas, grabas, te escuchas y repites hasta que te guste. Cuando la frase te suene bien, la validas y pasas a la siguiente.</p>
+    <p class="lead">${saludo}a leíste la fábula completa en clase. Ahora te toca darle voz, frase por frase: escúchala, grábate, escúchate y repite cuantas veces quieras. Cuando te guste cómo suena, valídala y pasa a la siguiente.</p>
     <div class="reglas">
-      <div class="regla"><b>Las finales callan</b><p>La consonante final casi nunca suena: <em>perché, bec, mots, bois</em>.</p></div>
-      <div class="regla"><b>La liaison</b><p>Si la palabra siguiente empieza por vocal, a veces despierta: <em>vous‿êtes, des‿hôtes, un‿arbre</em>. El botón las muestra.</p></div>
-      <div class="regla"><b>El acento al final</b><p>Sube al final de cada grupo, no de cada palabra: <em>sur un arbre perCHÉ</em>.</p></div>
-      <div class="regla"><b>Respira en la coma</b><p>Una pausa en su sitio vale más que una frase corrida.</p></div>
+      <div class="regla"><b>Las finales mudas</b><p>La consonante final casi nunca se pronuncia: <em>perché, bec, mots, bois</em>.</p></div>
+      <div class="regla"><b>Las liaisons</b><p>Ante una vocal o una h muda, la consonante final despierta y se une a la palabra siguiente: <em>vous‿êtes, des‿hôtes</em>. Unas son obligatorias y otras se hacen al recitar; el botón «Liaisons» te muestra ambas.</p></div>
+      <div class="regla"><b>El acento, al final</b><p>La voz sube al final de cada grupo de palabras, no de cada palabra: <em>sur un arbre perCHÉ</em>.</p></div>
+      <div class="regla"><b>La pausa en la coma</b><p>Respira en cada coma y en cada punto: una pausa bien puesta da ritmo y sentido al verso.</p></div>
     </div>
     <button class="btn grande" id="empezar"><i class="fa-solid fa-play"></i> ${hecho ? (hecho >= FRASES.length ? 'Ver mi recorrido' : 'Seguir donde me quedé') : 'Empezar'}</button>
   </section>`;
@@ -354,7 +376,7 @@ function frase(i){
   esc.innerHTML = `<section class="pantalla">
     <p class="eyebrow">Frase ${i + 1} de ${FRASES.length}</p>
     <div class="vineta">${vineta(f.vineta, f.es)}</div>
-    <p class="frase" id="frase">${f.versos.map(v => '<span class="verso">' + versoHTML(v) + '</span>').join('')}</p>
+    <div><p class="frase" id="frase">${f.versos.map((v, k) => versoBloque(v, f.med[k], true)).join('')}</p>${LEYENDA}</div>
     <p class="traduccion oculto" id="trad">${f.es}</p>
     <div class="ayudas">
       <button class="chip" id="oir"><i class="fa-solid fa-volume-high"></i> Escuchar la frase</button>
@@ -438,7 +460,7 @@ function grabadora(caja, item, alValidar, textoValidar, invitacion){
       micro.classList.remove('grabando'); micro.innerHTML = '<i class="fa-solid fa-microphone"></i>';
       micro.setAttribute('aria-label', 'Grabar otra vez');
       nivel.classList.add('oculto'); tras.classList.remove('oculto');
-      estado.textContent = 'Escúchate. Si te gusta, sigue; si no, repítela las veces que quieras.';
+      estado.textContent = 'Escúchate. Si te convence, sigue adelante; si no, vuelve a grabarla las veces que quieras.';
       caja.querySelector('#tomas').textContent = tomas > 1 ? 'Toma ' + tomas : '';
       audio.play().catch(() => {});
     };
@@ -500,13 +522,13 @@ function final(){
     <p class="eyebrow">Le Corbeau et le Renard · ${FRASES.length} frases con tu voz</p>
     <h1>Bravo${n ? ', <em>' + n + '</em>' : ''} !</h1>
     <div class="vineta">${vineta('lecon', 'Un queso grande con la cinta «une leçon, un fromage»')}</div>
-    <p class="lead">Acabas de leer en voz alta una fábula escrita hace más de 350 años, la misma que aprenden de memoria los niños en Francia. Hace muy poco empezabas con las vocales; hoy decodificas versos enteros con su ritmo y su música.</p>
+    <p class="lead">Acabas de dar voz a una fábula escrita hace más de tres siglos y medio, la misma que los niños aprenden de memoria en Francia. Hace muy poco empezabas con las vocales; hoy lees versos enteros con su ritmo y su música.</p>
     <ul class="logros">
-      <li><i class="fa-solid fa-star"></i><span>Lees las vocales compuestas y las nasales sin detenerte.</span></li>
-      <li><i class="fa-solid fa-star"></i><span>Distingues la S que silba de la S que vibra, y haces las liaisons.</span></li>
-      <li><i class="fa-solid fa-star"></i><span>Pones el acento al final del grupo y respiras donde toca.</span></li>
+      <li><i class="fa-solid fa-star"></i><span>Lees las vocales compuestas y las nasales con soltura.</span></li>
+      <li><i class="fa-solid fa-star"></i><span>Distingues la S que silba de la S que vibra y unes las palabras con sus liaisons.</span></li>
+      <li><i class="fa-solid fa-star"></i><span>Colocas el acento al final de cada grupo y respiras donde corresponde.</span></li>
     </ul>
-    <p class="lead">${entera ? 'Ya grabaste también la fábula entera. Miguel escucha tus grabaciones y te deja sus comentarios.' : 'Miguel escucha tus grabaciones y te deja sus comentarios. Y si te animas, hay un último reto, sin obligación: la fábula entera, de corrido.'}</p>
+    <p class="lead">${entera ? 'También grabaste la fábula completa. Miguel escuchará tus grabaciones y te dejará sus comentarios.' : 'Miguel escuchará tus grabaciones y te dejará sus comentarios. Y si te animas, te espera un último reto, totalmente opcional: la fábula completa, de principio a fin.'}</p>
     <div class="botones">
       <button class="btn grande" id="reto"><i class="fa-solid fa-microphone-lines"></i> ${entera ? 'Grabar otra vez la fábula entera' : 'Grabar la fábula entera'}</button>
       <a class="btn fantasma grande" href="mon-espace.html"><i class="fa-solid fa-house"></i> Volver a mi espacio</a>
@@ -519,10 +541,10 @@ function final(){
 
 function enteraPantalla(){
   esc.innerHTML = `<section class="pantalla">
-    <p class="eyebrow">El reto final · sin obligación</p>
-    <h1>La fable <em>entière</em></h1>
-    <p class="lead">De «Maître Corbeau» hasta «ne l’y prendrait plus», sin prisa. Respira en cada punto y deja que la historia se cuente sola.</p>
-    <div class="fabula-entera" id="frase">${FRASES.map(f => f.versos.map(v => '<span class="verso">' + v.replace(/‿/g, LIAISON) + '</span>').join('')).join('')}</div>
+    <p class="eyebrow">El reto final, opcional</p>
+    <h1>La fable <em>complète</em></h1>
+    <p class="lead">Desde «Maître Corbeau» hasta «ne l’y prendrait plus», sin prisa. Respira en cada punto y deja que la historia se cuente sola.</p>
+    <div class="fabula-entera frase" id="frase">${FRASES.map(f => f.versos.map((v, k) => versoBloque(v, f.med[k], false)).join('')).join('')}</div>${LEYENDA}
     <div class="ayudas"><button class="chip" id="ver-liaisons" aria-pressed="false"><i class="fa-solid fa-link"></i> Liaisons</button></div>
     <div id="grab"></div>
     <div class="navegar"><button class="btn fantasma" id="atras"><i class="fa-solid fa-arrow-left"></i> Volver</button><span></span><span></span></div>
@@ -531,10 +553,10 @@ function enteraPantalla(){
   el('atras').onclick = final;
   grabadora(el('grab'), ITEM_ENTERA, () => {
     esc.innerHTML = `<section class="pantalla bravo"><h1>Magnifique !</h1>
-      <p class="lead">La fábula entera, con tu voz. Es un trabajo precioso: Miguel la escucha con calma y te escribe.</p>
+      <p class="lead">La fábula completa, con tu voz. Es un trabajo precioso: Miguel la escuchará con calma y te escribirá.</p>
       <div class="botones"><a class="btn grande" href="mon-espace.html"><i class="fa-solid fa-house"></i> Volver a mi espacio</a></div></section>`;
     confeti();
-  }, 'Me gusta así, guardarla', 'Cuando quieras, toca el micrófono y cuéntanos la fábula entera.');
+  }, 'Me gusta así, guardarla', 'Cuando quieras, toca el micrófono y cuenta la fábula completa.');
 }
 
 /* ── Pantalla completa ── */
