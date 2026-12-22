@@ -1309,7 +1309,9 @@ window.addEventListener('DOMContentLoaded', function() {
       'Ciudad/Zona: ' + (d.ciudad||'-') + '\n\n' +
       'NIVEL Y OBJETIVOS\n' +
       'Nivel actual: ' + (d.nivel||'-') + '\n' +
-      'Horas a contratar: ' + (d.horas||'-') + '\n\n' +
+      'Horas a contratar: ' + (d.horas||'-') + '\n' +
+      'Modalidad: ' + ({particular:'Particular', semigrupal:'Semigrupal', grupal:'En grupo'}[d.formato] || '-') +
+        ' · ' + ({en_linea:'En línea', presencial:'Presencial', hibrida:'Híbrida'}[d.lugar] || '-') + '\n\n' +
       'DISPONIBILIDAD\n' + (dispos.length ? dispos.join('\n') : '-') + '\n' +
       'Horas por semana: ' + (d.horas_semana || '-') + '\n' +
       'Quiere empezar: ' + fechaLegible(d.desde_cuando) + '\n' +
@@ -1400,6 +1402,20 @@ window.addEventListener('DOMContentLoaded', function() {
 
     /* Enviar con EmailJS (service_uv779js) */
     function done() {
+      /* Al terminar, la pantalla grande de bienvenida (assets/js/bienvenida-inmersiva.js):
+         las gracias y la felicitación antes de cualquier otra cosa. */
+      if (window.BienvenidaInmersiva) {
+        try {
+          window.BienvenidaInmersiva.abrir({
+            nombre: (d.nombre || '').trim().split(/\s+/)[0],
+            momento: 'inscripcion',
+            acciones: [
+              { texto: 'Entrar a mi espacio', href: 'login.html' },
+              { texto: 'Ver mi reglamento', href: 'reglamento-ilustrado.html?formato=' + encodeURIComponent(d.formato || 'particular') + '&lugar=' + encodeURIComponent(d.lugar || 'en_linea') }
+            ]
+          });
+        } catch (e) { console.warn('Sin pantalla de bienvenida:', e); }
+      }
       document.getElementById('inscFallo').classList.remove('show');
       document.getElementById('inscSuccess').classList.add('show');
       inscForm.reset();

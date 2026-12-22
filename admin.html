@@ -443,8 +443,8 @@ details.form-toggle > summary { cursor:pointer; font-family:'Syne', sans-serif; 
                     <tbody id="tabla-prospectos"></tbody>
                 </table>
 
-                <h3 style="margin:2rem 0 0.3rem;">Propuestas enviadas</h3>
-                <p class="muted" style="margin:0 0 0.6rem;">Si la abrieron, si aceptaron y qué comentaron. «Sin abrir» quiere decir que todavía no entró a verla.</p>
+                <h3 style="margin:2rem 0 0.3rem;">Propuestas</h3>
+                <p class="muted" style="margin:0 0 0.6rem;">Los borradores los arma la plataforma con cada inscripción: revísalos y pulsa Validar para que la persona pueda verlos. En las demás ves si la abrieron, si aceptaron y qué comentaron.</p>
                 <table>
                     <thead><tr><th>Estudiante</th><th>Preparada</th><th>Estado</th><th>Lo que respondió</th><th></th></tr></thead>
                     <tbody id="tabla-propuestas"></tbody>
@@ -1583,15 +1583,30 @@ function mostrarPropuestaCreada(fila) {
 
 /* Lo enviado: si la abrieron, si aceptaron y qué comentaron. «Sin abrir» es
    información útil: quiere decir que no ha visto el mensaje, no que dijo que no. */
+/* Validar un borrador lo publica. Si está encendido el ajuste
+   «correo_propuesta_al_validar», a la persona le llega además el correo con
+   el enlace; si no, se le avisa por WhatsApp (mensaje 6 del protocolo). */
+async function validarPropuesta(id) {
+    if (!confirm('¿Validar esta propuesta? La persona podrá verla en su espacio desde este momento.')) return;
+    const { data, error } = await supabaseClient.rpc('validar_propuesta', { p_propuesta: id });
+    if (error) { alert('No se pudo validar: ' + error.message); return; }
+    alert(data && data.correo
+        ? 'Validada. Le llega el correo con el enlace a su propuesta.'
+        : 'Validada. Ya puede verla en su espacio; avísale por WhatsApp con el mensaje «Tu propuesta está lista».');
+    cargarPropuestas();
+}
+
 async function cargarPropuestas() {
     const cuerpo = document.getElementById('tabla-propuestas');
     if (!cuerpo) return;
     try {
-        const cols = 'id, creado_en, estado, visto_en, aceptada_en, estudiante_id';
+        const cols = 'id, creado_en, estado, visto_en, aceptada_en, estudiante_id, origen, nota_docente';
         let { data, error } = await supabaseClient.from('propuestas')
             .select(cols + ', profiles(nombre_completo)').order('creado_en', { ascending: false }).limit(30);
+        /* Si todavía no corre supabase/recorrido-inscripcion.sql, faltan las
+           columnas nuevas: se lee como antes para que la tabla no quede vacía. */
         if (error) ({ data } = await supabaseClient.from('propuestas')
-            .select(cols).order('creado_en', { ascending: false }).limit(30));
+            .select('id, creado_en, estado, visto_en, aceptada_en, estudiante_id, profiles(nombre_completo)').order('creado_en', { ascending: false }).limit(30));
         data = data || [];
         let respuestas = [];
         if (data.length) {
@@ -1601,7 +1616,11 @@ async function cargarPropuestas() {
         }
         const dia = iso => new Date(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
         cuerpo.innerHTML = data.map(function (x) {
-            const estado = x.aceptada_en ? `<span class="badge activa">Aceptada el ${dia(x.aceptada_en)}</span>`
+            /* Borrador automático: lo armó la plataforma con lo que la persona puso
+               en la inscripción. Nadie lo ve hasta que lo validas. */
+            const borrador = x.estado === 'borrador';
+            const estado = borrador ? `<span class="badge pendiente">Borrador por validar</span>${x.nota_docente ? `<div class="muted" style="margin-top:.3rem;">${esc(x.nota_docente)}</div>` : ''}`
+                : x.aceptada_en ? `<span class="badge activa">Aceptada el ${dia(x.aceptada_en)}</span>`
                 : x.visto_en ? `<span class="badge pendiente">Vista el ${dia(x.visto_en)}</span>`
                 : '<span class="muted">Sin abrir</span>';
             const dichas = respuestas.filter(r => r.propuesta_id === x.id).map(function (r) {
@@ -1609,7 +1628,7 @@ async function cargarPropuestas() {
                 return r.texto ? `<div><strong>Eligió:</strong> ${esc(r.texto)}</div>` : '<div>Aceptó.</div>';
             }).join('');
             const nombre = (x.profiles && x.profiles.nombre_completo) || 'Estudiante';
-            return `<tr><td>${esc(nombre)}</td><td>${dia(x.creado_en)}</td><td>${estado}</td><td>${dichas || '<span class="muted">—</span>'}</td><td><button class="btn pequeno secundario" onclick="editarPropuesta('${x.id}')"><i class="fa-solid fa-pen"></i> Editar</button></td></tr>`;
+            return `<tr><td>${esc(nombre)}</td><td>${dia(x.creado_en)}</td><td>${estado}</td><td>${dichas || '<span class="muted">—</span>'}</td><td><button class="btn pequeno secundario" onclick="editarPropuesta('${x.id}')"><i class="fa-solid fa-pen"></i> ${borrador ? 'Revisar' : 'Editar'}</button>${borrador ? ` <button class="btn pequeno" onclick="validarPropuesta('${x.id}')"><i class="fa-solid fa-check"></i> Validar</button>` : ''}</td></tr>`;
         }).join('') || '<tr><td colspan="5" class="muted">Todavía no has enviado ninguna propuesta.</td></tr>';
     } catch (e) { console.warn('No se pudieron cargar las propuestas:', e); }
 }

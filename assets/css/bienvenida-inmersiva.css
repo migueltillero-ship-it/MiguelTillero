@@ -1,0 +1,43 @@
+/* Pantalla de bienvenida inmersiva (assets/js/bienvenida-inmersiva.js).
+   Terciopelo esmeralda a pantalla completa, destellos de oro que suben
+   despacio y una tipografía grande: se lee como el inicio de un video. */
+body.bi-abierta{overflow:hidden;}
+.bi-capa{position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center;
+  background:var(--at-velvet, #061A13); color:var(--at-ink-on-dark, #F6F2EA); padding:clamp(1.2rem,5vw,4rem);
+  animation:bi-entrar .6s ease both; font-family:var(--at-font-body, 'Plus Jakarta Sans', system-ui, sans-serif);}
+.bi-capa.bi-saliendo{animation:bi-salir .35s ease both;}
+.bi-brillo{position:absolute; inset:0; overflow:hidden; pointer-events:none;}
+.bi-brillo i{position:absolute; bottom:-10px; left:var(--x); width:4px; height:4px; border-radius:50%;
+  background:var(--at-gold, #C9A96E); opacity:0; box-shadow:0 0 10px rgba(201,169,110,.8);
+  animation:bi-subir var(--d) linear infinite; animation-delay:var(--r);}
+.bi-barras{position:absolute; top:clamp(1rem,3vw,1.8rem); left:clamp(1rem,5vw,3rem); right:clamp(5rem,12vw,8rem); display:flex; gap:6px;}
+.bi-barras span{flex:1; height:3px; background:rgba(246,242,234,.18); border-radius:3px; overflow:hidden;}
+.bi-barras span i{display:block; height:100%; width:0; background:var(--at-gold, #C9A96E);}
+.bi-barras span.hecha i{width:100%;}
+.bi-barras span.activa i{animation:bi-llenar linear forwards;}
+.bi-saltar{position:absolute; top:clamp(.5rem,2.2vw,1.2rem); right:clamp(1rem,4vw,2.5rem); background:transparent; color:var(--at-gold, #C9A96E);
+  border:1px solid rgba(201,169,110,.4); border-radius:999px; padding:.45rem 1rem; font:inherit; font-size:.85rem; cursor:pointer; min-height:40px;}
+.bi-oculto{visibility:hidden;}
+.bi-escenario{position:relative; max-width:900px; width:100%; text-align:center; cursor:default;}
+.bi-escena{animation:bi-escena .8s cubic-bezier(.2,.8,.2,1) both;}
+.bi-kicker{font-size:.75rem; letter-spacing:.28em; text-transform:uppercase; color:var(--at-gold, #C9A96E); margin:0 0 1rem;}
+.bi-titulo{font-family:var(--at-font-display, 'Cormorant Garamond', Georgia, serif); font-weight:300; font-size:clamp(2.4rem,8vw,5.2rem);
+  line-height:1.05; margin:0 0 1.2rem; color:var(--at-ink-on-dark, #F6F2EA);}
+.bi-texto{font-size:clamp(1.05rem,2.4vw,1.35rem); color:var(--at-ink-on-dark-soft, rgba(246,242,234,.78)); max-width:640px; margin:0 auto; text-wrap:pretty;}
+.bi-botones{display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; margin-top:2.2rem;}
+.bi-btn{display:inline-flex; align-items:center; min-height:46px; padding:.8rem 1.8rem; border-radius:999px; border:0; cursor:pointer;
+  background:var(--at-gold-brush, #C9A96E); color:var(--at-emerald-950, #061A13); font:600 1rem inherit; font-family:inherit; text-decoration:none;}
+.bi-btn.linea{background:transparent; color:var(--at-gold, #C9A96E); border:1px solid rgba(201,169,110,.45);}
+@keyframes bi-entrar{from{opacity:0} to{opacity:1}}
+@keyframes bi-salir{to{opacity:0}}
+@keyframes bi-llenar{from{width:0} to{width:100%}}
+@keyframes bi-escena{from{opacity:0; transform:translateY(18px) scale(.98); filter:blur(4px);} to{opacity:1; transform:none; filter:none;}}
+@keyframes bi-subir{0%{transform:translateY(0); opacity:0;} 15%{opacity:.9;} 100%{transform:translateY(-105vh); opacity:0;}}
+@media (prefers-reduced-motion: reduce){
+  .bi-capa, .bi-escena{animation:none;}
+  .bi-brillo{display:none;}
+  .bi-barras span.activa i{animation:none; width:100%;}
+}
+
+/* Títulos repartidos en líneas parejas, sin palabras sueltas. */
+.bi-titulo{text-wrap:balance;}

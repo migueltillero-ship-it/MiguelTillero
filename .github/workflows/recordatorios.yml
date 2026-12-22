@@ -1,0 +1,18 @@
+# Cada mañana a las 8 (hora de México, UTC-6) llama a la función
+# «recordatorios» de Supabase. La función decide sola qué mandar: el resumen
+# diario a Miguel y, solo si él lo encendió, los avisos a los alumnos.
+name: Recordatorios de la plataforma
+
+on:
+  schedule:
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+jobs:
+  recordar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Llamar a la función
+        run: |
+          curl -sS -X POST --fail-with-body \
+            https://yfrdlzveleevkjqekdoq.supabase.co/functions/v1/recordatorios

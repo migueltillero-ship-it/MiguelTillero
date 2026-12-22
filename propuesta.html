@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="assets/css/atelier-tokens.css">
+<link rel="stylesheet" href="assets/css/bienvenida-inmersiva.css?v=2">
 <style>
 /* ===========================================================================
    TU PROPUESTA · editorial francés, «quiet luxury»
@@ -500,6 +502,7 @@ body[data-paso="6"] #foto-pluma{opacity:1;}
 <script src="assets/js/beca.js?v=1"></script>
 <script src="assets/js/datos-pago.js?v=1"></script>
 <script src="assets/js/auth-helpers.js?v=1790600000"></script>
+<script src="assets/js/bienvenida-inmersiva.js?v=1"></script>
 <script>
 /* Tu propuesta, por pasos.
  *
@@ -873,6 +876,17 @@ el('btn-asegurar').addEventListener('click', async function(){
     .catch(e => console.warn('Aviso no salió:', e));
   mostrarAceptada(eleccion);
   lanzarConfeti();
+  /* La pantalla grande de bienvenida: las gracias y la felicitación por la
+     decisión, como el comienzo de un video. Al cerrarla queda la página con
+     los datos de pago, como siempre. */
+  const m = (propuesta.horario || {}).modalidad || {};
+  if (window.BienvenidaInmersiva) setTimeout(() => window.BienvenidaInmersiva.abrir({
+    nombre: primerNombre(), momento: 'propuesta',
+    acciones: [
+      { texto: 'Leer mi reglamento', href: 'reglamento-ilustrado.html' + (m.formato ? '?formato=' + encodeURIComponent(m.formato) + '&lugar=' + encodeURIComponent(m.lugar || 'en_linea') : '') },
+      { texto: 'Ir a mi espacio', href: 'panel-estudiante.html' }
+    ]
+  }), MENOS_MOVIMIENTO ? 0 : 900);
   setTimeout(() => el('bloque-pago').scrollIntoView({ behavior: MENOS_MOVIMIENTO ? 'auto' : 'smooth', block:'start' }), 500);
 });
 

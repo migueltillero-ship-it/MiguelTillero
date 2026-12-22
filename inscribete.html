@@ -17,6 +17,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Formulario de inscripción a clases de francés con Miguel Tillero: nivel, horarios, objetivos y disponibilidad.">
 <title>Inscríbete · Miguel Tillero</title>
+<link rel="stylesheet" href="assets/css/atelier-tokens.css">
+<link rel="stylesheet" href="assets/css/bienvenida-inmersiva.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -414,6 +416,30 @@
         </div>
       </div>
 
+      <!-- MODALIDAD: una sola inscripción para todas; esto decide el reglamento y la propuesta -->
+      <div class="insc-group">
+        <div class="insc-legend"><i class="fa fa-people-group"></i> <span data-es="Tu modalidad" data-fr="Votre modalité" data-en="Your format">Tu modalidad</span></div>
+        <p class="insc-ayuda" data-es="Con esto preparo tu propuesta y te muestro el reglamento que corresponde a tus clases." data-fr="Cela me permet de préparer votre proposition et de vous montrer le règlement de vos cours." data-en="This lets me prepare your proposal and show you the rules for your classes.">Con esto preparo tu propuesta y te muestro el reglamento que corresponde a tus clases.</p>
+        <div class="insc-row">
+          <div class="insc-field">
+            <label for="f-formato" data-es="¿Cómo quieres tus clases?" data-fr="Comment voulez-vous vos cours ?" data-en="How would you like your classes?">¿Cómo quieres tus clases?</label>
+            <select id="f-formato" name="formato">
+              <option value="particular" selected data-es="Particular (solo tú)" data-fr="Particulier (vous seul)" data-en="Private (just you)">Particular (solo tú)</option>
+              <option value="semigrupal" data-es="Semigrupal (de 2 a 4 personas)" data-fr="Mini-groupe (2 à 4 personnes)" data-en="Small group (2 to 4 people)">Semigrupal (de 2 a 4 personas)</option>
+              <option value="grupal" data-es="En grupo" data-fr="En groupe" data-en="Group">En grupo</option>
+            </select>
+          </div>
+          <div class="insc-field">
+            <label for="f-lugar" data-es="¿Dónde?" data-fr="Où ?" data-en="Where?">¿Dónde?</label>
+            <select id="f-lugar" name="lugar">
+              <option value="en_linea" selected data-es="En línea (Microsoft Teams)" data-fr="En ligne (Microsoft Teams)" data-en="Online (Microsoft Teams)">En línea (Microsoft Teams)</option>
+              <option value="presencial" data-es="Presencial en San Cristóbal" data-fr="En présentiel à San Cristóbal" data-en="In person in San Cristóbal">Presencial en San Cristóbal</option>
+              <option value="hibrida" data-es="Híbrida (las dos)" data-fr="Hybride (les deux)" data-en="Hybrid (both)">Híbrida (las dos)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <!-- NIVEL Y HORAS -->
       <div class="insc-group">
         <div class="insc-legend"><i class="fa fa-graduation-cap"></i> <span data-es="Tu nivel y objetivos" data-fr="Niveau et objectifs" data-en="Level & goals">Tu nivel y objetivos</span></div>
@@ -802,6 +828,7 @@
 <!-- CURSOR PERSONALIZADO (antes del script para que no sean null) -->
 <div id="cursor-dot"></div>
 <div id="cursor-ring"></div>
+<script src="assets/js/bienvenida-inmersiva.js?v=1" defer></script>
 <script src="assets/js/sitio-comun.js?v=movil1" defer data-prospectos></script>
 <script>document.addEventListener('DOMContentLoaded', function(){ if (window.SitePages && !window.location.hash) window.SitePages.show('contacto', null, false); });</script>
 <script>
