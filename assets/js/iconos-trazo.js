@@ -44,18 +44,23 @@
     francia:    '<path d="M12 3l2 5.5L20 9l-4.5 4 1.2 6L12 16l-4.7 3 1.2-6L4 9l6-.5z"/>',
     lluvia:     '<path d="M7 15a4.5 4.5 0 0 1 .6-9 5.5 5.5 0 0 1 10.3 1.6A3.8 3.8 0 0 1 17 15z"/><path d="M8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5"/>'
   };
+  /* Se arma con el lector de SVG del navegador, no con innerHTML sobre un
+     elemento svg: algunos visores de Android no dibujaban los trazos así. */
+  var NS = 'http://www.w3.org/2000/svg';
   function svg(nombre) {
-    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    s.setAttribute('viewBox', '0 0 24 24');
-    s.setAttribute('fill', 'none');
-    s.setAttribute('stroke', 'currentColor');
-    s.setAttribute('stroke-width', '1.6');
-    s.setAttribute('stroke-linecap', 'round');
-    s.setAttribute('stroke-linejoin', 'round');
-    s.setAttribute('aria-hidden', 'true');
-    s.setAttribute('focusable', 'false');
-    s.innerHTML = D[nombre] || D.francia;   // dibujos propios, fijos en este archivo
-    return s;
+    var marca = '<svg xmlns="' + NS + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"' +
+      ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      (D[nombre] || D.francia) + '</svg>';   // dibujos propios, fijos en este archivo
+    try {
+      var doc = new DOMParser().parseFromString(marca, 'image/svg+xml');
+      var raiz = doc.documentElement;
+      if (raiz && raiz.namespaceURI === NS && !doc.getElementsByTagName('parsererror').length) {
+        return document.importNode(raiz, true);
+      }
+    } catch (e) {}
+    var caja = document.createElement('span');
+    caja.innerHTML = marca;
+    return caja.firstChild;
   }
   window.IconosTrazo = { svg: svg, nombres: Object.keys(D) };
 })();
