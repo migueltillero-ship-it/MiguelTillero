@@ -1350,6 +1350,15 @@ window.addEventListener('DOMContentLoaded', function() {
      * no se anuncia antes de hablarlo. Lo que se adelanta es el cómo, no el
      * cuánto, para que llegado el momento no haya que explicarlo de cero.
      */
+    /* Lo que el correo dice del espacio depende de si la cuenta se creó. */
+    function lineaEspacio() {
+      if (d.cuenta === 'creada') return 'Tu espacio en la plataforma ya está abierto, con todo su material: ' +
+        'confirma tu correo con el enlace que te llega aparte y entra. El acceso no depende del pago. ';
+      if (d.cuenta === 'ya-existia') return 'Ya tenías cuenta en la plataforma: entra con tu contraseña de siempre. ' +
+        'El acceso no depende del pago. ';
+      return 'Tu espacio en la plataforma te lo abro yo en estos días y te escribo con tu acceso. ' +
+        'El acceso no depende del pago. ';
+    }
     function correoAlEstudiante() {
       if (!d.email) return Promise.resolve();
       var nombre = (d.nombre || '').trim().split(/\s+/)[0] || '';
@@ -1367,8 +1376,8 @@ window.addEventListener('DOMContentLoaded', function() {
         '2. Te escribo por WhatsApp para confirmar días y horas contigo.\n' +
         '3. Te mando tu acuerdo de aprendizaje, con tu calendario y tu plan.\n' +
         '4. Lo lees con calma, lo firmas en línea y empezamos.\n\n' +
-        'Tu espacio en la plataforma ya está abierto, con todo su material: ' +
-        'el acceso no depende del pago. Tu horario queda reservado ' +
+        lineaEspacio() +
+        'Tu horario queda reservado ' +
         'formalmente con el pago confirmado, antes de la primera clase. ' +
         'Te dejo mis datos para que los tengas a mano.\n\n' +
         'DÓNDE PAGAR\n' +
@@ -1400,6 +1409,15 @@ window.addEventListener('DOMContentLoaded', function() {
       });
     }
 
+    /* Sin cuenta creada, «Entrar a mi espacio» lleva a un inicio de sesión
+       que no puede funcionar: en su lugar, un WhatsApp para hablar conmigo. */
+    function cuentaLista() { return d.cuenta === 'creada' || d.cuenta === 'ya-existia'; }
+    function accionesFinales() {
+      var reglamento = { texto: 'Ver mi reglamento', href: 'reglamento-ilustrado.html?formato=' + encodeURIComponent(d.formato || 'particular') + '&lugar=' + encodeURIComponent(d.lugar || 'en_linea') };
+      if (cuentaLista()) return [{ texto: 'Entrar a mi espacio', href: 'login.html' }, reglamento];
+      return [{ texto: 'Escribirme por WhatsApp', href: 'https://wa.me/529671836405?text=' + encodeURIComponent('Hola Miguel, acabo de enviar mi inscripción.') }, reglamento];
+    }
+
     /* Enviar con EmailJS (service_uv779js) */
     function done() {
       /* Al terminar, la pantalla grande de bienvenida (assets/js/bienvenida-inmersiva.js):
@@ -1409,10 +1427,8 @@ window.addEventListener('DOMContentLoaded', function() {
           window.BienvenidaInmersiva.abrir({
             nombre: (d.nombre || '').trim().split(/\s+/)[0],
             momento: 'inscripcion',
-            acciones: [
-              { texto: 'Entrar a mi espacio', href: 'login.html' },
-              { texto: 'Ver mi reglamento', href: 'reglamento-ilustrado.html?formato=' + encodeURIComponent(d.formato || 'particular') + '&lugar=' + encodeURIComponent(d.lugar || 'en_linea') }
-            ]
+            cuenta: d.cuenta,
+            acciones: accionesFinales()
           });
         } catch (e) { console.warn('Sin pantalla de bienvenida:', e); }
       }
