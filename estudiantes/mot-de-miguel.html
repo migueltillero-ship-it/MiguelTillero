@@ -64,16 +64,22 @@ h1 em{color:var(--at-gold); font-style:italic}
   <button class="icono-btn" id="pantalla-completa" title="Pantalla completa" aria-label="Pantalla completa"><i class="fa-solid fa-expand"></i></button>
 </header>
 <main class="escenario"><article class="carta" id="carta"></article></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790462574"></script>
+<script src="../assets/js/auth-helpers.js?v=1790600000"></script>
 <script>
 /* Un mensaje de Miguel para un alumno, como una carta que se abre párrafo a
  * párrafo. El texto viaja en el enlace (parámetro c, JSON en base64url) y
  * nunca en este repositorio público:
  *   n  nombre · e  antetítulo · t  título · p  párrafos · f  firma (líneas)
  *   b  botón final {t: texto, u: página de este sitio, p. ej. «x.html?c=…»}
+ * Sin c (por ejemplo, la dirección sola), la página busca con la sesión
+ * abierta el mensaje que Miguel dejó en el espacio: así abre igual para el
+ * alumno y para Miguel.
  */
-function leer(){
+function leer(c){
   try {
-    let c = new URLSearchParams(location.search).get('c') || '';
+    c = c || '';
     if (!c) return null;
     c = c.replace(/-/g, '+').replace(/_/g, '/'); while (c.length % 4) c += '=';
     const bin = atob(c), bytes = new Uint8Array(bin.length);
@@ -82,11 +88,11 @@ function leer(){
   } catch(e){ return null; }
 }
 function esc(x, n){ const d = document.createElement('div'); d.textContent = String(x || '').slice(0, n || 1200); return d.innerHTML; }
-const M = leer();
 const caja = document.getElementById('carta');
 const ADORNO = `<svg class="adorno" viewBox="0 0 120 40" aria-hidden="true"><path d="M8 20 H46 M74 20 H112" stroke="#C9A96E" stroke-width="1.2"/><path transform="translate(60 20)" d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4Z" fill="#E3C891"/></svg>`;
+function pintar(M){
 if (!M || !Array.isArray(M.p) || !M.p.length){
-  caja.innerHTML = ADORNO + '<p class="aviso">Este mensaje se abre desde tu espacio. Si llegaste aquí por otro camino, vuelve a tu espacio y tócalo desde allí.</p>';
+  caja.innerHTML = ADORNO + '<p class="aviso">Entra con tu cuenta para leer tu mensaje: lo encontrarás en tu espacio.</p><div class="acciones ve"><a class="btn" href="mon-espace.html"><i class="fa-solid fa-house"></i> Ir a mi espacio</a></div>';
 } else {
   // solo páginas de este mismo sitio, sin direcciones externas
   const b = M.b && /^[a-z0-9-]+\.html(\?[A-Za-z0-9=&_\-]*)?$/.test(String(M.b.u || '')) ? M.b : null;
@@ -116,6 +122,25 @@ if (!M || !Array.isArray(M.p) || !M.p.length){
   document.getElementById('mas').onclick = mostrar;
   if (lento){ while (k < ps.length) mostrar(); } else { setTimeout(mostrar, 700); }
 }
+}
+async function iniciar(){
+  const c = new URLSearchParams(location.search).get('c');
+  if (c) return pintar(leer(c));
+  caja.innerHTML = ADORNO + '<p class="eyebrow">Abriendo tu mensaje…</p>';
+  try {
+    if (typeof supabaseConfigurado !== 'undefined' && supabaseConfigurado && typeof obtenerPerfilActual === 'function'){
+      const ctx = await obtenerPerfilActual();
+      if (ctx){
+        const { data } = await supabaseClient.from('materiales').select('url')
+          .ilike('url', '%mot-de-miguel.html?c=%').order('created_at', { ascending: false }).limit(1);
+        const u = data && data[0] && data[0].url;
+        if (u) return pintar(leer(new URL(u).searchParams.get('c')));
+      }
+    }
+  } catch(e){}
+  pintar(null);
+}
+iniciar();
 document.getElementById('pantalla-completa').onclick = () => {
   if (document.fullscreenElement) document.exitFullscreen();
   else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});

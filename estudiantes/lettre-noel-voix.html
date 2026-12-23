@@ -570,7 +570,7 @@ async function iniciar(){
   if (!contexto) return;
   perfil = contexto.perfil;
   if (!PARAMS.get('c')){
-    const m = await supabaseClient.from('materiales').select('url').ilike('url', '%lettre-noel-voix.html?c=%').limit(1);
+    const m = await supabaseClient.from('materiales').select('url').ilike('url', '%lettre-noel-voix.html?c=%').order('created_at', { ascending: false }).limit(1);
     const u = m.data && m.data[0] && m.data[0].url;
     prepararCarta(u ? new URL(u).searchParams.get('c') : '');
   }
