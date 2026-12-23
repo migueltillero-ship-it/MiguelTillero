@@ -61,8 +61,10 @@ Deno.serve(async (req) => {
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
   const { data: ajustes } = await sb.from('ajustes_plataforma').select('clave, valor')
-    .in('clave', ['recordatorios_docente', 'recordatorios_alumnos']);
+    .in('clave', ['recordatorios_docente', 'recordatorios_alumnos', 'recordatorios_alumnos_excluir']);
   const ajuste = (k: string) => (ajustes || []).find((a) => a.clave === k)?.valor === true;
+  // Personas a las que Miguel pidió no escribirles por pendientes (p. ej. quien solo va al club).
+  const excluidos = new Set<string>(((ajustes || []).find((a) => a.clave === 'recordatorios_alumnos_excluir')?.valor as string[]) || []);
 
   const { data: filas, error } = await sb.rpc('pendientes_plataforma');
   if (error) return responder({ error: error.message }, 500);
@@ -99,7 +101,7 @@ Deno.serve(async (req) => {
       .eq('destino', 'alumno').gte('enviado_en', haceSemana);
     const ya = new Set((recientes || []).map((r) => r.estudiante_id + '|' + r.tema));
     const porAlumno = new Map<string, Fila[]>();
-    pendientes.filter((f) => f.para === 'ambos' && PARA_ALUMNO[f.tema] && !ya.has(f.estudiante_id + '|' + f.tema))
+    pendientes.filter((f) => f.para === 'ambos' && PARA_ALUMNO[f.tema] && !excluidos.has(f.estudiante_id) && !ya.has(f.estudiante_id + '|' + f.tema))
       .forEach((f) => porAlumno.set(f.estudiante_id, [...(porAlumno.get(f.estudiante_id) || []), f]));
     let creados = 0;
     for (const [id, fs] of porAlumno) {

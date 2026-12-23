@@ -327,3 +327,11 @@ drop policy if exists "recordatorios: el docente los ve" on public.recordatorios
 create policy "recordatorios: el docente los ve" on public.recordatorios_envios
   for select to authenticated using (public.es_docente());
 create index if not exists idx_recordatorios_envios on public.recordatorios_envios(destino, tema, enviado_en desc);
+
+-- 5 · A quién no escribirle por pendientes (dic 2026) ----------------------------
+-- Lista de estudiante_id que la función «recordatorios» salta al avisar a
+-- alumnos. Miguel la llena: por ejemplo, quien solo participa en el club.
+insert into public.ajustes_plataforma (clave, valor, nota) values
+  ('recordatorios_alumnos_excluir', '[]',
+   'Estudiantes a quienes no se les mandan recordatorios de pendientes, a pedido de Miguel.')
+on conflict (clave) do nothing;
