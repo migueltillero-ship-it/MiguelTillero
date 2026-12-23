@@ -5,7 +5,7 @@
      · b2-avant.html?a=<clave>  → el avant-première (clase invertida)
      · b2-deck.html?d=<clave>   → la presentación inmersiva de la clase
    Para corregir una sesión basta con tocar su bloque aquí. Las claves son
-   la fecha: '2026-12-16', '2027-01-04', '2027-01-06', '2027-01-11'; el bilan
+   la fecha: '2026-12-16', '2027-01-06', '2027-01-11', '2027-01-13'; el bilan
    de la unidad espera su fecha en la clave 'bilan-unite-2'.
    Los textos del libro se resumen con palabras propias, no se copian.
    =========================================================================== */
@@ -58,26 +58,26 @@ window.UNITE2 = {
 },
 
 
-/* ─────────────────────────── LUNES 4 DE ENERO ─────────────────────────── */
-'2027-01-04': {
-  titulo: 'En équipe mixte !', fecha: 'Lundi 4 janvier', paginas: 'p. 30-31',
+/* ─────────────────────────── MIÉRCOLES 6 DE ENERO ─────────────────────────── */
+'2027-01-06': {
+  titulo: 'En équipe mixte !', fecha: 'Mercredi 6 janvier', paginas: 'p. 30-31',
   avant: {
-    hero: ['En équipe', 'mixte !'], intro: 'Lundi, un débat : faut-il des équipes mixtes dans le sport ? Pour en parler avec nuance, nous allons apprendre à dire l’effet d’une chose, à émettre une réserve… et à parler de ce que nous n’osons pas faire.',
-    prof: 'Bonjour à tous ! Pour bien commencer l’année, découvrez le débat de lundi : les équipes mixtes dans le sport. Votez pour chaque argument, entraînez-vous avec les expressions, et écrivez votre avis : je le projetterai en classe pour lancer la discussion.',
+    hero: ['En équipe', 'mixte !'], intro: 'Mercredi, un débat : faut-il des équipes mixtes dans le sport ? Pour en parler avec nuance, nous allons apprendre à dire l’effet d’une chose, à émettre une réserve… et à parler de ce que nous n’osons pas faire.',
+    prof: 'Bonjour à tous ! Pour bien commencer l’année, découvrez le débat de mercredi : les équipes mixtes dans le sport. Votez pour chaque argument, entraînez-vous avec les expressions, et écrivez votre avis : je le projetterai en classe pour lancer la discussion.',
     theme: { titre: ['La mixité', 'dans le sport'], html: '<p>Une équipe <b>mixte</b>, ce sont des femmes et des hommes qui jouent <b>ensemble</b>. Le contraire : la <b>non-mixité</b>. Certains sports sont déjà mixtes : le tennis en double mixte, le badminton, le patinage artistique en couple, certaines courses de relais.</p><p>Pour les uns, ça <b>aide à</b> briser les stéréotypes. Pour les autres, ça <b>revient à nier</b> les différences physiques. Et vous ? Pour donner un avis nuancé, on dit souvent : <b>« D’un côté… mais d’un autre côté… »</b></p>',
       audio: 'Une équipe mixte, ce sont des femmes et des hommes qui jouent ensemble. Pour les uns, ça aide à briser les stéréotypes. Pour les autres, ça revient à nier les différences physiques. Pour donner un avis nuancé, on dit souvent : d’un côté, mais d’un autre côté.' },
     duo: [['ça aide à', '+ infinitif'], ['ça permet de', '+ infinitif'], ['ça favorise', '+ nom'], ['ça évite de', '+ infinitif'], ['j’ai une petite réserve', 'sur quelque chose'], ['je n’ose pas', 'la peur, la timidité'], ['je me retiens de', 'je me contrôle'], ['je ne me permets pas de', 'par respect']],
     duoAide: 'Touchez chaque carte : vous découvrez la construction ou la nuance.',
     quiz: [['Le sport mixte, ça aide … briser les clichés.', ['à', 'de', 'pour'], 'à', 'aider à + infinitif.'], ['Ça permet … mieux se connaître.', ['de', 'à', '—'], 'de', 'permettre de + infinitif.'], ['J’ai une petite réserve … les vestiaires.', ['sur', 'de', 'à'], 'sur', 'une réserve sur quelque chose.'],
       ['Par timidité, je … parler en réunion.', ['n’ose pas', 'me retiens de', 'ne me permets pas de'], 'n’ose pas', 'la peur, la timidité → je n’ose pas.'], ['J’ai envie de crier, mais je … crier.', ['me retiens de', 'n’ose pas', 'me permets de'], 'me retiens de', 'je me contrôle → je me retiens de.']],
-    vote: { titre: ['Pour ou', 'contre ?'], aide: 'Êtes-vous d’accord avec chaque argument ? Lundi, vous devrez nuancer votre avis.',
+    vote: { titre: ['Pour ou', 'contre ?'], aide: 'Êtes-vous d’accord avec chaque argument ? Mercredi, vous devrez nuancer votre avis.',
       items: ['Ça aide à briser les stéréotypes.', 'Ça apprend l’égalité et le respect.', 'Ça revient à nier les différences physiques.', 'Ça peut être dangereux pour les femmes.', 'Ça poserait des problèmes de vestiaires.'],
       opts: ['D’accord', 'Pas d’accord', 'Ça dépend'] },
     carte: { pregunta: 'mixte-2026-12-16', titre: ['Votre', 'avis'], aide: 'En une ou deux phrases : êtes-vous pour ou contre les équipes mixtes ? Utilisez une expression d’effet ou une réserve.', placeholder: 'D’un côté, ça aide à… mais j’ai une petite réserve sur…' },
-    fin: 'Bravo ! Vous avez vos arguments. Lundi, nous débattrons, nous écouterons des opinions… et nous parlerons de ce que nous n’osons pas faire. À lundi !',
+    fin: 'Bravo ! Vous avez vos arguments. Mercredi, nous débattrons, nous écouterons des opinions… et nous parlerons de ce que nous n’osons pas faire. À mercredi !',
     fiche: ['b2-atelier-plateforme.html?e=lecon1', 'La leçon « Effet et réserve »']
   },
-  deck: { kicker: 'Unité 2 · Lundi 4 janvier', titre: 'En équipe <em class="shimmer">mixte</em> !', lead: 'L’effet, la réserve, la retenue : <em class="i" style="color:var(--oro-claro)">débattre avec nuance</em>.',
+  deck: { kicker: 'Unité 2 · Mercredi 6 janvier', titre: 'En équipe <em class="shimmer">mixte</em> !', lead: 'L’effet, la réserve, la retenue : <em class="i" style="color:var(--oro-claro)">débattre avec nuance</em>.',
     slides: [
       { type: 'objectifs', notes: 'Minutos 0 a 4.', items: [['Agir', 'Débattre des équipes mixtes et prendre position avec nuance.'], ['La langue', 'Exprimer un effet ; émettre une réserve ; la retenue + infinitif.'], ['Nuancer', 'D’un côté… mais d’un autre côté… ; critiquer sans fermer la discussion.']], tache: 'Un mini-débat : pour ou contre les équipes mixtes ?' },
       { type: 'mur', label: 'Vos avis · l’avant-première', titre: 'Pour ou contre les équipes <em>mixtes</em> ?', pregunta: 'mixte-2026-12-16', notes: 'Minutos 4 a 10. Los avis del avant-première. Agrupa en «pour» y «contre» en voz alta.' },
@@ -94,26 +94,26 @@ window.UNITE2 = {
 },
 
 
-/* ─────────────────────────── MIÉRCOLES 6 DE ENERO ─────────────────────────── */
-'2027-01-06': {
-  titulo: 'Ça passe pas !', fecha: 'Mercredi 6 janvier', paginas: 'p. 32-33',
+/* ─────────────────────────── LUNES 11 DE ENERO ─────────────────────────── */
+'2027-01-11': {
+  titulo: 'Ça passe pas !', fecha: 'Lundi 11 janvier', paginas: 'p. 32-33',
   avant: {
-    hero: ['Ça passe', 'pas !'], intro: 'Mercredi, on parle des remarques déplacées, au travail ou dans la rue : comment les juger, et comment y réagir, avec calme… ou pas.',
-    prof: 'Bonne année à tous ! Voici l’avant-première de mercredi. Vous découvrirez comment juger une remarque, du plus léger au plus grave, et comment y réagir. Écrivez aussi une situation que vous avez vécue ou observée : nous chercherons ensemble la meilleure réaction.',
+    hero: ['Ça passe', 'pas !'], intro: 'Lundi, on parle des remarques déplacées, au travail ou dans la rue : comment les juger, et comment y réagir, avec calme… ou pas.',
+    prof: 'Bonne année à tous ! Voici l’avant-première de lundi. Vous découvrirez comment juger une remarque, du plus léger au plus grave, et comment y réagir. Écrivez aussi une situation que vous avez vécue ou observée : nous chercherons ensemble la meilleure réaction.',
     theme: { titre: ['Le sexisme', 'ordinaire'], html: '<p>Le <b>sexisme ordinaire</b>, ce sont les petites remarques du quotidien qui enferment les femmes ou les hommes dans des clichés : « Tu t’occupes de prendre des notes ? », « Chut, laisse-moi t’expliquer… ». Souvent, on ne les <b>rejette</b> pas, parce qu’elles semblent banales.</p><p>Pour <b>juger</b> une remarque, il y a toute une échelle : de « ça passe » à « c’est inacceptable ». Pour <b>réagir</b>, aussi : de « je l’ignore » à « je lui rentre dedans » (familier).</p>',
       audio: 'Le sexisme ordinaire, ce sont les petites remarques du quotidien qui enferment les femmes ou les hommes dans des clichés. Souvent, on ne les rejette pas, parce qu’elles semblent banales. Pour juger une remarque, il y a toute une échelle : de ça passe à c’est inacceptable.' },
     duo: [['Ça va, ça passe', 'c’est acceptable'], ['C’est pour rire', 'c’est une blague'], ['C’est hyper déplacé', 'ce n’est pas le moment'], ['C’est inacceptable', 'le plus grave'], ['Ça me déstabilise', 'je perds mes moyens'], ['Je l’ignore', 'je ne réponds pas'], ['J’en ai marre', 'familier : je suis fatigué(e)'], ['Je lui rentre dedans', 'familier : je l’attaque']],
     duoAide: 'Touchez chaque carte : vous découvrez le sens de l’expression.',
     quiz: [['La remarque la plus grave, c’est…', ['inacceptable', 'pour rire', 'une bonne intention'], 'inacceptable', 'l’échelle va de « ça passe » à « c’est inacceptable ».'], ['« Je lui rentre dedans » est…', ['familier', 'soutenu', 'poli'], 'familier', 'à éviter au travail !'],
       ['On me fait des remarques … genre « t’es bien habillée ».', ['du', 'de', 'au'], 'du', 'du genre + exemple, à l’oral.'], ['« Ça ne passe pas » veut dire…', ['c’est inacceptable', 'c’est drôle', 'c’est rapide'], 'c’est inacceptable', 'ça passe = c’est acceptable.'], ['« Je me sens blasée » veut dire…', ['je suis lassée, fatiguée', 'je suis ravie', 'je suis surprise'], 'je suis lassée, fatiguée', 'blasé(e) = lassé(e), fatigué(e).']],
-    vote: { titre: ['Ça passe', 'ou pas ?'], aide: 'Pour chaque remarque, votre jugement. Mercredi, vous direz pourquoi.',
+    vote: { titre: ['Ça passe', 'ou pas ?'], aide: 'Pour chaque remarque, votre jugement. Lundi, vous direz pourquoi.',
       items: ['« Tu t’occupes de prendre des notes ? » (à une collègue)', '« Chut, laisse-moi t’expliquer… »', '« Comment tu vas, ma jolie ? » (un inconnu dans la rue)', '« Un homme qui pleure, ce n’est pas viril. »', '« Tu conduis bien… pour une femme ! »'],
       opts: ['Ça passe', 'C’est déplacé', 'Inacceptable'] },
-    carte: { pregunta: 'remarques-2027-01-04', titre: ['Une situation', 'vécue'], aide: 'Une remarque déplacée que vous avez entendue (au travail, dans la rue, en famille), sans donner de noms. Mercredi, nous chercherons la meilleure réaction.', placeholder: 'Au travail, un collègue m’a dit : « … »' },
-    fin: 'Bravo ! Vous savez juger une remarque et choisir votre réaction. Mercredi : l’affiche « C’est sexiste », le témoignage de Lucie et des jeux de rôle. À mercredi !',
+    carte: { pregunta: 'remarques-2027-01-04', titre: ['Une situation', 'vécue'], aide: 'Une remarque déplacée que vous avez entendue (au travail, dans la rue, en famille), sans donner de noms. Lundi, nous chercherons la meilleure réaction.', placeholder: 'Au travail, un collègue m’a dit : « … »' },
+    fin: 'Bravo ! Vous savez juger une remarque et choisir votre réaction. Lundi : l’affiche « C’est sexiste », le témoignage de Lucie et des jeux de rôle. À lundi !',
     fiche: ['b2-atelier-plateforme.html?e=lecon2', 'La leçon « Ça passe pas ! »']
   },
-  deck: { kicker: 'Unité 2 · Mercredi 6 janvier', titre: 'Ça passe <em class="shimmer">pas</em> !', lead: 'Juger un propos, réagir à l’offense : <em class="i" style="color:var(--oro-claro)">trouver la bonne réaction</em>.',
+  deck: { kicker: 'Unité 2 · Lundi 11 janvier', titre: 'Ça passe <em class="shimmer">pas</em> !', lead: 'Juger un propos, réagir à l’offense : <em class="i" style="color:var(--oro-claro)">trouver la bonne réaction</em>.',
     slides: [
       { type: 'objectifs', notes: 'Minutos 0 a 5. Bonne année ! Objetivos.', items: [['Agir', 'Réagir à une remarque déplacée, au travail ou dans la rue.'], ['La langue', 'Juger un propos ; réagir à l’offense ; du genre pour donner un exemple.'], ['Le registre', 'Choisir entre standard et familier.']], tache: 'Des jeux de rôle : comment réagissez-vous ?' },
       { type: 'tiles', theme: 'dark', label: 'Activité 22 · l’affiche (p. 32)', titre: '« C’est <em>sexiste</em> »', cols: 2, items: [['Au bureau', '« Tu t’occupes de prendre des notes ? »'], ['En réunion', '« Chut, laisse-moi t’expliquer… »'], ['Entre collègues', '« Oh, t’as tes règles ou quoi ?! »'], ['Dans la rue', '« Comment tu vas, ma jolie ? »']], notes: 'Minutos 5 a 12. Act. 22: ¿a quién se dicen? ¿Por qué son sexistas? Act. 22b: ¿qué verbos de efecto recuerdan para hablar de la campaña?' },
@@ -129,12 +129,12 @@ window.UNITE2 = {
 },
 
 
-/* ─────────────────────────── LUNES 11 DE ENERO ─────────────────────────── */
-'2027-01-11': {
-  titulo: 'Rendez-vous avec Elias, sage-femme', fecha: 'Lundi 11 janvier', paginas: 'p. 34-37',
+/* ─────────────────────────── MIÉRCOLES 13 DE ENERO ─────────────────────────── */
+'2027-01-13': {
+  titulo: 'Rendez-vous avec Elias, sage-femme', fecha: 'Mercredi 13 janvier', paginas: 'p. 34-37',
   avant: {
-    hero: ['Être', 'sage-femme'], intro: 'Lundi, nous rencontrons Elias, 32 ans : il est sage-femme dans une maternité. Un métier qu’on croit « de femme »… Qu’est-ce qui l’a décidé ? Quelles remarques entend-il ?',
-    prof: 'Bonjour à tous ! Lundi, nous lisons le témoignage d’Elias, un homme sage-femme. Avant le cours, écoutez la présentation, entraînez-vous avec soit… soit… et le verbe passer, et pensez à un métier qu’on croit réservé à un sexe : nous en débattrons.',
+    hero: ['Être', 'sage-femme'], intro: 'Mercredi, nous rencontrons Elias, 32 ans : il est sage-femme dans une maternité. Un métier qu’on croit « de femme »… Qu’est-ce qui l’a décidé ? Quelles remarques entend-il ?',
+    prof: 'Bonjour à tous ! Mercredi, nous lisons le témoignage d’Elias, un homme sage-femme. Avant le cours, écoutez la présentation, entraînez-vous avec soit… soit… et le verbe passer, et pensez à un métier qu’on croit réservé à un sexe : nous en débattrons.',
     theme: { titre: ['Un métier', 'sans genre ?'], html: '<p>Le mot <b>sage-femme</b> vient du latin <i>sapiens</i> : la personne qui <b>sait</b>, l’experte. Le mot « femme », lui, désigne les femmes qui accouchent. C’est pour cela qu’on dit <b>un</b> sage-femme pour un homme, sans changer le nom du métier.</p><p>En France, ce métier n’est ouvert aux hommes que depuis les années 1980, et ils restent très peu nombreux. Elias, lui, a eu cette vocation très jeune…</p>',
       audio: 'Le mot sage-femme vient du latin : la personne qui sait, l’experte. Le mot femme désigne les femmes qui accouchent. C’est pour cela qu’on dit un sage-femme pour un homme, sans changer le nom du métier.' },
     duo: [['soit… soit…', 'un choix entre deux possibilités'], ['passer par', 'utiliser'], ['faire passer un message', 'faire prendre conscience'], ['ça (ne) passe (pas)', 'c’est (in)acceptable'], ['se faire passer pour', 'prétendre être'], ['se passer de', 'se priver de'], ['une vocation', 'l’envie profonde d’un métier'], ['méfiant(e)', 'qui n’a pas confiance']],
@@ -145,10 +145,10 @@ window.UNITE2 = {
       items: ['Sage-femme', 'Pilote de ligne', 'Infirmier / infirmière', 'Maçon', 'Assistant(e) de direction', 'Ingénieur(e)'],
       opts: ['Plutôt féminin', 'Plutôt masculin', 'Pour tous'] },
     carte: { pregunta: 'metiers-2027-01-06', titre: ['Un métier', 'genré'], aide: 'Un métier qu’on croit réservé à un sexe dans votre pays, et pourquoi.', placeholder: 'Chez nous, on pense que… est un métier de…, parce que…' },
-    fin: 'Bravo ! Lundi, nous lirons le témoignage d’Elias et nous débattrons des métiers genrés. À lundi !',
+    fin: 'Bravo ! Mercredi, nous lirons le témoignage d’Elias et nous débattrons des métiers genrés. À mercredi !',
     fiche: ['b2-atelier-plateforme.html?e=m1', 'Le document « Les métiers ont-ils un genre ? »']
   },
-  deck: { kicker: 'Unité 2 · Lundi 11 janvier', titre: 'Être <em class="shimmer">sage-femme</em>', lead: 'Rendez-vous avec Elias · <em class="i" style="color:var(--oro-claro)">soit… soit… et le verbe passer</em>.',
+  deck: { kicker: 'Unité 2 · Mercredi 13 janvier', titre: 'Être <em class="shimmer">sage-femme</em>', lead: 'Rendez-vous avec Elias · <em class="i" style="color:var(--oro-claro)">soit… soit… et le verbe passer</em>.',
     slides: [
       { type: 'objectifs', notes: 'Minutos 0 a 4.', items: [['Comprendre', 'Le témoignage d’un professionnel et ses idées principales.'], ['La langue', 'soit… soit… ; le verbe passer.'], ['Débattre', 'Les métiers qu’on croit réservés à un sexe.']], tache: 'Un débat : ces métiers ont-ils un genre ?' },
       { type: 'mur', label: 'Vos métiers · l’avant-première', titre: 'Des métiers <em>genrés</em> chez nous', pregunta: 'metiers-2027-01-06', notes: 'Minutos 4 a 10.' },
