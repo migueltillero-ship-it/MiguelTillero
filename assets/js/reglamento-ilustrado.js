@@ -24,10 +24,10 @@
     avisoCambio: 24,           // horas de aviso para reprogramar
     avisoHibrida: 12,          // horas para pasar una sesión de presencial a en línea
     avisoContratiempo: 2,      // horas, en presencial, ante lluvia intensa o un contratiempo de traslado
-    vigenciaDias: null         // vigencia del paquete en días naturales; null = sin cifra todavía
+    vigencia: 'un mes'         // vigencia del paquete (Miguel, 22 dic 2026: «normalmente dura máximo 1 mes»)
   };
-  var vigencia = AJUSTES.vigenciaDias
-    ? 'dentro de la vigencia de tu paquete de horas (' + AJUSTES.vigenciaDias + ' días naturales desde tu primera clase)'
+  var vigencia = AJUSTES.vigencia
+    ? 'dentro de la vigencia de tu paquete de horas, que es de ' + AJUSTES.vigencia + ' desde tu primera clase'
     : 'dentro de la vigencia de tu paquete de horas';
   function veces(n) { return n === 1 ? 'un cambio' : n + ' cambios'; }
 
@@ -56,7 +56,7 @@
       { i: 'conexion', t: 'Conexión y plataforma', p: 'Nos reunimos por Microsoft Teams, con el enlace fijo de tu espacio. Si un día falla tu conexión, avísame de inmediato por WhatsApp y buscamos una solución.' }
     ] },
     presencial: { nombre: 'presencial', reglas: [
-      { i: 'lugar', t: 'Nuestro lugar de clase', p: 'Las sesiones son en San Cristóbal de Las Casas, en el lugar que queda indicado en tu acuerdo.' },
+      { i: 'lugar', t: 'Nuestro lugar de clase', p: 'Las sesiones presenciales son en las Cabañas San Nicolás, en San Cristóbal de Las Casas: un espacio tranquilo, pensado para concentrarte y practicar.' },
       { i: 'lluvia', t: 'Llegada y contratiempos', p: 'Llegar a la hora nos deja aprovechar la sesión completa. Si una lluvia intensa o un problema de traslado te detiene, avísame con al menos ' + AJUSTES.avisoContratiempo + ' horas y la pasamos a en línea.' },
       { i: 'cuaderno', t: 'Tu material a la mano', p: 'Trae tu cuaderno y el material del día revisado: así la clase se dedica a practicar.' },
       { i: 'silencio', t: 'El teléfono en silencio', p: 'Durante la sesión, el francés merece tu atención completa; al terminar tienes todo el tiempo para tus mensajes.' }
@@ -65,7 +65,7 @@
       { i: 'alternar', t: 'Dos formatos, un solo plan', p: 'Acordamos qué sesiones son en línea y cuáles presenciales, y queda escrito en tu calendario.' },
       { i: 'reloj', t: 'Cambio de formato', p: 'Para pasar una sesión de presencial a en línea, avísame con al menos ' + AJUSTES.avisoHibrida + ' horas de anticipación.' },
       { i: 'camara', t: 'En línea, como en el aula', p: 'Cámara encendida, audífonos o parlantes, micrófono probado y buena conexión, en un lugar tranquilo.' },
-      { i: 'lugar', t: 'En presencial, a la hora', p: 'En San Cristóbal de Las Casas, con tu cuaderno y el material del día revisado.' }
+      { i: 'lugar', t: 'En presencial, a la hora', p: 'En las Cabañas San Nicolás, con tu cuaderno y el material del día revisado.' }
     ] }
   };
 
