@@ -1367,11 +1367,11 @@ window.addEventListener('DOMContentLoaded', function() {
         '2. Te escribo por WhatsApp para confirmar días y horas contigo.\n' +
         '3. Te mando tu acuerdo de aprendizaje, con tu calendario y tu plan.\n' +
         '4. Lo lees con calma, lo firmas en línea y empezamos.\n\n' +
-        'El pago no condiciona nada de esto: puedes entrar a la plataforma, ' +
-        'firmar y empezar las clases antes de haber pagado. Te dejo igualmente ' +
-        'mis datos, para que los tengas desde ya y no haya que buscarlos ' +
-        'cuando toque.\n\n' +
-        'DÓNDE PAGAR, CUANDO TE VENGA BIEN\n' +
+        'Tu espacio en la plataforma ya está abierto, con todo su material: ' +
+        'el acceso no depende del pago. Tu horario queda reservado ' +
+        'formalmente con el pago confirmado, antes de la primera clase. ' +
+        'Te dejo mis datos para que los tengas a mano.\n\n' +
+        'DÓNDE PAGAR\n' +
         'Transferencia en México: las cuentas están en tu espacio, entrando con tu cuenta:\n' +
         'https://migueltillero-ship-it.github.io/MiguelTillero/pagos.html\n' +
         'Desde el exterior · Remitly: miguelt4540\n' +
