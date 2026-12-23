@@ -225,7 +225,7 @@ body:not(.flou) .inviter{opacity:1}
 <canvas id="lueurs" aria-hidden="true"></canvas>
 
 <section id="seuil" aria-labelledby="ouvrir">
-  <p class="signe">Miguel Tillero · Vive el francés</p>
+  <p class="signe">Miguel Tillero</p>
   <div class="scene3d">
     <div class="env" id="env">
       <div class="env-fond"></div>
@@ -279,7 +279,6 @@ body:not(.flou) .inviter{opacity:1}
     <p class="date" id="date">Décembre 2026</p>
     <div class="corps" id="corps"></div>
     <div class="fin" id="fin"></div>
-    <p class="pied">Vive el francés</p>
   </article>
 </main>
 
@@ -591,7 +590,7 @@ var PLI=null;
 function coupes(n,ph,h){
   // Los pliegues caen entre estrofas, nunca sobre un verso.
   var t0=lettre.getBoundingClientRect().top,gaps=[];
-  var blocs=[lettre.querySelector('.entete'),$('date')].concat([].slice.call(corps.children),[fin,lettre.querySelector('.pied')]);
+  var blocs=[lettre.querySelector('.entete'),$('date')].concat([].slice.call(corps.children),[fin]);
   for(var i=0;i<blocs.length-1;i++){gaps.push((blocs[i].getBoundingClientRect().bottom+blocs[i+1].getBoundingClientRect().top)/2-t0);}
   var c=[0];
   for(var k=1;k<n;k++){
