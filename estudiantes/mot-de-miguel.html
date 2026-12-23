@@ -36,14 +36,15 @@ h1{font-family:var(--at-font-display); font-weight:300; font-size:clamp(2.4rem,8
 h1 em{color:var(--at-gold); font-style:italic}
 .para{text-align:left; margin-top:1.8rem}
 .para p{font-family:var(--at-font-display); font-size:clamp(1.22rem,3.1vw,1.5rem); line-height:1.6; color:#FFFDF8; margin:0 0 1.05rem;
-  text-align:justify; hyphens:auto; -webkit-hyphens:auto; text-wrap:pretty; opacity:0; transform:translateY(10px); transition:opacity .9s ease, transform .9s ease;}
-.para p.ve{opacity:1; transform:none}
+  text-align:justify; hyphens:auto; -webkit-hyphens:auto; text-wrap:pretty; display:none;}
+.para p.ve{display:block; animation:aparece .9s ease both}
+@keyframes aparece{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
 .para p:first-child::first-letter{font-size:2.6em; float:left; line-height:.86; padding:0.08em 0.1em 0 0; color:var(--at-gold); font-weight:600}
-.firma{text-align:right; font-family:var(--at-font-display); font-style:italic; font-size:clamp(1.2rem,3vw,1.45rem); color:var(--at-gold); margin:1.2rem 0 0; opacity:0; transition:opacity 1s ease}
-.firma.ve{opacity:1}
+.firma{text-align:right; font-family:var(--at-font-display); font-style:italic; font-size:clamp(1.2rem,3vw,1.45rem); color:var(--at-gold); margin:1.2rem 0 0; display:none}
+.firma.ve{display:block; animation:aparece 1s ease both}
 .firma span{display:block}
-.acciones{display:flex; gap:0.7rem; justify-content:center; flex-wrap:wrap; margin-top:2rem; opacity:0; transition:opacity .8s ease}
-.acciones.ve{opacity:1}
+.acciones{display:none; gap:0.7rem; justify-content:center; flex-wrap:wrap; margin-top:2rem}
+.acciones.ve{display:flex; animation:aparece .8s ease both}
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; min-height:var(--at-tap-min); padding:0.8rem 1.5rem;
   border-radius:var(--at-radius-pill); cursor:pointer; font-weight:600; font-size:0.98rem; border:1px solid var(--at-gold);
   background:var(--at-gold-brush); color:var(--at-emerald-950); text-decoration:none;}
@@ -53,7 +54,7 @@ h1 em{color:var(--at-gold); font-style:italic}
 .seguir{margin-top:1.4rem}
 .eslogan{font-size:0.68rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--at-ink-on-dark-soft); margin:2.4rem 0 0}
 .aviso{padding:0.9rem 1rem; border-radius:var(--at-radius-sm); background:rgba(201,169,110,.10); border:1px solid var(--at-gold-line); text-align:justify}
-@media (prefers-reduced-motion:reduce){ .para p,.firma,.acciones{opacity:1 !important; transform:none !important; transition:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none !important} }
 </style>
 </head>
 <body>
@@ -104,7 +105,7 @@ if (!M || !Array.isArray(M.p) || !M.p.length){
   let k = 0;
   const lento = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mostrar(){
-    if (k < ps.length){ ps[k++].classList.add('ve'); if (k > 1) ps[k - 1].scrollIntoView({ behavior: lento ? 'auto' : 'smooth', block: 'center' }); }
+    if (k < ps.length){ ps[k++].classList.add('ve'); if (k > 1) document.getElementById('seguir').scrollIntoView({ behavior: lento ? 'auto' : 'smooth', block: 'end' }); }
     if (k >= ps.length){
       document.getElementById('seguir').classList.add('oculto');
       setTimeout(() => { document.getElementById('firma').classList.add('ve'); }, 500);
