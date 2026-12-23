@@ -297,10 +297,12 @@ function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
 /* ======================================================================
-   1 · La lettre en vers : vingt strophes d'alexandrins à rimes suivies,
-       césure à l'hémistiche, alternance des rimes féminines et masculines,
-       aucune rime répétée d'une strophe à la suivante. Pas de dette :
-       le poème regarde en arrière et compte sa chance.
+   1 · La lettre en vers. Alexandrins à rimes suivies, césure à
+       l'hémistiche, alternance des rimes féminines et masculines, aucune
+       rime répétée d'une strophe à la suivante ni deux fois le même mot
+       à la rime. Un fil conducteur traverse tout le poème : la lumière,
+       des lanternes de décembre au charbon poli, jusqu'à la première
+       étoile de la chanson qu'elle lui a apprise.
    ====================================================================== */
 var G=[],CIERRE,FIRMA_NOMBRE='Miguel Tillero';
 function par(cls){var p={cls:cls||'t',f:[].slice.call(arguments,1)};G.push(p);return p;}
@@ -308,25 +310,25 @@ function strophe(){var p={cls:'st',f:[].slice.call(arguments).filter(Boolean)};i
 
 par('salut',"Chère Professeure,");
 
-strophe("Décembre a suspendu ses lanternes discrètes,",
-        "et le temps, en ce jour, me fait signe et m’arrête :",
-        "je regarde en arrière, et ce que je revois",
-        "m’emplit de gratitude et me tient dans la joie.");
+strophe("Décembre a suspendu ses lanternes de fête,",
+        "et le temps, en ce jour, me fait signe et m’arrête ;",
+        "il est une clarté que rien n’a pu ternir :",
+        "c’est elle qui m’éclaire et qui me fait tenir.");
 
-strophe("Les ans m’ont enseigné à mesurer ma chance,",
-        "et le seul mot qui vient, c’est celui d’alliance ;",
-        "vous avez pris parti pour moi dès le départ,",
-        "et ce fut ma fortune, et non pas le hasard.");
+strophe("Cette clarté, Madame, elle a nom et visage :",
+        "c’est la vôtre, et les ans m’en ont appris l’usage ;",
+        "il m’a fallu des ans pour comprendre mon sort,",
+        "et je sais, à présent, que vous fûtes mon or.");
 
-strophe("Vous présidiez alors cette maison savante,",
+strophe("Vous présidiez alors cette maison savante ;",
         "j’y entrai, plein d’élan, et la tête ignorante ;",
         "j’avais dix-sept printemps, j’étais le plus petit,",
         "et c’est vous qui régliez mes jours et mes écrits.");
 
-strophe("Vous donniez sans compter, sans relâche et sans trêve,",
-        "votre temps, votre voix, vos forces et vos rêves ;",
-        "et rien ne comptait plus que de me voir grandir,",
-        "me savoir plus solide, et jamais défaillir.");
+strophe("Nul n’avait, avant vous, parié sur ma chance ;",
+        "vous, vous m’avez offert la première alliance ;",
+        "vous avez, la première, accordé votre foi,",
+        "ma fortune est venue de ce seul premier choix.");
 
 strophe("Ce ne fut pas l’emploi, ni le simple salaire :",
         "ce fut tout un métier, une école sévère ;",
@@ -353,6 +355,11 @@ strophe("Sous la poussière noire, il vous plut de descendre,",
         "vous avez tant frotté, tant repris chaque fois,",
         "et ce charbon obscur, vous le saviez : c’est moi.");
 
+strophe("Vous donniez sans compter, sans relâche et sans trêve,",
+        "votre temps, votre voix, vos forces et vos rêves ;",
+        "et rien ne comptait plus que de me voir grandir,",
+        "me savoir plus solide, et jamais défaillir.");
+
 strophe("Vous avez pris pour moi le poids de vingt batailles,",
         "et tenu, contre tous, le haut de mes murailles ;",
         "aux heures où le monde avait le verbe dur,",
@@ -363,15 +370,10 @@ strophe("Je revois les Pepsi, nos chers électrolytes,",
         "les longs après-midi passés à travailler,",
         "et le jour se levait sans nous voir sommeiller.");
 
-strophe("Vous m’avez fait aimer Mireille et son étoile,",
-        "la première qui monte au ciel et le dévoile ;",
-        "et cette phrase brève où vous mettiez l’accent,",
-        "votre « à ce même instant » me revient bien souvent.");
-
 strophe("Et les soirs où, bien tard, nous quittions notre table,",
         "vous me raccompagniez si loin, infatigable ;",
-        "l’avenue Panteón n’était pas sans danger,",
-        "et vous rentriez seule, sans jamais y songer.");
+        "l’avenue Panteón n’était pas un jardin,",
+        "et vous rentriez seule, et sans peur, au matin.");
 
 strophe("J’ouvrais votre portière, et c’était ma manière",
         "de dire, sans savoir, une sorte de prière ;",
@@ -428,17 +430,27 @@ strophe("Ne dites pas : c’était. Cela dure et demeure ;",
         "il a passé les mers, les silences, les ans,",
         "et le voici, intact, et chaud comme un printemps.");
 
-strophe("Pardonnez si l’encre tremble un peu sur la page :",
-        "il est des souvenirs qui montent au visage ;",
-        "j’écris, et je vous vois, et mes yeux sont mouillés :",
-        "ce sont des pleurs heureux, qu’il ne faut pas cacher.");
-
 strophe("Des tulipes, ici, veillent sur l’écriture :",
         "ce ne sont pas les fleurs d’une saison qui dure ;",
         "elles dorment l’hiver et renaissent en mai :",
         "ainsi de vos leçons, qui ne meurent jamais.");
 
 par('fleur', "<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 560\"> <defs> <linearGradient id=\"cup2\" x1=\".08\" y1=\".05\" x2=\".92\" y2=\".85\"> <stop offset=\"0\" stop-color=\"#D4475C\"/><stop offset=\".3\" stop-color=\"#B02A3E\"/> <stop offset=\".68\" stop-color=\"#7E1724\"/><stop offset=\"1\" stop-color=\"#55101A\"/> </linearGradient> <linearGradient id=\"ctr2\" x1=\".2\" y1=\"0\" x2=\".8\" y2=\".95\"> <stop offset=\"0\" stop-color=\"#E4697C\"/><stop offset=\".42\" stop-color=\"#B52B40\"/> <stop offset=\"1\" stop-color=\"#6A1322\"/> </linearGradient> <linearGradient id=\"stem2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"> <stop offset=\"0\" stop-color=\"#6A9A5F\"/><stop offset=\".42\" stop-color=\"#3B6B44\"/><stop offset=\"1\" stop-color=\"#20422C\"/> </linearGradient> <linearGradient id=\"leaf2\" x1=\".05\" y1=\"0\" x2=\".95\" y2=\".35\"> <stop offset=\"0\" stop-color=\"#70A161\"/><stop offset=\".48\" stop-color=\"#3A6845\"/><stop offset=\"1\" stop-color=\"#1E3F2B\"/> </linearGradient> </defs> <!-- tallo --> <path d=\"M150,168 C142,266 148,370 158,508\" fill=\"none\" stroke=\"url(#stem2)\" stroke-width=\"9\" stroke-linecap=\"round\"/> <!-- hoja izquierda --> <path d=\"M150,474 C98,394 62,292 44,176 C94,262 146,366 170,450 Z\" fill=\"url(#leaf2)\"/> <path d=\"M150,462 C120,402 100,330 82,256\" fill=\"none\" stroke=\"#1C3B28\" stroke-width=\"1.8\" opacity=\".35\"/> <!-- hoja derecha --> <path d=\"M156,506 C206,428 242,336 260,228 C224,338 184,426 164,484 Z\" fill=\"url(#leaf2)\" opacity=\".95\"/> <path d=\"M157,492 C192,436 218,370 234,300\" fill=\"none\" stroke=\"#1C3B28\" stroke-width=\"1.6\" opacity=\".3\"/> <!-- flor --> <g transform=\"translate(150,170) scale(1.5)\"> <path d=\"M0,10 C-12,8 -21,-8 -24,-28 C-26,-45 -24,-60 -17,-66 C-13,-69 -10,-66 -9,-60 C-7,-69 -3,-72 0,-72 C3,-72 7,-69 9,-60 C10,-66 13,-69 17,-66 C24,-60 26,-45 24,-28 C21,-8 12,8 0,10 Z\" fill=\"url(#cup2)\"/> <path d=\"M0,10 C-11,6 -14,-16 -12,-40 C-10,-60 -6,-70 0,-72 C6,-70 10,-60 12,-40 C14,-16 11,6 0,10 Z\" fill=\"url(#ctr2)\" opacity=\".96\"/> <path d=\"M-5,-66 C-9,-44 -9,-18 -5,4\" fill=\"none\" stroke=\"#F3A7B4\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".3\"/> <path d=\"M6,-66 C10,-44 10,-18 6,4\" fill=\"none\" stroke=\"#3A0912\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\".32\"/> <path d=\"M-12,-40 C-14,-16 -11,6 0,10\" fill=\"none\" stroke=\"#F7C2CB\" stroke-width=\"1.1\" stroke-linecap=\"round\" opacity=\".2\"/> <path d=\"M-20,-55 C-23,-40 -23,-24 -21,-12\" fill=\"none\" stroke=\"#F0989F\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\".18\"/> </g> </svg>");
+
+strophe("Pardonnez si l’encre tremble un peu sur la page :",
+        "il est des souvenirs qui forcent le passage ;",
+        "j’écris, et je vous vois, et mes yeux sont mouillés :",
+        "ce sont des pleurs heureux, qu’il ne faut pas cacher.");
+
+strophe("Vous m’avez fait aimer Mireille et son étoile,",
+        "la première qui monte et qui lève le voile ;",
+        "et ce mot que toujours vous gardiez avec vous,",
+        "votre « à ce même instant », qui m’est resté si doux.");
+
+strophe("Et ce soir, s’il vous plaît, cherchez-la, la première,",
+        "celle qui lèvera sa flamme singulière ;",
+        "je la regarderai, moi aussi, du Chiapas,",
+        "et nous serons ensemble, à ce même instant-là.");
 
 strophe("Que ces fêtes vous soient et douces et sereines,",
         "que l’an qui vient vous garde en santé, loin des peines ;",
