@@ -194,9 +194,9 @@ function pedirMicro(){
 
 /* Lo que viaja en el enlace: n (nombre), g ('f' o 'm'), pv (clase particular),
    p (estrofa personal, con sus marcas de liaison) y pe (su traducción). */
-function leerCarta(){
+function leerCarta(c){
   try {
-    let c = PARAMS.get('c') || '';
+    c = c || '';
     if (!c) return {};
     c = c.replace(/-/g, '+').replace(/_/g, '/'); while (c.length % 4) c += '=';
     const bin = atob(c), bytes = new Uint8Array(bin.length);
@@ -205,11 +205,7 @@ function leerCarta(){
   } catch(e){ return {}; }
 }
 function limpia(x, n){ const d = document.createElement('div'); d.textContent = String(x || '').slice(0, n || 90); return d.innerHTML; }
-const CARTA = leerCarta();
-const NOM = limpia(CARTA.n, 40);
-const FEM = CARTA.g === 'f';
-const PERSO = (Array.isArray(CARTA.p) ? CARTA.p : []).slice(0, 14).map(x => limpia(x));
-const PERSO_ES = (Array.isArray(CARTA.pe) ? CARTA.pe : []).slice(0, 7).map(x => limpia(x, 200));
+let CARTA = {}, NOM = '', FEM = false, PERSO = [], PERSO_ES = [];
 
 /* La carta, en parejas de versos (rimas pareadas).
    Liaisons revisadas verso por verso: «‿» obligatoria (les‿accents,
@@ -217,6 +213,16 @@ const PERSO_ES = (Array.isArray(CARTA.pe) ? CARTA.pe : []).slice(0, 7).map(x => 
    donnent_à, rires_et). Sin liaison ante h aspirada (j'ai hâte) ni ante
    consonante. */
 const FRASES = [];
+/* Sin c en la dirección (por ejemplo, desde el botón del mensaje de Miguel),
+   la carta se toma del material de la propia cuenta: la misma dirección que
+   Miguel dejó en «Mi espacio». */
+function prepararCarta(c){
+CARTA = leerCarta(c);
+NOM = limpia(CARTA.n, 40);
+FEM = CARTA.g === 'f';
+PERSO = (Array.isArray(CARTA.p) ? CARTA.p : []).slice(0, 14).map(x => limpia(x));
+PERSO_ES = (Array.isArray(CARTA.pe) ? CARTA.pe : []).slice(0, 7).map(x => limpia(x, 200));
+FRASES.length = 0;
 function frase2(versos, es, salto){ FRASES.push({ versos, med: versos.map(() => 12), es, salto: !!salto }); }
 frase2([(FEM ? 'Chère ' : 'Cher ') + (NOM || (FEM ? 'élève' : 'élève')) + ',', 'Voici revenu le temps des lumières,', 'des vœux sincères et des joies familières ;'],
   (FEM ? 'Querida ' : 'Querido ') + (NOM || 'alumno') + ': vuelve el tiempo de las luces, de los deseos sinceros y de las alegrías de siempre;');
@@ -250,6 +256,7 @@ else
     'Tengo muchas ganas de verte en enero, para retomar juntos este bonito camino.', true);
 frase2(['Joyeux Noël et très belle année 2027 !', 'De tout cœur,', 'Miguel'],
   '¡Feliz Navidad y muy feliz año 2027! De todo corazón, Miguel.', true);
+}
 const ITEM_ENTERA = 'La lettre entière';
 function itemDe(i){ return 'Frase ' + String(i + 1).padStart(2, '0'); }
 
@@ -549,6 +556,7 @@ el('pantalla-completa').onclick = () => {
 
 /* ── Arranque ── */
 async function iniciar(){
+  if (PARAMS.get('c') || VISTA) prepararCarta(PARAMS.get('c'));
   if (VISTA){
     const n = parseInt(PARAMS.get('frase'), 10);
     if (PARAMS.has('fin')){ FRASES.forEach((f, k) => { validadas[itemDe(k)] = { vista:true }; }); final(); }
@@ -561,6 +569,11 @@ async function iniciar(){
   const contexto = await requerirSesion();
   if (!contexto) return;
   perfil = contexto.perfil;
+  if (!PARAMS.get('c')){
+    const m = await supabaseClient.from('materiales').select('url').ilike('url', '%lettre-noel-voix.html?c=%').limit(1);
+    const u = m.data && m.data[0] && m.data[0].url;
+    prepararCarta(u ? new URL(u).searchParams.get('c') : '');
+  }
   const { data } = await supabaseClient.from('grabaciones').select('*')
     .eq('estudiante_id', perfil.id).eq('ejercicio', EJERCICIO).order('enviado_en', { ascending: false });
   (data || []).forEach(g => { if (!validadas[g.item]) validadas[g.item] = g; });
