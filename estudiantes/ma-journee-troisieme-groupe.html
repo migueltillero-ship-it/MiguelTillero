@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lire, conjuguer, raconter ma journée · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=3"></script>
+<style>
+/* ===========================================================================
+   LIRE, CONJUGUER, RACONTER MA JOURNÉE · práctica autónoma (A1)
+   Lectura del poema de Navidad, repaso del segundo grupo, las tres familias
+   del tercer grupo y un texto de rutina para conjugar en contexto.
+   Sin être, avoir, aller ni faire. Resultados en fichas_avance
+   (clave «a1-ma-journee»).
+   =========================================================================== */
+:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--soft:#f3e8d2;
+  --er:#0d7f57;--ir:#2e6f95;--irr:#8c3b5a;--con:#a5824a;--ok:#0d7f57;--ko:#b4473a;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.6;
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed;min-height:100vh}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+.hero{position:relative;overflow:hidden;color:#f4efe2;padding:22px 16px 18px;
+  background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.in{max-width:900px;margin:0 auto;position:relative}
+.pill{display:inline-block;padding:.25rem .8rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;color:var(--gold2);letter-spacing:.18em;font-size:.66rem;font-weight:600;text-transform:uppercase}
+.hero h1{font-weight:300;font-size:clamp(1.8rem,5.5vw,2.7rem);margin:.35rem 0 0;color:#fff}
+.hero h1 em{color:var(--gold2)}
+.prog{position:sticky;top:0;z-index:5;background:rgba(238,244,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prog .in{padding:9px 16px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips span{flex:none;font-size:.74rem;font-weight:700;padding:.28rem .7rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.chips span.on{background:var(--em);color:#fff;border-color:var(--em)}
+.chips span.hecha{background:#e3f1ea;color:var(--em2);border-color:rgba(13,127,87,.35)}
+.barra{height:6px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em2),var(--gold));transition:width .5s}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 70px}
+.pant{display:none;animation:entra .45s cubic-bezier(.2,.8,.2,1)}
+.pant.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid rgba(165,130,74,.38);border-radius:20px;padding:22px;box-shadow:0 14px 40px rgba(20,45,32,.10);margin-top:14px}
+.kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.h2{font-size:clamp(1.8rem,5vw,2.5rem);margin:.3rem 0 .6rem}
+.h2 em{color:var(--gold)}
+.card p{text-align:justify;margin:.5rem 0}
+.tabla{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tabla div{border-radius:14px;padding:10px 14px;background:#f7faf7;border:1px solid var(--line)}
+.tabla b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1.1;color:var(--c,var(--em))}
+.tabla span{font-size:.82rem;color:var(--muted)}
+.fr{font-family:var(--display);font-size:1.25rem}
+.fr b{color:var(--c,var(--em2))}
+.ojo{border-left:4px solid var(--gold);background:#fffaf0;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.btn{font:600 .95rem var(--sans);border:0;border-radius:999px;padding:.7rem 1.3rem;cursor:pointer;background:var(--em);color:#fff;display:inline-flex;align-items:center;gap:.4rem}
+.btn.gold{background:var(--gold)}
+.btn.borde{background:#fff;color:var(--em);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+/* ejercicio */
+.ej-num{text-align:center;color:var(--muted);font-weight:700;font-size:.85rem;letter-spacing:.12em}
+.ej-pregunta{text-align:center;font-family:var(--display);font-size:clamp(2.2rem,8vw,3.6rem);margin:10px 0 2px;line-height:1.1}
+.ej-pregunta small{display:block;font-family:var(--sans);font-size:.95rem;color:var(--muted);margin-top:6px}
+.ej-input{display:block;margin:16px auto 0;width:min(100%,420px);font:500 1.8rem var(--display);text-align:center;padding:.5rem 1rem;border-radius:16px;border:2px solid var(--line);outline:none}
+.ej-input:focus{border-color:var(--gold)}
+.ej-input.ok{border-color:var(--ok);background:#eef7f1}.ej-input.ko{border-color:var(--ko);background:#fbefed}
+.opciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.opciones button{font:500 1.3rem var(--display);padding:.5rem 1.2rem;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.opciones button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opciones button.ko{background:#fbefed;border-color:var(--ko);opacity:.7}
+.fb{text-align:center;min-height:3.2em;margin-top:12px;font-size:1rem}
+.fb .bien{color:var(--ok);font-weight:700}.fb .mal{color:var(--ko);font-weight:700}
+.centro{display:flex;justify-content:center;gap:10px;margin-top:10px}
+/* producción */
+textarea{width:100%;min-height:220px;font:400 1.2rem/1.55 var(--display);padding:14px 16px;border-radius:16px;border:2px solid var(--line);resize:vertical}
+.guia{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.guia div{border-radius:12px;padding:8px 10px;background:#f7faf7;border:1px solid var(--line);font-size:.85rem}
+.guia b{display:block;font-family:var(--display);font-size:1.15rem;color:var(--con)}
+.contador{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.contador span{font-size:.82rem;font-weight:700;border-radius:999px;padding:.25rem .8rem;background:#f3f6f3;color:var(--muted)}
+.contador span.ok{background:#e3f1ea;color:var(--em2)}
+/* balance */
+.res{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-top:12px}
+.res .b2{height:10px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden;grid-column:1/-1}
+.res .b2 i{display:block;height:100%;background:var(--c)}
+.reco{margin-top:14px}
+.reco p{border-left:4px solid var(--gold);background:#fffaf0;border-radius:12px;padding:10px 14px;margin:8px 0;text-align:left}
+@media (max-width:640px){.tabla{grid-template-columns:1fr 1fr}.guia{grid-template-columns:1fr 1fr}}
+/* lista y reto */
+.ej-pregunta.lista{font-size:clamp(1.3rem,4.4vw,1.9rem)}
+.card.reto{border:2px solid rgba(165,130,74,.55);box-shadow:0 18px 50px rgba(165,130,74,.22)}
+.sello{width:150px;height:150px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:2.6rem;font-weight:600;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#e3c98f,#a5824a 70%);box-shadow:0 0 0 6px #fffaf0,0 0 0 8px rgba(165,130,74,.5);animation:entra .6s cubic-bezier(.2,.8,.2,1)}
+.sello.otra{background:radial-gradient(circle at 35% 30%,#7fb9a1,#0d4b38 70%)}
+.puntos{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}
+.puntos i{width:14px;height:14px;border-radius:50%;background:rgba(13,75,56,.14)}
+.puntos i.si{background:var(--ok)}.puntos i.no{background:var(--ko)}
+.fr a{color:var(--em2);text-decoration:underline dotted;text-underline-offset:3px}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+.verso{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.verso:last-child{border-bottom:0}
+.verso .fr{flex:1;font-size:1.35rem}
+.son{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#f7faf7;cursor:pointer;font-size:1.05rem}
+.son:hover{background:#e3f1ea}
+.texto{font-family:var(--display);font-size:1.3rem;line-height:2.15;text-align:justify}
+.texto input{font:500 1.15rem var(--display);width:8.5em;padding:.05rem .4rem;border:0;border-bottom:2px solid var(--gold);background:#fffaf0;border-radius:6px 6px 0 0;text-align:center;outline:none}
+.texto input.ok{border-color:var(--ok);background:#eef7f1}.texto input.ko{border-color:var(--ko);background:#fbefed}
+.texto small{font-family:var(--sans);font-size:.78rem;color:var(--muted)}
+.mc{padding:12px 0;border-bottom:1px dashed var(--line)}
+.mc:last-child{border-bottom:0}
+.mc .fr{font-size:1.3rem}
+.mc .opciones{justify-content:flex-start;margin-top:8px}
+.mc .opciones button{font-size:1.15rem;padding:.35rem 1rem}
+.marcador{font-weight:700;color:var(--em2);margin-top:10px;text-align:center}
+.tabla3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.tabla3 div{border-radius:14px;padding:10px 14px;background:#f7faf7;border:1px solid var(--line);font-family:var(--display);font-size:1.15rem;line-height:1.5}
+.tabla3 h3{font-family:var(--sans);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+@media (max-width:640px){.tabla3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <span class="pill" lang="fr">A1 · Lire, conjuguer, raconter</span>
+  <h1 lang="fr">je lis, je conjugue… <em>je raconte ma journée</em></h1>
+</div></header>
+<main class="wrap">
+
+<section class="card" id="lecture">
+  <div class="kicker">1 · Lectura</div>
+  <h2 class="h2" lang="fr">Un petit <em>poème</em></h2>
+  <p>Lee el poema en voz alta, verso por verso. Primero escucha cada verso con el botón, después repítelo con calma. Cuando te sientas segura, léelo completo de un tirón.</p>
+  <div id="versos"></div>
+  <div class="ojo"><b>Para leer bien:</b> en <span lang="fr">tranquillement</span> la doble l suena como una sola, y la t final no se pronuncia; en <span lang="fr">château</span> la ch suena como en «shhh»; y en <span lang="fr">chaque cours</span> la s final de <span lang="fr">cours</span> tampoco se oye.</div>
+  <div class="fila"><button class="btn gold" id="leer-todo">🔊 Escuchar el poema completo</button></div>
+</section>
+
+<section class="card" id="repaso">
+  <div class="kicker">2 · Repaso</div>
+  <h2 class="h2">El <em>segundo grupo</em></h2>
+  <p>Los verbos en -ir del segundo grupo llevan <b>-iss-</b> en el plural. Recuerda la tabla de <span lang="fr">finir</span>:</p>
+  <div class="tabla3" lang="fr">
+    <div style="--c:var(--ir)"><h3>Singular</h3>je fin<b>is</b><br>tu fin<b>is</b><br>il, elle fin<b>it</b></div>
+    <div style="--c:var(--ir)"><h3>Plural</h3>nous fin<b>issons</b><br>vous fin<b>issez</b><br>ils, elles fin<b>issent</b></div>
+    <div style="--c:var(--con)"><h3>Como finir</h3>choisir<br>réussir<br>grandir, maigrir</div>
+  </div>
+  <div id="mc-repaso"></div>
+  <div class="marcador" id="m-repaso"></div>
+</section>
+
+<section class="card" id="troisieme">
+  <div class="kicker">3 · Lo nuevo</div>
+  <h2 class="h2">El <em>tercer grupo</em></h2>
+  <p>El tercer grupo reúne los verbos que tienen su propio camino. Para recordarlos mejor, los agrupamos por su terminación. En el singular casi todos siguen la misma canción: <b>je -s, tu -s, il -t</b> (o <b>-d</b>).</p>
+  <div class="tabla3" lang="fr">
+    <div style="--c:var(--ir)"><h3>-tir, -mir</h3>je <b>pars</b>, il <b>part</b><br>nous <b>partons</b><br>ils <b>partent</b><br><small style="font-family:var(--sans);color:var(--muted)">como sortir, dormir</small></div>
+    <div style="--c:var(--er)"><h3>-dre</h3>j'<b>attends</b>, il <b>attend</b><br>nous <b>attendons</b><br>je <b>prends</b>, ils <b>prennent</b><br><small style="font-family:var(--sans);color:var(--muted)">como répondre, comprendre</small></div>
+    <div style="--c:var(--irr)"><h3>-oir</h3>je <b>peux</b>, je <b>veux</b><br>nous <b>pouvons</b>, <b>voulons</b><br>ils <b>peuvent</b>, <b>veulent</b><br><small style="font-family:var(--sans);color:var(--muted)">con x en je y tu</small></div>
+  </div>
+  <div class="ojo">En <span lang="fr">partir, sortir, dormir</span> la última consonante de la base se va en el singular (<span lang="fr">je pars, je dors</span>) y vuelve en el plural (<span lang="fr">nous partons, nous dormons</span>).</div>
+  <div class="fila"><a class="btn borde" href="le-troisieme-groupe.html">Ver la presentación de la clase</a></div>
+  <div id="mc-troisieme" style="margin-top:14px"></div>
+  <div class="marcador" id="m-troisieme"></div>
+</section>
+
+<section class="card" id="journee">
+  <div class="kicker">4 · En contexto</div>
+  <h2 class="h2" lang="fr">La journée de <em>Léa</em></h2>
+  <p>Lee la historia de Léa y conjuga cada verbo en presente. Fíjate bien en quién hace la acción: <span lang="fr">elle, nous, ils</span>. Cuando termines, pulsa «Revisar»: las respuestas correctas se ponen en verde y puedes corregir las demás todas las veces que quieras.</p>
+  <div class="texto" lang="fr" id="texto"></div>
+  <div class="fila"><button class="btn" id="revisar">Revisar</button><button class="btn borde" id="escuchar-texto">🔊 Escuchar la historia</button><button class="btn borde" id="ver-sol">Ver las soluciones</button></div>
+  <div class="marcador" id="m-texto"></div>
+</section>
+
+<section class="card" id="moi">
+  <div class="kicker">5 · Tu turno</div>
+  <h2 class="h2" lang="fr">Et <em>toi</em> ?</h2>
+  <p>Ahora cuenta tu propio día en cinco frases o más. Usa al menos cuatro verbos de esta lista, en la persona que necesites:</p>
+  <p class="fr" lang="fr" style="text-align:center"><b>dormir</b> · <b>partir</b> · <b>sortir</b> · <b>prendre</b> · <b>attendre</b> · <b>répondre</b> · <b>finir</b> · <b>choisir</b> · <b>vouloir</b> · <b>pouvoir</b> · <b>travailler</b> · <b>manger</b></p>
+  <div class="ojo" lang="fr">Pour commencer : <i>Le matin, je…</i> · <i>À midi, je…</i> · <i>L'après-midi, je…</i> · <i>Le soir, je…</i></div>
+  <textarea id="mi-texto" lang="fr" placeholder="Le matin, je…"></textarea>
+  <div class="contador" id="usados"></div>
+  <div class="fila"><button class="btn gold" id="copiar">Copiar mi texto para enviarlo</button><span id="copiado" style="color:var(--em2);font-weight:700"></span></div>
+</section>
+
+</main>
+<canvas id="confeti"></canvas>
+<script>
+const $ = s => document.querySelector(s);
+const CLAVE = 'a1-ma-journee'; const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const LS = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+function hablar(t){ if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .85;
+  const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); }
+const norm = s => s.trim().toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ');
+const sinAcentos = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+/* 1 · Poema */
+const VERSOS = ['Toi, si appliquée, qui savais déjà tant,','tu avances à chaque cours, tranquillement ;','et je souris toujours en voyant ton décor :','un pont, une campagne, un château… et encore !','Des jardins médiévaux derrière ton écran :','avec toi, chaque cours est un voyage charmant.'];
+$('#versos').innerHTML = VERSOS.map((v,i) => `<div class="verso"><button class="son" data-v="${i}" aria-label="Escuchar el verso">🔊</button><span class="fr" lang="fr">${v}</span></div>`).join('');
+document.querySelectorAll('.son').forEach(b => b.onclick = () => hablar(VERSOS[b.dataset.v]));
+$('#leer-todo').onclick = () => hablar(VERSOS.join(' '));
+
+/* 2 y 3 · Elegir la forma correcta */
+const R = {};
+function mc(id, items){
+  const caja = $('#mc-' + id); let bien = 0, hechas = 0;
+  caja.innerHTML = items.map((it,i) => `<div class="mc"><div class="fr" lang="fr">${it[0].replace('___','<b>___</b>')}</div><div class="opciones" data-i="${i}">${it[2].map(o => `<button lang="fr">${o}</button>`).join('')}</div><div class="fb" style="text-align:left;min-height:0"></div></div>`).join('');
+  caja.querySelectorAll('.opciones').forEach(op => {
+    const it = items[op.dataset.i]; let primera = true;
+    op.querySelectorAll('button').forEach(b => b.onclick = () => {
+      if (op.dataset.listo) return;
+      const fb = op.nextElementSibling;
+      if (b.textContent === it[1]){ b.classList.add('ok'); op.dataset.listo = 1; hablar(it[0].replace('___', it[1]));
+        if (primera) bien++; hechas++; fb.innerHTML = '<span class="bien">¡Bien!</span> ' + (it[3] || '');
+        $('#m-' + id).textContent = hechas === items.length ? `${bien} de ${items.length} a la primera` : '';
+        if (hechas === items.length){ R[id] = { bien, total: items.length }; guarda(id); if (bien === items.length) confeti(); }
+      } else { b.classList.add('ko'); primera = false; fb.innerHTML = '<span class="mal">Casi.</span> ' + (it[4] || 'Mira otra vez la tabla y prueba de nuevo.'); }
+    });
+  });
+}
+mc('repaso', [
+  ['Je ___ mes devoirs.', 'finis', ['finis','finit','finissons'], 'Con je, -is.'],
+  ['Nous ___ un restaurant.', 'choisissons', ['choisons','choisissons','choisissez'], 'En el plural aparece -iss-.'],
+  ['Elle ___ toujours ses examens.', 'réussit', ['réussis','réussit','réussissent'], 'Con il o elle, -it.'],
+  ['Mes enfants ___ vite !', 'grandissent', ['grandent','grandit','grandissent'], 'Con ils, -issent.'],
+  ['Vous ___ à quelle heure ?', 'finissez', ['finissez','finez','finis'], 'Con vous, -issez.']
+]);
+mc('troisieme', [
+  ['Je ___ à huit heures.', 'pars', ['part','pars','partons'], 'Con je, -s; la t de la base se va.'],
+  ['Nous ___ huit heures par nuit.', 'dormons', ['dorons','dormons','dorment'], 'En el plural vuelve la m de la base.'],
+  ['Il ___ le bus.', 'attend', ['attend','attendt','attends'], 'Con il, la base sola: no se añade nada.'],
+  ['Ils ___ un café.', 'prennent', ['prendent','prenent','prennent'], 'Ils prennent, con doble n.'],
+  ['Tu ___ venir ce soir ?', 'veux', ['veut','veux','voulez'], 'Con tu, -x.'],
+  ['Vous ___ répéter, s\'il vous plaît ?', 'pouvez', ['pouvez','peuvez','peux'], 'Nous pouvons, vous pouvez: la base vuelve a pouv-.']
+]);
+
+/* 4 · Texto en contexto */
+const TEXTO = [
+  ['Le matin, Léa ', 'dormir', 'dort', ' jusqu\'à sept heures. Elle '],
+  ['', 'prendre', 'prend', ' un café et elle '],
+  ['', 'partir', 'part', ' au travail à huit heures. À l\'arrêt, elle '],
+  ['', 'attendre', 'attend', ' le bus avec son voisin. Au bureau, Léa et ses collègues '],
+  ['', 'travailler', 'travaillent', ' beaucoup. Ils '],
+  ['', 'répondre', 'répondent', ' aux messages et ils '],
+  ['', 'finir', 'finissent', ' un grand projet. À midi, Léa dit à son amie Chloé : « Nous '],
+  ['', 'choisir', 'choisissons', ' un petit restaurant ? » Elles '],
+  ['', 'manger', 'mangent', ' une salade au soleil. Le soir, Léa '],
+  ['', 'sortir', 'sort', ' avec ses amis. Ils '],
+  ['', 'vouloir', 'veulent', ' voir un film, mais ils ne '],
+  ['', 'pouvoir', 'peuvent', ' pas : il n\'y a plus de places ! Alors, ils '],
+  ['', 'prendre', 'prennent', ' un dessert ensemble et Léa '],
+  ['', 'rentrer', 'rentre', ' chez elle, contente. Et toi, tu '],
+  ['', 'dormir', 'dors', ' bien après une journée comme ça ?']
+];
+$('#texto').innerHTML = TEXTO.map((t,i) => `${t[0]}<input data-i="${i}" autocomplete="off" spellcheck="false" aria-label="${t[1]}"> <small>(${t[1]})</small>${t[3]}`).join('');
+const inputs = [...document.querySelectorAll('#texto input')];
+inputs.forEach(inp => inp.addEventListener('input', () => inp.classList.remove('ok','ko')));
+$('#revisar').onclick = () => {
+  let bien = 0, acentos = 0;
+  inputs.forEach(inp => { const r = TEXTO[inp.dataset.i][2], v = norm(inp.value);
+    if (v === r){ inp.classList.add('ok'); inp.classList.remove('ko'); bien++; }
+    else if (v && sinAcentos(v) === sinAcentos(r)){ inp.classList.add('ko'); acentos++; }
+    else { inp.classList.toggle('ko', !!v); } });
+  $('#m-texto').textContent = `${bien} de ${inputs.length} correctas` + (acentos ? ` · revisa el acento en ${acentos}` : '') + (bien === inputs.length ? ' · ¡excelente!' : '');
+  R.texto = { bien, total: inputs.length }; guarda('texto'); if (bien === inputs.length) confeti();
+};
+$('#ver-sol').onclick = () => { if (!confirm('¿Ver todas las soluciones? Intenta primero completar el texto.')) return;
+  inputs.forEach(inp => { inp.value = TEXTO[inp.dataset.i][2]; inp.classList.add('ok'); inp.classList.remove('ko'); }); $('#m-texto').textContent = 'Estas son las soluciones. Léelas en voz alta.'; };
+$('#escuchar-texto').onclick = () => hablar(TEXTO.map(t => t[0] + t[2] + t[3]).join(''));
+
+/* 5 · Producción */
+const VERBOS = { dormir:/\b(dors|dort|dormons|dormez|dorment)\b/, partir:/\b(pars|part|partons|partez|partent)\b/, sortir:/\b(sors|sort|sortons|sortez|sortent)\b/,
+  prendre:/\b(prends|prend|prenons|prenez|prennent)\b/, attendre:/\b(attends|attend|attendons|attendez|attendent)\b/, répondre:/\b(réponds|répond|répondons|répondez|répondent)\b/,
+  finir:/\b(finis|finit|finissons|finissez|finissent)\b/, choisir:/\b(choisis|choisit|choisissons|choisissez|choisissent)\b/, vouloir:/\b(veux|veut|voulons|voulez|veulent)\b/,
+  pouvoir:/\b(peux|peut|pouvons|pouvez|peuvent)\b/, travailler:/\b(travaille|travailles|travaillons|travaillez|travaillent)\b/, manger:/\b(mange|manges|mangeons|mangez|mangent)\b/ };
+function cuenta(){ const t = $('#mi-texto').value.toLowerCase(); const usados = Object.keys(VERBOS).filter(k => VERBOS[k].test(t));
+  $('#usados').innerHTML = Object.keys(VERBOS).map(k => `<span class="${usados.includes(k) ? 'ok' : ''}" lang="fr">${k}</span>`).join('');
+  LS.set('a1-ma-journee-texto', $('#mi-texto').value); return usados.length; }
+$('#mi-texto').value = LS.get('a1-ma-journee-texto') || '';
+$('#mi-texto').addEventListener('input', cuenta); cuenta();
+$('#copiar').onclick = async () => { try { await navigator.clipboard.writeText($('#mi-texto').value); $('#copiado').textContent = 'Copiado. Pégalo en WhatsApp para enviármelo.'; } catch(e){ $('#mi-texto').select(); $('#copiado').textContent = 'Selecciona el texto y cópialo.'; }
+  R.produccion = { bien: cuenta(), total: 4 }; guarda('produccion'); };
+
+/* Guardar el avance */
+async function guarda(id){ const r = R[id]; if (!r || !sb) return; try { const s = (await sb.auth.getSession()).data.session; if (!s) return;
+  await sb.from('fichas_avance').upsert({ estudiante_id: s.user.id, clave: CLAVE, ficha: 'ma-journee', ejercicio: id, bien: r.bien, total: r.total,
+    texto: id === 'produccion' ? $('#mi-texto').value.slice(0, 2000) : null, actualizado: new Date().toISOString() }, { onConflict: 'estudiante_id,clave,ficha,ejercicio' }); } catch(e){} }
+
+/* Confeti */
+function confeti(){ const c = $('#confeti'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const P = Array.from({length:120}, () => ({x:Math.random()*c.width, y:-20-Math.random()*c.height*.4, r:4+Math.random()*5, v:2+Math.random()*3, a:Math.random()*6, c:['#0d7f57','#a5824a','#e3c98f','#2e6f95'][Math.floor(Math.random()*4)]}));
+  let n = 0; (function f(){ x.clearRect(0,0,c.width,c.height); P.forEach(p => { p.y += p.v; p.a += .1; x.fillStyle = p.c; x.fillRect(p.x + Math.sin(p.a)*8, p.y, p.r, p.r*1.6); }); if (++n < 160) requestAnimationFrame(f); else x.clearRect(0,0,c.width,c.height); })(); }
+</script>
+</body>
+</html>
