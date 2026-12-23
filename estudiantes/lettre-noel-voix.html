@@ -218,11 +218,11 @@ const PERSO_ES = (Array.isArray(CARTA.pe) ? CARTA.pe : []).slice(0, 7).map(x => 
    consonante. */
 const FRASES = [];
 function frase2(versos, es, salto){ FRASES.push({ versos, med: versos.map(() => 12), es, salto: !!salto }); }
-frase2([(FEM ? 'Chère ' : 'Cher ') + (NOM || (FEM ? 'élève' : 'élève')) + ',', 'Voici revenu le temps des lumières,', 'des vœux sincères et des joies familières ;'],
+frase2([(FEM ? 'Chère ' : 'Cher ') + (NOM || (FEM ? 'élève' : 'élève')) + ',', 'Voici revenu le temps des lumières,', 'des vœux sincères et des joies familières ;'],
   (FEM ? 'Querida ' : 'Querido ') + (NOM || 'alumno') + ': vuelve el tiempo de las luces, de los deseos sinceros y de las alegrías de siempre;');
 frase2(['avant que l’année ne tourne la page,', 'je t’écris ces mots comme un doux message.'],
   'antes de que el año pase la página, te escribo estas palabras como un dulce mensaje.');
-frase2(['Merci pour ta confiance et pour ta constance,', 'pour chaque effort fait_avec persévérance ;'],
+frase2(['Merci pour ta confiance et pour ta constance,', 'pour chaque effort fait_avec persévérance ;'],
   'Gracias por tu confianza y por tu constancia, por cada esfuerzo hecho con perseverancia;', true);
 frase2(['merci pour ta bonne humeur, ta gentillesse,', 'qui font de nos rencontres une vraie richesse.'],
   'gracias por tu buen humor y tu amabilidad, que hacen de nuestros encuentros una verdadera riqueza.');
@@ -232,11 +232,11 @@ frase2(['me rend fier de toi et de ce beau chemin', 'que nous traçons_ensemble,
   'me llena de orgullo por ti y por este hermoso camino que trazamos juntos, de la mano.');
 for (let k = 0; k + 1 < PERSO.length; k += 2)
   frase2([PERSO[k], PERSO[k + 1]], PERSO_ES[k / 2] || '', k === 0);
-frase2(['Mais par-delà la grammaire et les‿accents,', 'ce qui me touche, c’est ton cœur bienveillant ;'],
+frase2(['Mais par-delà la grammaire et les‿accents,', 'ce qui me touche, c’est ton cœur bienveillant ;'],
   'Pero más allá de la gramática y de los acentos, lo que me conmueve es tu buen corazón;', true);
 frase2(['ta curiosité, ta sensibilité', 'donnent_à nos rencontres toute leur beauté.'],
   'tu curiosidad y tu sensibilidad dan a nuestros encuentros toda su belleza.');
-frase2(['Que ces fêtes t’apportent la paix, la douceur,', 'le temps de réfléchir et de semer le bonheur ;'],
+frase2(['Que ces fêtes t’apportent la paix, la douceur,', 'le temps de réfléchir et de semer le bonheur ;'],
   'Que estas fiestas te traigan la paz y la dulzura, tiempo para reflexionar y para sembrar felicidad;', true);
 frase2(['que ta maison s’emplisse de rires_et d’amour,', 'de la chaleur des tiens, la nuit comme le jour.'],
   'que tu casa se llene de risas y de amor, del calor de los tuyos, de noche como de día.');
@@ -248,7 +248,7 @@ if (CARTA.pv === 1)
 else
   frase2(['J’ai hâte de te retrouver en janvier,', 'pour reprendre ensemble ce beau chemin tracé.'],
     'Tengo muchas ganas de verte en enero, para retomar juntos este bonito camino.', true);
-frase2(['Joyeux Noël et très belle année 2027 !', 'De tout cœur,', 'Miguel'],
+frase2(['Joyeux Noël et très belle année 2027 !', 'De tout cœur,', 'Miguel'],
   '¡Feliz Navidad y muy feliz año 2027! De todo corazón, Miguel.', true);
 const ITEM_ENTERA = 'La lettre entière';
 function itemDe(i){ return 'Frase ' + String(i + 1).padStart(2, '0'); }
