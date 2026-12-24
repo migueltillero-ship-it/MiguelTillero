@@ -382,6 +382,31 @@ h1, h2, h3 { font-family: var(--at-font-display); }
 .sec-btn:focus-visible, .btn:focus-visible, .btn-claro:focus-visible, .btn-borde:focus-visible,
 .material:focus-visible, select:focus-visible { outline-color: var(--at-gold-ink); }
 .panel-curso .btn-borde:focus-visible, .panel-curso .btn-claro:focus-visible { outline-color: var(--at-gold-soft); }
+
+/* Prueba de ubicación: los campos con la misma piel que el resto del sitio. */
+.form-ubicacion { display:grid; gap:1.1rem; max-width:34rem; }
+.form-ubicacion > label, .form-ubicacion .ub-etiqueta { display:grid; gap:0.45rem; font-family:var(--at-font-body); font-size:0.98rem; font-weight:600; color:var(--text-dark); }
+.form-ubicacion .ub-campo { display:grid; gap:0.45rem; }
+.form-ubicacion select, .form-ubicacion input[type="text"], .form-ubicacion textarea {
+  width:100%; min-height:48px; padding:0.75rem 0.95rem; border:1.5px solid var(--border); border-radius:12px;
+  background:#fff; color:var(--text-dark); font-family:var(--at-font-body); font-size:1rem; font-weight:400; line-height:1.5;
+  transition:border-color .2s, box-shadow .2s; }
+.form-ubicacion select { appearance:none; -webkit-appearance:none; padding-right:2.6rem; cursor:pointer;
+  background-image:linear-gradient(45deg, transparent 50%, var(--at-gold-ink) 50%), linear-gradient(135deg, var(--at-gold-ink) 50%, transparent 50%);
+  background-position:calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size:6px 6px; background-repeat:no-repeat; }
+.form-ubicacion textarea { min-height:96px; resize:vertical; }
+.form-ubicacion input::placeholder, .form-ubicacion textarea::placeholder { color:#6b6457; font-family:var(--at-font-body); opacity:1; }
+.form-ubicacion select:hover, .form-ubicacion input[type="text"]:hover, .form-ubicacion textarea:hover { border-color:rgba(165,130,74,0.6); }
+.form-ubicacion select:focus, .form-ubicacion input[type="text"]:focus, .form-ubicacion textarea:focus {
+  outline:none; border-color:var(--accent-green); box-shadow:0 0 0 3px rgba(11,43,32,0.12); }
+.ub-archivo { position:relative; display:flex; align-items:center; gap:0.9rem; flex-wrap:wrap; min-height:48px;
+  padding:0.45rem 0.6rem; border:1.5px dashed var(--border); border-radius:12px; background:#fff; cursor:pointer; font-weight:400; }
+.ub-archivo input[type="file"] { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+.ub-archivo-btn { display:inline-block; padding:0.55rem 1.1rem; border-radius:999px; background:var(--accent-green); color:#fff;
+  font-family:var(--at-font-body); font-size:0.9rem; font-weight:600; letter-spacing:.02em; }
+.ub-archivo-nombre { color:var(--text-light); font-size:0.95rem; overflow-wrap:anywhere; }
+.ub-archivo:hover { border-color:rgba(165,130,74,0.6); }
+.ub-archivo:focus-within { border-color:var(--accent-green); box-shadow:0 0 0 3px rgba(11,43,32,0.12); }
 </style>
 </head>
 <body>
@@ -433,9 +458,9 @@ h1, h2, h3 { font-family: var(--at-font-display); }
                    target="_blank" rel="noopener">Hacer la prueba (TV5MONDE) ↗</a>
             </p>
             <div id="ubicacion-hecha" class="msg ok" style="display:none;"></div>
-            <form id="form-ubicacion" style="display:grid; gap:0.9rem; max-width:34rem;">
+            <form id="form-ubicacion" class="form-ubicacion">
                 <label>Nivel que te dio la prueba
-                    <select id="ub-nivel" required style="width:100%">
+                    <select id="ub-nivel" required>
                         <option value="">Elige…</option>
                         <option value="A1">A1 · principiante</option>
                         <option value="A2">A2 · elemental</option>
@@ -447,13 +472,18 @@ h1, h2, h3 { font-family: var(--at-font-display); }
                     </select>
                 </label>
                 <label>Puntaje, si te lo dio
-                    <input type="text" id="ub-puntaje" placeholder="Por ejemplo, 212/699" style="width:100%">
+                    <input type="text" id="ub-puntaje" placeholder="Por ejemplo, 212/699">
                 </label>
-                <label>Captura de pantalla del resultado
-                    <input type="file" id="ub-captura" accept="image/*,application/pdf" style="width:100%">
-                </label>
+                <div class="ub-campo">
+                    <span class="ub-etiqueta">Captura de pantalla del resultado</span>
+                    <label class="ub-archivo" for="ub-captura">
+                        <input type="file" id="ub-captura" accept="image/*,application/pdf">
+                        <span class="ub-archivo-btn">Elegir archivo</span>
+                        <span class="ub-archivo-nombre" id="ub-captura-nombre">Ningún archivo elegido</span>
+                    </label>
+                </div>
                 <label>¿Quieres contarme algo de cómo te fue?
-                    <textarea id="ub-comentario" rows="2" style="width:100%"
+                    <textarea id="ub-comentario" rows="3"
                         placeholder="Opcional: qué se te hizo difícil, qué te sorprendió…"></textarea>
                 </label>
                 <div id="ub-msg"></div>
@@ -976,13 +1006,17 @@ async function cargarMateriales(grupo) {
 
 /* La tarjeta se dibuja aparte porque hace falta en dos sitios: el repositorio
    del curso y la pantalla de quien todavía no tiene grupo. */
+/* Los títulos llevan a veces un guion largo («Les verbes — para imprimir»);
+   en pantalla se muestra con dos puntos, que se lee más limpio. */
+function sinGuionLargo(t) { return String(t || '').replace(/\s+[—–]\s+/g, ': '); }
+
 function tarjetaMaterial(m, unidadHoy) {
     const esActual = m.unidad && (unidadHoy || '').includes(m.unidad.replace(/Unité\s*/, '').split('-')[0].trim());
     return `<a class="material cat-${esc(m.categoria)}${esActual ? ' actual' : ''}" href="${esc(m.url)}" target="_blank" rel="noopener">
         <span class="mat-ico"><i class="fa-solid ${ICONO_MATERIAL[m.categoria] || 'fa-file-lines'}"></i></span>
         <div>
             <span class="cat">${esc(CATEGORIA[m.categoria] || m.categoria)}${m.unidad ? ' · ' + esc(m.unidad) : ''}${esActual ? ' · ahora' : ''}</span>
-            <div class="tit">${esc(m.titulo)}</div>
+            <div class="tit">${esc(sinGuionLargo(m.titulo))}</div>
             ${m.descripcion ? `<div class="des">${esc(m.descripcion)}</div>` : ''}
         </div>
     </a>`;
@@ -999,6 +1033,14 @@ const EMAILJS_SERVICE  = 'service_uv779js';
 const EMAILJS_TEMPLATE = 'template_sp4hl5f';
 const EMAILJS_KEY      = '7FPd-e34G4AgVK5YA';
 try { emailjs.init(EMAILJS_KEY); } catch (e) {}
+
+// El nombre del archivo elegido, en español, junto al botón.
+document.addEventListener('change', ev => {
+    if (!ev.target || ev.target.id !== 'ub-captura') return;
+    const f = ev.target.files && ev.target.files[0];
+    const n = document.getElementById('ub-captura-nombre');
+    if (n) n.textContent = f ? f.name : 'Ningún archivo elegido';
+});
 
 const NIVEL_LARGO = { A1:'A1 · principiante', A2:'A2 · elemental', B1:'B1 · intermedio',
     B2:'B2 · intermedio alto', C1:'C1 · avanzado', C2:'C2 · superior',
