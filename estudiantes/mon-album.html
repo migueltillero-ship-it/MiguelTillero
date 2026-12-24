@@ -10,7 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../assets/js/supabase-config.js?v=1790500000"></script>
-<script src="../assets/js/exigir-sesion.js?v=3"></script>
+<script>
+/* La cortina de sesión, salvo en el álbum de ejemplo (?muestra=1), que no lleva datos de nadie. */
+if (new URLSearchParams(location.search).get('muestra') !== '1') document.write('<script src="../assets/js/exigir-sesion.js?v=3"><\/script>');
+</script>
 <style>
 /* ===========================================================================
    MON ALBUM DE RÉUSSITES · el álbum de logros y la progresión de competencias
@@ -70,7 +73,7 @@ p{margin:.5rem 0}
 .bloque{margin-top:26px}
 .bloque>h3{font-size:1.55rem;color:var(--em);display:flex;align-items:baseline;gap:.6rem;border-bottom:1px solid rgba(165,130,74,.35);padding-bottom:.35rem}
 .bloque>h3 small{font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--goldink)}
-.paginas{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:14px}
+.paginas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:14px;margin-top:14px}
 .desc{position:relative;border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
 .desc.consolidado{border-color:rgba(165,130,74,.7);background:linear-gradient(180deg,#fffaf0,#fff)}
 .desc.vacio{background:repeating-linear-gradient(135deg,#fdfcf9 0 10px,#f8f5ee 10px 20px);border-style:dashed}
@@ -101,7 +104,7 @@ p{margin:.5rem 0}
 .dia{display:grid;grid-template-columns:120px 1fr;gap:14px;margin-top:14px}
 .dia>.f{font-family:var(--display);font-size:1.15rem;color:var(--goldink);text-align:right;padding-top:10px;line-height:1.2}
 .dia>.f small{display:block;font-family:var(--sans);font-size:.72rem;color:var(--muted)}
-.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}
 .tarjeta{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;
   background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:.2s}
 .tarjeta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,45,32,.12);border-color:rgba(165,130,74,.6)}
@@ -387,7 +390,7 @@ function opcionesDescriptores(nombre, marcados) {
     + '</div></details>').join('');
 }
 function panelClase() {
-  return '<section class="docente" id="p-clase"><h3>Añadir un logro de clase</h3><p class="aviso just">Lo que felicitas en clase también entra al álbum, con tu sello de validación. Por ejemplo: «Leyó en voz alta tres estrofas de su carta cuidando las nasales y las silbantes».</p>'
+  return '<section class="docente" id="p-clase"><h3>Añadir un logro de clase</h3><p class="aviso just">Lo que felicitas en clase también entra al álbum, con tu sello de validación. Por ejemplo: «Lectura en voz alta de tres estrofas de tu carta de Navidad». El alumno lo lee en su álbum, así que conviene escribirlo pensando en él.</p>'
     + '<div class="rejilla"><label style="grid-column:1/-1">Qué logró<input id="lc-titulo" maxlength="200"></label><label>Fecha<input type="date" id="lc-fecha" value="' + hoy + '"></label></div>'
     + '<label style="margin-top:8px">Nota (opcional, la ve el alumno)<textarea id="lc-nota" style="min-height:70px"></textarea></label>'
     + '<div style="margin-top:8px;font-size:.78rem;font-weight:700;color:var(--muted)">Competencias que demuestra</div>' + opcionesDescriptores('lc-d')
@@ -543,10 +546,17 @@ document.addEventListener('click', async e => {
 window.addEventListener('hashchange', () => { pintar(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} });
 
 async function cargar(mantener) {
-  if (!sb) { $('#hoja').innerHTML = '<p class="aviso">La plataforma no está disponible en este momento.</p>'; return; }
-  const { data: ses } = await sb.auth.getSession();
-  if (!ses || !ses.session) { $('#hoja').innerHTML = '<p class="aviso">Entra con tu cuenta para ver tu álbum.</p>'; return; }
-  const { data, error } = await sb.rpc('album_de', ID ? { p_estudiante: ID } : {});
+  if (!sb && qs.get('muestra') !== '1') { $('#hoja').innerHTML = '<p class="aviso">La plataforma no está disponible en este momento.</p>'; return; }
+  // ?muestra=1: un álbum de ejemplo con datos inventados, para revisar el diseño (sobre todo en el celular) sin cuenta.
+  const MUESTRA = qs.get('muestra') === '1';
+  let data, error;
+  if (MUESTRA) {
+    try { data = await (await fetch('../pruebas-navegador/album-muestra.json', { cache: 'no-store' })).json(); } catch (e) { error = e; }
+  } else {
+    const { data: ses } = await sb.auth.getSession();
+    if (!ses || !ses.session) { $('#hoja').innerHTML = '<p class="aviso">Entra con tu cuenta para ver tu álbum.</p>'; return; }
+    ({ data, error } = await sb.rpc('album_de', ID ? { p_estudiante: ID } : {}));
+  }
   if (error || !data || data.error) { $('#hoja').innerHTML = '<p class="aviso">No pudimos abrir el álbum' + (data && data.error === 'sin permiso' ? ': este álbum no es tuyo.' : '. Vuelve a intentarlo en un momento.') + '</p>'; return; }
   D = data;
   if (!mantener) nivelSel = D.estudiante.nivel || 'A1';

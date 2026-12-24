@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Vista de celular · pruebas</title>
+<style>
+/* Marco de un celular (390 × 844, como un teléfono actual) para revisar una página del sitio
+   tal como la verá un alumno. Uso: movil.html?u=../estudiantes/mon-album.html%3Fmuestra%3D1 */
+body{margin:0;min-height:100vh;display:flex;gap:28px;align-items:flex-start;justify-content:center;padding:20px;background:#2b3a34;font-family:system-ui,sans-serif;color:#eee}
+.tel{width:390px;height:844px;border-radius:44px;border:12px solid #111;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5);flex:0 0 auto}
+iframe{width:390px;height:844px;border:0;display:block}
+p{font-size:13px}
+</style>
+</head>
+<body>
+<div class="tel"><iframe id="f" title="Vista de celular"></iframe></div>
+<script>
+const u = new URLSearchParams(location.search).get('u') || '../estudiantes/mon-album.html?muestra=1';
+if (/^\.\.\/[\w\/.-]+\.html([?#][\w=&%#.-]*)?$/.test(u)) document.getElementById('f').src = u;
+</script>
+</body>
+</html>
