@@ -21,7 +21,7 @@
 <link rel="preload" as="image" href="../estudiantes/img/noel/cachet.png">
 <link rel="stylesheet" href="../assets/css/atelier-tokens.css">
 <style>
-/* Carta de Navidad para don Alfredo, en prosa y en español. Misma puesta en
+/* Carta de Navidad para don Alfredo, en verso y en español. Misma puesta en
    escena que las demás cartas (sobre, pliego, noche que cae al leer), en tonos
    de madera y brasa. Música original, sintetizada con Web Audio. */
 :root{
@@ -346,28 +346,100 @@ body:not(.flou) .inviter{opacity:1}
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
-/* 1 · El texto de la carta, párrafo a párrafo. */
+/* 1 · La carta en versos alejandrinos (7 + 7) en pareados. */
 var G=[],CIERRE,FIRMA_NOMBRE='Miguel Tillero';
 function par(cls){var p={cls:cls||'t',f:[].slice.call(arguments,1)};G.push(p);return p;}
 function strophe(){var p={cls:'st',f:[].slice.call(arguments).filter(Boolean)};if(p.f.length)G.push(p);return p;}
 
 par('salut',"Estimado don Alfredo:");
-par('t',"En su casa, cuando llega alguien querido, usted arrima al fuego un puñado de hojas de trueno y la chimenea entera rompe a tronar como un castillo de feria. A mí me recibió así, y es un privilegio que guardo entre los mejores recuerdos de esta tierra.");
+strophe("Usted echó unas hojas encima de la brasa,",
+        "y aquello fue un estruendo de feria en plena casa.",
+        "Yo acababa de entrar, y entendí en ese instante",
+        "que usted recibe así: con fuego por delante.");
 par('foto', "01-hojas-de-trueno", "Las hojas de trueno, en su chimenea", 562, 1000);
-par('t',"Guardo otro. La noche del Grito me prestó su propia indumentaria; subí las escaleras de su casa, sonaron las campanadas y di el grito patrio como si lo hubiera aprendido de niño. Soy venezolano, y esa noche me sentí completamente mexicano. Se lo debo a usted.");
-par('t',"En San Nicolás, el barrio que su familia ayudó a fundar, es difícil no encontrárselo en plena faena. Usted recoge la basura que otros dejan. Se sube a una escalera de más de tres metros para colgar un letrero que recuerda a los vecinos las normas del buen vivir, y al pie pone su propio teléfono, por si alguien lo necesita. A quien va de salida le da un aventón, y a las señoras mayores las acerca hasta donde haga falta. Desde que llegó la cuatrimoto, además, lo oímos venir de lejos, con el parlante y las rancheras, y da gusto verlo tan contento.");
-par('t',"También le agradezco los ratos sencillos: el café en su casa; sus visitas a las cabañas, donde siempre llega a aportar algo; los paseos a Cruztón en busca de buen posh; aquel día en El Jobo, cuando acabé colgado de una cuerda y muerto de risa. Sobre el posh no pienso litigar. Usted sostiene que es una bebida milagrosa y ofrece como prueba su receta con manzanas fermentadas. Probada la prueba, doy el hecho por acreditado.");
-par('t',"En esas conversaciones me ha ido contando su vida, y yo la he escuchado con la atención que merece un hombre de leyes que conoce el peso de cada palabra. Así supe de los juzgados y de las asociaciones que lo eligieron su presidente, de las carreras y del Huesudo, que ya tiene sucesor, y de aquella purificadora cuya agua ganó el primer premio de la región. Hasta las grutas del Mamut y el Arcotete se disfrutan dos veces: cuando usted se las describe a sus huéspedes y cuando uno va por fin a verlas.");
-par('t',"Pero es al hablar de los suyos cuando se le iluminan los ojos. A doña Patty la nombra con un orgullo que no disimula: la conoció precisamente en un juzgado, es mujer emprendedora e independiente, y ha recorrido más países de los que yo sabría señalar en un mapa. Cuando usted cuenta esos viajes, y las experiencias increíbles que han tenido, quien lo escucha termina viajando también.");
-par('t',"Con ese mismo orgullo habla de Eric, que se fue muy joven a la Argentina a convertir en oficio la pasión que heredó de usted; de Laura, que abrió su propio camino en Tuxtla; de los nietos; de su señora madre, que fundó una escuela y cuyo retrato preside la sala; y de Cielo, su hermana, la artista de la familia, que pinta sus propios cuadros.");
+strophe("No conozco otra puerta que se abra de ese modo.",
+        "Entré como un extraño y me quedé con todo:",
+        "con el fuego, la mesa, la voz y la madera,",
+        "y con la certidumbre de que allí hay quien me espera.");
+strophe("La noche de la patria me prestó usted su traje;",
+        "subí por su escalera, di el grito con coraje,",
+        "sonaron las campanas, y yo, venezolano,",
+        "me supe mexicano por obra de su mano.");
+strophe("Su familia fundó el barrio, y su raíz",
+        "se le nota en el modo de cuidarlo, feliz:",
+        "recoge la basura que otros dejan tirada,",
+        "y se sube a tres metros sin que le cueste nada",
+        "para colgarle al barrio las normas del buen trato",
+        "y al pie dejar su número, para auxilio inmediato.");
+strophe("Al que va de salida le ofrece un aventón,",
+        "sin preguntarle el nombre ni pedirle razón;",
+        "y a la señora grande que sube con su carga",
+        "le acorta la subida, que a su edad se hace larga.");
+strophe("La vida le cambió desde la cuatrimoto:",
+        "anda de arriba abajo con su alegre alboroto,",
+        "el parlante encendido, las rancheras al aire,",
+        "y es un gusto mirarlo conducir con donaire.");
+strophe("Le agradezco el café, la charla de las tardes,",
+        "sus visitas aquí, que aportan sin alardes,",
+        "y aquel día en El Jobo, que se volvió una fiesta,",
+        "conmigo en una cuerda y la sonrisa puesta,",
+        "mientras usted, abajo, mandaba la maniobra",
+        "con la voz que no duda y el gesto que no sobra.");
+par('foto', "03-la-cuerda", "El Jobo", 1329, 1020);
+par('foto', "04-el-jobo", "", 870, 867);
+strophe("Sobre el posh, que buscamos los dos hasta Cruztón,",
+        "alega usted milagro, y yo no hago objeción:",
+        "su receta es la prueba. Probada, dicto el fallo:",
+        "doy el hecho por cierto, y en lo demás me callo.");
+strophe("En tantas sobremesas me ha contado su vida",
+        "con la palabra justa y la frase medida:",
+        "supe de los juzgados y su voz elocuente,",
+        "que en más de una asamblea lo volvió presidente;");
+strophe("y supe de carreras, del rugir del motor,",
+        "del Huesudo, que tiene un digno sucesor,",
+        "y de su agua, tratada con ciencia y con cuidado,",
+        "que ganó el primer premio por voto del jurado.");
+strophe("El huésped que pregunta se lleva un buen banquete:",
+        "las grutas del Mamut y luego el Arcotete,",
+        "tan bien contado todo que el viaje se disfruta",
+        "dos veces: al oírlo y al recorrer la ruta.");
+strophe("De doña Patty me habla con orgullo y alegría:",
+        "la vio por vez primera en un juzgado, un día;",
+        "mujer emprendedora, dueña de sí y viajera,",
+        "que ha recorrido el mundo frontera tras frontera.");
+strophe("Cuando cuenta sus viajes y todo lo vivido,",
+        "quien escucha se embarca: viaja por el oído.",
+        "Eric se fue muy joven camino de Argentina",
+        "y llevaba en la sangre su misma gasolina.");
+strophe("Hoy tiene un taller propio en Tuxtla, de alta gama,",
+        "y Laura, su salón: los dos, la misma llama.",
+        "Y luego están los nietos, que llegan como el viento",
+        "y se adueñan de todo sin pedir documento.");
+strophe("Preside aquella sala su madre, retratada,",
+        "la que fundó una escuela, de azul en la mirada;",
+        "y Cielo, que es su hermana, se entrega a la pintura,",
+        "y usted le da la mano con toda su ternura.");
 par('foto', "02-con-cielo", "Don Alfredo y Cielo", 972, 872);
-par('t',"Merecen mención aparte Moca, su Morisqueta, atleta de alto desempeño según dictamen de usted, que corre al lado de la camioneta adondequiera que vaya, y el señor Canelo, que entró a la casa siendo Canelito y ascendió por méritos propios, a fuerza de manotazos dignos del boxeador.");
-par('t',"Usted suele decir que quien tiene un amigo tiene un tesoro. El mío vive una cuadra más abajo de las cabañas. Gracias, don Alfredo, por el cariño, la confianza y el respeto.");
-par('t',"Brindemos, como diría usted, por el gusto de estar vivos y de poder compartir este momento. Que la Navidad lo encuentre junto al fuego, con buena salud y en la mejor compañía, y que el 2027 le traiga caminos nuevos para la cuatrimoto.");
+strophe("Moca, su Morisqueta, que usted declara atleta,",
+        "lo sigue a todas partes junto a la camioneta;",
+        "Canelo llegó a casa cuando era Canelito;",
+        "hoy es señor Canelo, y consta por escrito.");
+strophe("Usted dice a menudo que quien tiene un amigo",
+        "tiene un tesoro; y yo de eso soy buen testigo:",
+        "el mío vive cerca, solo una cuadra abajo,",
+        "y no hay día en que no ande metido en un trabajo.");
+strophe("Gracias por el cariño, la confianza, el respeto,",
+        "y gracias, sobre todo, por su espíritu inquieto.",
+        "Brindemos por la vida, como diría usted,",
+        "y que nunca nos falte el buen posh ni la sed.");
+strophe("Que tenga Navidades al calor de su fuego,",
+        "con salud y los suyos, y en el alma, sosiego;",
+        "que el dos mil veintisiete le dé nuevos caminos",
+        "para la cuatrimoto, entre cerros y pinos.");
 CIERRE="Con admiración y afecto,";
 
 var UI={
-  ouvrir:'Abrir la carta',son:'Suba el volumen: tiene música ♪',tout:'Mostrar todo',relire:'Leerla otra vez',
+  ouvrir:'Abrir la carta',son:'Suba el volumen: tiene música',tout:'Mostrar todo',relire:'Leerla otra vez',
   coupe:'Quitar la música',remet:'Poner la música',titre:'Feliz Navidad',
   date:'San Cristóbal de Las Casas, 24 de diciembre de 2026',env:'<span class="rang">Para mi amigo</span>Don Alfredo'
 };
