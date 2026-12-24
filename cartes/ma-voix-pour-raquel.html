@@ -319,7 +319,6 @@ function aller(i){
   s.v.forEach(function(v){ h += '<span class="v">' + esc(v) + '</span>'; });
   if (ici === N - 1) h += '<span class="v cierre">' + esc(CIERRE) + '</span>';
   $('texte').innerHTML = h;
-  ajuster();
   $('compte').textContent = 'Estrofa ' + (ici + 1) + ' de ' + N;
   $('prog').style.width = (Object.keys(faites).length / N * 100) + '%';
   $('b-prec').disabled = ici === 0;
@@ -327,6 +326,7 @@ function aller(i){
   $('chrono').textContent = 'Toca el micrófono para grabar';
   $('prise').classList.remove('voir'); $('marque-ok').hidden = true; priseEnCours = null;
   montrer('e-strophe');
+  ajuster();
   lire(ici).then(function(v){
     if (!v || !v.blob) return;
     priseEnCours = v; afficherPrise(v.blob);
