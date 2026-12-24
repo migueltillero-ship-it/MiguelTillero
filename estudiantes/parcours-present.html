@@ -94,6 +94,7 @@ textarea{width:100%;min-height:220px;font:400 1.2rem/1.55 var(--display);padding
 .reco p{border-left:4px solid var(--gold);background:#fffaf0;border-radius:12px;padding:10px 14px;margin:8px 0;text-align:left}
 @media (max-width:640px){.tabla{grid-template-columns:1fr 1fr}.guia{grid-template-columns:1fr 1fr}}
 </style>
+<script src="../assets/js/volver.js"></script>
 </head>
 <body>
 <header class="hero"><div class="in">
@@ -216,7 +217,9 @@ function pintaChips(){
   const hechas = ETAPAS.filter(e => R[e.id]).length;
   $('#barra').style.width = (pos === 'balance' ? 100 : Math.round(hechas / ETAPAS.length * 100)) + '%';
 }
-function ir(p){ pos = p; guarda('pos', p); pintaChips(); pinta(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+/* Volver atrás: cada pantalla visitada se recuerda para poder regresar a ella (botón, flecha izquierda o gesto del teléfono). */
+const VOLVER = Volver.recorrido({ ir: p => ir(p, true), respaldo: () => pos !== 'inicio' ? 'inicio' : null });
+function ir(p, vuelta){ VOLVER.paso(pos, p, vuelta); pos = p; guarda('pos', p); pintaChips(); pinta(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
 /* ── Pantallas ────────────────────────────────────────────────────────── */
 function pinta(){
@@ -248,9 +251,11 @@ function pintaInicio(w){
 const junta = (pr, v) => pr.endsWith('’') ? pr + v : pr + ' ' + v;
 function pintaEjercicio(w, id){
   const D = EJ[id], et = ETAPAS.find(e => e.id === id);
-  let i = 0, bien = 0, respondido = false;
+  let i = 0, bien = 0, respondido = false; const antes = [];
   const siguienteEtapa = () => { const k = ETAPAS.findIndex(e => e.id === id), sig = ETAPAS[k + 1]; return sig.id === 'routine' ? 'routine' : sig.id + ':expl'; };
   function item(){
+    /* La pregunta anterior se puede repetir: se vuelve al puntaje que había antes de contestarla. */
+    antes[i] = bien; Volver.local(i > 0 ? () => { i--; bien = antes[i]; item(); } : null, 'Pregunta anterior');
     const it = D.items[i];
     const pregunta = D.tipo === 'escribir'
       ? `<div class="ej-pregunta" lang="fr" style="color:${et.c}">${esc(it[0])} <span style="opacity:.55">(${esc(it[1])})</span><small>Escribe solo el verbo conjugado</small></div>
@@ -288,6 +293,7 @@ function pintaEjercicio(w, id){
     }
   }
   function fin(){
+    Volver.local(() => { i = D.items.length - 1; bien = antes[i]; item(); }, 'Última pregunta');
     guardarEtapa(id, bien, D.items.length);
     const pct = Math.round(bien * 100 / D.items.length);
     w.innerHTML = `<section class="pant on"><div class="card" style="text-align:center">

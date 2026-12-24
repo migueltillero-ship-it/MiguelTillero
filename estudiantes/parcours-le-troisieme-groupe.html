@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Parcours · le troisième groupe · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=3"></script>
+<style>
+/* ===========================================================================
+   PARCOURS · LE TROISIÈME GROUPE · clase invertida, práctica y balance (A1)
+   ---------------------------------------------------------------------------
+   Misma identidad que «Parcours · les verbes en -er et en -ir». Explica el
+   tercer grupo por familias (partir, attendre, prendre, -oir y les grands:
+   être, avoir, aller, faire, dire), repasa las dos familias de -IR y cierra
+   con un reto de doce frases (se supera con diez). En la práctica, el primer
+   error da una pista y un segundo intento. El balance muestra lo resuelto a la
+   primera, los intentos, el camino con los verbos y una autoevaluación.
+   Resultados en fichas_avance (clave «a1-troisieme-groupe», ficha
+   «troisieme-groupe»; el texto guarda la historia de intentos en JSON).
+   =========================================================================== */
+:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--soft:#f3e8d2;
+  --er:#0d7f57;--ir:#2e6f95;--irr:#8c3b5a;--con:#a5824a;--ok:#0d7f57;--ko:#b4473a;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.6;
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed;min-height:100vh}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+.hero{position:relative;overflow:hidden;color:#f4efe2;padding:22px 16px 18px;
+  background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.in{max-width:900px;margin:0 auto;position:relative}
+.pill{display:inline-block;padding:.25rem .8rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;color:var(--gold2);letter-spacing:.18em;font-size:.66rem;font-weight:600;text-transform:uppercase}
+.hero h1{font-weight:300;font-size:clamp(1.8rem,5.5vw,2.7rem);margin:.35rem 0 0;color:#fff}
+.hero h1 em{color:var(--gold2)}
+.prog{position:sticky;top:0;z-index:5;background:rgba(238,244,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prog .in{padding:9px 16px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips span{flex:none;font-size:.74rem;font-weight:700;padding:.28rem .7rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.chips span{cursor:pointer}.chips span.on{background:var(--em);color:#fff;border-color:var(--em)}
+.chips span.hecha{background:#e3f1ea;color:var(--em2);border-color:rgba(13,127,87,.35)}
+.barra{height:6px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em2),var(--gold));transition:width .5s}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 70px}
+.pant{display:none;animation:entra .45s cubic-bezier(.2,.8,.2,1)}
+.pant.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid rgba(165,130,74,.38);border-radius:20px;padding:22px;box-shadow:0 14px 40px rgba(20,45,32,.10);margin-top:14px}
+.kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.h2{font-size:clamp(1.8rem,5vw,2.5rem);margin:.3rem 0 .6rem}
+.h2 em{color:var(--gold)}
+.card p{text-align:justify;margin:.5rem 0}
+.tabla{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tabla div{border-radius:14px;padding:10px 14px;background:#f7faf7;border:1px solid var(--line)}
+.tabla b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1.1;color:var(--c,var(--em))}
+.tabla span{font-size:.82rem;color:var(--muted)}
+.fr{font-family:var(--display);font-size:1.25rem}
+.fr b{color:var(--c,var(--em2))}
+.ojo{border-left:4px solid var(--gold);background:#fffaf0;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.btn{font:600 .95rem var(--sans);border:0;border-radius:999px;padding:.7rem 1.3rem;cursor:pointer;background:var(--em);color:#fff;display:inline-flex;align-items:center;gap:.4rem}
+.btn.gold{background:var(--gold)}
+.btn.borde{background:#fff;color:var(--em);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+/* ejercicio */
+.ej-num{text-align:center;color:var(--muted);font-weight:700;font-size:.85rem;letter-spacing:.12em}
+.ej-pregunta{text-align:center;font-family:var(--display);font-size:clamp(2.2rem,8vw,3.6rem);margin:10px 0 2px;line-height:1.1}
+.ej-pregunta small{display:block;font-family:var(--sans);font-size:.95rem;color:var(--muted);margin-top:6px}
+.ej-input{display:block;margin:16px auto 0;width:min(100%,420px);font:500 1.8rem var(--display);text-align:center;padding:.5rem 1rem;border-radius:16px;border:2px solid var(--line);outline:none}
+.ej-input:focus{border-color:var(--gold)}
+.ej-input.ok{border-color:var(--ok);background:#eef7f1}.ej-input.ko{border-color:var(--ko);background:#fbefed}
+.opciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.opciones button{font:500 1.3rem var(--display);padding:.5rem 1.2rem;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.opciones button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opciones button.ko{background:#fbefed;border-color:var(--ko);opacity:.7}
+.fb{text-align:center;min-height:3.2em;margin-top:12px;font-size:1rem}
+.fb .bien{color:var(--ok);font-weight:700}.fb .mal{color:var(--ko);font-weight:700}
+.centro{display:flex;justify-content:center;gap:10px;margin-top:10px}
+/* producción */
+textarea{width:100%;min-height:220px;font:400 1.2rem/1.55 var(--display);padding:14px 16px;border-radius:16px;border:2px solid var(--line);resize:vertical}
+.guia{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.guia div{border-radius:12px;padding:8px 10px;background:#f7faf7;border:1px solid var(--line);font-size:.85rem}
+.guia b{display:block;font-family:var(--display);font-size:1.15rem;color:var(--con)}
+.contador{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.contador span{font-size:.82rem;font-weight:700;border-radius:999px;padding:.25rem .8rem;background:#f3f6f3;color:var(--muted)}
+.contador span.ok{background:#e3f1ea;color:var(--em2)}
+/* balance */
+.res{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-top:12px}
+.res .b2{height:10px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden;grid-column:1/-1}
+.res .b2 i{display:block;height:100%;background:var(--c)}
+.reco{margin-top:14px}
+.reco p{border-left:4px solid var(--gold);background:#fffaf0;border-radius:12px;padding:10px 14px;margin:8px 0;text-align:left}
+@media (max-width:640px){.tabla{grid-template-columns:1fr 1fr}.guia{grid-template-columns:1fr 1fr}}
+/* lista y reto */
+.ej-pregunta.lista{font-size:clamp(1.3rem,4.4vw,1.9rem)}
+.card.reto{border:2px solid rgba(165,130,74,.55);box-shadow:0 18px 50px rgba(165,130,74,.22)}
+.sello{width:150px;height:150px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:2.6rem;font-weight:600;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#e3c98f,#a5824a 70%);box-shadow:0 0 0 6px #fffaf0,0 0 0 8px rgba(165,130,74,.5);animation:entra .6s cubic-bezier(.2,.8,.2,1)}
+.sello.otra{background:radial-gradient(circle at 35% 30%,#7fb9a1,#0d4b38 70%)}
+.puntos{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}
+.puntos i{width:14px;height:14px;border-radius:50%;background:rgba(13,75,56,.14)}
+.puntos i.si{background:var(--ok)}.puntos i.no{background:var(--ko)}
+.fr a{color:var(--em2);text-decoration:underline dotted;text-underline-offset:3px}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:50}
+</style>
+<style>
+/* propias del tercer grupo */
+:root{--p1:#2e6f95;--p2:#0d7f57;--p3:#8c3b5a;--p4:#a5824a;--p5:#5b4a8c}
+.fam{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.fam div{border-radius:14px;padding:12px 14px;background:#f7faf7;border:1px solid var(--line);border-left:5px solid var(--c,var(--em))}
+.fam b{display:block;font-family:var(--display);font-size:1.45rem;line-height:1.15;color:var(--c,var(--em))}
+.fam span{font-size:.86rem;color:var(--muted)}
+.fam i{font-style:normal;font-family:var(--display);font-size:1.08rem;color:var(--fg)}
+.c6{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:auto repeat(3,auto);grid-auto-flow:column;gap:4px 18px;margin:10px 0 4px;padding:12px 16px;border-radius:14px;background:#f7faf7;border:1px solid var(--line)}
+.c6 .t{grid-column:1/-1;grid-row:1;font-family:var(--display);font-size:1.5rem;color:var(--c,var(--em));display:flex;justify-content:space-between;align-items:center;gap:8px}
+.c6 .t a{font-family:var(--sans);font-size:.78rem;color:var(--em2)}
+.c6 span{font-family:var(--display);font-size:1.22rem}
+.c6 span u{text-decoration:none;color:var(--c,var(--em));font-weight:600}
+.dos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pista{border-left:4px solid var(--p2);background:#f0f7f3;border-radius:12px;padding:10px 14px;margin:10px auto 0;max-width:560px;font-size:.95rem;text-align:left}
+.auto{margin-top:12px}
+.auto .fila-a{display:grid;grid-template-columns:1fr;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.auto .fila-a:last-child{border-bottom:0}
+.auto .nom{font-weight:700;font-size:.95rem}
+.auto .niv{display:flex;flex-wrap:wrap;gap:6px}
+.auto .niv button{font:600 .82rem var(--sans);padding:.45rem .8rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.auto .niv button.on{background:var(--em);color:#fff;border-color:var(--em)}
+.camino{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-top:10px}
+.camino .b2{height:10px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden;grid-column:1/-1}
+.camino .b2 i{display:block;height:100%;background:var(--c)}
+.dos-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.dos-cols div{border-radius:14px;padding:10px 14px;border:1px solid var(--line);background:#f7faf7}
+.dos-cols h3{font-size:1.25rem;margin-bottom:4px}
+.dos-cols ul{margin:0;padding-left:1.1rem;font-size:.92rem}
+.eslogan{text-align:center;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:26px 0 0}
+@media (max-width:640px){.fam,.dos,.dos-cols{grid-template-columns:1fr}.c6{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <span class="pill" lang="fr">A1 · Le troisième groupe</span>
+  <h1 lang="fr">je prends, nous pouvons… <em>et nous y allons</em></h1>
+</div></header>
+<div class="prog"><div class="in"><div class="chips" id="chips"></div><div class="barra"><i id="barra"></i></div></div></div>
+<main class="wrap" id="wrap"></main>
+<canvas id="confeti"></canvas>
+
+<script>
+/* ── Contenido ─────────────────────────────────────────────────────────── */
+const ETAPAS = [
+  { id:'mapa', chip:'1 · El mapa', c:'var(--em)', nom:'Reconocer la familia de cada verbo' },
+  { id:'partir', chip:'2 · Familia partir', c:'var(--p1)', nom:'Familia partir: -tir, -mir, -vir' },
+  { id:'attendre', chip:'3 · Familia attendre', c:'var(--p2)', nom:'Familia attendre: -endre, -ondre, -erdre' },
+  { id:'prendre', chip:'4 · Familia prendre', c:'var(--p3)', nom:'Familia prendre' },
+  { id:'oir', chip:'5 · Familia -OIR', c:'var(--p4)', nom:'Familia -OIR: pouvoir, vouloir, valoir, devoir' },
+  { id:'grands', chip:'6 · Los grandes', c:'var(--p5)', nom:'Los grandes: être, avoir, aller, faire, dire' },
+  { id:'ir', chip:'7 · Repaso -IR', c:'var(--ir)', nom:'Repaso: finir o partir' },
+  { id:'oreille', chip:'8 · Lo que se oye', c:'var(--em2)', nom:'Lo que se oye' },
+  { id:'defi', chip:'9 · El reto', c:'var(--gold)', nom:'El reto' }
+];
+const FAMS = ['2e groupe · finir', 'famille partir', 'famille attendre', 'famille prendre', 'famille -oir', 'les grands'];
+/* escribir: [pronombre o frase con ___, infinitivo, forma, 'estricto' si el acento es la regla]
+   opcion: [enunciado, pregunta, respuesta, opciones propias (opcional)] */
+const EJ = {
+  mapa: { tipo:'opcion', opts: FAMS, items:[
+    ['partir','¿A qué familia pertenece?','famille partir'],
+    ['attendre','¿A qué familia pertenece?','famille attendre'],
+    ['comprendre','¿A qué familia pertenece?','famille prendre'],
+    ['vouloir','¿A qué familia pertenece?','famille -oir'],
+    ['faire','¿A qué familia pertenece?','les grands'],
+    ['choisir','¿A qué familia pertenece?','2e groupe · finir'],
+    ['répondre','¿A qué familia pertenece?','famille attendre'],
+    ['dormir','¿A qué familia pertenece?','famille partir'],
+    ['aller','¿A qué familia pertenece?','les grands'],
+    ['valoir','¿A qué familia pertenece?','famille -oir'],
+    ['apprendre','¿A qué familia pertenece?','famille prendre']] },
+  partir: { tipo:'escribir', items:[
+    ['je','partir','pars'],['tu','dormir','dors'],['il','sortir','sort'],['nous','dormir','dormons'],
+    ['vous','partir','partez'],['elles','sortir','sortent'],['je','servir','sers'],['on','sentir','sent']] },
+  attendre: { tipo:'escribir', items:[
+    ['j’','attendre','attends'],['tu','entendre','entends'],['il','répondre','répond'],['nous','vendre','vendons'],
+    ['vous','attendre','attendez'],['ils','perdre','perdent'],['elle','descendre','descend'],['je','répondre','réponds']] },
+  prendre: { tipo:'escribir', items:[
+    ['je','prendre','prends'],['tu','comprendre','comprends'],['elle','apprendre','apprend'],['nous','prendre','prenons'],
+    ['vous','comprendre','comprenez'],['ils','prendre','prennent'],['elles','apprendre','apprennent'],['il','surprendre','surprend']] },
+  oir: { tipo:'escribir', items:[
+    ['je','pouvoir','peux'],['tu','vouloir','veux'],['il','pouvoir','peut'],['nous','vouloir','voulons'],
+    ['vous','pouvoir','pouvez'],['ils','vouloir','veulent'],['ça','valoir','vaut'],['je','devoir','dois'],
+    ['elles','pouvoir','peuvent'],['nous','devoir','devons']] },
+  grands: { tipo:'escribir', items:[
+    ['je','être','suis'],['vous','être','êtes'],['j’','avoir','ai'],['ils','avoir','ont'],['je','aller','vais'],
+    ['ils','aller','vont'],['vous','faire','faites'],['nous','faire','faisons'],['vous','dire','dites'],
+    ['elles','être','sont'],['tu','avoir','as'],['il','dire','dit']] },
+  ir: { tipo:'escribir', items:[
+    ['nous','choisir','choisissons'],['nous','sortir','sortons'],['ils','finir','finissent'],['ils','partir','partent'],
+    ['tu','réussir','réussis'],['vous','dormir','dormez'],['elle','réfléchir','réfléchit'],['je','sortir','sors']] },
+  oreille: { tipo:'opcion', items:[
+    ['il attend · ils attendent','¿Dónde se oye la d?','solo en ils attendent',['en los dos','solo en ils attendent','en ninguno']],
+    ['il répond','¿Se oye la d final?','no',['sí','no']],
+    ['il prend · ils prennent','¿Suenan igual?','no: prennent suena [pʁɛn]',['sí, igual','no: prennent suena [pʁɛn]']],
+    ['il peut · ils peuvent','¿Suenan igual?','no: en peuvent se oye la v',['sí, igual','no: en peuvent se oye la v']],
+    ['nous faisons','¿Cómo suena fai?','[fə], como en le',['[fɛ], como en fait','[fə], como en le']],
+    ['ils sont · ils ont','¿Qué los distingue al oído?','[s] en sont, [z] en ont',['nada, suenan igual','[s] en sont, [z] en ont']],
+    ['vous êtes · vous faites · vous dites','¿Qué tienen en común?','terminan en -tes',['terminan en -ez','terminan en -tes']],
+    ['je dors · il dort','¿Se oye la t de dort?','no',['sí','no']]] },
+  defi: { tipo:'escribir', items:[
+    ['Le matin, je ___ le bus.','prendre','prends'],
+    ['Tu ___ le français ?','comprendre','comprends'],
+    ['Nous ___ nos amis au café.','attendre','attendons'],
+    ['Ils ___ en vacances demain.','partir','partent'],
+    ['Vous ___ du sport ?','faire','faites'],
+    ['Je ___ très contente.','être','suis'],
+    ['Elles ___ deux enfants.','avoir','ont'],
+    ['Nous ___ au marché.','aller','allons'],
+    ['Il ___ toujours merci.','dire','dit'],
+    ['Tu ___ venir ce soir ?','pouvoir','peux'],
+    ['Ils ___ apprendre le français.','vouloir','veulent'],
+    ['Elle ___ au téléphone.','répondre','répond']] }
+};
+const PASA = 10;
+/* pista que aparece tras el primer error, según la familia del verbo */
+const PISTA = {
+  partir:'Familia partir: en singular la base pierde su última consonante (je par·s, il par·t); en plural la recupera (nous part·ons).',
+  attendre:'Familia attendre: je -s, tu -s, il sin nada (la d ya está: il attend), nous -ons, vous -ez, ils -ent.',
+  prendre:'Familia prendre: je prends, il prend; en plural la d desaparece: nous prenons, vous prenez, ils prennent, con dos n.',
+  oir:'Familia -OIR: en singular la x hace el papel de la s (je peux, je veux, je vaux) y el plural cambia la vocal: nous pouvons, ils peuvent.',
+  grands:'Los grandes se aprenden de memoria: suis es est sommes êtes sont · ai as a avons avez ont · vais vas va allons allez vont · fais fais fait faisons faites font · dis dis dit disons dites disent.',
+  ir:'¿Lleva -iss-? Si es como finir (choisir, réussir, réfléchir), sí: nous choisissons. Si es como partir (sortir, dormir), no: nous sortons.'
+};
+const FAMDE = { partir:'partir', dormir:'partir', sortir:'partir', servir:'partir', sentir:'partir',
+  attendre:'attendre', entendre:'attendre', répondre:'attendre', vendre:'attendre', perdre:'attendre', descendre:'attendre',
+  prendre:'prendre', comprendre:'prendre', apprendre:'prendre', surprendre:'prendre',
+  pouvoir:'oir', vouloir:'oir', valoir:'oir', devoir:'oir',
+  être:'grands', avoir:'grands', aller:'grands', faire:'grands', dire:'grands',
+  finir:'ir', choisir:'ir', réussir:'ir', réfléchir:'ir' };
+
+const voz = (t, txt) => `<a href="#" data-voz="${t}">${txt || 'Escuchar'}</a>`;
+const c6 = (nombre, f, color) => {
+  const P = ['je', 'tu', 'il, elle, on', 'nous', 'vous', 'ils, elles'];
+  const pr = i => (i === 0 && /^[aeéèêiouh]/i.test(f[0])) ? 'j’' : P[i] + ' ';
+  const dicho = f.map((x, i) => (i === 0 && /^[aeéèêiouh]/i.test(x) ? 'j’' : ['je', 'tu', 'il', 'nous', 'vous', 'ils'][i] + ' ') + x.replace(/<\/?u>/g, '')).join(', ');
+  return `<div class="c6" style="--c:${color}" lang="fr"><div class="t">${nombre}<span>${voz(dicho)}</span></div>${f.map((x, i) => `<span>${pr(i)}${x}</span>`).join('')}</div>`;
+};
+const EXPL = {
+  mapa: `<div class="kicker">Etapa 1 · Para empezar</div><h2 class="h2">El mapa del <em>tercer grupo</em></h2>
+    <p>Ya conoces dos caminos: el del primer grupo, los verbos en -ER como parler, y el del segundo grupo, los verbos en -IR con -iss- como finir. El tercer grupo reúne todos los demás. Son menos numerosos, pero son los que más usamos cada día: être, avoir, aller, faire, prendre, pouvoir, vouloir…</p>
+    <p>Sus formas no siempre se adivinan, pero se ordenan en familias que comparten el mismo camino. Aprender una familia es aprender muchos verbos de una vez.</p>
+    <div class="fam" lang="fr">
+      <div style="--c:var(--p1)"><b>famille partir</b><i>partir, sortir, dormir, servir, sentir</i><br><span>-tir, -mir, -vir · ya la conoces</span></div>
+      <div style="--c:var(--p2)"><b>famille attendre</b><i>attendre, entendre, répondre, vendre, perdre</i><br><span>-endre, -ondre, -erdre</span></div>
+      <div style="--c:var(--p3)"><b>famille prendre</b><i>prendre, apprendre, comprendre, surprendre</i><br><span>también en -dre, con su propio camino</span></div>
+      <div style="--c:var(--p4)"><b>famille -oir</b><i>pouvoir, vouloir, valoir, devoir</i><br><span>la x y el cambio de vocal</span></div>
+      <div style="--c:var(--p5);grid-column:1/-1"><b>les grands</b><i>être, avoir, aller, faire, dire</i><br><span>los más usados de todos: cada uno tiene su propia forma y se aprenden de memoria</span></div>
+    </div>
+    <div class="ojo"><b>La chanson te sigue sirviendo:</b> casi todos estos verbos terminan como ya sabes: je -s, tu -s, il -t o -d, nous -ons, vous -ez, ils -ent.</div>
+    <div class="ojo"><b>Dos trampas:</b> aller termina en -er pero es del tercer grupo (je vais, nous allons). Partir termina en -ir pero no lleva -iss- (nous partons).</div>
+    <p>En la práctica verás un verbo y eliges su familia. Si te equivocas, tienes un segundo intento.</p>`,
+  partir: `<div class="kicker">Etapa 2 · -tir, -mir, -vir</div><h2 class="h2">Familia <em>partir</em></h2>
+    <p>Partir, sortir, dormir, servir y sentir siguen la chanson. El secreto está en la base: en singular pierde su última consonante, y en plural la recupera.</p>
+    <div class="dos">${c6('partir', ['par<u>s</u>', 'par<u>s</u>', 'par<u>t</u>', 'part<u>ons</u>', 'part<u>ez</u>', 'part<u>ent</u>'], 'var(--p1)')}
+      ${c6('dormir', ['dor<u>s</u>', 'dor<u>s</u>', 'dor<u>t</u>', 'dorm<u>ons</u>', 'dorm<u>ez</u>', 'dorm<u>ent</u>'], 'var(--p1)')}</div>
+    <div class="ojo"><b>Igual con:</b> sortir (je sors, nous sortons), servir (je sers, nous servons), sentir (je sens, nous sentons).</div>
+    <div class="ojo"><b>Al oído:</b> il part y il dort no dejan oír la t. En ils partent y ils dorment, la consonante vuelve a sonar.</div>`,
+  attendre: `<div class="kicker">Etapa 3 · Los verbos en -DRE</div><h2 class="h2">Familia <em>attendre</em></h2>
+    <p>Attendre, entendre, répondre, vendre, perdre y descendre son muy regulares entre ellos. La base es todo lo que va antes de -re (attend-) y se queda igual en las seis personas.</p>
+    <div class="dos">${c6('attendre', ['attend<u>s</u>', 'attend<u>s</u>', 'attend', 'attend<u>ons</u>', 'attend<u>ez</u>', 'attend<u>ent</u>'], 'var(--p2)')}
+      ${c6('répondre', ['répond<u>s</u>', 'répond<u>s</u>', 'répond', 'répond<u>ons</u>', 'répond<u>ez</u>', 'répond<u>ent</u>'], 'var(--p2)')}</div>
+    <div class="ojo"><b>La clave de la familia:</b> con il, elle, on no se añade nada. La d de la base ya cumple el papel de la terminación de la chanson (il -t o -d): il attend, elle répond, on vend.</div>
+    <div class="ojo"><b>Al oído:</b> la d no suena en singular: j’attends, il attend. En plural se oye: ils attendent [atɑ̃d].</div>`,
+  prendre: `<div class="kicker">Etapa 4 · Un -DRE con camino propio</div><h2 class="h2">Familia <em>prendre</em></h2>
+    <p>Prendre también termina en -dre, pero en plural cambia: la d desaparece y, con ils, la n se duplica. Lo bueno es que todos sus hijos se conjugan igual: apprendre, comprendre, surprendre.</p>
+    <div class="dos">${c6('prendre', ['prend<u>s</u>', 'prend<u>s</u>', 'prend', 'pren<u>ons</u>', 'pren<u>ez</u>', 'pren<u>nent</u>'], 'var(--p3)')}
+      ${c6('comprendre', ['comprend<u>s</u>', 'comprend<u>s</u>', 'comprend', 'compren<u>ons</u>', 'compren<u>ez</u>', 'compren<u>nent</u>'], 'var(--p3)')}</div>
+    <div class="ojo"><b>Compara con attendre:</b> nous attendons conserva la d; nous prenons la pierde. Ils attendent tiene una n; ils prennent, dos.</div>
+    <div class="ojo"><b>Al oído:</b> il prend [pʁɑ̃] es nasal; ils prennent [pʁɛn] ya no lo es. Y nous prenons suena [pʁənɔ̃], con la e suave de le.</div>`,
+  oir: `<div class="kicker">Etapa 5 · Los verbos en -OIR</div><h2 class="h2">Familia <em>-OIR</em></h2>
+    <p>Pouvoir, vouloir y valoir comparten un dibujo: en singular la <b>x</b> ocupa el lugar de la s (je peux, tu veux, je vaux) y la t aparece con il. Con nous y vous vuelve la vocal del infinitivo, y con ils la vocal cambia otra vez.</p>
+    <div class="dos">${c6('pouvoir', ['peu<u>x</u>', 'peu<u>x</u>', 'peu<u>t</u>', 'pouv<u>ons</u>', 'pouv<u>ez</u>', 'peuv<u>ent</u>'], 'var(--p4)')}
+      ${c6('vouloir', ['veu<u>x</u>', 'veu<u>x</u>', 'veu<u>t</u>', 'voul<u>ons</u>', 'voul<u>ez</u>', 'veul<u>ent</u>'], 'var(--p4)')}
+      ${c6('valoir', ['vau<u>x</u>', 'vau<u>x</u>', 'vau<u>t</u>', 'val<u>ons</u>', 'val<u>ez</u>', 'val<u>ent</u>'], 'var(--p4)')}
+      ${c6('devoir', ['doi<u>s</u>', 'doi<u>s</u>', 'doi<u>t</u>', 'dev<u>ons</u>', 'dev<u>ez</u>', 'doiv<u>ent</u>'], 'var(--p4)')}</div>
+    <div class="ojo"><b>Valoir</b> se usa sobre todo con ça e il: ça vaut combien ? (¿cuánto vale?), il vaut mieux partir (más vale irse).</div>
+    <div class="ojo"><b>Después de pouvoir, vouloir y devoir</b> el segundo verbo va en infinitivo: je peux venir, tu veux danser, nous devons partir.</div>`,
+  grands: `<div class="kicker">Etapa 6 · Los más usados</div><h2 class="h2">Les <em>grands</em></h2>
+    <p>Être, avoir, aller, faire y dire aparecen en casi todas las frases. Cada uno tiene su propia forma: se aprenden de memoria, en voz alta, como una canción.</p>
+    <div class="dos">${c6('être', ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'], 'var(--p5)')}
+      ${c6('avoir', ['ai', 'as', 'a', 'avons', 'avez', 'ont'], 'var(--p5)')}
+      ${c6('aller', ['vais', 'vas', 'va', 'allons', 'allez', 'vont'], 'var(--p5)')}
+      ${c6('faire', ['fais', 'fais', 'fait', 'faisons', 'faites', 'font'], 'var(--p5)')}
+      ${c6('dire', ['dis', 'dis', 'dit', 'disons', 'dites', 'disent'], 'var(--p5)')}</div>
+    <div class="ojo"><b>Solo tres verbos</b> terminan en -tes con vous: vous êtes, vous faites, vous dites.</div>
+    <div class="ojo"><b>Solo cuatro</b> terminan en -ont con ils: ils sont, ils ont, ils vont, ils font.</div>
+    <div class="ojo"><b>Con vocal:</b> je se convierte en j’ delante de avoir: j’ai.</div>`,
+  ir: `<div class="kicker">Etapa 7 · Repaso de los verbos en -IR</div><h2 class="h2">¿Como <em>finir</em> o como partir?</h2>
+    <p>Los verbos en -IR siguen dos caminos, y conviene seguir repasándolos. Antes de conjugar, pregúntate a cuál se parece.</p>
+    <div class="dos">${c6('finir · con -iss-', ['fini<u>s</u>', 'fini<u>s</u>', 'fini<u>t</u>', 'fin<u>issons</u>', 'fin<u>issez</u>', 'fin<u>issent</u>'], 'var(--ir)')}
+      ${c6('sortir · sin -iss-', ['sor<u>s</u>', 'sor<u>s</u>', 'sor<u>t</u>', 'sort<u>ons</u>', 'sort<u>ez</u>', 'sort<u>ent</u>'], 'var(--p1)')}</div>
+    <div class="ojo"><b>Como finir:</b> choisir, réussir, réfléchir, grandir, rougir. <b>Como partir:</b> sortir, dormir, servir, sentir.</div>
+    <div class="ojo">Si quieres volver al detalle del segundo grupo, lo tienes en el recorrido <a href="parcours-les-verbes.html">Les verbes en -er et en -ir</a>.</div>`,
+  oreille: `<div class="kicker">Etapa 8 · Lo que se oye y lo que se escribe</div><h2 class="h2">El oído <em>manda</em></h2>
+    <p>Muchas letras del final no se pronuncian. Fijarte en lo que sí suena te ayuda a entender, a hablar y a escribir bien.</p>
+    <div class="tabla" lang="fr"><div style="--c:var(--p2)"><b>[atɑ̃] · [atɑ̃d]</b><span>il attend / ils attendent: la d se oye en plural</span></div>
+      <div style="--c:var(--p3)"><b>[pʁɑ̃] · [pʁɛn]</b><span>il prend / ils prennent: la nasal se abre</span></div>
+      <div style="--c:var(--p4)"><b>[pø] · [pœv]</b><span>il peut / ils peuvent: aparece la v</span></div></div>
+    <p>Escucha y compara: <span class="fr" lang="fr">${voz('il attend. ils attendent', 'attendre')} · ${voz('il prend. ils prennent', 'prendre')} · ${voz('il peut. ils peuvent', 'pouvoir')} · ${voz('ils sont. ils ont', 'sont · ont')}</span></p>`,
+  defi: `<div class="kicker">Etapa 9 · El reto</div><h2 class="h2">Doce frases, <em>tu momento</em></h2>
+    <p>Ahora mezclamos todas las familias del tercer grupo. Son doce frases y el reto se supera con <b>diez</b>. Aquí no hay segundo intento: es el momento de comprobar lo que ya dominas.</p>
+    <div class="ojo"><b>Antes de escribir:</b> mira el infinitivo, piensa en su familia y canta la conjugación por dentro.</div>
+    <div class="ojo">Puedes repetir el reto cuando quieras: se conserva tu mejor resultado.</div>`
+};
+const RECO = {
+  mapa:'Escribe en una hoja las cinco familias y debajo de cada una sus verbos. Léelas en voz alta.',
+  partir:'Conjuga partir y dormir en voz alta: en singular la base pierde su consonante, en plural la recupera.',
+  attendre:'Conjuga attendre y répondre completos y subraya que con il no se añade nada: il attend, il répond.',
+  prendre:'Escribe prendre y comprendre completos y marca en color la doble n de ils prennent.',
+  oir:'Conjuga pouvoir y vouloir en voz alta y fíjate en la x del singular y en el cambio de vocal: peux, pouvons, peuvent.',
+  grands:'Recita être, avoir, aller, faire y dire como una canción, una vez al día, hasta que salgan solos.',
+  ir:'Haz dos columnas, como finir y como partir, y clasifica choisir, sortir, réussir, dormir, réfléchir y servir.',
+  oreille:'Escucha y repite il prend / ils prennent e il peut / ils peuvent, exagerando el sonido nuevo del plural.',
+  defi:'Repasa la familia que más te costó y vuelve a intentar el reto: con diez de doce lo superas.'
+};
+const NIVELES = ['Todavía me cuesta', 'Con ayuda', 'Casi sin ayuda', 'Lo domino'];
+const AUTO = [['partir','La familia partir'],['attendre','La familia attendre'],['prendre','La familia prendre'],['oir','La familia -OIR'],['grands','Los grandes'],['ir','Distinguir finir de partir']];
+
+/* ── Estado y utilidades ──────────────────────────────────────────────── */
+const $ = s => document.querySelector(s);
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const CLAVE = 'a1-troisieme-groupe', FICHA = 'troisieme-groupe';
+const lee = (k, d) => { try { const v = localStorage.getItem('tg-' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } };
+const guarda = (k, v) => { try { localStorage.setItem('tg-' + k, JSON.stringify(v)); } catch(e){} };
+const sinAcentos = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const limpia = s => String(s || '').trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+let R = lee('res', {});          // por etapa: { bien, total, primera, intentos, hist }
+let A = lee('auto', {});         // autoevaluación por familia: 1 a 4
+let pos = lee('pos', 'inicio');
+
+function hablar(t){ if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .9;
+  const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); }
+
+async function sesion(){ if (!sb) return null; try { return (await sb.auth.getSession()).data.session; } catch(e){ return null; } }
+async function sube(ej, bien, total, texto){
+  const s = await sesion(); if (!s) return;
+  try { await sb.from('fichas_avance').upsert({ estudiante_id: s.user.id, clave: CLAVE, ficha: FICHA, ejercicio: ej, bien, total,
+    texto, actualizado: new Date().toISOString() }, { onConflict: 'estudiante_id,clave,ficha,ejercicio' }); } catch(e){}
+}
+/* el texto guarda la historia de intentos: sirve para ver la progresión en el balance de fin de ciclo */
+const textoDe = (id, r) => JSON.stringify({ intentos: r.intentos, primera: r.primera, mejor: r.mejor, reto: id === 'defi' ? (r.mejor >= PASA ? 'superado' : 'en curso') : undefined, hist: (r.hist || []).slice(-8) });
+function guardarEtapa(id, bien, total, primera){
+  const prev = R[id] || { intentos: 0, hist: [], mejor: 0 };
+  const r = { bien, total, primera, intentos: (prev.intentos || 0) + 1, mejor: Math.max(prev.mejor || 0, bien),
+    hist: [...(prev.hist || []), [new Date().toISOString().slice(0, 10), bien, total, primera]].slice(-8) };
+  if (id === 'defi') r.bien = r.mejor;
+  R[id] = r; guarda('res', R); pintaChips();
+  sube(id, r.bien, total, textoDe(id, r));
+}
+
+function pintaChips(){
+  const idx = ETAPAS.findIndex(e => pos.split(':')[0] === e.id);
+  $('#chips').innerHTML = `<span data-go="inicio" class="${pos === 'inicio' ? 'on' : ''}">Inicio</span>` + ETAPAS.map((e, i) => `<span data-go="${e.id}:expl" class="${i === idx ? 'on' : (R[e.id] ? 'hecha' : '')}">${e.chip}</span>`).join('') + `<span data-go="balance" class="${pos === 'balance' ? 'on' : ''}">Mi balance</span>`;
+  $('#chips').querySelectorAll('[data-go]').forEach(c => c.onclick = () => ir(c.dataset.go));
+  const on = $('#chips .on'); if (on) on.scrollIntoView({ block:'nearest', inline:'center' });
+  const hechas = ETAPAS.filter(e => R[e.id]).length;
+  $('#barra').style.width = (pos === 'balance' ? 100 : Math.round(hechas / ETAPAS.length * 100)) + '%';
+}
+function ir(p){ pos = p; guarda('pos', p); pintaChips(); pinta(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+const conVoz = w => w.querySelectorAll('[data-voz]').forEach(a => a.onclick = e => { e.preventDefault(); hablar(a.dataset.voz); });
+
+/* ── Pantallas ────────────────────────────────────────────────────────── */
+function pinta(){
+  const w = $('#wrap');
+  if (pos === 'inicio') return pintaInicio(w);
+  if (pos === 'balance') return pintaBalance(w);
+  const [id, fase] = pos.split(':');
+  if (!EJ[id]) return ir('inicio');
+  if (fase === 'expl') { w.innerHTML = `<section class="pant on"><div class="card${id === 'defi' ? ' reto' : ''}">${EXPL[id]}<div class="fila"><button class="btn borde" id="b-ant">← ${ETAPAS.findIndex(e => e.id === id) > 0 ? 'Etapa anterior' : 'Inicio'}</button><button class="btn${id === 'defi' ? ' gold' : ''}" id="b-prac">${id === 'defi' ? 'Empezar el reto →' : 'A practicar →'}</button></div></div></section>`;
+    $('#b-prac').onclick = () => ir(id + ':ej'); conVoz(w);
+    $('#b-ant').onclick = () => { const k = ETAPAS.findIndex(e => e.id === id); ir(k > 0 ? ETAPAS[k - 1].id + ':expl' : 'inicio'); };
+    return; }
+  pintaEjercicio(w, id);
+}
+
+function pintaInicio(w){
+  const r = R.defi;
+  w.innerHTML = `<section class="pant on"><div class="card">
+    <div class="kicker">Clase invertida · a tu ritmo</div>
+    <h2 class="h2">El tercer grupo, <em>paso a paso</em></h2>
+    <p>Aquí tienes toda la explicación del tercer grupo, ordenada por familias, para prepararla antes de la clase y volver a ella cuando quieras. Cada etapa explica primero y luego te deja practicar: la corrección es inmediata y, si te equivocas, recibes una pista y un segundo intento.</p>
+    <div class="tabla">${ETAPAS.map((e, i) => `<div style="--c:${e.c}"><b>${i + 1}</b><span>${esc(e.nom)}</span></div>`).join('')}
+      <div style="--c:var(--em2)"><b>✓</b><span>Mi balance: lo que ya dominas y lo que sigues trabajando</span></div></div>
+    <div class="ojo">Tus resultados se guardan en tu espacio y forman parte de tu ficha de progreso. Puedes repetir cada etapa las veces que quieras: cada intento cuenta como práctica.</div>
+    ${r ? `<div class="ojo"><b>Tu mejor resultado en el reto:</b> ${r.mejor} / ${r.total}${r.mejor >= PASA ? ' · ¡superado!' : ''}</div>` : ''}
+    <div class="fila"><button class="btn" id="b-ini">${Object.keys(R).length ? 'Seguir donde lo dejé →' : 'Empezar →'}</button>
+      <button class="btn gold" id="b-reto">Ir directo al reto</button>
+      <button class="btn borde" id="b-bal">Mi balance</button></div>
+    <p class="eslogan">Vive el francés</p></div></section>`;
+  $('#b-ini').onclick = () => { const sig = ETAPAS.find(e => !R[e.id]); ir(sig ? sig.id + ':expl' : 'balance'); };
+  $('#b-reto').onclick = () => ir('defi:expl');
+  $('#b-bal').onclick = () => ir('balance');
+}
+
+const junta = (pr, v) => pr.includes('___') ? pr.replace('___', v) : pr.endsWith('’') ? pr + v : pr + ' ' + v;
+function pintaEjercicio(w, id){
+  const D = EJ[id], et = ETAPAS.find(e => e.id === id), esReto = id === 'defi';
+  let i = 0, intento = 1, respondido = false; const marcas = [], res = [];
+  /* res[k]: 2 = bien a la primera, 1 = bien con el segundo intento, 0 = no; al volver a una pregunta se recalcula */
+  const cuenta = () => ({ bien: res.filter(x => x > 0).length, primera: res.filter(x => x === 2).length });
+  const siguienteEtapa = () => { const k = ETAPAS.findIndex(e => e.id === id), sig = ETAPAS[k + 1]; return sig ? sig.id + ':expl' : 'balance'; };
+  const pistaDe = it => PISTA[FAMDE[it[1]] || id] || PISTA[id] || '';
+  function item(){
+    const it = D.items[i]; intento = 1; respondido = false;
+    const frase = it[0].includes('___');
+    const opts = it[3] && Array.isArray(it[3]) ? it[3] : D.opts;
+    const pregunta = D.tipo === 'escribir'
+      ? `<div class="ej-pregunta" lang="fr" style="color:${et.c}${frase ? ';font-size:clamp(1.5rem,5vw,2.2rem)' : ''}">${frase ? esc(it[0]).replace('___', '<u>&nbsp;&nbsp;…&nbsp;&nbsp;</u>') : esc(it[0])} <span style="opacity:.55">(${esc(it[1])})</span><small>Escribe solo el verbo conjugado</small></div>
+         <input class="ej-input" id="resp" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…">`
+      : `<div class="ej-pregunta${it[0].length > 16 ? ' lista' : ''}" lang="fr" style="color:${et.c}">${esc(it[0])}<small>${esc(it[1])}</small></div>
+         <div class="opciones" lang="fr">${opts.map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+    w.innerHTML = `<section class="pant on"><div class="card${esReto ? ' reto' : ''}">
+      <div class="ej-num">${et.chip.toUpperCase()} · ${i + 1} / ${D.items.length}${esReto ? '' : ' · ' + cuenta().bien + ' ✓'}</div>${pregunta}
+      ${esReto ? `<div class="puntos">${D.items.map((_, k) => `<i class="${marcas[k] === true ? 'si' : marcas[k] === false ? 'no' : ''}"></i>`).join('')}</div>` : ''}
+      <div class="fb" id="fb"></div>
+      <div class="centro">${i > 0 ? '<button class="btn borde" id="b-prev">← Anterior</button>' : ''}${D.tipo === 'escribir' ? '<button class="btn" id="b-ver">Comprobar</button>' : ''}<button class="btn gold" id="b-sig" style="display:none">${i + 1 < D.items.length ? 'Siguiente →' : 'Ver mi resultado →'}</button></div>
+      ${esReto ? '' : '<div class="centro"><button class="btn borde" id="b-expl">Volver a la explicación</button></div>'}</div></section>`;
+    if ($('#b-expl')) $('#b-expl').onclick = () => ir(id + ':expl');
+    if ($('#b-prev')) $('#b-prev').onclick = () => { i--; res.length = i; marcas.length = i; item(); };
+    $('#b-sig').onclick = () => { if (i + 1 < D.items.length){ i++; item(); } else fin(); };
+    const marca = ok => { marcas[i] = ok; const p = w.querySelectorAll('.puntos i')[i]; if (p) p.className = ok ? 'si' : 'no'; };
+    const acierto = () => { res[i] = intento === 1 ? 2 : 1; marca(true); };
+    if (D.tipo === 'escribir'){
+      const inp = $('#resp'); inp.focus();
+      inp.addEventListener('input', () => inp.classList.remove('ko'));
+      const comprobar = () => {
+        if (respondido) { $('#b-sig').click(); return; }
+        const v = limpia(inp.value); if (!v) return;
+        const meta = limpia(it[2]);
+        const ok = v === meta, casi = !ok && sinAcentos(v) === sinAcentos(meta) && it[3] !== 'estricto';
+        if (ok || casi){
+          respondido = true; acierto(); inp.classList.add('ok'); inp.readOnly = true;
+          $('#fb').innerHTML = ok ? `<span class="bien">${intento === 1 ? '¡Bien!' : '¡Ahora sí!'}</span> ${esc(junta(it[0], it[2]))}`
+            : `<span class="bien">¡Casi!</span> Cuidado con el acento: <b lang="fr">${esc(it[2])}</b>`;
+        } else if (intento === 1 && !esReto){
+          intento = 2; inp.classList.add('ko'); inp.select();
+          $('#fb').innerHTML = `<span class="mal">Todavía no.</span> Inténtalo otra vez.<div class="pista">${esc(pistaDe(it))}</div>`;
+          return;
+        } else {
+          respondido = true; res[i] = 0; marca(false); inp.classList.add('ko'); inp.readOnly = true;
+          $('#fb').innerHTML = `<span class="mal">Fíjate:</span> se dice <b lang="fr">${esc(junta(it[0], it[2]))}</b>${esReto ? `<div class="pista">${esc(pistaDe(it))}</div>` : ''}`;
+        }
+        hablar(junta(it[0], it[2]));
+        $('#b-ver').style.display = 'none'; $('#b-sig').style.display = '';
+      };
+      $('#b-ver').onclick = comprobar;
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') comprobar(); });
+    } else {
+      w.querySelectorAll('.opciones button').forEach(b => b.onclick = () => {
+        if (respondido || b.disabled) return;
+        const ok = b.dataset.o === it[2];
+        if (ok){ respondido = true; acierto(); b.classList.add('ok');
+          $('#fb').innerHTML = `<span class="bien">${intento === 1 ? '¡Bien!' : '¡Ahora sí!'}</span>`; }
+        else if (intento === 1){ intento = 2; b.classList.add('ko'); b.disabled = true;
+          $('#fb').innerHTML = `<span class="mal">Todavía no.</span> Mira la explicación con calma y elige otra vez.`; return; }
+        else { respondido = true; res[i] = 0; marca(false); b.classList.add('ko');
+          w.querySelectorAll('.opciones button').forEach(x => { if (x.dataset.o === it[2]) x.classList.add('ok'); });
+          $('#fb').innerHTML = `<span class="mal">Fíjate:</span> es <b lang="fr">${esc(it[2])}</b>`; }
+        hablar(it[0].replace(/·/g, ','));
+        $('#b-sig').style.display = '';
+      });
+    }
+  }
+  function fin(){
+    const total = D.items.length, { bien, primera } = cuenta();
+    guardarEtapa(id, bien, total, primera);
+    if (esReto) return finReto(bien);
+    const pct = Math.round(bien * 100 / total);
+    w.innerHTML = `<section class="pant on"><div class="card" style="text-align:center">
+      <div class="kicker">${et.chip}</div><h2 class="h2">${bien} / ${total}</h2>
+      <p style="text-align:center">${primera} a la primera${bien > primera ? ' y ' + (bien - primera) + ' con el segundo intento' : ''}.</p>
+      <p style="text-align:center">${pct >= 80 ? '¡Muy bien! Ya lo dominas: pasa a la siguiente etapa.' : pct >= 50 ? 'Vas bien. Si quieres, vuelve a la explicación y repite la práctica antes de seguir.' : 'Conviene repasar: vuelve a la explicación y repite la práctica, cada intento te acerca.'}</p>
+      <div class="fila" style="justify-content:center"><button class="btn borde" id="b-rep">Repetir</button><button class="btn" id="b-sig2">Siguiente etapa →</button></div></div></section>`;
+    $('#b-rep').onclick = () => ir(id + ':expl');
+    $('#b-sig2').onclick = () => ir(siguienteEtapa());
+  }
+  function finReto(n){
+    const supera = n >= PASA, total = D.items.length;
+    w.innerHTML = `<section class="pant on"><div class="card reto" style="text-align:center">
+      <div class="kicker">El reto del tercer grupo</div>
+      <div class="sello${supera ? '' : ' otra'}">${n}/${total}</div>
+      <h2 class="h2">${supera ? '¡Reto <em>superado</em>!' : 'Vas por <em>buen camino</em>'}</h2>
+      <p style="text-align:center">${supera
+        ? 'Conjugas los verbos del tercer grupo en todas sus familias. Tu resultado queda guardado en tu ficha de progreso.'
+        : `Te ${PASA - n === 1 ? 'falta una frase' : 'faltan ' + (PASA - n) + ' frases'} para superarlo. Repasa la familia que más te costó y vuelve a intentarlo: se guarda tu mejor resultado.`}</p>
+      <div class="fila" style="justify-content:center"><button class="btn borde" id="b-rep">Intentar de nuevo</button><button class="btn" id="b-bal">Ver mi balance →</button></div></div></section>`;
+    $('#b-rep').onclick = () => ir('defi:expl');
+    $('#b-bal').onclick = () => ir('balance');
+    if (supera) confeti();
+  }
+  item();
+}
+
+function confeti(){
+  const cv = $('#confeti'), x = cv.getContext && cv.getContext('2d'); if (!x) return; cv.width = innerWidth; cv.height = innerHeight;
+  const col = ['#a5824a','#e3c98f','#0d7f57','#2e6f95','#8c3b5a','#ffffff'];
+  const P = Array.from({ length: 140 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, v: 2 + Math.random() * 3, r: Math.random() * 6,
+    w: 6 + Math.random() * 6, h: 3 + Math.random() * 4, c: col[Math.floor(Math.random() * col.length)], g: Math.random() * 6 }));
+  let t = 0; (function paso(){ x.clearRect(0, 0, cv.width, cv.height);
+    P.forEach(p => { p.y += p.v; p.x += Math.sin((t + p.g) / 18) * 1.4; x.save(); x.translate(p.x, p.y); x.rotate((t + p.r) / 14); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); });
+    if (++t < 240) requestAnimationFrame(paso); else x.clearRect(0, 0, cv.width, cv.height); })();
+}
+
+/* Su camino con los verbos: lo que ya resolvió en sus otras actividades */
+async function camino(){
+  const s = await sesion(); if (!s) return '';
+  try {
+    const { data } = await sb.from('fichas_avance').select('clave,ejercicio,bien,total').eq('estudiante_id', s.user.id).in('clave', ['a1-les-verbes', 'a1-ma-journee']);
+    const suma = (cl, f) => { const xs = (data || []).filter(d => d.clave === cl && f(d) && d.total > 0); if (!xs.length) return null;
+      return Math.round(xs.reduce((a, d) => a + d.bien, 0) * 100 / xs.reduce((a, d) => a + d.total, 0)); };
+    const filas = [
+      ['Los verbos en -ER e -IR', suma('a1-les-verbes', () => true), 'var(--er)'],
+      ['La journée de Léa: conjugar en contexto', suma('a1-ma-journee', d => /^lea/.test(d.ejercicio)), 'var(--ir)']];
+    const t = ETAPAS.filter(e => e.id !== 'defi' && R[e.id]); 
+    if (t.length) filas.push(['El tercer grupo (este recorrido)', Math.round(t.reduce((a, e) => a + R[e.id].bien, 0) * 100 / t.reduce((a, e) => a + R[e.id].total, 0)), 'var(--p3)']);
+    const vis = filas.filter(f => f[1] !== null);
+    if (!vis.length) return '';
+    return `<div class="kicker" style="margin-top:18px">Tu camino con los verbos</div><div class="camino">${vis.map(f => `<span>${f[0]}</span><b>${f[1]} %</b><div class="b2" style="--c:${f[2]}"><i style="width:${f[1]}%"></i></div>`).join('')}</div>`;
+  } catch(e){ return ''; }
+}
+
+async function pintaBalance(w){
+  const filas = ETAPAS.map(e => { const r = R[e.id]; const pct = r ? Math.round(r.bien * 100 / r.total) : 0;
+    const det = r ? `${r.bien} / ${r.total}${e.id === 'defi' ? '' : ' · ' + r.primera + ' a la primera'} · ${r.intentos} ${r.intentos === 1 ? 'intento' : 'intentos'}` : 'por hacer';
+    return `<span>${e.chip}</span><b style="font-size:.85rem">${det}</b><div class="b2" style="--c:${e.c}"><i style="width:${pct}%"></i></div>`; }).join('');
+  const hechas = ETAPAS.filter(e => R[e.id]);
+  const domina = hechas.filter(e => R[e.id].bien / R[e.id].total >= .8);
+  const trabaja = ETAPAS.filter(e => !domina.includes(e));
+  const r = R.defi;
+  w.innerHTML = `<section class="pant on"><div class="card">
+    <div class="kicker">Mi balance</div><h2 class="h2">Tu <em>recorrido</em></h2>
+    <p>Aquí ves cómo vas en cada etapa: lo que resolviste, lo que lograste a la primera y cuántas veces practicaste. Este balance se guarda en tu espacio y forma parte de tu ficha de progreso: al final del ciclo, Miguel lo tendrá en cuenta en tu análisis de competencias.</p>
+    ${r ? `<div class="ojo" style="text-align:center"><b>El reto:</b> ${r.mejor} / ${r.total} · ${r.mejor >= PASA ? '¡superado!' : 'se supera con ' + PASA}</div>` : ''}
+    <div class="res">${filas}</div>
+    <div id="camino"></div>
+    <div class="dos-cols">
+      <div><h3>Lo que ya <em>dominas</em></h3>${domina.length ? '<ul>' + domina.map(e => `<li>${esc(e.nom)}</li>`).join('') + '</ul>' : '<p style="font-size:.92rem">Aparecerá aquí cuando completes las etapas.</p>'}</div>
+      <div><h3>Lo que sigues <em>trabajando</em></h3>${trabaja.length ? '<ul>' + trabaja.map(e => `<li>${esc(e.nom)}</li>`).join('') + '</ul>' : '<p style="font-size:.92rem">¡Todas las etapas por encima del 80 %!</p>'}</div>
+    </div>
+    <div class="kicker" style="margin-top:18px">¿Cómo te sientes con cada familia?</div>
+    <p style="font-size:.95rem">Tu propia mirada también cuenta. Elige, para cada una, la frase que mejor te describe hoy; puedes cambiarla cuando quieras.</p>
+    <div class="auto">${AUTO.map(([k, n]) => `<div class="fila-a"><span class="nom">${n}</span><div class="niv">${NIVELES.map((t, j) => `<button type="button" data-k="${k}" data-n="${j + 1}" class="${A[k] === j + 1 ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('')}</div>
+    <div class="reco"><div class="kicker" style="margin-top:16px">Para seguir mejorando</div>
+      ${trabaja.length ? trabaja.slice(0, 4).map(e => `<p>${RECO[e.id]}</p>`).join('') : '<p>¡Excelente trabajo en todas las etapas! Sigue recitando les grands en voz alta y usa estos verbos en frases sobre tu día.</p>'}</div>
+    <div class="fila"><button class="btn borde" id="b-ini">Volver al inicio</button></div>
+    <p class="eslogan">Vive el francés</p></div></section>`;
+  $('#b-ini').onclick = () => ir('inicio');
+  w.querySelectorAll('.niv button').forEach(b => b.onclick = () => {
+    const k = b.dataset.k, n = +b.dataset.n; A[k] = n; guarda('auto', A);
+    w.querySelectorAll(`.niv button[data-k="${k}"]`).forEach(x => x.classList.toggle('on', x === b));
+    sube('auto-' + k, n, 4, NIVELES[n - 1]);
+  });
+  const html = await camino(); const c = $('#camino'); if (c && pos === 'balance') c.innerHTML = html;
+}
+
+/* Lo resuelto sin sesión se queda en el navegador; al volver con sesión se
+   sube solo. Y lo que ya estaba guardado en su cuenta (desde otro aparato)
+   se recupera aquí. */
+async function revisaSesion(){
+  const s = await sesion(); if (!s) return;
+  try {
+    const { data } = await sb.from('fichas_avance').select('ejercicio,bien,total,texto').eq('estudiante_id', s.user.id).eq('clave', CLAVE);
+    let cambio = false;
+    (data || []).forEach(d => {
+      if (d.ejercicio.startsWith('auto-')){ const k = d.ejercicio.slice(5); if (!A[k]){ A[k] = d.bien; cambio = true; } return; }
+      if (R[d.ejercicio]) return;
+      let x = {}; try { x = JSON.parse(d.texto || '{}') || {}; } catch(e){}
+      R[d.ejercicio] = { bien: d.bien, total: d.total, primera: x.primera || 0, intentos: x.intentos || 1, mejor: x.mejor || d.bien, hist: x.hist || [] }; cambio = true;
+    });
+    if (cambio){ guarda('res', R); guarda('auto', A); pintaChips(); if (pos === 'inicio' || pos === 'balance') pinta(); }
+    const subidos = new Set((data || []).map(d => d.ejercicio));
+    for (const id of Object.keys(R)) if (!subidos.has(id)) await sube(id, R[id].bien, R[id].total, textoDe(id, R[id]));
+    for (const k of Object.keys(A)) if (!subidos.has('auto-' + k)) await sube('auto-' + k, A[k], 4, NIVELES[A[k] - 1]);
+  } catch(e){}
+}
+
+pintaChips(); pinta(); revisaSesion();
+</script>
+</body>
+</html>

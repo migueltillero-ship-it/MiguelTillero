@@ -293,5 +293,8 @@ addEventListener('click',e=>{if(e.target.closest('.team')||e.target.closest('.da
 const h=/^#(\d+)$/.exec(location.hash);if(h){idx=Math.min(ITEMS.length-1,Math.max(0,+h[1]-1));shown=false}
 paint();draw();
 </script>
+<!-- Volver atrás: botones ‹ › visibles, los mismos pasos que el teclado -->
+<script src="../assets/js/volver.js"></script>
+<script>Volver.presentacion({ anterior: prev, siguiente: next, alInicio: () => idx === 0 && step === 0 && !shown });</script>
 </body>
 </html>

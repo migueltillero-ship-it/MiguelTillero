@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08180F">
+<title>Joyeux Noël · Pour Madame Raquel Pirca</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joyeux Noël · Une lettre de Miguel">
+<meta property="og:description" content="Une lettre de Noël, avec toute ma gratitude. Ouvrez-la avec le son.">
+<meta property="og:image" content="https://migueltillero-ship-it.github.io/MiguelTillero/estudiantes/img/joyeux-noel-apercu.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="%23061A13"/><text x="50" y="66" font-family="Georgia,serif" font-size="46" fill="%23C9A96E" text-anchor="middle">MT</text></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&family=Mrs+Saint+Delafield&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../estudiantes/img/noel/papier.jpg">
+<link rel="preload" as="image" href="../estudiantes/img/noel/velours.jpg">
+<link rel="preload" as="image" href="../estudiantes/img/noel/cachet.png">
+<link rel="stylesheet" href="../assets/css/atelier-tokens.css">
+<style>
+/* ===========================================================================
+   JOYEUX NOËL · carta para la profesora Raquel Pirca Herrera
+   ---------------------------------------------------------------------------
+   Misma puesta en escena que la tarjeta de los alumnos: una mesa de terciopelo
+   esmeralda a la luz de una vela, un sobre de papel de algodón cerrado con
+   lacre bordó y el monograma MT. Al romper el sello, la carta sale del sobre,
+   se despliega en acordeón y se escribe sola, frase por frase, en tinta azul
+   noche. El título va en pan de oro; la firma se traza a mano al final.
+   Lo propio de esta versión: un ramo de tulipanes bordó descansa sobre la
+   mesa, y un tulipán en pan de oro abre la carta. Los tulipanes están
+   dibujados en vectores para esta página (cartes/img/tulipes.svg).
+   Texturas (papel, terciopelo, lacre, abeto) generadas para la página,
+   sin fotos de terceros. La carta es única y va en francés, en registro
+   soutenu: su texto está escrito aquí, con la tipografía francesa (espacio
+   fino antes de ; ! ? e insecable antes de :, apóstrofos curvos).
+   Música: melodía de «Jingle Bells / Vive le vent» (J. L. Pierpont, 1857,
+   dominio público), sintetizada con Web Audio, sin letra.
+   =========================================================================== */
+:root{
+  --velours:#0B2219; --nuit:#06130D;
+  --coton:#F3ECDF; --coton-ombre:#E2D8C6;
+  --encre:#1F2B40; --encre-douce:#47536A;
+  --or-1:#7A5A26; --or-2:#B8924E; --or-3:#F1DFAE; --or-4:#C9A96E;
+  --cire:#701422;
+  --flamme:1;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --caps:'Cormorant SC','Cormorant Garamond',Georgia,serif;
+  --main:'Mrs Saint Delafield','Snell Roundhand',cursive;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--nuit);-webkit-text-size-adjust:100%}
+body{min-height:100svh;color:var(--coton);font-family:var(--serif);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.fige{overflow:hidden;height:100svh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--or-4);outline-offset:4px;border-radius:6px}
+
+/* ---------- La mesa ---------- */
+.mesa{position:fixed;inset:0;z-index:0;background:#0B2219 url(../estudiantes/img/noel/velours.jpg) repeat;background-size:512px;overflow:hidden}
+.mesa::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(130% 90% at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.82) 100%)}
+.vela{position:absolute;inset:-20%;pointer-events:none;opacity:calc(.55 + .45*var(--flamme));mix-blend-mode:screen;
+  background:radial-gradient(48% 40% at 26% 18%,rgba(255,176,96,.30),rgba(255,150,70,.10) 45%,rgba(255,140,60,0) 70%)}
+.sapin{position:absolute;pointer-events:none;width:min(78vw,640px);filter:blur(2.2px) drop-shadow(0 18px 22px rgba(0,0,0,.6)) brightness(.78);opacity:0;transition:opacity 2.4s ease}
+.sapin.a{top:-9%;right:-24%;transform:rotate(-8deg) scaleX(-1)}
+.tulipes{position:absolute;pointer-events:none;bottom:-5%;left:-4%;width:min(46vw,345px);transform:rotate(19deg);opacity:0;transition:opacity 2.6s ease .3s;
+  filter:blur(.9px) saturate(.96) brightness(.95) drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+body:not(.flou) .tulipes{opacity:1}
+body.flou .tulipes{opacity:0}
+@media (max-width:620px){.tulipes{bottom:-3%;left:-11%;width:62vw;filter:blur(.8px) saturate(.96) brightness(.95) drop-shadow(0 14px 20px rgba(0,0,0,.55))}}
+#lueurs,#flocons{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#lueurs{z-index:1}
+#flocons{z-index:40}
+.mise-au-point{position:fixed;inset:0;z-index:0;transition:filter 2.6s cubic-bezier(.2,.7,.2,1)}
+body.flou .mise-au-point{filter:blur(14px) brightness(.4)}
+body.flou .sapin{opacity:0}
+body:not(.flou) .sapin{opacity:1}
+
+/* ---------- El umbral: el sobre ---------- */
+#seuil{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4.5vh,40px);padding:24px;
+  transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.6,0,.2,1)}
+#seuil.parti{opacity:0;pointer-events:none}
+.signe{font-family:var(--sans);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(201,169,110,.78);opacity:0;transform:translateY(6px);transition:opacity 1.6s ease .9s,transform 1.6s ease .9s}
+body:not(.flou) .signe{opacity:1;transform:none}
+.scene3d{perspective:1300px;width:min(86vw,500px);aspect-ratio:1.42/1;position:relative;opacity:0;transform:translateY(16px) rotate(-1.6deg);transition:opacity 1.8s ease .3s,transform 2.2s cubic-bezier(.2,.7,.2,1) .3s}
+body:not(.flou) .scene3d{opacity:1;transform:rotate(-1.6deg)}
+.env{position:absolute;inset:0;transform-style:preserve-3d;border-radius:3px;
+  box-shadow:0 1px 1px rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.45),0 34px 70px rgba(0,0,0,.45)}
+.papier{background-color:var(--coton);background-image:url(../estudiantes/img/noel/papier.jpg);background-size:384px}
+.env-fond{position:absolute;inset:0;border-radius:3px;background-color:#E6DCCA;background-image:linear-gradient(180deg,rgba(60,40,20,.28),rgba(60,40,20,.06) 55%),url(../estudiantes/img/noel/papier.jpg);background-size:auto,384px}
+.dedans{position:absolute;left:6%;right:6%;top:7%;height:80%;border-radius:2px;
+  box-shadow:0 -2px 6px rgba(0,0,0,.12);transition:transform 1.3s cubic-bezier(.45,0,.2,1)}
+.dedans::after{content:"";position:absolute;left:0;right:0;top:33%;height:5px;background:linear-gradient(rgba(0,0,0,0),rgba(70,50,30,.10),rgba(255,255,255,.35),rgba(0,0,0,0))}
+.poche{position:absolute;inset:0;pointer-events:none}
+.poche>div{position:absolute;inset:0}
+.pan{position:absolute;inset:0}
+.pan.g{clip-path:polygon(0 0,51% 55%,0 100%)}
+.pan.d{clip-path:polygon(100% 0,49% 55%,100% 100%)}
+.pan.g::after,.pan.d::after,.pan.b::after{content:"";position:absolute;inset:0}
+.pan.g::after{background:linear-gradient(100deg,rgba(255,250,240,.10),rgba(90,60,30,.07))}
+.pan.d::after{background:linear-gradient(260deg,rgba(80,55,30,.10),rgba(80,55,30,.03))}
+.ombre-b{position:absolute;inset:0;filter:drop-shadow(0 -1.5px 1.6px rgba(60,40,20,.22))}
+.pan.b{clip-path:polygon(0 100%,3% 96%,47% 47%,53% 47%,97% 96%,100% 100%)}
+.pan.b::after{background:linear-gradient(0deg,rgba(255,250,240,.08),rgba(90,60,30,.06))}
+.ombre-g,.ombre-d{position:absolute;inset:0;filter:drop-shadow(1px 0 1.2px rgba(60,40,20,.16))}
+.ombre-d{filter:drop-shadow(-1px 0 1.2px rgba(60,40,20,.16))}
+.nom-env .maj{font-family:'Cormorant SC',Georgia,serif;font-variant:small-caps;text-transform:lowercase;font-weight:600;font-size:.6em;letter-spacing:.1em;padding-left:.16em;vertical-align:.03em}
+.nom-env .rang{display:block;font-size:.52em;line-height:1.1;margin-bottom:.1em;opacity:.92}
+.nom-env{position:absolute;left:0;right:9%;top:68%;text-align:right;font-family:var(--main);color:var(--encre);font-size:clamp(17px,4.7vw,29px);line-height:1;transform:rotate(-4deg);opacity:.9;pointer-events:none;
+  text-shadow:0 0 .5px rgba(31,43,64,.6)}
+.rabat{position:absolute;left:0;right:0;top:0;height:100%;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.55,0,.25,1);z-index:3}
+.rabat .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0 0,100% 0,52% 60%,48% 60%)}
+.ombre-r{position:absolute;inset:0;filter:drop-shadow(0 2px 2px rgba(50,30,15,.28));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rabat .face.ext::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,252,245,.14),rgba(110,80,45,.10))}
+.rabat .face.int{transform:rotateY(180deg);background-color:#E9E0CF;background-image:url(../estudiantes/img/noel/papier.jpg);background-size:384px}
+.rabat .face.int::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(80,55,30,.22),rgba(80,55,30,.05))}
+.cachet{position:absolute;left:50%;top:60%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%) translateZ(1px) rotate(-8deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:50%;
+  filter:drop-shadow(0 3px 3px rgba(40,5,10,.45)) drop-shadow(0 1px 1px rgba(0,0,0,.4));transition:transform .35s ease}
+.cachet img{width:100%;height:100%;display:block;pointer-events:none}
+.cachet:hover{transform:translate(-50%,-50%) translateZ(1px) rotate(-8deg) scale(1.04)}
+.cachet:active{transform:translate(-50%,-50%) translateZ(1px) rotate(-8deg) scale(.95)}
+.env.ouvre .rabat{transform:rotateX(178deg)}
+.env.derriere .rabat{z-index:0}
+.env.sort .dedans{transform:translateY(-58%)}
+.inviter{display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;transition:opacity 1.4s ease 1.4s}
+body:not(.flou) .inviter{opacity:1}
+#ouvrir{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--coton);padding:13px 26px;border-radius:999px;
+  border:1px solid rgba(201,169,110,.55);background:rgba(6,19,13,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s,border-color .3s}
+#ouvrir:hover{background:rgba(201,169,110,.14);border-color:var(--or-4)}
+.note-son{font-family:var(--sans);font-size:11.5px;color:rgba(243,236,223,.55);letter-spacing:.02em}
+
+/* ---------- El pliegue (la carta se despliega) ---------- */
+#pli{position:fixed;left:0;top:0;z-index:20;transform-origin:0 0;pointer-events:none;visibility:hidden;perspective:2200px;perspective-origin:50% 0;transform-style:preserve-3d}
+#pli .p{position:absolute;left:0;width:100%;transform-style:preserve-3d;transform-origin:50% 0;transition:transform .62s cubic-bezier(.45,0,.25,1)}
+#pli .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+#pli .f.dos{transform:rotateX(180deg)}
+#pli .f.dos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(80,55,30,.10),rgba(255,255,255,.06))}
+#pli .f.av::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(80,55,30,.05),rgba(0,0,0,0) 12%,rgba(0,0,0,0) 88%,rgba(80,55,30,.06))}
+#pli .ombre-pli{position:absolute;left:0;top:0;width:100%;box-shadow:0 1px 1px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.45),0 40px 80px rgba(0,0,0,.4);transition:height .62s cubic-bezier(.45,0,.25,1)}
+.dedans{overflow:hidden}
+.dedans .mini{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+/* ---------- La carta ---------- */
+#page{position:relative;z-index:15;min-height:100svh;padding:clamp(28px,7vh,72px) 0 clamp(120px,18vh,180px);display:flex;justify-content:center;visibility:hidden}
+#page.vis{visibility:visible}
+.lettre{position:relative;width:min(88vw,640px);color:var(--encre);padding:clamp(34px,8vw,68px) clamp(26px,7.5vw,66px) clamp(40px,8vw,64px);border-radius:1px;transform-origin:0 0;
+  box-shadow:0 1px 1px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.45),0 40px 80px rgba(0,0,0,.4)}
+.lettre::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 70% at 12% 0%,rgba(255,214,160,.16),rgba(255,214,160,0) 60%),linear-gradient(180deg,rgba(0,0,0,0) 70%,rgba(70,50,30,.07))}
+.pliure{position:absolute;left:0;right:0;height:6px;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),rgba(70,50,30,.085) 45%,rgba(255,255,255,.45) 58%,rgba(0,0,0,0))}
+
+.entete{text-align:center;position:relative}
+.mono{font-family:var(--caps);font-weight:600;font-size:22px;letter-spacing:.06em;color:#E9E0CF;
+  text-shadow:-1px -1px 0 rgba(255,255,255,.75),1px 1px 1px rgba(90,65,35,.30),0 0 0 rgba(0,0,0,0)}
+.mono span{display:inline-block;padding:7px 10px;border:1px solid rgba(255,255,255,.0);border-radius:50%;
+  box-shadow:inset 1px 1px 1px rgba(90,65,35,.22),inset -1px -1px 0 rgba(255,255,255,.7)}
+.titre{font-family:var(--caps);font-weight:500;font-size:clamp(34px,9.6vw,58px);letter-spacing:.14em;line-height:1.05;margin:18px 0 0;padding-left:.14em;
+  background:linear-gradient(100deg,var(--or-1) 0%,var(--or-2) 22%,var(--or-3) 34%,var(--or-4) 46%,#8C6A30 62%,#DCC285 76%,var(--or-1) 100%);background-size:260% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 -.5px 0 rgba(90,60,20,.35))}
+.titre.brille{animation:feuille 2.8s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes feuille{from{background-position:100% 0}to{background-position:0 0}}
+.date{font-family:var(--serif);font-style:italic;font-size:clamp(15px,3.9vw,17.5px);color:var(--encre-douce);text-align:right;margin:clamp(26px,6vw,40px) 0 clamp(20px,5vw,30px)}
+.corps p{font-size:clamp(17.5px,4.6vw,21px);line-height:1.62;margin:0 0 .9em;text-wrap:pretty;hyphens:manual}
+.corps p.salut{font-style:italic;font-size:clamp(19px,5vw,23px);margin-bottom:.8em}
+.corps p.t{text-indent:1.6em}
+/* La justificación solo donde la columna da para ella: por debajo de 600px
+   abriría calles blancas entre las palabras. */
+@media (min-width:600px){.corps p.t{text-align:justify;text-align-last:left}}
+.corps p{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
+.corps p.st{width:var(--colonne,auto);max-width:100%;margin:0 auto 1.2em;text-indent:0}
+.v{display:block;white-space:nowrap;font-size:calc(clamp(17.5px,4.6vw,21px)*var(--fv,1));line-height:1.66;
+  clip-path:inset(-20% 100% -20% 0);opacity:0;filter:blur(1.2px);transition:clip-path var(--d,1.8s) cubic-bezier(.35,.1,.45,1),opacity .4s ease,filter 1.2s ease,color 1.4s ease}
+.v.e{clip-path:inset(-20% -4% -20% -2%);opacity:1;filter:none}
+.lecture .v.e{color:#5A6478}
+.lecture .v.e.cur{color:var(--encre)}
+.corps p.perso{padding-top:.2em}
+.corps p.perso::before{content:"";display:block;width:54px;height:1px;margin:0 auto 1.1em;background:linear-gradient(90deg,rgba(201,169,110,0),var(--or-4),rgba(201,169,110,0))}
+.corps p.st.fr{font-style:italic}
+.planche{margin:1.6em auto 1.1em;text-align:center}
+.planche svg{display:block;margin:0 auto;height:clamp(152px,36vw,206px);width:auto;
+  filter:drop-shadow(0 6px 10px rgba(90,60,30,.22)) drop-shadow(0 1px 0 rgba(255,255,255,.5))}
+.fleuron{display:block;width:clamp(104px,28vw,132px);height:auto;margin:14px auto 0;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 -.5px 0 rgba(90,60,20,.3))}
+.corps p.voeu{font-style:italic;text-align:center;margin:1.3em 0 1.1em}
+.m{opacity:0;filter:blur(2.5px);transition:opacity 1.1s ease,filter 1.1s ease;}
+.m.e{opacity:1;filter:none}
+.fin{position:relative;margin-top:1.4em;text-align:right;padding-right:4%}
+.sceau-fin{position:absolute;left:3%;bottom:4px;width:clamp(66px,17vw,94px);opacity:0;transform:translateY(-34px) scale(1.8) rotate(-22deg);filter:drop-shadow(0 3px 3px rgba(40,5,10,.45)) drop-shadow(0 1px 1px rgba(0,0,0,.35));transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .25s ease}
+.sceau-fin.e{opacity:1;transform:rotate(-10deg)}
+.fin .formule{font-style:italic;font-size:clamp(17.5px,4.6vw,21px)}
+.fin .seing{display:inline-block;font-family:var(--main);font-size:clamp(54px,15vw,82px);line-height:1.1;color:var(--encre);margin-top:.05em;
+  clip-path:inset(0 100% 0 0);transition:clip-path 2.2s cubic-bezier(.45,.1,.3,1)}
+.fin .seing.e{clip-path:inset(0 -10% 0 0)}
+.fin .nom-tape{display:block;font-family:var(--caps);font-size:13px;letter-spacing:.2em;color:var(--encre-douce);margin-top:2px}
+.pied{margin-top:clamp(34px,7vw,52px);text-align:center;font-family:var(--sans);font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(125,95,47,.75)}
+
+/* ---------- Mandos ---------- */
+.mandos{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom));pointer-events:none}
+.mandos button{pointer-events:auto}
+#son{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,169,110,.5);background:rgba(8,24,16,.82);box-shadow:0 6px 18px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .8s}
+#son.vis{opacity:1}
+#son i{display:flex;gap:3px;align-items:flex-end;height:14px}
+#son i b{width:2px;background:var(--or-4);border-radius:1px;animation:eq 1.1s ease-in-out infinite}
+#son i b:nth-child(2){animation-delay:-.4s}#son i b:nth-child(3){animation-delay:-.75s}
+#son.muet i b{animation:none;height:3px!important}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+#action{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--coton);padding:12px 18px;border-radius:999px;border:1px solid rgba(201,169,110,.5);background:rgba(8,24,16,.82);box-shadow:0 6px 18px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .8s}
+#action.vis{opacity:1}
+
+@media (prefers-reduced-motion: reduce){
+  .m,.fin .seing,.mise-au-point,.scene3d,.signe,.inviter{transition:none!important}
+  .titre.brille{animation:none;background-position:30% 0}
+}
+</style>
+</head>
+<body class="flou fige">
+<div class="mise-au-point" aria-hidden="true">
+  <div class="mesa">
+    <div class="vela" id="vela"></div>
+    <img class="sapin a" src="../estudiantes/img/noel/sapin.png" alt="">
+    <img class="tulipes" src="img/tulipes.svg" alt="">
+  </div>
+</div>
+<canvas id="lueurs" aria-hidden="true"></canvas>
+
+<section id="seuil" aria-labelledby="ouvrir">
+  <p class="signe">Miguel Tillero</p>
+  <div class="scene3d">
+    <div class="env" id="env">
+      <div class="env-fond"></div>
+      <div class="dedans papier"></div>
+      <div class="poche">
+        <div class="ombre-g"><div class="pan g papier"></div></div>
+        <div class="ombre-d"><div class="pan d papier"></div></div>
+        <div class="ombre-b"><div class="pan b papier"></div></div>
+      </div>
+      <div class="nom-env" id="nom-env"></div>
+      <div class="rabat">
+        <div class="ombre-r"><div class="face ext papier"></div></div>
+        <div class="face int"></div>
+        <button class="cachet" id="cachet" type="button"><img src="../estudiantes/img/noel/cachet.png" alt=""></button>
+      </div>
+    </div>
+  </div>
+  <div class="inviter">
+    <button id="ouvrir" type="button">Ouvrir la lettre</button>
+    <p class="note-son" id="note-son"></p>
+  </div>
+</section>
+
+<div id="pli" aria-hidden="true"></div>
+
+<main id="page">
+  <article class="lettre papier" id="lettre">
+        <header class="entete">
+      <div class="mono" aria-hidden="true"><span>MT</span></div>
+      <h1 class="titre" id="titre">Joyeux Noël</h1>
+      <svg class="fleuron" viewBox="0 0 132 38" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="orF" x1="0" y1="0" x2="1" y2=".6">
+          <stop offset="0" stop-color="#7A5A26"/><stop offset=".34" stop-color="#C9A96E"/>
+          <stop offset=".54" stop-color="#F1DFAE"/><stop offset=".78" stop-color="#B8924E"/>
+          <stop offset="1" stop-color="#7A5A26"/></linearGradient></defs>
+        <g fill="none" stroke="url(#orF)" stroke-width="1.15" stroke-linecap="round">
+          <path d="M5,27 C23,28 38,25 50,18"/><path d="M127,27 C109,28 94,25 82,18"/>
+          <path d="M14,31 C26,32 36,31 44,28"/><path d="M118,31 C106,32 96,31 88,28"/>
+        </g>
+        <g transform="translate(66,32) scale(.285)">
+          <path d="M0,10 C-12,8 -21,-8 -24,-28 C-26,-45 -24,-60 -17,-66 C-13,-69 -10,-66 -9,-60
+                   C-7,-69 -3,-72 0,-72 C3,-72 7,-69 9,-60 C10,-66 13,-69 17,-66
+                   C24,-60 26,-45 24,-28 C21,-8 12,8 0,10 Z" fill="url(#orF)"/>
+        </g>
+        <g fill="none" stroke="url(#orF)" stroke-width="1.3" stroke-linecap="round">
+          <path d="M66,33 C66,35 66,36 66,37"/>
+          <path d="M65,35 C60,34 56,31 54,27"/><path d="M67,35 C72,34 76,31 78,27"/>
+        </g>
+      </svg>
+    </header>
+    <p class="date" id="date">Décembre 2026</p>
+    <div class="corps" id="corps"></div>
+    <div class="fin" id="fin"></div>
+  </article>
+</main>
+
+<canvas id="flocons" aria-hidden="true"></canvas>
+<div class="mandos">
+  <button id="son" type="button" aria-label="Couper la musique"><i><b></b><b></b><b></b></i></button>
+  <button id="action" type="button" hidden></button>
+</div>
+
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ======================================================================
+   1 · La lettre en vers. Alexandrins à rimes suivies, césure à
+       l'hémistiche, alternance des rimes féminines et masculines, aucune
+       rime répétée d'une strophe à la suivante ni deux fois le même mot
+       à la rime. Un fil conducteur traverse tout le poème : la lumière,
+       des lanternes de décembre au charbon poli, jusqu'à la première
+       étoile de la chanson qu'elle lui a apprise.
+   ====================================================================== */
+var G=[],CIERRE,FIRMA_NOMBRE='Miguel Tillero';
+function par(cls){var p={cls:cls||'t',f:[].slice.call(arguments,1)};G.push(p);return p;}
+function strophe(){var p={cls:'st',f:[].slice.call(arguments).filter(Boolean)};if(p.f.length)G.push(p);return p;}
+
+par('salut',"Chère Professeure,");
+
+strophe("Décembre a rallumé ses lanternes de fête,",
+        "et le soir qui descend me fait signe et m’arrête ;",
+        "il est une clarté que rien n’a pu ternir :",
+        "c’est elle qui m’éclaire et qui me fait tenir.");
+
+strophe("Cette clarté, Madame, elle a nom et visage :",
+        "c’est la vôtre, et les ans m’en ont appris l’usage ;",
+        "il m’a fallu des ans pour comprendre mon sort,",
+        "et je sais, à présent, que vous fûtes mon or.");
+
+strophe("Vous présidiez alors cette maison savante ;",
+        "j’y entrai, plein d’élan, et la tête ignorante ;",
+        "j’avais dix-sept printemps, j’étais le plus petit,",
+        "et c’est vous qui régliez mes jours et mes écrits.");
+
+strophe("Nul n’avait, avant vous, parié sur ma chance ;",
+        "vous, vous m’avez offert la première alliance ;",
+        "vous avez, la première, accordé votre foi,",
+        "ma fortune est venue de ce seul premier choix.");
+
+strophe("Ce ne fut pas l’emploi, ni le simple salaire :",
+        "ce fut tout un métier, une école sévère ;",
+        "l’art de peser les mots, de reprendre sans bruit,",
+        "de corriger le jour sans assombrir la nuit.");
+
+strophe("Vous m’avez dit un jour, de votre voix tranquille,",
+        "la phrase que j’ai mise au rang des inutiles :",
+        "que la pédagogie est tout l’art de répéter ;",
+        "et j’ai cru, ce jour-là, qu’il fallait m’insurger.");
+
+strophe("Je n’entendais que l’ombre et la besogne vaine,",
+        "le pas qui recommence et la lourdeur humaine ;",
+        "je n’ai pas su l’entendre, en mon jeune regard,",
+        "et j’ignorais encor le petit mot : c’est l’art.");
+
+strophe("Car l’art, c’est de chercher la clarté sous les ombres,",
+        "c’est voir ce qui s’allume au fond des âmes sombres ;",
+        "c’est hausser le meilleur au-delà de l’erreur,",
+        "c’est tailler la leçon à la taille du cœur.");
+
+strophe("Sous la poussière noire, il vous plut de descendre,",
+        "et de voir un éclat là où tout semblait cendre ;",
+        "vous avez tant frotté, tant repris chaque fois,",
+        "et ce charbon obscur, vous le saviez : c’est moi.");
+
+strophe("Vous donniez sans compter, sans relâche et sans trêve,",
+        "votre temps, votre voix, vos forces et vos rêves ;",
+        "et rien ne comptait plus que de me voir grandir,",
+        "me savoir plus solide, et jamais défaillir.");
+
+strophe("Vous avez pris pour moi le poids de vingt batailles,",
+        "et tenu, contre tous, le haut de mes murailles ;",
+        "aux heures où le monde avait le verbe dur,",
+        "vous m’avez fait rempart, et votre bras fut sûr.");
+
+strophe("Je revois les Pepsi, nos chers électrolytes,",
+        "nos veilles, nos travaux, et nos joies inédites ;",
+        "les longs après-midi passés à travailler,",
+        "et le jour se levait sans nous voir sommeiller.");
+
+strophe("Et les soirs où, bien tard, nous quittions notre table,",
+        "vous me raccompagniez si loin, infatigable ;",
+        "l’avenue Panteón n’était pas un jardin,",
+        "et vous rentriez seule, et sans peur, au matin.");
+
+strophe("J’ouvrais votre portière, et c’était ma manière",
+        "de dire, sans savoir, une sorte de prière ;",
+        "j’étais gauche, ignorant, et je ne savais pas",
+        "nommer ce que je sens et que je dis tout bas.");
+
+strophe("Vous m’avez transmis plus qu’un savoir : une oreille,",
+        "un regard, une main, une voix sans pareille ;",
+        "la mesure et le ton, la syntaxe et le soin,",
+        "et le goût du mot juste, et cherché de si loin.");
+
+strophe("Si ma langue aujourd’hui se tient droite et fidèle,",
+        "si l’on la trouve claire et si l’on la dit belle,",
+        "le mérite est à vous, et chacun le sait bien :",
+        "ce français vient de vous, et je n’y suis pour rien.");
+
+strophe("Mais plus que la science et plus que la sagesse,",
+        "c’est l’être que j’ai vu : sa force et sa tendresse,",
+        "son courage tranquille, et ses combats sans voix,",
+        "sa parole tenue, et sa très haute foi.");
+
+strophe("Vous ne m’avez jamais prêché que par l’exemple :",
+        "les conseils passent vite, et les actes sont amples ;",
+        "car montrer, disiez-vous, vaut mieux que de parler,",
+        "et prouver, c’est agir, et non pas raconter.");
+
+strophe("Chacun donne, en ce monde, à hauteur de courage ;",
+        "vous, vous m’avez donné le meilleur en partage ;",
+        "le plus clair de vos jours, le plus fort de vos soins,",
+        "et jamais, une fois, vous n’en avez fait moins.");
+
+strophe("Je mesure à présent le poids du sacrifice,",
+        "tout ce que vous coûtait d’être ainsi ma complice ;",
+        "ce qu’il vous en coûta de temps et de sommeil,",
+        "je l’ignorais alors ; je le vois au soleil.");
+
+strophe("Je songe quelquefois à ce qu’aurait pu être",
+        "ma route, sans vos pas, sans vous, sans vous connaître ;",
+        "elle eût pris, à coup sûr, un tout autre chemin ;",
+        "et c’est vous qui tenez la clé de mon destin.");
+
+strophe("Vous ne le savez pas, et je vous le confie :",
+        "dans ce métier, c’est vous ma mère et ma patrie ;",
+        "vous êtes l’eau du puits où je bois chaque jour,",
+        "et l’exemple vivant que je suis à mon tour.");
+
+strophe("Vous avez dans mon cœur la place d’une flamme,",
+        "que ni le temps ni rien n’arrache de mon âme ;",
+        "il n’est pas un matin, il n’est pas un seul soir,",
+        "où je ne pense à vous : chacun peut le savoir.");
+
+strophe("Ne dites pas : c’était. Cela dure et demeure ;",
+        "ce lien tient sans faiblir, et grandit d’heure en heure ;",
+        "il a passé les mers, les silences, les ans,",
+        "et le voici, intact, et chaud comme un printemps.");
+
+strophe("Des tulipes, ici, veillent sur l’écriture :",
+        "ce ne sont pas les fleurs d’une saison qui dure ;",
+        "elles dorment l’hiver et renaissent en mai :",
+        "ainsi de vos leçons, qui ne meurent jamais.");
+
+par('fleur', "<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 560\"> <defs> <linearGradient id=\"cup2\" x1=\".08\" y1=\".05\" x2=\".92\" y2=\".85\"> <stop offset=\"0\" stop-color=\"#D4475C\"/><stop offset=\".3\" stop-color=\"#B02A3E\"/> <stop offset=\".68\" stop-color=\"#7E1724\"/><stop offset=\"1\" stop-color=\"#55101A\"/> </linearGradient> <linearGradient id=\"ctr2\" x1=\".2\" y1=\"0\" x2=\".8\" y2=\".95\"> <stop offset=\"0\" stop-color=\"#E4697C\"/><stop offset=\".42\" stop-color=\"#B52B40\"/> <stop offset=\"1\" stop-color=\"#6A1322\"/> </linearGradient> <linearGradient id=\"stem2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"> <stop offset=\"0\" stop-color=\"#6A9A5F\"/><stop offset=\".42\" stop-color=\"#3B6B44\"/><stop offset=\"1\" stop-color=\"#20422C\"/> </linearGradient> <linearGradient id=\"leaf2\" x1=\".05\" y1=\"0\" x2=\".95\" y2=\".35\"> <stop offset=\"0\" stop-color=\"#70A161\"/><stop offset=\".48\" stop-color=\"#3A6845\"/><stop offset=\"1\" stop-color=\"#1E3F2B\"/> </linearGradient> </defs> <!-- tallo --> <path d=\"M150,168 C142,266 148,370 158,508\" fill=\"none\" stroke=\"url(#stem2)\" stroke-width=\"9\" stroke-linecap=\"round\"/> <!-- hoja izquierda --> <path d=\"M150,474 C98,394 62,292 44,176 C94,262 146,366 170,450 Z\" fill=\"url(#leaf2)\"/> <path d=\"M150,462 C120,402 100,330 82,256\" fill=\"none\" stroke=\"#1C3B28\" stroke-width=\"1.8\" opacity=\".35\"/> <!-- hoja derecha --> <path d=\"M156,506 C206,428 242,336 260,228 C224,338 184,426 164,484 Z\" fill=\"url(#leaf2)\" opacity=\".95\"/> <path d=\"M157,492 C192,436 218,370 234,300\" fill=\"none\" stroke=\"#1C3B28\" stroke-width=\"1.6\" opacity=\".3\"/> <!-- flor --> <g transform=\"translate(150,170) scale(1.5)\"> <path d=\"M0,10 C-12,8 -21,-8 -24,-28 C-26,-45 -24,-60 -17,-66 C-13,-69 -10,-66 -9,-60 C-7,-69 -3,-72 0,-72 C3,-72 7,-69 9,-60 C10,-66 13,-69 17,-66 C24,-60 26,-45 24,-28 C21,-8 12,8 0,10 Z\" fill=\"url(#cup2)\"/> <path d=\"M0,10 C-11,6 -14,-16 -12,-40 C-10,-60 -6,-70 0,-72 C6,-70 10,-60 12,-40 C14,-16 11,6 0,10 Z\" fill=\"url(#ctr2)\" opacity=\".96\"/> <path d=\"M-5,-66 C-9,-44 -9,-18 -5,4\" fill=\"none\" stroke=\"#F3A7B4\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".3\"/> <path d=\"M6,-66 C10,-44 10,-18 6,4\" fill=\"none\" stroke=\"#3A0912\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\".32\"/> <path d=\"M-12,-40 C-14,-16 -11,6 0,10\" fill=\"none\" stroke=\"#F7C2CB\" stroke-width=\"1.1\" stroke-linecap=\"round\" opacity=\".2\"/> <path d=\"M-20,-55 C-23,-40 -23,-24 -21,-12\" fill=\"none\" stroke=\"#F0989F\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\".18\"/> </g> </svg>");
+
+strophe("Pardonnez si l’encre tremble un peu sur la page :",
+        "il est des souvenirs qui forcent le passage ;",
+        "j’écris, et je vous vois, et mes yeux sont mouillés :",
+        "ce sont des pleurs heureux, qu’il ne faut pas cacher.");
+
+strophe("Vous m’avez fait aimer Mireille et son étoile,",
+        "la première qui monte et qui lève le voile ;",
+        "et ce mot que toujours vous gardiez avec vous,",
+        "votre « à ce même instant », qui m’est resté si doux.");
+
+strophe("Et ce soir, s’il vous plaît, cherchez-la, la première,",
+        "celle qui lèvera sa flamme singulière ;",
+        "je la regarderai, moi aussi, du Chiapas,",
+        "et nous serons ensemble, à ce même instant-là.");
+
+strophe("Que ces fêtes vous soient et douces et sereines,",
+        "que l’an qui vient vous garde en santé, loin des peines ;",
+        "qu’il vous donne la paix, et des jours clairs et beaux,",
+        "et la joie de savoir ce que valent vos mots.");
+
+strophe("Joyeux Noël, Madame, et que l’an qui s’avance",
+        "vous comble de santé, de joie et d’abondance !").perso=true;
+
+CIERRE="Bien affectueusement, toujours,";
+
+var UI={
+  ouvrir:'Ouvrir la lettre',son:'Montez le son : il y a de la musique ♪',tout:'Tout afficher',relire:'Relire la lettre',
+  coupe:'Couper la musique',remet:'Remettre la musique',titre:'Joyeux Noël',
+  date:'San Cristóbal de Las Casas, décembre 2026',env:'<span class="rang">Madame la Professeure</span>Raquel R. <span class="maj">Pirca H.</span>'
+};
+$('ouvrir').textContent=UI.ouvrir;
+$('cachet').setAttribute('aria-label',UI.ouvrir);
+$('note-son').textContent=UI.son;
+$('titre').textContent=UI.titre;
+$('date').textContent=UI.date;
+$('nom-env').innerHTML=UI.env;
+$('son').setAttribute('aria-label',UI.coupe);
+
+/* Construir la carta: cada palabra en su span, invisible hasta escribirse. */
+var ETAPES=[];// cada etapa: lista de spans de una frase (o la firma)
+function mots(txt){
+  var span=document.createElement('span');
+  span.innerHTML=txt.split(' ').map(function(w){return '<span class="m">'+w+'</span>';}).join(' ');
+  return span;
+}
+var corps=$('corps');
+G.forEach(function(p){
+  if(p.cls==='fleur'){var fg=document.createElement('figure');fg.className='planche';fg.innerHTML=p.f[0];corps.appendChild(fg);return;}
+  var el=document.createElement('p');el.className=p.cls+(p.perso?' perso fr':'');
+  p.f.forEach(function(txt,i){
+    if(p.cls==='st'){var v=document.createElement('span');v.className='v';v.innerHTML=txt;el.appendChild(v);ETAPES.push({v:v,n:v.textContent.length});return;}
+    if(i)el.appendChild(document.createTextNode(' '));var s=mots(txt);el.appendChild(s);ETAPES.push({ws:[].slice.call(s.querySelectorAll('.m')),n:txt.length});
+  });
+  corps.appendChild(el);
+});
+/* Los versos nunca se cortan: el tamaño se ajusta para que el más largo
+   quepa en una sola línea, y la estrofa queda centrada como un poema. */
+function ajusterVers(){
+  var vs=corps.querySelectorAll('.v');if(!vs.length)return;
+  corps.style.setProperty('--fv','');corps.style.removeProperty('--colonne');
+  var dispo=corps.clientWidth,max=0;
+  [].forEach.call(vs,function(v){max=Math.max(max,v.scrollWidth);});
+  var k=Math.min(1,(dispo-2)/max);
+  corps.style.setProperty('--fv',k.toFixed(4));
+  corps.style.setProperty('--colonne',Math.ceil(max*k+2)+'px');
+}
+var fin=$('fin');
+var formule=mots(CIERRE);formule.className='formule';fin.appendChild(formule);
+ETAPES.push({ws:[].slice.call(formule.querySelectorAll('.m')),n:CIERRE.length});
+fin.appendChild(document.createElement('br'));
+var seing=document.createElement('span');seing.className='seing';seing.textContent='Miguel';fin.appendChild(seing);
+ETAPES.push({seing:true});
+var sceauFin=document.createElement('img');sceauFin.className='sceau-fin';sceauFin.src='../estudiantes/img/noel/cachet.png';sceauFin.alt='';fin.appendChild(sceauFin);
+if(FIRMA_NOMBRE){var nt=document.createElement('span');nt.className='nom-tape m';nt.textContent=FIRMA_NOMBRE;fin.appendChild(nt);ETAPES.push({ws:[nt],n:8});}
+ETAPES.push({sceau:true});
+
+/* ======================================================================
+   3 · Luz de vela, lucecitas desenfocadas y copos
+   ====================================================================== */
+var REDUIT=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DPR=Math.min(2,window.devicePixelRatio||1),W=0,H=0;
+var cl=$('lueurs'),xl=cl.getContext('2d'),cf=$('flocons'),xf=cf.getContext('2d');
+var lumieres=[],flocons=[],paillettes=[];
+function eclat(x,y,n){if(REDUIT)return;for(var i=0;i<n;i++){var a=Math.random()*6.283,v=1+Math.random()*3.2;paillettes.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.2,r:.8+Math.random()*1.8,l:.9+Math.random()*.3});}}
+function taille(){
+  W=innerWidth;H=innerHeight;
+  [cl,cf].forEach(function(c){c.width=W*DPR;c.height=H*DPR;c.getContext('2d').setTransform(DPR,0,0,DPR,0,0);});
+  lumieres=[];
+  var e=Math.min(W,H)/800;
+  function guirlande(ax,ay,bx,by,cx,cy,n){
+    for(var i=0;i<n;i++){var t=i/(n-1),x=(1-t)*(1-t)*ax+2*(1-t)*t*cx+t*t*bx,y=(1-t)*(1-t)*ay+2*(1-t)*t*cy+t*t*by;
+      lumieres.push({x:x*W+(Math.random()-.5)*10,y:y*H+(Math.random()-.5)*10,r:(10+Math.random()*26)*Math.max(.7,e),h:30+Math.random()*12,l:58+Math.random()*14,ph:Math.random()*6.3,v:.4+Math.random()*.7});}
+  }
+  guirlande(.55,1.06,1.06,.52,.92,.98,10);
+  guirlande(-.06,.30,.34,-.06,.06,.04,8);
+  flocons=[];for(var j=0;j<(W<600?22:36);j++)flocons.push(flocon(true));
+}
+function flocon(d){var z=Math.random();return {x:Math.random()*W,y:d?Math.random()*H:-20,z:z,r:1+z*z*6,v:.15+z*.55,o:.18+z*.4,ph:Math.random()*6.3};}
+var t0=performance.now(),bruitV=0;
+function boucle(now){
+  var t=(now-t0)/1000;
+  // vela: parpadeo suave, nunca brusco
+  bruitV+=((Math.sin(t*2.1)*.5+Math.sin(t*5.3+1)*.3+Math.sin(t*11.7)*.2)*.5+.5-bruitV)*.08;
+  $('vela').style.setProperty('--flamme',(.78+bruitV*.22).toFixed(3));
+  xl.clearRect(0,0,W,H);xl.globalCompositeOperation='lighter';
+  lumieres.forEach(function(L){
+    var a=(.78+.22*Math.sin(t*L.v+L.ph));
+    var g=xl.createRadialGradient(L.x,L.y,0,L.x,L.y,L.r*2.6);
+    g.addColorStop(0,'hsla('+L.h+',100%,60%,'+(.10*a)+')');g.addColorStop(1,'hsla('+L.h+',100%,55%,0)');
+    xl.fillStyle=g;xl.beginPath();xl.arc(L.x,L.y,L.r*2.6,0,6.283);xl.fill();
+    g=xl.createRadialGradient(L.x,L.y,0,L.x,L.y,L.r);
+    g.addColorStop(0,'hsla('+L.h+',100%,'+L.l+'%,'+(.30*a)+')');
+    g.addColorStop(.8,'hsla('+L.h+',100%,'+L.l+'%,'+(.34*a)+')');
+    g.addColorStop(.93,'hsla('+L.h+',100%,'+(L.l+10)+'%,'+(.42*a)+')');
+    g.addColorStop(1,'hsla('+L.h+',100%,'+L.l+'%,0)');
+    xl.fillStyle=g;xl.beginPath();xl.arc(L.x,L.y,L.r,0,6.283);xl.fill();
+  });
+  xf.clearRect(0,0,W,H);
+  if(paillettes.length){xf.globalCompositeOperation='lighter';
+    for(var q=paillettes.length-1;q>=0;q--){var pp=paillettes[q];pp.x+=pp.vx;pp.y+=pp.vy;pp.vx*=.97;pp.vy=pp.vy*.97-.02;pp.l-=.012;
+      if(pp.l<=0){paillettes.splice(q,1);continue;}
+      var gg=xf.createRadialGradient(pp.x,pp.y,0,pp.x,pp.y,pp.r*3);gg.addColorStop(0,'rgba(255,226,160,'+pp.l+')');gg.addColorStop(1,'rgba(255,200,110,0)');
+      xf.fillStyle=gg;xf.beginPath();xf.arc(pp.x,pp.y,pp.r*3,0,6.283);xf.fill();}
+    xf.globalCompositeOperation='source-over';}
+  flocons.forEach(function(f,i){
+    f.y+=f.v;f.x+=Math.sin(t*.4+f.ph)*.25*f.z;
+    if(f.y>H+20){flocons[i]=flocon(false);return;}
+    var g=xf.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);
+    g.addColorStop(0,'rgba(255,255,255,'+f.o+')');g.addColorStop(f.z>.7?.25:.6,'rgba(255,255,255,'+f.o*.5+')');g.addColorStop(1,'rgba(255,255,255,0)');
+    xf.fillStyle=g;xf.beginPath();xf.arc(f.x,f.y,f.r,0,6.283);xf.fill();
+  });
+  requestAnimationFrame(boucle);
+}
+taille();addEventListener('resize',function(){taille();if(typeof ajusterVers==='function')ajusterVers();});
+if(!REDUIT)requestAnimationFrame(boucle);else{boucle(t0);}
+
+/* ======================================================================
+   5 · Música: «Vive le vent» (Jingle Bells, dominio público) en caja de
+   música con bajo suave, acordes y cascabeles. Se programa por adelantado
+   y se repite con una pausa.
+   ====================================================================== */
+var AC=null,master=null,rev=null,jouant=false,muet=false,prochain=0,idx=0,minuteur=null;
+var NOTE={D4:62,E4:64,'F#4':66,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76,_:0};
+function m(s){return s.split(' ').map(function(x){var a=x.split(':');return [NOTE[a[0]],parseFloat(a[1]||1)];});}
+var refA=m('B4 B4 B4:2 B4 B4 B4:2 B4 D5 G4:1.5 A4:.5 B4:4 C5 C5 C5:1.5 C5:.5 C5 B4 B4 B4:.5 B4:.5 B4 A4 A4 B4 A4:2 D5:2');
+var refB=m('B4 B4 B4:2 B4 B4 B4:2 B4 D5 G4:1.5 A4:.5 B4:4 C5 C5 C5:1.5 C5:.5 C5 B4 B4 B4:.5 B4:.5 D5 D5 C5 A4 G4:4');
+var cou1=m('D4 B4 A4 G4 D4:3 D4:.5 D4:.5 D4 B4 A4 G4 E4:4 E4 C5 B4 A4 F#4:4 D5 D5 C5 A4 B4:4');
+var cou2=m('D4 B4 A4 G4 D4:4 D4 B4 A4 G4 E4:3 E4 E4 C5 B4 A4 D5 D5 D5 D5 E5 D5 C5 A4 G4:2 D5:2');
+var ACC={G:[43,59,62,67],C:[48,60,64,67],D:[50,62,66,69],A:[45,61,64,69],Am:[45,60,64,69],E:[40,59,64,68]};
+var hRefA='G G G G C G A D'.split(' '),hRefB='G G G G C G D G'.split(' ');
+var hC1='G G G C C D D G'.split(' '),hC2='G G G C C D D G'.split(' ');
+var MEL=[].concat(refA,refB,cou1,cou2,refA,refB),HAR=[].concat(hRefA,hRefB,hC1,hC2,hRefA,hRefB);
+var BEAT=.46,EV=[];
+(function construire(){
+  var t=0;MEL.forEach(function(n){EV.push({t:t,type:'m',f:n[0],d:n[1]});t+=n[1];});
+  HAR.forEach(function(c,b){for(var i=0;i<4;i++){EV.push({t:b*4+i,type:i%2?'c':'b',ch:ACC[c]});EV.push({t:b*4+i,type:'s',fort:i%2===0});if(i<3)EV.push({t:b*4+i+.5,type:'s',fort:false,leger:true});}});
+  EV.sort(function(a,b){return a.t-b.t;});
+  EV.total=t+4;
+})();
+function hz(n){return 440*Math.pow(2,(n-69)/12);}
+function preparer(){
+  if(AC)return true;
+  var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return false;
+  AC=new Ctx();master=AC.createGain();master.gain.value=0;
+  var comp=AC.createDynamicsCompressor();master.connect(comp);comp.connect(AC.destination);
+  rev=AC.createConvolver();var len=AC.sampleRate*2.6,ir=AC.createBuffer(2,len,AC.sampleRate);
+  for(var c=0;c<2;c++){var dch=ir.getChannelData(c);for(var i=0;i<len;i++)dch[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);}
+  rev.buffer=ir;var rg=AC.createGain();rg.gain.value=.42;rev.connect(rg);rg.connect(master);
+  bruit=AC.createBuffer(1,AC.sampleRate*.25,AC.sampleRate);var bd=bruit.getChannelData(0);for(var j=0;j<bd.length;j++)bd[j]=Math.random()*2-1;
+  return true;
+}
+var bruit;
+function voix(f,t,dur,gain,type,partiels){
+  var out=AC.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(gain,t+.006);out.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  out.connect(master);out.connect(rev);
+  (partiels||[[1,1]]).forEach(function(p){var o=AC.createOscillator();o.type=type||'sine';o.frequency.value=f*p[0];
+    var g=AC.createGain();g.gain.setValueAtTime(p[1],t);g.gain.exponentialRampToValueAtTime(.0001,t+dur*(p[2]||1));o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.05);});
+}
+function grelot(t,fort){
+  var s=AC.createBufferSource();s.buffer=bruit;var hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=7200;
+  var bp=AC.createBiquadFilter();bp.type='peaking';bp.frequency.value=9500;bp.gain.value=8;
+  var g=AC.createGain();var v=fort?.05:.022;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+(fort?.16:.08));
+  s.connect(hp);hp.connect(bp);bp.connect(g);g.connect(master);g.connect(rev);s.start(t);s.stop(t+.2);
+}
+function jouerEv(e,t){
+  if(e.type==='m'&&e.f){voix(hz(e.f+12),t,Math.max(1.4,e.d*BEAT*2.2),.19,'sine',[[1,1],[2,.32,.5],[3.01,.12,.25],[5.2,.05,.12]]);}
+  else if(e.type==='b'){voix(hz(e.ch[0]),t,BEAT*1.9,.2,'triangle');}
+  else if(e.type==='c'){e.ch.slice(1).forEach(function(n,i){voix(hz(n),t+i*.012,BEAT*1.6,.045,'sine',[[1,1],[2,.2,.4]]);});}
+  else if(e.type==='s'){grelot(t,e.fort);}
+}
+function planifier(){
+  if(!jouant)return;
+  var horizon=AC.currentTime+.8;
+  while(true){
+    if(idx>=EV.length){prochain+=EV.total*BEAT;idx=0;}
+    var e=EV[idx],t=prochain+e.t*BEAT;
+    if(t>horizon)break;
+    if(t>=AC.currentTime-.02)jouerEv(e,t);
+    idx++;
+  }
+}
+function lancerMusique(){
+  if(!preparer())return;
+  if(AC.state==='suspended')AC.resume();
+  if(jouant)return;
+  jouant=true;idx=0;prochain=AC.currentTime+.35;
+  master.gain.cancelScheduledValues(AC.currentTime);master.gain.setValueAtTime(0,AC.currentTime);master.gain.linearRampToValueAtTime(muet?0:.85,AC.currentTime+2.5);
+  minuteur=setInterval(planifier,120);planifier();
+  btnSon.classList.add('vis');
+}
+var btnSon=document.getElementById('son');
+btnSon.addEventListener('click',function(){
+  if(!AC){muet=false;lancerMusique();return;}
+  muet=!muet;var n=AC.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(muet?0:.85,n+.6);
+  btnSon.classList.toggle('muet',muet);btnSon.setAttribute('aria-label',muet?UI.remet:UI.coupe);
+});
+document.addEventListener('visibilitychange',function(){if(!AC)return;if(document.hidden)AC.suspend();else if(jouant)AC.resume();});
+
+
+/* ======================================================================
+   6 · La función: el sobre se abre, la carta se despliega y se escribe
+   ====================================================================== */
+var env=$('env'),seuil=$('seuil'),pli=$('pli'),page=$('page'),lettre=$('lettre'),action=$('action');
+var ouvert=false,ecrit=-1,minuteurE=null,fini=false,mainUtil=0;
+function attendre(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+function clone(dy){
+  var c=lettre.cloneNode(true);c.removeAttribute('id');
+  [].forEach.call(c.querySelectorAll('[id]'),function(n){n.removeAttribute('id');});
+  c.style.cssText='position:absolute;left:0;top:'+(-dy)+'px;margin:0;box-shadow:none;transform:none';
+  return c;
+}
+var PLI=null;
+function coupes(n,ph,h){
+  // Los pliegues caen entre estrofas, nunca sobre un verso.
+  var t0=lettre.getBoundingClientRect().top,gaps=[];
+  var blocs=[lettre.querySelector('.entete'),$('date')].concat([].slice.call(corps.children),[fin]);
+  for(var i=0;i<blocs.length-1;i++){gaps.push((blocs[i].getBoundingClientRect().bottom+blocs[i+1].getBoundingClientRect().top)/2-t0);}
+  var c=[0];
+  for(var k=1;k<n;k++){
+    var cible=k*ph,best=null;
+    gaps.forEach(function(g){if(g>c[c.length-1]+ph*.55&&g<h-ph*.45&&(best===null||Math.abs(g-cible)<Math.abs(best-cible)))best=g;});
+    if(best===null)break;c.push(best);
+  }
+  c.push(h);return c;
+}
+function marquerPliures(c){
+  [].forEach.call(lettre.querySelectorAll('.pliure'),function(x){x.remove();});
+  for(var i=1;i<c.length-1;i++){var d=document.createElement('div');d.className='pliure';d.style.top=(c[i]-3)+'px';lettre.insertBefore(d,lettre.firstChild);}
+}
+function construirePli(){
+  // Pliego en acordeón: la carta sale doblada del sobre y se abre panel a panel
+  var w=lettre.offsetWidth,h=lettre.offsetHeight,dd=env.querySelector('.dedans');
+  var asp=dd.offsetWidth/dd.offsetHeight,n=Math.max(3,Math.round(h/(w/asp))),c=coupes(n,h/n,h);
+  marquerPliures(c);
+  pli.innerHTML='';pli.style.width=w+'px';pli.style.height=h+'px';
+  var om=document.createElement('div');om.className='ombre-pli';om.style.height=c[1]+'px';pli.appendChild(om);
+  var parent=pli,panels=[];
+  for(var k=0;k<c.length-1;k++){
+    var hk=c[k+1]-c[k];
+    var p=document.createElement('div');p.className='p';p.style.height=hk+'px';
+    p.style.top=k===0?'0':(c[k]-c[k-1])+'px';
+    var av=document.createElement('div');av.className='f av papier';av.appendChild(clone(c[k]));
+    var dos=document.createElement('div');dos.className='f dos papier';dos.style.backgroundPosition='0 '+(-c[k])+'px';
+    p.appendChild(av);p.appendChild(dos);
+    if(k>0){p.style.transform='rotateX('+(k%2?-179:179)+'deg)';av.style.visibility=dos.style.visibility='hidden';}
+    parent.appendChild(p);parent=p;panels.push(p);
+  }
+  PLI={n:panels.length,c:c,w:w,om:om,panels:panels};
+}
+function preparerDedans(){
+  var dd=env.querySelector('.dedans');dd.innerHTML='';
+  var m=document.createElement('div');m.className='mini';m.appendChild(clone(0));
+  m.style.width=lettre.offsetWidth+'px';m.style.transform='scale('+(dd.offsetWidth/lettre.offsetWidth)+')';
+  dd.appendChild(m);
+}
+
+function ouvrir(){
+  if(ouvert)return;ouvert=true;
+  lancerMusique();
+  if(REDUIT){seuil.classList.add('parti');montrerLettre(true);return;}
+  ajusterVers();preparerDedans();
+  env.classList.add('ouvre');
+  attendre(560).then(function(){env.classList.add('derriere');return attendre(700);})
+  .then(function(){env.classList.add('sort');return attendre(1350);})
+  .then(function(){
+    construirePli();
+    var dd=env.querySelector('.dedans'),r0=dd.getBoundingClientRect(),r1=lettre.getBoundingClientRect();
+    var sc=dd.offsetWidth/PLI.w;
+    pli.style.left=r1.left+'px';pli.style.top=r1.top+'px';
+    pli.style.transition='none';
+    pli.style.transform='translate('+(r0.left-r1.left+(r0.width-dd.offsetWidth*Math.cos(.028))/2)+'px,'+(r0.top-r1.top)+'px) scale('+sc+') rotate(-1.6deg)';
+    pli.style.visibility='visible';dd.style.visibility='hidden';
+    seuil.classList.add('parti');seuil.style.transform='translateY(14vh) scale(.94)';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      pli.style.transition='transform 1.5s cubic-bezier(.4,0,.15,1)';pli.style.transform='none';
+    });});
+    return attendre(1500);
+  })
+  .then(function(){
+    var k=1;
+    function deplie(){
+      if(k>=PLI.n){return;}
+      var pk=PLI.panels[k];[].forEach.call(pk.children,function(f){if(f.classList.contains('f'))f.style.visibility='visible';});
+      pk.style.transform='rotateX(0deg)';PLI.om.style.height=PLI.c[k+1]+'px';
+      k++;setTimeout(deplie,400);
+    }
+    deplie();
+    return attendre(400*(PLI.n-1)+700);
+  })
+  .then(function(){montrerLettre(false);});
+}
+
+function montrerLettre(direct){
+  document.body.classList.remove('fige');
+  page.classList.add('vis');scrollTo(0,0);
+  if(direct){
+    pli.style.visibility='hidden';
+    ETAPES.forEach(function(e){revele(e,true);});
+    $('titre').style.backgroundPosition='30% 0';fini=true;montrerAction();return;
+  }
+  pli.style.visibility='hidden';pli.innerHTML='';
+  setTimeout(function(){$('titre').classList.add('brille');},200);
+  setTimeout(function(){action.textContent=UI.tout;montrerAction();suivant();},1400);
+}
+function montrerAction(){action.hidden=false;requestAnimationFrame(function(){action.classList.add('vis');});if(fini)action.textContent=UI.relire;}
+
+function revele(e,vite){
+  if(e.seing){seing.classList.add('e');if(vite)seing.style.transition='none';return 2300;}
+  if(e.sceau){if(vite){sceauFin.style.transition='none';sceauFin.classList.add('e');return 0;}
+    sceauFin.classList.add('e');setTimeout(function(){var r=sceauFin.getBoundingClientRect();eclat(r.left+r.width/2,r.top+r.height/2,70);},380);return 1200;}
+  if(e.v){
+    var d=vite?0:Math.max(1100,e.n*46);
+    e.v.style.setProperty('--d',d+'ms');if(vite)e.v.style.transition='none';
+    [].forEach.call(corps.querySelectorAll('.v.cur'),function(x){x.classList.remove('cur');});
+    if(!vite){corps.classList.add('lecture');e.v.classList.add('cur');}
+    e.v.classList.add('e');
+    return d+250;
+  }
+  e.ws.forEach(function(w,j){w.style.transitionDelay=vite?'0ms':(j*72)+'ms';w.classList.add('e');});
+  return e.ws.length*72+900;
+}
+function suivant(){
+  clearTimeout(minuteurE);
+  ecrit++;
+  if(ecrit>=ETAPES.length){terminer();return;}
+  var e=ETAPES[ecrit],d=revele(e,false);
+  suivre(e);
+  var pause=e.seing||e.sceau?500:(e.v?Math.min(1500,420+e.n*9):Math.min(2600,500+e.n*13));
+  minuteurE=setTimeout(suivant,d+pause);
+}
+function suivre(e){
+  if(Date.now()-mainUtil<5000)return;
+  if(e.sceau)return;
+  var el=e.seing?seing:(e.v||e.ws[e.ws.length-1]);
+  var r=el.getBoundingClientRect();
+  if(r.bottom>innerHeight*.8)scrollBy({top:r.bottom-innerHeight*.62,behavior:'smooth'});
+}
+function terminer(){
+  fini=true;corps.classList.remove('lecture');[].forEach.call(corps.querySelectorAll('.v.cur'),function(x){x.classList.remove('cur');});action.textContent=UI.relire;
+  setTimeout(function(){$('titre').classList.remove('brille');void $('titre').offsetWidth;$('titre').classList.add('brille');},800);
+}
+function toutAfficher(){
+  clearTimeout(minuteurE);
+  for(var i=ecrit<0?0:ecrit;i<ETAPES.length;i++)revele(ETAPES[i],true);
+  ecrit=ETAPES.length;terminer();
+}
+function relire(){
+  fini=false;ecrit=-1;
+  [].forEach.call(lettre.querySelectorAll('.m'),function(w){w.style.transitionDelay='0ms';w.classList.remove('e');});
+  [].forEach.call(lettre.querySelectorAll('.v'),function(v){v.style.transition='none';v.classList.remove('e','cur');void v.offsetWidth;v.style.transition='';});
+  sceauFin.style.transition='none';sceauFin.classList.remove('e');void sceauFin.offsetWidth;sceauFin.style.transition='';
+  seing.style.transition='none';seing.classList.remove('e');void seing.offsetWidth;seing.style.transition='';
+  scrollTo({top:0,behavior:'smooth'});action.textContent=UI.tout;
+  setTimeout(suivant,1400);
+}
+action.addEventListener('click',function(){fini?relire():toutAfficher();});
+lettre.addEventListener('click',function(){if(!fini&&ecrit>=0)suivant();});
+['wheel','touchmove'].forEach(function(ev){addEventListener(ev,function(){mainUtil=Date.now();},{passive:true});});
+
+$('cachet').addEventListener('click',ouvrir);
+$('ouvrir').addEventListener('click',ouvrir);
+addEventListener('keydown',function(e){
+  if(!ouvert&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ouvrir();return;}
+  if(ouvert&&!fini&&ecrit>=0&&(e.key==='ArrowRight'||e.key===' ')){e.preventDefault();suivant();}
+});
+
+/* Puesta en foco al llegar, como al abrir los ojos frente a la mesa */
+function enfoque(){ajusterVers();setTimeout(function(){document.body.classList.remove('flou');},REDUIT?0:250);}
+if(document.fonts&&document.fonts.ready){Promise.race([document.fonts.ready,attendre(1800)]).then(enfoque);}else enfoque();
+})();
+</script>
+</body>
+</html>
