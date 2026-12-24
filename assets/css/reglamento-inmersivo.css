@@ -1,0 +1,86 @@
+/* Lectura inmersiva del reglamento (assets/js/reglamento-inmersivo.js).
+   Continúa la bienvenida: el mismo terciopelo esmeralda, los mismos
+   destellos de oro y la misma tipografía grande. Un acuerdo por pantalla,
+   que aparece frase por frase, y dos respuestas. */
+html.ri-precarga{background:var(--at-velvet, #061A13);}
+html.ri-precarga body{visibility:hidden;}
+body.ri-abierta{overflow:hidden;}
+.ri-capa{position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; visibility:visible;
+  background:var(--at-velvet, #061A13); color:var(--at-ink-on-dark, #F6F2EA);
+  padding:clamp(.9rem,3vw,1.8rem) clamp(1.1rem,5vw,3rem) clamp(1.4rem,5vw,3rem);
+  animation:ri-entrar .6s ease both; font-family:var(--at-font-body, 'Plus Jakarta Sans', system-ui, sans-serif);}
+.ri-capa.ri-saliendo{animation:ri-salir .35s ease both;}
+.ri-brillo{position:absolute; inset:0; overflow:hidden; pointer-events:none;}
+.ri-brillo i{position:absolute; bottom:-10px; left:var(--x); width:4px; height:4px; border-radius:50%;
+  background:var(--at-gold, #C9A96E); opacity:0; box-shadow:0 0 10px rgba(201,169,110,.8);
+  animation:ri-subir var(--d) linear infinite; animation-delay:var(--r);}
+
+/* Cabecera: volver atrás, progreso, cuenta y salida al folleto. */
+.ri-cabeza{position:relative; display:flex; align-items:center; gap:clamp(.6rem,2vw,1.2rem); max-width:1000px; width:100%; margin:0 auto;}
+.ri-atras, .ri-cerrar{display:inline-flex; align-items:center; gap:.35rem; min-height:40px; padding:.4rem .95rem; border-radius:999px;
+  background:transparent; color:var(--at-gold, #C9A96E); border:1px solid rgba(201,169,110,.4); font:inherit; font-size:.85rem; cursor:pointer; white-space:nowrap;}
+.ri-atras svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+.ri-atras:hover, .ri-cerrar:hover{border-color:var(--at-gold, #C9A96E);}
+.ri-oculto{visibility:hidden;}
+.ri-barra{flex:1; height:3px; border-radius:3px; background:rgba(246,242,234,.18); overflow:hidden;}
+.ri-barra i{display:block; height:100%; width:0; background:var(--at-gold, #C9A96E); transition:width .6s cubic-bezier(.2,.8,.2,1);}
+.ri-cuenta{min-width:4.2em; text-align:right; font-size:.8rem; letter-spacing:.08em; color:var(--at-ink-on-dark-soft, rgba(246,242,234,.7)); font-variant-numeric:tabular-nums;}
+
+/* Escena. */
+.ri-escenario{position:relative; flex:1; display:flex; align-items:center; justify-content:center; overflow-y:auto; padding:clamp(1rem,4vh,2.5rem) 0;}
+.ri-escena{max-width:720px; width:100%; text-align:center;}
+.ri-escena > *{animation:ri-frase .8s cubic-bezier(.2,.8,.2,1) both;}
+.ri-escena > :nth-child(1){animation-delay:0s;}
+.ri-escena > :nth-child(2){animation-delay:.12s;}
+.ri-escena > :nth-child(3){animation-delay:.28s;}
+.ri-escena > :nth-child(4){animation-delay:.55s;}
+.ri-escena > :nth-child(5){animation-delay:.8s;}
+.ri-escena > :nth-child(6){animation-delay:.95s;}
+.ri-desde-izq > *{animation-name:ri-frase-izq;}
+.ri-icono{display:inline-grid; place-items:center; width:64px; height:64px; margin:0 0 1.1rem; border-radius:50%;
+  border:1px solid rgba(201,169,110,.45); color:var(--at-gold, #C9A96E);}
+.ri-icono svg{width:30px; height:30px;}
+.ri-kicker{font-size:.74rem; letter-spacing:.28em; text-transform:uppercase; color:var(--at-gold, #C9A96E); margin:0 0 .9rem;}
+.ri-titulo{font-family:var(--at-font-display, 'Cormorant Garamond', Georgia, serif); font-weight:300; font-size:clamp(2.2rem,7vw,4.4rem);
+  line-height:1.06; margin:0 0 1.2rem; color:var(--at-ink-on-dark, #F6F2EA); text-wrap:balance;}
+.ri-titulo-acuerdo{font-size:clamp(1.9rem,5.6vw,3.4rem);}
+/* El texto va justificado y la última línea centrada, para que el bloque
+   se lea compacto bajo el título, sin líneas sueltas. */
+.ri-texto{font-size:clamp(1.05rem,2.3vw,1.3rem); line-height:1.65; color:var(--at-ink-on-dark-soft, rgba(246,242,234,.8));
+  max-width:600px; margin:0 auto; text-align:justify; text-align-last:center; hyphens:manual; text-wrap:pretty;}
+.ri-puntos{list-style:none; padding:0; margin:1.4rem auto 0; max-width:520px; display:flex; flex-direction:column; gap:.5rem;}
+.ri-puntos li{padding:.65rem 1rem; border:1px solid rgba(201,169,110,.3); border-radius:14px; color:var(--at-ink-on-dark, #F6F2EA); font-size:1rem;}
+
+/* Respuestas. */
+.ri-botones{display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; margin-top:2.2rem;}
+.ri-btn{display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:.8rem 1.8rem; border-radius:999px; border:1px solid transparent; cursor:pointer;
+  background:var(--at-gold-brush, #C9A96E); color:var(--at-emerald-950, #061A13); font:600 1rem/1.2 inherit; font-family:inherit; text-decoration:none;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;}
+.ri-btn:hover{transform:translateY(-1px); box-shadow:0 8px 24px rgba(201,169,110,.25);}
+.ri-btn.linea{background:transparent; color:var(--at-gold, #C9A96E); border-color:rgba(201,169,110,.45);}
+.ri-btn.ri-elegido{box-shadow:0 0 0 3px rgba(201,169,110,.35);}
+.ri-btn.linea.ri-elegido{background:rgba(201,169,110,.14); border-color:var(--at-gold, #C9A96E);}
+.ri-btn:disabled{opacity:.6; cursor:default; transform:none;}
+.ri-btn:focus-visible, .ri-atras:focus-visible, .ri-cerrar:focus-visible{outline:2px solid var(--at-gold, #C9A96E); outline-offset:3px;}
+@media (max-width:560px){
+  .ri-respuesta{flex-direction:column; align-items:stretch; max-width:340px; margin-left:auto; margin-right:auto;}
+  .ri-atras span{display:none;}
+  .ri-atras{padding:.4rem .7rem;}
+}
+
+/* Botón de la portada que abre la lectura guiada. */
+.lectura-guiada{display:inline-flex; align-items:center; gap:.5rem; margin:0 0 1.6rem; min-height:var(--at-tap-min, 44px); padding:.6rem 1.4rem;
+  border-radius:var(--at-radius-pill, 999px); border:1px solid var(--at-gold-line, rgba(201,169,110,.45)); background:transparent;
+  color:var(--at-gold, #C9A96E); font:500 .95rem/1.2 var(--at-font-body, inherit); cursor:pointer;}
+.lectura-guiada:hover{background:rgba(201,169,110,.1);}
+
+@keyframes ri-entrar{from{opacity:0} to{opacity:1}}
+@keyframes ri-salir{to{opacity:0}}
+@keyframes ri-frase{from{opacity:0; transform:translateY(16px); filter:blur(4px);} to{opacity:1; transform:none; filter:none;}}
+@keyframes ri-frase-izq{from{opacity:0; transform:translateX(-22px); filter:blur(4px);} to{opacity:1; transform:none; filter:none;}}
+@keyframes ri-subir{0%{transform:translateY(0); opacity:0;} 15%{opacity:.9;} 100%{transform:translateY(-105vh); opacity:0;}}
+@media (prefers-reduced-motion: reduce){
+  .ri-capa, .ri-escena > *{animation:none;}
+  .ri-brillo{display:none;}
+  .ri-barra i{transition:none;}
+}

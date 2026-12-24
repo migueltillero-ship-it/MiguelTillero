@@ -238,6 +238,50 @@
     revisar();
   }
 
+  /* ── Para la lectura inmersiva (assets/js/reglamento-inmersivo.js) ──
+     Le da los acuerdos de la modalidad que se está leyendo y registra la
+     aceptación con el mismo botón de esta página, para que haya una sola
+     forma de dejarla guardada. */
+  window.ReglamentoIlustrado = {
+    acuerdos: function () {
+      var f = FORMATO[elegido('formato')] || FORMATO.particular;
+      var l = LUGAR[elegido('lugar')] || LUGAR.en_linea;
+      return {
+        modalidad: f.nombre + ', ' + l.nombre,
+        grupos: [
+          { rotulo: 'Para todos', reglas: COMUNES },
+          { rotulo: 'Agenda y cambios', reglas: f.reglas },
+          { rotulo: 'Dónde y cómo nos conectamos', reglas: l.reglas }
+        ]
+      };
+    },
+    estado: function () {
+      return {
+        listo: !el('sin-sesion').classList.contains('oculto') || !el('con-sesion').classList.contains('oculto') || !el('hecho').classList.contains('oculto'),
+        sesion: !!perfil,
+        hecho: !el('hecho').classList.contains('oculto')
+      };
+    },
+    /* Marca las casillas que faltan y pulsa «Acepto». Responde true si quedó
+       registrado y false si la base no lo guardó. */
+    registrar: function () {
+      return new Promise(function (resolver) {
+        if (!perfil) { resolver(false); return; }
+        if (!el('hecho').classList.contains('oculto')) { resolver(true); return; }
+        ['c-reglamento', 'c-imagen'].forEach(function (id) { if (!el(id).disabled) el(id).checked = true; });
+        revisar();
+        el('msg').innerHTML = '';
+        el('btn-aceptar').click();
+        var vueltas = 0;
+        var mirar = setInterval(function () {
+          vueltas++;
+          if (!el('hecho').classList.contains('oculto')) { clearInterval(mirar); resolver(true); }
+          else if (el('msg').firstChild || vueltas > 80) { clearInterval(mirar); resolver(false); }
+        }, 150);
+      });
+    }
+  };
+
   el('c-reglamento').addEventListener('change', revisar);
   el('c-imagen').addEventListener('change', revisar);
   el('btn-aceptar').addEventListener('click', async function () {

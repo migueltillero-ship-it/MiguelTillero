@@ -883,7 +883,7 @@ el('btn-asegurar').addEventListener('click', async function(){
   if (window.BienvenidaInmersiva) setTimeout(() => window.BienvenidaInmersiva.abrir({
     nombre: primerNombre(), momento: 'propuesta',
     acciones: [
-      { texto: 'Leer mi reglamento', href: 'reglamento-ilustrado.html' + (m.formato ? '?formato=' + encodeURIComponent(m.formato) + '&lugar=' + encodeURIComponent(m.lugar || 'en_linea') : '') },
+      { texto: 'Leer mi reglamento', href: 'reglamento-ilustrado.html?inmersiva=1' + (m.formato ? '&formato=' + encodeURIComponent(m.formato) + '&lugar=' + encodeURIComponent(m.lugar || 'en_linea') : '') },
       { texto: 'Ir a mi espacio', href: 'panel-estudiante.html' }
     ]
   }), MENOS_MOVIMIENTO ? 0 : 900);
