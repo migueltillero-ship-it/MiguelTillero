@@ -27,11 +27,17 @@
   var SB = 'https://yfrdlzveleevkjqekdoq.supabase.co';
   var ALMACEN = SB + '/storage/v1/object/public/voz/';
   var FUNCION = SB + '/functions/v1/voz';
-  var VOZ_POR_DEFECTO = 'Sulafat';
+  /* Vacía mientras Miguel elige: las páginas usan la mejor voz del aparato
+     y solo la página de muestras pide voces de Gemini. */
+  var VOZ_POR_DEFECTO = '';
   var VOCES = ['Sulafat', 'Achernar', 'Vindemiatrix', 'Aoede', 'Despina', 'Gacrux', 'Schedar', 'Algieba', 'Charon', 'Iapetus', 'Sadaltager', 'Erinome', 'Kore', 'Achird', 'Zephyr', 'Puck', 'Fenrir', 'Leda', 'Orus', 'Callirrhoe', 'Autonoe', 'Enceladus', 'Umbriel', 'Rasalgethi', 'Algenib', 'Zubenelgenubi', 'Pulcherrima', 'Sadachbia', 'Laomedeia', 'Alnilam'];
   /* Dos velocidades grabadas; el resto se ajusta con suavidad al reproducir. */
   var BASE = { lento: 0.78, normal: 0.92 };
 
+  function vozDe(u) {
+    if (u && u.vozNatural && VOCES.indexOf(u.vozNatural) >= 0) return u.vozNatural;
+    return vozElegida();
+  }
   function vozElegida() {
     try {
       var q = new URLSearchParams(location.search).get('voz');
@@ -117,7 +123,7 @@
     var texto = normalizar(u.text);
     var rate = Number(u.rate) || 1;
     var ritmo = rate < 0.85 ? 'lento' : 'normal';
-    var voz = (u.vozNatural && VOCES.indexOf(u.vozNatural) >= 0) ? u.vozNatural : vozElegida();
+    var voz = vozDe(u);
     var ruta = 'gemini/' + encodeURIComponent(voz) + '/' + ritmo + '/' + huella(voz, ritmo, texto) + '.wav';
     var directo = ALMACEN + ruta;
     var generar = FUNCION + '?v=' + encodeURIComponent(voz) + '&r=' + ritmo + '&t=' + encodeURIComponent(texto);
@@ -173,7 +179,7 @@
   }
 
   ss.speak = function (u) {
-    if (!u || !esFrances(u) || !normalizar(u.text) || fallos >= 3) return nativa(u);
+    if (!u || !esFrances(u) || !normalizar(u.text) || fallos >= 3 || !vozDe(u)) return nativa(u);
     if (actual) { cola.push(u); return; }
     sonar(u);
   };

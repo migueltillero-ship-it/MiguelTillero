@@ -28,7 +28,7 @@ const CLAVE = (Deno.env.get('GEMINI_API_KEY') ?? '').trim();
 const MODELOS = [
   (Deno.env.get('GEMINI_TTS_MODEL') ?? '').trim(),
   'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts',
-  'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts',
+  'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts',
 ].filter(Boolean);
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 const ALMACEN = 'voz';
@@ -61,6 +61,7 @@ async function generar(voz: string, ritmo: string, texto: string): Promise<Uint8
   const cabeceras = { 'x-goog-api-key': CLAVE, 'Content-Type': 'application/json' };
   const lista = modeloBueno ? [modeloBueno, ...MODELOS.filter((m) => m !== modeloBueno)] : MODELOS;
   let estado = 502;
+  let limitados = 0;
   for (const modelo of lista) {
     for (const via of ['interactions', 'generateContent']) {
       const url = via === 'interactions' ? `${API}/interactions` : `${API}/models/${modelo}:generateContent`;
@@ -72,17 +73,19 @@ async function generar(voz: string, ritmo: string, texto: string): Promise<Uint8
       if (!r.ok) {
         estado = r.status;
         ultimoError = `${modelo}/${via}: ${r.status} ${(await r.text()).slice(0, 300)}`;
-        if (r.status === 429 || r.status === 401 || r.status === 403) return { estado: r.status };
+        if (r.status === 401 || r.status === 403) return { estado: r.status };
+        // 429: el plan gratuito da pocas frases por minuto a cada modelo; probamos el siguiente.
+        if (r.status === 429) { limitados++; break; }
         continue;
       }
       const audio = audioDeRespuesta(await r.json());
       if (!audio) { ultimoError = `${modelo}/${via}: respuesta sin audio`; continue; }
       const bytes = base64ABytes(audio.base64);
-      modeloBueno = modelo;
+      if (!modeloBueno) modeloBueno = modelo;
       return esWav(bytes) ? bytes : pcmAWav(bytes, frecuenciaDe(audio.mime));
     }
   }
-  return { estado };
+  return { estado: limitados ? 429 : estado };
 }
 
 Deno.serve(async (req) => {

@@ -9,7 +9,7 @@ const codigo = fs.readFileSync(path.join(__dirname, '../assets/js/voz-natural.js
 let fallos = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fallos++; };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function montar(modo) {
+function montar(modo, busqueda = '?voz=Sulafat') {
   const pedidos = []; const nativo = []; const elegidas = [];
   class Evento { constructor(t) { this.type = t; } }
   class Frase {
@@ -39,7 +39,7 @@ function montar(modo) {
   };
   const window = { speechSynthesis: ss, Audio };
   const ctx = { window, Audio, Event: Evento, SpeechSynthesisUtterance: Frase, speechSynthesis: ss,
-    document: { documentElement: { lang: 'es' } }, location: { search: '' }, URLSearchParams, setTimeout, Promise };
+    document: { documentElement: { lang: 'es' } }, location: { search: busqueda }, URLSearchParams, setTimeout, Promise };
   vm.createContext(ctx); vm.runInContext(codigo, ctx);
   const decir = (t, lang = 'fr-FR', rate = 0.9) => new Promise((res) => {
     const ev = []; const u = new Frase(t); u.lang = lang; u.rate = rate;
@@ -82,6 +82,12 @@ function montar(modo) {
   const u = new m.Frase('Henri lit'); u.lang = 'fr-FR'; u.vozNatural = 'Kore';
   m.pedidos.length = 0; m.ss.speak(u); await espera(30);
   ok(m.pedidos[0].includes('/voz/gemini/Kore/'), 'una frase puede pedir otra voz');
+  m = montar({ guardado: true }, '');
+  await m.decir('Sans voix choisie');
+  ok(m.pedidos.length === 0 && m.nativo.includes('Sans voix choisie'), 'sin voz elegida, las páginas usan la mejor voz del aparato');
+  const w = new m.Frase('Muestra'); w.lang = 'fr-FR'; w.vozNatural = 'Achernar';
+  m.ss.speak(w); await espera(30);
+  ok(m.pedidos[0] && m.pedidos[0].includes('/voz/gemini/Achernar/'), 'y la página de muestras sí suena con Gemini');
   console.log(fallos ? `${fallos} con error` : 'Sin errores');
   process.exit(fallos ? 1 : 0);
 })();
