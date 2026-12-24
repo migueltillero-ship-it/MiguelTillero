@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#08180F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23061A13%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2222%22 fill=%22%23B23A48%22/%3E%3C/svg%3E">
 <title>Mi voz para la carta · Grabación privada</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,7 +79,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,8.5vw,48px);lin
 .progres{height:3px;background:rgba(255,255,255,.08);border-radius:3px;margin-bottom:18px;overflow:hidden}
 .progres i{display:block;height:100%;width:0;background:var(--or);transition:width .4s}
 .strophe{font-family:var(--serif);font-size:clamp(20px,5.3vw,25px);line-height:1.55;color:var(--encre);text-align:left}
-.strophe .v{display:block;padding-left:1.1em;text-indent:-1.1em}
+.strophe .v{display:block;white-space:nowrap}
 .strophe .salut,.strophe .cierre{font-style:italic;color:var(--encre-douce)}
 .strophe .salut{margin-bottom:.5em}.strophe .cierre{margin-top:.6em}
 .consigne{font-size:13px;color:var(--encre-douce);border-top:1px solid #d8ccb5;margin-top:18px;padding-top:12px;text-align:justify}
@@ -318,6 +319,7 @@ function aller(i){
   s.v.forEach(function(v){ h += '<span class="v">' + esc(v) + '</span>'; });
   if (ici === N - 1) h += '<span class="v cierre">' + esc(CIERRE) + '</span>';
   $('texte').innerHTML = h;
+  ajuster();
   $('compte').textContent = 'Estrofa ' + (ici + 1) + ' de ' + N;
   $('prog').style.width = (Object.keys(faites).length / N * 100) + '%';
   $('b-prec').disabled = ici === 0;
@@ -332,6 +334,14 @@ function aller(i){
     $('chrono').textContent = v.ok ? 'Ya tienes una toma guardada. Puedes escucharla o grabar otra.' : 'Escucha tu toma';
   });
 }
+/* Cada verso en una sola línea: la letra se ajusta al ancho de la hoja */
+function ajuster(){
+  var t = $('texte'), fs = 25;
+  t.style.fontSize = fs + 'px';
+  while (t.scrollWidth > t.clientWidth + 1 && fs > 13){ fs -= .5; t.style.fontSize = fs + 'px'; }
+}
+window.addEventListener('resize', function(){ if ($('e-strophe').classList.contains('actif')) ajuster(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if ($('e-strophe').classList.contains('actif')) ajuster(); });
 function afficherPrise(blob){
   if (urlPrise) URL.revokeObjectURL(urlPrise);
   urlPrise = URL.createObjectURL(blob);
