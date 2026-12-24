@@ -28,8 +28,7 @@
   var ALMACEN = SB + '/storage/v1/object/public/voz/';
   var FUNCION = SB + '/functions/v1/voz';
   var VOZ_POR_DEFECTO = 'Sulafat';
-  var VOCES = ['Sulafat', 'Kore', 'Achernar', 'Charon', 'Iapetus',
-    'Vindemiatrix', 'Aoede', 'Schedar', 'Algieba', 'Erinome'];
+  var VOCES = ['Sulafat', 'Achernar', 'Vindemiatrix', 'Aoede', 'Despina', 'Gacrux', 'Schedar', 'Algieba', 'Charon', 'Iapetus', 'Sadaltager', 'Erinome', 'Kore', 'Achird', 'Zephyr', 'Puck', 'Fenrir', 'Leda', 'Orus', 'Callirrhoe', 'Autonoe', 'Enceladus', 'Umbriel', 'Rasalgethi', 'Algenib', 'Zubenelgenubi', 'Pulcherrima', 'Sadachbia', 'Laomedeia', 'Alnilam'];
   /* Dos velocidades grabadas; el resto se ajusta con suavidad al reproducir. */
   var BASE = { lento: 0.78, normal: 0.92 };
 

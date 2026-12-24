@@ -3,10 +3,11 @@
 // assets/js/voz-natural.js: así la página sabe, sin preguntar, dónde
 // estará guardado el audio de cada frase.
 
-// Voces de Gemini que suenan bien en francés (nombre: carácter).
+// Las 30 voces de Gemini; la página de muestras enseña las más adecuadas.
 export const VOCES = [
-  'Sulafat', 'Kore', 'Achernar', 'Charon', 'Iapetus',
-  'Vindemiatrix', 'Aoede', 'Schedar', 'Algieba', 'Erinome',
+  'Sulafat', 'Achernar', 'Vindemiatrix', 'Aoede', 'Despina', 'Gacrux', 'Schedar', 'Algieba', 'Charon', 'Iapetus',
+  'Sadaltager', 'Erinome', 'Kore', 'Achird', 'Zephyr', 'Puck', 'Fenrir', 'Leda', 'Orus', 'Callirrhoe',
+  'Autonoe', 'Enceladus', 'Umbriel', 'Rasalgethi', 'Algenib', 'Zubenelgenubi', 'Pulcherrima', 'Sadachbia', 'Laomedeia', 'Alnilam',
 ];
 
 // Dos velocidades grabadas. La página ajusta el resto al reproducir.

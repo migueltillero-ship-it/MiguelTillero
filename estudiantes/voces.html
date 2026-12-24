@@ -41,6 +41,11 @@ h1{font-family:var(--at-font-display); font-weight:400; font-size:clamp(2.1rem,5
 .btn.lleno{background:var(--at-gold-brush); color:#12211B; border-color:transparent; font-weight:600}
 .btn:hover{border-color:var(--at-gold)}
 .btn.sonando{outline:2px solid var(--at-gold); outline-offset:2px}
+.propia{max-width:44rem; margin:2rem auto 0; display:flex; flex-direction:column; gap:0.5rem}
+.propia label{font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--at-gold)}
+.propia textarea{font:inherit; font-size:1rem; color:var(--at-ink-on-dark); background:rgba(246,242,234,.05);
+  border:1px solid var(--at-gold-line); border-radius:var(--at-radius-md); padding:0.8rem 1rem; resize:vertical}
+.propia textarea:focus{outline:2px solid var(--at-gold); outline-offset:1px}
 .paciencia{font-size:0.8rem; font-style:italic; color:var(--at-ink-on-dark-soft); text-align:center;
   margin:2rem auto 0; max-width:46ch; text-wrap:balance}
 </style>
@@ -52,26 +57,46 @@ h1{font-family:var(--at-font-display); font-weight:400; font-size:clamp(2.1rem,5
   <header>
     <p class="lema">Vive el francés</p>
     <h1>Las voces del material</h1>
-    <p class="intro">Cada voz lee la misma frase, primero a ritmo natural y luego despacio, como en los ejercicios. Escúchalas con calma y elige la que acompañará a tus alumnos en todas las páginas.</p>
+    <p class="intro">Doce voces leen la misma frase, a ritmo natural o despacio, como en los ejercicios. Puedes escribir tu propia frase para compararlas mejor. Escúchalas con calma y elige la que acompañará a tus alumnos en todas las páginas.</p>
     <p class="frase" id="frase">Maître Corbeau, sur un arbre perché, tenait en son bec un fromage. Bonjour, je m’appelle Lucie et j’habite à Lyon.</p>
   </header>
+  <div class="propia">
+    <label for="texto">Prueba con tu propia frase</label>
+    <textarea id="texto" rows="2" placeholder="Escribe aquí una frase en francés y pulsa Escuchar en la voz que quieras."></textarea>
+  </div>
   <section class="rejilla" id="rejilla"></section>
   <p class="paciencia"><i class="fa-regular fa-clock"></i> La primera vez, cada muestra puede tardar algunos segundos en sonar. Después carga al instante.</p>
 </main>
 <script>
 const VOCES = [
   { id: 'Sulafat', nombre: 'Sulafat', origen: 'Voz cálida',
-    desc: 'Cercana y amable, con un tono que acompaña sin imponerse. Muy agradable para principiantes y para escuchar muchas veces.' },
+    desc: 'Cercana y amable, acompaña sin imponerse. Agradable para escuchar muchas veces.' },
   { id: 'Achernar', nombre: 'Achernar', origen: 'Voz suave',
-    desc: 'Serena y delicada, ideal para lecturas pausadas, poemas y cartas como las de Navidad.' },
-  { id: 'Kore', nombre: 'Kore', origen: 'Voz firme',
-    desc: 'Segura y bien articulada, con una dicción muy nítida. Buena para conjugaciones y frases modelo.' },
+    desc: 'Serena y delicada, ideal para poemas, cartas y lecturas pausadas.' },
+  { id: 'Vindemiatrix', nombre: 'Vindemiatrix', origen: 'Voz dulce',
+    desc: 'Tranquila y paciente, transmite calma a quien empieza.' },
+  { id: 'Aoede', nombre: 'Aoede', origen: 'Voz ligera',
+    desc: 'Fresca y natural, con la soltura de una conversación entre amigos.' },
+  { id: 'Despina', nombre: 'Despina', origen: 'Voz fluida',
+    desc: 'Elegante y sin asperezas, buena para textos largos y diálogos.' },
+  { id: 'Gacrux', nombre: 'Gacrux', origen: 'Voz madura',
+    desc: 'Serena y con aplomo, con la autoridad tranquila de un buen docente.' },
+  { id: 'Schedar', nombre: 'Schedar', origen: 'Voz pareja',
+    desc: 'Constante y equilibrada, sin sobresaltos: perfecta para conjugaciones.' },
+  { id: 'Algieba', nombre: 'Algieba', origen: 'Voz aterciopelada',
+    desc: 'Redonda y agradable, con un timbre que invita a escuchar.' },
   { id: 'Charon', nombre: 'Charon', origen: 'Voz informativa',
-    desc: 'Grave y clara, con el ritmo de un locutor. Muy buena para textos largos y fábulas.' },
-  { id: 'Iapetus', nombre: 'Iapetus', origen: 'Voz clara',
-    desc: 'Natural y limpia, con una pronunciación muy precisa. Útil para la fonética y los sonidos difíciles.' }
+    desc: 'Clara y bien timbrada, con el ritmo de un locutor.' },
+  { id: 'Iapetus', nombre: 'Iapetus', origen: 'Voz nítida',
+    desc: 'Pronunciación muy precisa, útil para la fonética y los sonidos difíciles.' },
+  { id: 'Sadaltager', nombre: 'Sadaltager', origen: 'Voz experta',
+    desc: 'Segura y explicativa, como quien cuenta algo que domina.' },
+  { id: 'Achird', nombre: 'Achird', origen: 'Voz amistosa',
+    desc: 'Simpática y cercana, ideal para saludos y mensajes de ánimo.' }
 ];
-const frase = document.getElementById('frase').textContent;
+const fraseBase = document.getElementById('frase').textContent;
+const campo = document.getElementById('texto');
+const frase = () => (campo.value.trim() || fraseBase);
 const rejilla = document.getElementById('rejilla');
 VOCES.forEach(v => {
   const art = document.createElement('article');
@@ -88,7 +113,7 @@ function decir(voz, rate, btn){
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
   document.querySelectorAll('.btn.sonando').forEach(x => x.classList.remove('sonando'));
-  const u = new SpeechSynthesisUtterance(frase);
+  const u = new SpeechSynthesisUtterance(frase());
   u.lang = 'fr-FR'; u.rate = rate; u.vozNatural = voz;
   btn.classList.add('sonando');
   u.onend = u.onerror = () => btn.classList.remove('sonando');
