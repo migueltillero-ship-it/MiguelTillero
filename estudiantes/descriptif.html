@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Descriptif de compétences · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=3"></script>
+<style>
+/* ===========================================================================
+   DESCRIPTIF DE COMPÉTENCES · el documento de fin de ciclo o de paquete
+   ---------------------------------------------------------------------------
+   Lee una fila de descriptivos_ciclo (la foto del estado de cada competencia
+   al cerrar el ciclo y la carta de Miguel) y la presenta como un documento
+   para leer en pantalla o imprimir. Sin datos personales en el archivo: el
+   nombre viene de la fila, que solo ven el docente y, ya publicada, el alumno
+   y su familia.
+   =========================================================================== */
+:root{--fg:#12211B;--muted:#43544C;--line:rgba(18,33,27,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#C9A96E;--goldink:#7D5F2F;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:15.5px;line-height:1.65;background:#e9e4d8}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;font-weight:600}
+.barra{max-width:860px;margin:0 auto;padding:16px 16px 0;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.btn{font:600 .88rem var(--sans);border:0;border-radius:999px;padding:.55rem 1.1rem;cursor:pointer;background:var(--em);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+.btn.claro{background:#fff;color:var(--em);border:1px solid var(--line)}
+.pliego{max-width:860px;margin:14px auto 60px;background:#FBF8F2;box-shadow:0 20px 60px rgba(18,33,27,.18);border-radius:6px;overflow:hidden}
+.portada{background:linear-gradient(135deg,#082a1f 0%,#0d4b38 60%,#0b3a2c 100%);color:#F6F2EA;padding:38px 46px 30px;position:relative}
+.portada::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.marca{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:#DFC798}
+.portada h1{font-weight:300;font-size:clamp(2.2rem,6vw,3.3rem);margin:.6rem 0 .1rem;color:#fff}
+.portada .sub{margin:0;color:rgba(246,242,234,.82);font-size:.92rem;max-width:600px}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:24px}
+.datos div{border-top:1px solid rgba(223,199,152,.45);padding-top:8px}
+.datos small{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#DFC798}
+.datos b{font-family:var(--display);font-size:1.35rem;font-weight:500}
+.cuerpo{padding:34px 46px 40px}
+.seccion{margin-top:30px}
+.seccion:first-child{margin-top:0}
+.seccion>h2{font-size:1.65rem;color:var(--em);border-bottom:1px solid rgba(165,130,74,.4);padding-bottom:.3rem}
+.seccion>h2 small{font-family:var(--sans);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--goldink);margin-left:.4rem}
+.carta p{text-align:justify;hyphens:none;margin:.8rem 0}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.cifra{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.cifra b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1;color:var(--em)}
+.cifra span{font-size:.74rem;color:var(--muted)}
+.comp{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.comp h3{font-size:1.2rem}
+.comp h3 small{font-family:var(--sans);font-size:.72rem;color:var(--muted);font-weight:400;margin-left:.3rem}
+.comp p{grid-column:1/-1;margin:0;text-align:justify;font-size:.92rem}
+.comp .ev{grid-column:1/-1;font-size:.76rem;color:var(--muted)}
+.estado{align-self:start;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.2rem .75rem;white-space:nowrap}
+.estado.consolidado{background:#f5e9cf;color:#6c4f1f}
+.estado.adquirido{background:#e3f1ea;color:#0d6b49}
+.estado.en-curso{background:#fbf1dc;color:#7a5e2e}
+.leyenda{font-size:.8rem;color:var(--muted);text-align:justify;margin-top:14px}
+.firma{margin-top:34px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.firma .f{border-top:1px solid var(--fg);padding-top:6px;min-width:240px;font-size:.85rem}
+.firma .f b{display:block;font-family:var(--display);font-size:1.2rem}
+.pie{font-size:.74rem;color:var(--muted);text-align:justify;margin-top:18px}
+.aviso{max-width:860px;margin:40px auto;padding:0 16px;color:var(--muted)}
+@media (max-width:640px){.portada,.cuerpo{padding-left:22px;padding-right:22px}.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{body{background:#fff}.barra{display:none}.pliego{box-shadow:none;margin:0;max-width:none;border-radius:0}
+  .portada{-webkit-print-color-adjust:exact;print-color-adjust:exact}.estado{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="barra">
+  <a class="btn claro" id="volver" href="mon-album.html#descriptifs">← Volver al álbum</a>
+  <button type="button" class="btn" onclick="window.print()">Imprimir o guardar en PDF</button>
+</div>
+<div id="doc"><p class="aviso">Abriendo el descriptivo…</p></div>
+
+<script>
+(function () {
+'use strict';
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const TZ = 'America/Mexico_City';
+const fLarga = t => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ });
+const fDia = d => fLarga(d + 'T12:00:00');
+const DOM = {
+  'comprension-oral': 'Comprensión oral', 'comprension-escrita': 'Comprensión escrita', 'produccion-oral': 'Expresión oral',
+  'produccion-escrita': 'Expresión escrita', 'interaccion-oral': 'Interacción oral', 'interaccion-escrita': 'Interacción escrita',
+  'mediacion': 'Mediación', 'fonologia': 'Fonética y pronunciación', 'gramatica': 'Gramática', 'lexico': 'Vocabulario',
+  'ortografia': 'Ortografía', 'sociolinguistica': 'Uso social de la lengua'
+};
+const GRUPOS = [
+  ['Actividades de comunicación', 'Activités langagières', ['comprension-oral','comprension-escrita','produccion-oral','produccion-escrita','interaccion-oral','interaccion-escrita','mediacion']],
+  ['Competencias de la lengua', 'Compétences linguistiques', ['fonologia','gramatica','lexico','ortografia','sociolinguistica']]
+];
+const ESTADO = { consolidado: 'Consolidada', adquirido: 'Alcanzada', 'en-curso': 'En desarrollo' };
+
+async function abrir() {
+  const doc = document.getElementById('doc');
+  const id = new URLSearchParams(location.search).get('id');
+  if (!sb || !id) { doc.innerHTML = '<p class="aviso">Falta el descriptivo que se quiere abrir.</p>'; return; }
+  const { data: x, error } = await sb.from('descriptivos_ciclo').select('*').eq('id', id).maybeSingle();
+  if (error || !x) { doc.innerHTML = '<p class="aviso">Este descriptivo todavía no está disponible.</p>'; return; }
+  const ses = (await sb.auth.getSession()).data.session;
+  if (ses && ses.user.id !== x.estudiante_id) document.getElementById('volver').href = 'mon-album.html?e=' + encodeURIComponent(x.estudiante_id) + '#descriptifs';
+  const c = x.contenido || {};
+  const ds = c.descriptores || [];
+  const est = c.estudiante || {};
+  const cuenta = e => ds.filter(d => d.estado === e).length;
+  const carta = String(x.sintesis || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
+  let h = '<article class="pliego"><header class="portada"><div class="marca">Vive el francés · Français langue étrangère</div>'
+    + '<h1>Descriptif de compétences</h1>'
+    + '<p class="sub">Perfil de competencias según el Marco Común Europeo de Referencia para las lenguas: aprendizaje, enseñanza, evaluación (Volumen complementario, 2020).</p>'
+    + '<div class="datos"><div><small>Estudiante</small><b>' + esc(est.nombre || '') + '</b></div>'
+    + '<div><small>Ciclo</small><b>' + esc(x.ciclo) + '</b></div>'
+    + '<div><small>Periodo</small><b>' + esc(fDia(x.desde)) + ' al ' + esc(fDia(x.hasta)) + '</b></div>'
+    + '<div><small>Nivel de referencia</small><b>' + esc(x.nivel || '') + '</b></div></div></header><div class="cuerpo">';
+  if (carta) h += '<section class="seccion carta"><h2>Síntesis del ciclo <small lang="fr">Bilan</small></h2>' + carta + '</section>';
+  h += '<section class="seccion"><h2>En cifras <small lang="fr">Repères</small></h2><div class="cifras">'
+    + '<div class="cifra"><b>' + esc((c.totales || {}).logros || 0) + '</b><span>logros conseguidos</span></div>'
+    + '<div class="cifra"><b>' + esc((c.totales || {}).intentos || 0) + '</b><span>intentos de práctica</span></div>'
+    + '<div class="cifra"><b>' + cuenta('consolidado') + '</b><span>competencias consolidadas</span></div>'
+    + '<div class="cifra"><b>' + cuenta('adquirido') + '</b><span>competencias alcanzadas</span></div></div></section>';
+  GRUPOS.forEach(([es, fr, doms]) => {
+    const lista = ds.filter(d => doms.includes(d.dominio));
+    if (!lista.length) return;
+    h += '<section class="seccion"><h2>' + es + ' <small lang="fr">' + fr + '</small></h2>'
+      + lista.map(d => '<div class="comp"><h3>' + esc(DOM[d.dominio] || d.dominio) + '<small>' + esc(d.nivel + ' · ' + d.escala) + '</small></h3>'
+        + '<span class="estado ' + esc(d.estado) + '">' + esc(ESTADO[d.estado] || '') + '</span>'
+        + '<p>' + esc(d.es_capaz) + '</p>'
+        + '<span class="ev">' + d.logros + (d.logros === 1 ? ' logro' : ' logros') + ' en ' + d.intentos + (d.intentos === 1 ? ' intento' : ' intentos')
+        + (d.validados ? ', ' + d.validados + ' validados por el docente' : '')
+        + (d.primera != null && d.mejor != null && d.mejor > d.primera ? '. Progresión del ' + d.primera + ' % en el primer intento al ' + d.mejor + ' %' : '') + '.</span></div>').join('')
+      + '</section>';
+  });
+  h += '<p class="leyenda"><b>Cómo leer este descriptivo.</b> Una competencia está consolidada cuando el estudiante la demostró en al menos tres logros con un resultado medio del 85 % o más, o cuando el docente validó dos de ellos. Está alcanzada cuando reúne al menos un logro y en desarrollo cuando hay intentos que todavía no llegan al objetivo. Los logros provienen de las actividades de la plataforma, de las grabaciones y de lo observado en clase durante el periodo.</p>'
+    + '<div class="firma"><div class="f"><b>Prof. Miguel Tillero</b>Profesor de francés lengua extranjera</div><div style="font-size:.85rem;color:var(--muted)">'
+    + (x.publicado_en ? 'Emitido el ' + esc(fLarga(x.publicado_en)) : 'Borrador sin publicar') + '</div></div>'
+    + '<p class="pie">Documento personal de seguimiento pedagógico. Forma parte del histórico evaluativo del estudiante y complementa, sin sustituirlas, las certificaciones oficiales DELF y DALF.</p>'
+    + '</div></article>';
+  doc.innerHTML = h;
+}
+abrir();
+})();
+</script>
+</body>
+</html>
