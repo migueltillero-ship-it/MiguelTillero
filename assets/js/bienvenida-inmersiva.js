@@ -11,6 +11,7 @@
  *   BienvenidaInmersiva.abrir({
  *     nombre: 'Ana',
  *     momento: 'inscripcion' | 'propuesta',
+ *     cuenta: 'creada' | 'ya-existia' | 'fallo' | …   (solo inscripción; opcional)
  *     acciones: [{ texto: 'Entrar a mi espacio', href: 'login.html' }, …]
  *   });
  *
@@ -27,6 +28,20 @@
     return n;
   }
 
+  /* La última escena dice lo que de verdad pasó con la cuenta. Antes decía
+     siempre «Tu espacio ya está abierto», también cuando la plataforma no
+     había podido crearla, y la persona se iba a entrar con una cuenta que no
+     existía. Sin dato (páginas que no lo pasan) se queda el texto de siempre. */
+  function finalInscripcion(cuenta) {
+    if (cuenta === 'ya-existia') {
+      return { kicker: 'Lo que sigue', titulo: 'Tu espacio te espera', texto: 'Ya tenías cuenta en la plataforma: entra con tu contraseña de siempre. En estos días te llega tu propuesta.', final: true };
+    }
+    if (cuenta && cuenta !== 'creada') {
+      return { kicker: 'Lo que sigue', titulo: 'Tu inscripción ya me llegó', texto: 'Tu espacio en la plataforma te lo abro yo y te escribo en estos días con tu acceso y tu propuesta.', final: true };
+    }
+    return { kicker: 'Lo que sigue', titulo: 'Tu espacio ya está abierto', texto: 'Confirma tu correo y entra: el primer módulo de fonética te espera. En estos días te llega tu propuesta.', final: true };
+  }
+
   function escenas(o) {
     var nombre = (o.nombre || '').trim();
     var primera = o.momento === 'propuesta'
@@ -38,7 +53,7 @@
       { kicker: 'Nuestro compromiso', titulo: 'Desde hoy, en las mejores condiciones', texto: 'Con la mejor disposición y de la manera más adaptada a lo que necesitas.' },
       o.momento === 'propuesta'
         ? { kicker: 'Lo que sigue', titulo: 'Tu reglamento y tu acuerdo', texto: 'Léelos con calma en tu espacio. Con tu pago confirmado, tu horario queda reservado formalmente y comenzamos.', final: true }
-        : { kicker: 'Lo que sigue', titulo: 'Tu espacio ya está abierto', texto: 'Confirma tu correo y entra: el primer módulo de fonética te espera. En estos días te llega tu propuesta.', final: true }
+        : finalInscripcion(o.cuenta)
     ];
   }
 
