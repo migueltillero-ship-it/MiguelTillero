@@ -579,7 +579,12 @@ async function cargar(mantener) {
   if (!mantener) nivelSel = D.estudiante.nivel || 'A1';
   const nombre = D.estudiante.preferido || D.estudiante.nombre || '';
   $('#quien').textContent = nombre + (D.estudiante.nivel ? ' · nivel ' + D.estudiante.nivel : '');
-  if (D.docente && ID) {
+  /* ?e=ID&como=alumno: Miguel ve el álbum exactamente como lo ve su alumno, sin sus herramientas. */
+  if (D.docente && ID && qs.get('como') === 'alumno') {
+    D.docente = false;
+    const v = $('#volver'); v.href = '../evaluaciones/vista-alumno.html?e=' + encodeURIComponent(ID); v.textContent = '← Volver a la vista previa';
+    if (!$('#franja-previa')) document.body.insertAdjacentHTML('afterbegin', '<div id="franja-previa" style="background:#2e6f95;color:#fff;text-align:center;font:600 .8rem/1.4 var(--sans,system-ui);padding:.5rem 1rem">Vista previa: así ve ' + esc(nombre) + ' su álbum</div>');
+  } else if (D.docente && ID) {
     $('#pill').textContent = 'Vista del docente';
     const v = $('#volver'); v.href = '../evaluaciones/album.html'; v.textContent = '← Volver a los álbumes';
   }

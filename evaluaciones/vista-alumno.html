@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Así lo ve tu alumno · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=3"></script>
+<style>
+/* ===========================================================================
+   VISTA PREVIA · así ve el alumno su espacio
+   ---------------------------------------------------------------------------
+   Solo para Miguel, con su sesión de docente. Muestra la cabecera de Mon
+   espace y la bandeja «Tus avisos» del alumno con el mismo diseño que él ve,
+   y abre su álbum en la vista del alumno. El archivo no lleva ningún dato
+   personal: todo llega de la base con la sesión del docente.
+   =========================================================================== */
+:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;
+  background:#b9d8ca radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) no-repeat;background-size:100% 100%;min-height:100vh}
+h1,h2{font-family:var(--display);line-height:1.1;margin:0}
+.franja{background:#2e6f95;color:#fff;text-align:center;font-size:.8rem;font-weight:600;padding:.5rem 1rem}
+.franja a{color:#fff}
+.hero{position:relative;overflow:hidden;color:#f4efe2;padding:30px 16px 26px;
+  background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.in{max-width:1000px;margin:0 auto;position:relative}
+.pill{display:inline-block;padding:.3rem .9rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;color:var(--gold2);letter-spacing:.18em;font-size:.68rem;font-weight:600;text-transform:uppercase}
+.hero h1{font-weight:300;font-size:clamp(2.1rem,6vw,3.4rem);margin:.5rem 0 .2rem;color:#fff}
+.hero h1 em{color:var(--gold2)}
+.hero p{margin:0;color:rgba(244,239,226,.85)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{font:600 .92rem var(--sans);border:0;border-radius:999px;padding:.65rem 1.2rem;cursor:pointer;background:var(--gold);color:#fff;display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
+.btn.claro{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(227,201,143,.5)}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 16px 70px}
+.card{background:#fff;border:1px solid rgba(165,130,74,.38);border-radius:20px;padding:20px;box-shadow:0 14px 40px rgba(20,45,32,.10);margin-top:16px}
+.kicker{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.h2{font-size:clamp(1.7rem,4.5vw,2.3rem);margin:.3rem 0 .4rem}
+.avisos{border-color:var(--gold)}
+.avisos article{border-top:1px solid var(--line);padding:12px 0 4px}
+.avisos article:first-of-type{border-top:0}
+.avisos article b{display:block;font-family:var(--display);font-size:1.3rem;line-height:1.2}
+.avisos article p{margin:.25rem 0 0;font-size:.93rem;color:var(--fg);text-align:justify}
+.avisos article small{color:var(--muted);font-size:.75rem}
+.nota{color:var(--muted);font-size:.88rem;text-align:justify;margin:.6rem 0 0}
+.aviso{color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="franja" id="franja">Vista previa del docente · <a href="album.html">volver a los álbumes</a></div>
+<header class="hero"><div class="in">
+  <span class="pill">Mon espace</span>
+  <h1>Bonjour, <em id="nombre">…</em></h1>
+  <p>Tout ce qu’on voit en classe, pour le revoir à ton rythme.</p>
+  <div class="acciones">
+    <a class="btn" id="b-album" href="#">✦ Mon album</a>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="card avisos" id="avisos" hidden>
+    <div class="kicker">Notifications</div>
+    <h2 class="h2">Tus avisos</h2>
+    <div id="avisos-lista"></div>
+  </section>
+  <p class="nota" id="pie"></p>
+</main>
+<script>
+(function () {
+'use strict';
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const ID = new URLSearchParams(location.search).get('e') || '';
+const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fecha = f => { const [a, m, d] = f.split('-').map(Number); const x = new Date(a, m - 1, d); return DIAS[x.getDay()] + ' ' + d + ' de ' + MESES[m - 1]; };
+async function cargar() {
+  if (!sb || !/^[0-9a-f-]{36}$/i.test(ID)) { $('.wrap').innerHTML = '<p class="aviso">Abre esta vista desde la lista de álbumes.</p>'; return; }
+  const { data: al } = await sb.rpc('album_de', { p_estudiante: ID });
+  if (!al || al.error || !al.docente) { $('.wrap').innerHTML = '<p class="aviso">Esta vista es solo para el docente.</p>'; return; }
+  const nombre = al.estudiante.preferido || String(al.estudiante.nombre || '').split(' ')[0] || '';
+  $('#nombre').textContent = nombre;
+  document.title = 'Así lo ve ' + nombre + ' · Vive el francés';
+  $('#franja').firstChild.textContent = 'Vista previa: así ve ' + nombre + ' su espacio · ';
+  $('#b-album').href = '../estudiantes/mon-album.html?e=' + encodeURIComponent(ID) + '&como=alumno';
+  // Los mismos avisos que ve el alumno: los suyos y vigentes hoy, los seis más recientes.
+  const { data } = await sb.from('avisos').select('titulo, mensaje, desde, hasta, creado_en').eq('estudiante_id', ID).order('creado_en', { ascending: false }).limit(6);
+  const vig = (data || []).filter(a => (!a.desde || a.desde <= hoy) && (!a.hasta || a.hasta >= hoy));
+  if (vig.length) {
+    $('#avisos-lista').innerHTML = vig.map(a => `<article><b>${esc(a.titulo)}</b><p>${esc(a.mensaje)}</p>
+      <small>${esc(fecha(String(a.desde || a.creado_en).slice(0, 10)))}</small></article>`).join('');
+    $('#avisos').hidden = false;
+  }
+  $('#pie').textContent = 'Esta es la parte de arriba de su espacio, con sus avisos tal como le aparecen. Debajo, en su espacio, siguen sus clases y materiales. El botón ✦ Mon album abre su álbum tal como lo ve.';
+}
+cargar();
+})();
+</script>
+</body>
+</html>
