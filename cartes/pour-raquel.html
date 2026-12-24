@@ -73,7 +73,7 @@ body.flou .tulipes{opacity:0}
 @media (max-width:620px){.tulipes{bottom:-3%;left:-11%;width:62vw;filter:blur(.8px) saturate(.96) brightness(.95) drop-shadow(0 14px 20px rgba(0,0,0,.55))}}
 #lueurs,#flocons,#etoiles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #etoiles{z-index:1;opacity:0;transition:opacity 4s ease}
-.nuit-voile{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 7s ease;
+.nuit-voile{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.4s ease;
   background:radial-gradient(135% 105% at 50% 4%,rgba(12,26,56,.78),rgba(6,14,34,.9) 52%,rgba(3,8,20,.96))}
 
 /* ---------- La bóveda final ---------- */
@@ -618,6 +618,12 @@ function taille(){
 function cielAvance(){
   if(!voile)voile=document.querySelector('.nuit-voile');
   var k=ETAPES.length?(ecrit+1)/ETAPES.length:0;
+  /* La nuit suit la lecture : l'ecriture ou le defilement, le plus avance.
+     Lettre revelee d'un coup, l'ecriture ne dit plus rien : c'est le
+     defilement qui mene, car c'est lui qui lit vraiment. */
+  if(parDefil)k=0;
+  var haut=document.body.scrollHeight-innerHeight;
+  if(haut>80){var kd=(pageYOffset||0)/haut;if(kd>k)k=kd;}
   k=Math.min(1,Math.max(0,k));k=k*k*(3-2*k);
   if(k<=avNuit)return;
   avNuit=k;
@@ -626,7 +632,7 @@ function cielAvance(){
   cl.style.opacity=(1-k*.62).toFixed(3);
 }
 function flocon(d){var z=Math.random();return {x:Math.random()*W,y:d?Math.random()*H:-20,z:z,r:1+z*z*6,v:.15+z*.55,o:.18+z*.4,ph:Math.random()*6.3};}
-var t0=performance.now(),bruitV=0,etoiles=[],avNuit=0,voile=null;
+var t0=performance.now(),bruitV=0,etoiles=[],avNuit=0,voile=null,parDefil=false;
 function boucle(now){
   var t=(now-t0)/1000;
   // vela: parpadeo suave, nunca brusco
@@ -671,6 +677,7 @@ function boucle(now){
   });
   requestAnimationFrame(boucle);
 }
+addEventListener('scroll',function(){if(typeof cielAvance==='function')cielAvance();},{passive:true});
 taille();addEventListener('resize',function(){taille();if(typeof ajusterVers==='function')ajusterVers();});
 if(!REDUIT)requestAnimationFrame(boucle);else{boucle(t0);}
 
@@ -974,11 +981,12 @@ function terminer(){
 function toutAfficher(){
   clearTimeout(minuteurE);sortirScene();
   for(var i=ecrit<0?0:ecrit;i<ETAPES.length;i++)revele(ETAPES[i],true);
-  ecrit=ETAPES.length;cielAvance();terminer();
+  ecrit=ETAPES.length;terminer();
+  parDefil=true;avNuit=Math.min(avNuit,.30);cielAvance();
 }
 function relire(){
   fini=false;ecrit=-1;document.body.classList.remove('fini');
-  avNuit=0;if(voile)voile.style.opacity='0';cE.style.opacity='0';cl.style.opacity='1';
+  avNuit=0;parDefil=false;if(voile)voile.style.opacity='0';cE.style.opacity='0';cl.style.opacity='1';
   [].forEach.call(lettre.querySelectorAll('.m'),function(w){w.style.transitionDelay='0ms';w.classList.remove('e');});
   [].forEach.call(lettre.querySelectorAll('.v'),function(v){v.style.transition='none';v.classList.remove('e','cur');void v.offsetWidth;v.style.transition='';});
   sceauFin.style.transition='none';sceauFin.classList.remove('e');void sceauFin.offsetWidth;sceauFin.style.transition='';
