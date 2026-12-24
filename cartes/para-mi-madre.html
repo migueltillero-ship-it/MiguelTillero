@@ -372,10 +372,10 @@ function par(cls){var p={cls:cls||'t',f:[].slice.call(arguments,1)};G.push(p);re
 function strophe(){var p={cls:'st',f:[].slice.call(arguments).filter(Boolean)};if(p.f.length)G.push(p);return p;}
 
 par('salut',"Madre mía:");
-strophe("Mamá, me levanté temprano, Nochebuena,",
-        "y el mensaje de siempre me supo a cosa ajena;",
-        "me puse a escribirte, que es todo lo que tengo:",
-        "ni plata ni regalo; con estos versos vengo.");
+strophe("Mamá, me levanté tempranito, de un salto,",
+        "con una gaita puesta y el ánimo bien alto;",
+        "quise mandarte hallacas, pero no hay quien las meta",
+        "por el WhatsApp; así que te mando esta libreta.");
 strophe("Se mide la distancia, se mide la hondura,",
         "se mide lo que pesa, se mide lo que dura;",
         "mas no hay en este mundo ni regla ni compás",
@@ -403,10 +403,10 @@ strophe("Hablamos largo rato, sin prisa y sin medida,",
         "y el rato se hace tarde, y la tarde, otra vida;",
         "me cuentas de tu infancia, me nombras a mi abuelo,",
         "y vuelve, mientras hablas, a estar en este suelo.");
-strophe("Repites los relatos que sé ya de memoria,",
-        "y yo te los escucho como si fuera historia",
-        "contada la primera; y no miento al decirlo:",
-        "lo nuevo no es el cuento: es verte a ti vivirlo.");
+strophe("Me encanta oírte hablar de todo lo vivido:",
+        "la gente, los apodos, lo serio y lo atrevido;",
+        "y ríes tú primero, antes que el chiste acabe,",
+        "y esa risa en la casa no hay quien no se la sabe.");
 par('foto', "04-los-tres", "", 1000, 750);
 strophe("Hoy soy yo quien escucha, quien tiene que quedarse,",
         "quien aprende, a tu lado, el arte de callarse;",
@@ -479,10 +479,10 @@ strophe("No hay número, mamá. No hay cifra ni balanza.",
         "Lo único que sé, y en esto no me engaño:",
         "que crece cada día, y mucho más cada año.");
 par('foto', "14-los-tres-cerca", "", 1000, 750);
-strophe("Y cuando ya me toque callar y despedirme,",
-        "quisiera, madre mía, que supieras decirme",
-        "si has visto en esta vida, tan larga y tan vivida,",
-        "a un hijo que te quiera con alma tan rendida.");
+strophe("Y todavía mandas, que eso no se te quita:",
+        "«Abrígate», «¿comiste?», «llámame, que es tardita»;",
+        "y yo digo que sí con treinta y tres encima,",
+        "porque esa voz, mamá, es la que a mí me anima.");
 par('foto', "15-paseo", "", 562, 1000);
 strophe("Que esta Navidad llegue a ti con la alegría",
         "que has puesto en nuestra casa desde aquel primer día;",
@@ -658,31 +658,32 @@ function m(s){return s.split(' ').map(function(x){var a=x.split(':');return [NOT
 var airA=m('E4 A4 C5:2 B4 A4 F4:2 G4 C5 E5:2 D5:2 B4:2 E5 D5 C5:2 A4 C5 F5:2 D5:2 C5 B4 A4:4');
 var airB=m('F4 A4 C5 F5 E5:2 C5:2 D5 F5 E5 D5 B4:4 A4 C5 E5:2 D5:2 C5:2 B4:2 D5:2 A4:4');
 var ACC={Am:[45,60,64,69],F:[41,57,60,65],C:[48,60,64,67],G:[43,59,62,67],Dm:[38,57,62,65],E:[40,59,64,68]};
-/* Tango original en la menor. El vaiven 3+3+2 y la cadencia E-Am son del
-   genero; la melodia es nueva, escrita para esta carta. */
-var airA=[[76,1],[69,.5],[71,.5],[72,2],
-          [71,1],[69,1],[68,1],[69,1],
-          [74,1.5],[77,1.5],[76,1],
-          [74,2],[72,1],[69,1],
-          [71,1.5],[72,1.5],[74,1],
-          [72,1],[71,1],[68,2],
-          [69,1.5],[72,1.5],[71,1],
-          [69,4]];
-var airB=[[81,1],[80,.5],[77,.5],[76,2],
-          [76,1.5],[72,1.5],[76,1],
-          [77,2],[76,1],[72,1],
-          [71,1.5],[68,1.5],[71,1],
-          [69,2],[76,1],[72,1],
-          [74,1.5],[77,1.5],[74,1],
-          [72,1],[71,1],[68,2],
-          [69,4]];
-var hA='Am Am Dm Dm E E Am Am'.split(' '),hB='Am C F E Am Dm E Am'.split(' ');
+/* Aguinaldo venezolano original, en do mayor. El vaiven de corchea con
+   puntillo, el cuatro rasgueado y el bajo del furro son del genero; la
+   melodia es nueva, escrita para esta carta. */
+var airA=[[79,.5],[79,.5],[81,1],[79,1],[76,1],
+          [72,1.5],[74,.5],[76,2],
+          [77,.5],[77,.5],[76,1],[74,1],[72,1],
+          [74,2],[79,2],
+          [76,.5],[77,.5],[79,1],[81,1],[79,1],
+          [77,1.5],[76,.5],[74,2],
+          [76,1],[74,1],[72,1],[74,1],
+          [72,4]];
+var airB=[[81,.5],[81,.5],[79,1],[76,2],
+          [77,1],[76,1],[74,2],
+          [79,.5],[81,.5],[83,1],[84,2],
+          [83,1.5],[81,.5],[79,2],
+          [84,1],[83,1],[81,1],[79,1],
+          [77,1.5],[79,.5],[81,2],
+          [79,1],[77,1],[76,1],[74,1],
+          [72,4]];
+var hA='C C F F G G C C'.split(' '),hB='Am F G G C F G C'.split(' ');
 var MEL=[].concat(airA,airB,airA),HAR=[].concat(hA,hB,hA);
-var BEAT=.62,EV=[];
+var BEAT=.44,EV=[];
 (function construire(){
   var t=0;MEL.forEach(function(n){EV.push({t:t,type:'m',f:n[0],d:n[1]});t+=n[1];});
   HAR.forEach(function(c,b){for(var i=0;i<4;i++){EV.push({t:b*4+i,type:i%2?'c':'b',ch:ACC[c]});}
-    if(b%2===0)EV.push({t:b*4,type:'s',fort:false,leger:true});});
+    EV.push({t:b*4,type:'s',fort:false,leger:true});EV.push({t:b*4+2,type:'s',fort:false,leger:true});});
   EV.sort(function(a,b){return a.t-b.t;});
   EV.total=t+4;
 })();
@@ -712,9 +713,9 @@ function grelot(t,fort){
   s.connect(hp);hp.connect(bp);bp.connect(g);g.connect(master);g.connect(rev);s.start(t);s.stop(t+.2);
 }
 function jouerEv(e,t){
-  if(e.type==='m'&&e.f){voix(hz(e.f+12),t,Math.max(1.4,e.d*BEAT*2.2),.19,'sine',[[1,1],[2,.38,.55],[3.01,.2,.32],[4,.1,.2],[5.2,.07,.13]]);}
-  else if(e.type==='b'){voix(hz(e.ch[0]),t,BEAT*1.9,.2,'triangle');}
-  else if(e.type==='c'){e.ch.slice(1).forEach(function(n,i){voix(hz(n),t+i*.012,BEAT*1.6,.045,'sine',[[1,1],[2,.2,.4]]);});}
+  if(e.type==='m'&&e.f){voix(hz(e.f+12),t,Math.max(1.4,e.d*BEAT*2.2),.19,'triangle',[[1,1],[2,.3,.5],[3,.14,.3],[4,.06,.16]]);}
+  else if(e.type==='b'){voix(hz(e.ch[0]),t,BEAT*.95,.22,'triangle');}
+  else if(e.type==='c'){e.ch.slice(1).forEach(function(n,i){voix(hz(n+12),t+i*.021,BEAT*.52,.05,'triangle',[[1,1],[2,.34,.5],[3,.17,.3]]);});}
   else if(e.type==='s'){grelot(t,e.fort);}
 }
 function planifier(){
