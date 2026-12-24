@@ -240,8 +240,38 @@ body:not(.flou) .inviter{opacity:1}
 #son i b:nth-child(2){animation-delay:-.4s}#son i b:nth-child(3){animation-delay:-.75s}
 #son.muet i b{animation:none;height:3px!important}
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}
-#action{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--coton);padding:12px 18px;border-radius:999px;border:1px solid rgba(201,169,110,.5);background:rgba(8,24,16,.82);box-shadow:0 6px 18px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .8s}
-#action.vis{opacity:1}
+#action,#plein{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--coton);padding:12px 18px;border-radius:999px;border:1px solid rgba(201,169,110,.5);background:rgba(8,24,16,.82);box-shadow:0 6px 18px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .8s}
+#action.vis,#plein.vis{opacity:1}
+#plein{max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Lectura en pantalla completa ----------
+   La hoja de papel se aparta y los versos se leen sobre la noche misma:
+   una estrofa a la vez, centrada, en marfil sobre el terciopelo y la vela.
+   La carta entera sigue existiendo debajo: al salir de la escena vuelve
+   el pliego de papel, con todo lo ya escrito, para releerlo o retroceder. */
+body.scene{overflow:hidden}
+body.scene #page{position:fixed;inset:0;z-index:30;min-height:0;padding:0;align-items:center;overflow:hidden}
+body.scene .lettre{width:min(96vw,900px);padding:0;background:none;box-shadow:none;border-radius:0}
+body.scene .lettre::before,body.scene .pliure,body.scene .entete,body.scene .date,body.scene .pied{display:none}
+body.scene .corps{position:relative;width:100%;min-height:100svh}
+body.scene .corps>*,body.scene .fin{position:absolute;left:50%;top:50%;width:100%;max-width:100%;margin:0;
+  transform:translate(-50%,-46%);opacity:0;visibility:hidden;text-align:center;
+  transition:opacity 1.25s ease,transform 1.25s cubic-bezier(.25,.8,.3,1),visibility 1.25s}
+body.scene .corps>.actif,body.scene .fin.actif{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+body.scene .corps p.st{width:var(--colonne,auto)}
+body.scene .corps p.t{text-indent:0;text-align:center}
+body.scene .corps p.perso::before{margin-bottom:1.4em}
+body.scene .corps p{font-size:clamp(19px,5.2vw,30px);line-height:1.74;color:#F3ECDF}
+body.scene .v{font-size:calc(clamp(19px,5.4vw,33px)*var(--fv,1));line-height:1.8;color:rgba(246,242,234,.88)}
+body.scene .lecture .v.e{color:rgba(240,234,222,.3)}
+body.scene .lecture .v.e.cur{color:#F8F4EC;text-shadow:0 0 30px rgba(201,169,110,.26)}
+body.scene .fin{color:#F3ECDF}
+body.scene .fin .formule{font-size:clamp(19px,5.2vw,28px)}
+body.scene .fin .seing{color:#EEE3C9;text-shadow:0 0 26px rgba(201,169,110,.2)}
+body.scene .fin .nom-tape{color:rgba(240,234,222,.6)}
+body.scene .sceau-fin{filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+body.scene .nuit-voile{opacity:.52}
+body.scene .tulipes{opacity:.78}
 
 @media (prefers-reduced-motion: reduce){
   .m,.fin .seing,.mise-au-point,.scene3d,.signe,.inviter{transition:none!important}
@@ -328,6 +358,7 @@ body:not(.flou) .inviter{opacity:1}
 <canvas id="flocons" aria-hidden="true"></canvas>
 <div class="mandos">
   <button id="son" type="button" aria-label="Couper la musique"><i><b></b><b></b><b></b></i></button>
+  <button id="plein" type="button" hidden></button>
   <button id="action" type="button" hidden></button>
 </div>
 
@@ -510,7 +541,8 @@ CIERRE="Bien affectueusement, toujours,";
 
 var UI={
   ouvrir:'Ouvrir la lettre',son:'Montez le son : il y a de la musique ♪',tout:'Tout afficher',relire:'Relire la lettre',
-  coupe:'Couper la musique',remet:'Remettre la musique',titre:'Joyeux Noël',
+  coupe:'Couper la musique',remet:'Remettre la musique',
+  scene:'Plein écran',papier:'Sur papier',titre:'Joyeux Noël',
   date:'San Cristóbal de Las Casas, le 24 décembre 2026',env:'<span class="rang">Madame la Professeure</span>Raquel R. <span class="maj">Pirca H.</span>'
 };
 $('ouvrir').textContent=UI.ouvrir;
@@ -533,8 +565,8 @@ G.forEach(function(p){
   if(p.cls==='fleur'){var fg=document.createElement('figure');fg.className='planche';fg.innerHTML=p.f[0];corps.appendChild(fg);return;}
   var el=document.createElement('p');el.className=p.cls+(p.perso?' perso fr':'');
   p.f.forEach(function(txt,i){
-    if(p.cls==='st'){var v=document.createElement('span');v.className='v';v.innerHTML=txt;el.appendChild(v);ETAPES.push({v:v,n:v.textContent.length});return;}
-    if(i)el.appendChild(document.createTextNode(' '));var s=mots(txt);el.appendChild(s);ETAPES.push({ws:[].slice.call(s.querySelectorAll('.m')),n:txt.length});
+    if(p.cls==='st'){var v=document.createElement('span');v.className='v';v.innerHTML=txt;el.appendChild(v);ETAPES.push({v:v,n:v.textContent.length,b:el});return;}
+    if(i)el.appendChild(document.createTextNode(' '));var s=mots(txt);el.appendChild(s);ETAPES.push({ws:[].slice.call(s.querySelectorAll('.m')),n:txt.length,b:el});
   });
   corps.appendChild(el);
 });
@@ -551,13 +583,13 @@ function ajusterVers(){
 }
 var fin=$('fin');
 var formule=mots(CIERRE);formule.className='formule';fin.appendChild(formule);
-ETAPES.push({ws:[].slice.call(formule.querySelectorAll('.m')),n:CIERRE.length});
+ETAPES.push({ws:[].slice.call(formule.querySelectorAll('.m')),n:CIERRE.length,b:fin});
 fin.appendChild(document.createElement('br'));
 var seing=document.createElement('span');seing.className='seing';seing.textContent='Miguel';fin.appendChild(seing);
-ETAPES.push({seing:true});
+ETAPES.push({seing:true,b:fin});
 var sceauFin=document.createElement('img');sceauFin.className='sceau-fin';sceauFin.src='../estudiantes/img/noel/cachet.png';sceauFin.alt='';fin.appendChild(sceauFin);
-if(FIRMA_NOMBRE){var nt=document.createElement('span');nt.className='nom-tape m';nt.textContent=FIRMA_NOMBRE;fin.appendChild(nt);ETAPES.push({ws:[nt],n:8});}
-ETAPES.push({sceau:true});
+if(FIRMA_NOMBRE){var nt=document.createElement('span');nt.className='nom-tape m';nt.textContent=FIRMA_NOMBRE;fin.appendChild(nt);ETAPES.push({ws:[nt],n:8,b:fin});}
+ETAPES.push({sceau:true,b:fin});
 
 /* ======================================================================
    3 · Luz de vela, lucecitas desenfocadas y copos
@@ -728,7 +760,60 @@ document.addEventListener('visibilitychange',function(){if(!AC)return;if(documen
    6 · La función: el sobre se abre, la carta se despliega y se escribe
    ====================================================================== */
 var env=$('env'),seuil=$('seuil'),pli=$('pli'),page=$('page'),lettre=$('lettre'),action=$('action');
-var ouvert=false,ecrit=-1,minuteurE=null,fini=false,mainUtil=0;
+var btnPlein=$('plein');
+var ouvert=false,ecrit=-1,minuteurE=null,fini=false,mainUtil=0,SCENE=false;
+
+/* La escena: el papel se aparta y queda el verso solo sobre la noche.
+   Se entra al abrir la carta y se sale al terminar, cuando el cielo se abre. */
+function activer(b){
+  [].forEach.call(lettre.querySelectorAll('.actif'),function(x){x.classList.remove('actif');});
+  if(b)b.classList.add('actif');
+}
+function pantalla(){
+  try{
+    var d=document.documentElement;
+    if(!document.fullscreenElement&&d.requestFullscreen){var p=d.requestFullscreen();if(p&&p.catch)p.catch(function(){});}
+  }catch(e){}
+}
+var mudaA=null,mudaB=null;
+function muda(fn){
+  /* Si llega un cambio mientras el anterior se funde, manda el último:
+     cada fn deja el estado completo, de modo que no quedan mezclas. */
+  if(REDUIT){fn();return;}
+  clearTimeout(mudaA);clearTimeout(mudaB);
+  page.style.transition='opacity .55s ease';page.style.opacity='0';
+  mudaA=setTimeout(function(){
+    fn();
+    requestAnimationFrame(function(){page.style.opacity='1';});
+    mudaB=setTimeout(function(){page.style.transition='';page.style.opacity='';},640);
+  },560);
+}
+function entrerScene(){
+  if(SCENE||REDUIT)return;
+  SCENE=true;btnPlein.textContent=UI.papier;
+  muda(function(){
+    document.body.classList.add('scene');
+    ajusterVers();
+    if(ecrit>=0&&ecrit<ETAPES.length)activer(ETAPES[ecrit].b);
+  });
+}
+function sortirScene(){
+  if(!SCENE)return;
+  SCENE=false;btnPlein.textContent=UI.scene;
+  if(document.fullscreenElement&&document.exitFullscreen){try{document.exitFullscreen();}catch(e){}}
+  muda(function(){
+    document.body.classList.remove('scene');
+    activer(null);ajusterVers();
+  });
+}
+function montrerPlein(){
+  if(REDUIT)return;
+  btnPlein.hidden=false;requestAnimationFrame(function(){btnPlein.classList.add('vis');});
+}
+btnPlein.addEventListener('click',function(){
+  if(SCENE){sortirScene();}
+  else{entrerScene();pantalla();}
+});
 function attendre(ms){return new Promise(function(r){setTimeout(r,ms);});}
 
 function clone(dy){
@@ -828,9 +913,9 @@ function montrerLettre(direct){
   }
   pli.style.visibility='hidden';pli.innerHTML='';
   setTimeout(function(){$('titre').classList.add('brille');},200);
-  setTimeout(function(){action.textContent=UI.tout;montrerAction();suivant();},1400);
+  setTimeout(function(){action.textContent=UI.tout;montrerAction();montrerPlein();entrerScene();suivant();},1400);
 }
-function montrerAction(){action.hidden=false;requestAnimationFrame(function(){action.classList.add('vis');});if(fini)action.textContent=UI.relire;}
+function montrerAction(){btnPlein.textContent=SCENE?UI.papier:UI.scene;action.hidden=false;requestAnimationFrame(function(){action.classList.add('vis');});if(fini)action.textContent=UI.relire;}
 
 function revele(e,vite){
   if(e.seing){seing.classList.add('e');if(vite)seing.style.transition='none';return 2300;}
@@ -852,9 +937,27 @@ function suivant(){
   ecrit++;
   if(ecrit>=ETAPES.length){terminer();return;}
   var e=ETAPES[ecrit],d=revele(e,false);
-  suivre(e);cielAvance();
+  if(SCENE)activer(e.b);else suivre(e);
+  cielAvance();
   var pause=e.seing||e.sceau?500:(e.v?Math.min(1500,420+e.n*9):Math.min(2600,500+e.n*13));
   minuteurE=setTimeout(suivant,d+pause);
+}
+function cacher(e){
+  if(e.v){e.v.style.transition='none';e.v.classList.remove('e','cur');void e.v.offsetWidth;e.v.style.transition='';return;}
+  if(e.ws){e.ws.forEach(function(w){w.style.transitionDelay='0ms';w.classList.remove('e');});return;}
+  if(e.seing){seing.style.transition='none';seing.classList.remove('e');void seing.offsetWidth;seing.style.transition='';return;}
+  if(e.sceau){sceauFin.style.transition='none';sceauFin.classList.remove('e');void sceauFin.offsetWidth;sceauFin.style.transition='';}
+}
+function precedent(){
+  if(ecrit<=0)return;
+  clearTimeout(minuteurE);
+  cacher(ETAPES[ecrit]);
+  ecrit--;
+  var p=ETAPES[ecrit];
+  [].forEach.call(corps.querySelectorAll('.v.cur'),function(x){x.classList.remove('cur');});
+  if(p.v){corps.classList.add('lecture');p.v.classList.add('cur');}
+  if(SCENE)activer(p.b);else suivre(p);
+  if(fini){fini=false;document.body.classList.remove('fini');action.textContent=UI.tout;}
 }
 function suivre(e){
   if(Date.now()-mainUtil<5000)return;
@@ -864,11 +967,12 @@ function suivre(e){
   if(r.bottom>innerHeight*.8)scrollBy({top:r.bottom-innerHeight*.62,behavior:'smooth'});
 }
 function terminer(){
+  if(SCENE){sortirScene();setTimeout(function(){var c=$('ciel');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});},1500);}
   fini=true;document.body.classList.add('fini');corps.classList.remove('lecture');[].forEach.call(corps.querySelectorAll('.v.cur'),function(x){x.classList.remove('cur');});action.textContent=UI.relire;
   setTimeout(function(){$('titre').classList.remove('brille');void $('titre').offsetWidth;$('titre').classList.add('brille');},800);
 }
 function toutAfficher(){
-  clearTimeout(minuteurE);
+  clearTimeout(minuteurE);sortirScene();
   for(var i=ecrit<0?0:ecrit;i<ETAPES.length;i++)revele(ETAPES[i],true);
   ecrit=ETAPES.length;cielAvance();terminer();
 }
@@ -879,18 +983,23 @@ function relire(){
   [].forEach.call(lettre.querySelectorAll('.v'),function(v){v.style.transition='none';v.classList.remove('e','cur');void v.offsetWidth;v.style.transition='';});
   sceauFin.style.transition='none';sceauFin.classList.remove('e');void sceauFin.offsetWidth;sceauFin.style.transition='';
   seing.style.transition='none';seing.classList.remove('e');void seing.offsetWidth;seing.style.transition='';
-  scrollTo({top:0,behavior:'smooth'});action.textContent=UI.tout;
-  setTimeout(suivant,1400);
+  scrollTo({top:0,behavior:'smooth'});action.textContent=UI.tout;activer(null);
+  setTimeout(function(){entrerScene();suivant();},1400);
 }
 action.addEventListener('click',function(){fini?relire():toutAfficher();});
-lettre.addEventListener('click',function(){if(!fini&&ecrit>=0)suivant();});
+lettre.addEventListener('click',function(ev){
+  if(ecrit<0)return;
+  if(SCENE&&ev.clientX<innerWidth*.26){precedent();return;}
+  if(!fini)suivant();
+});
 ['wheel','touchmove'].forEach(function(ev){addEventListener(ev,function(){mainUtil=Date.now();},{passive:true});});
 
 $('cachet').addEventListener('click',ouvrir);
 $('ouvrir').addEventListener('click',ouvrir);
 addEventListener('keydown',function(e){
   if(!ouvert&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ouvrir();return;}
-  if(ouvert&&!fini&&ecrit>=0&&(e.key==='ArrowRight'||e.key===' ')){e.preventDefault();suivant();}
+  if(ouvert&&!fini&&ecrit>=0&&(e.key==='ArrowRight'||e.key===' ')){e.preventDefault();suivant();return;}
+  if(ouvert&&ecrit>=0&&e.key==='ArrowLeft'){e.preventDefault();precedent();}
 });
 
 /* Puesta en foco al llegar, como al abrir los ojos frente a la mesa */
