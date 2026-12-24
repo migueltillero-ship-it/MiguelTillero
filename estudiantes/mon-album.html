@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Mon album de réussites · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/exigir-sesion.js?v=3"></script>
+<style>
+/* ===========================================================================
+   MON ALBUM DE RÉUSSITES · el álbum de logros y la progresión de competencias
+   ---------------------------------------------------------------------------
+   Una sola plantilla para todos los alumnos: el archivo no lleva ningún dato
+   personal (el repositorio es público). Con la sesión, la función album_de
+   entrega los logros del alumno, el catálogo de descriptores del MCER y sus
+   descriptivos publicados. Cada logro nace solo de lo que el alumno guarda en
+   sus materiales (supabase/album-de-logros.sql).
+
+   Tres maneras de mirar el mismo álbum, como pide Miguel: por competencia
+   (las páginas del álbum, con sus sellos), por fecha (el recorrido) y por
+   nivel (lo conquistado de cada nivel del marco). Con la sesión del docente y
+   ?e=<id> se ve el álbum de un alumno con las herramientas de Miguel: validar,
+   anotar, añadir un logro de clase y redactar el descriptivo de fin de ciclo.
+   =========================================================================== */
+:root{--fg:#12291c;--muted:#4f6457;--line:rgba(18,41,28,.14);--em:#0d4b38;--em2:#0d7f57;--gold:#a5824a;--gold2:#e3c98f;--goldink:#7D5F2F;--soft:#f3e8d2;
+  --amber:#b7791f;--rojo:#9a3b2e;--azul:#2e6f95;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed;min-height:100vh}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;font-weight:600}
+a{color:var(--em2)}
+p{margin:.5rem 0}
+.just{text-align:justify;hyphens:none}
+.hero{position:relative;overflow:hidden;color:#f4efe2;padding:30px 16px 0;
+  background:radial-gradient(ellipse 60% 90% at 85% 10%,rgba(60,170,130,.45) 0%,transparent 60%),linear-gradient(135deg,#082a1f 0%,#0d4b38 55%,#0b3a2c 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e3c98f,#a5824a,#e3c98f,transparent)}
+.in{max-width:1060px;margin:0 auto;position:relative}
+.volver{display:inline-flex;align-items:center;gap:.4rem;color:var(--gold2);text-decoration:none;font-weight:600;font-size:.88rem}
+.volver:hover{text-decoration:underline}
+.pill{display:inline-block;margin-top:14px;padding:.3rem .9rem;border:1px solid rgba(227,201,143,.55);border-radius:999px;color:var(--gold2);letter-spacing:.18em;font-size:.68rem;font-weight:600;text-transform:uppercase}
+.hero h1{font-weight:300;font-size:clamp(2.2rem,6vw,3.5rem);margin:.5rem 0 .1rem;color:#fff}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero .lema{margin:0;color:rgba(244,239,226,.85);max-width:640px;font-size:.98rem}
+.hero .quien{margin:.2rem 0 0;color:var(--gold2);font-family:var(--display);font-size:1.35rem}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.cifra{border:1px solid rgba(227,201,143,.35);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.06)}
+.cifra b{display:block;font-family:var(--display);font-size:2.1rem;line-height:1;color:#fff}
+.cifra span{font-size:.78rem;color:rgba(244,239,226,.8)}
+.pestanas{display:flex;gap:4px;margin-top:22px;overflow-x:auto;scrollbar-width:none}
+.pestanas a{flex:0 0 auto;padding:.7rem 1.1rem;border-radius:14px 14px 0 0;color:rgba(244,239,226,.82);text-decoration:none;font-weight:600;font-size:.9rem;letter-spacing:.02em}
+.pestanas a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.pestanas a.on{background:#fbf8f1;color:var(--em)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 80px}
+.hoja{background:#fbf8f1;border:1px solid rgba(165,130,74,.35);border-top:0;border-radius:0 0 22px 22px;padding:26px 22px 30px;box-shadow:0 18px 44px rgba(20,45,32,.12)}
+.kicker{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--goldink);font-weight:700}
+.h2{font-size:clamp(1.8rem,4.5vw,2.4rem);margin:.25rem 0 .2rem}
+.intro{color:var(--muted);max-width:760px}
+.aviso{color:var(--muted)}
+.niveles{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.niveles button{font:600 .88rem var(--sans);border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+.niveles button.on{background:var(--em);border-color:var(--em);color:#fff}
+.niveles button small{opacity:.7;font-weight:400}
+.bloque{margin-top:26px}
+.bloque>h3{font-size:1.55rem;color:var(--em);display:flex;align-items:baseline;gap:.6rem;border-bottom:1px solid rgba(165,130,74,.35);padding-bottom:.35rem}
+.bloque>h3 small{font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--goldink)}
+.paginas{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:14px}
+.desc{position:relative;border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.desc.consolidado{border-color:rgba(165,130,74,.7);background:linear-gradient(180deg,#fffaf0,#fff)}
+.desc.vacio{background:repeating-linear-gradient(135deg,#fdfcf9 0 10px,#f8f5ee 10px 20px);border-style:dashed}
+.desc-cab{display:flex;gap:12px;align-items:flex-start}
+.mono{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:1.15rem;color:#fff;background:linear-gradient(135deg,#0d4b38,#0d7f57)}
+.desc.vacio .mono{background:#d9d4c8;color:#6d6a61}
+.desc.consolidado .mono{background:linear-gradient(135deg,#E3C891 0%,#C9A96E 45%,#B48F52 100%);color:#061A13}
+.desc-cab b{display:block;font-family:var(--display);font-size:1.22rem;line-height:1.15}
+.desc-cab span{font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+.desc p{margin:0;font-size:.92rem;text-align:justify}
+.estado{align-self:flex-start;display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.18rem .7rem}
+.estado.consolidado{background:#f5e9cf;color:#6c4f1f}
+.estado.adquirido{background:#e3f1ea;color:#0d6b49}
+.estado.en-curso{background:#fbf1dc;color:#7a5e2e}
+.estado.vacio{background:#efece5;color:#6d6a61}
+.sellos{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.sello{width:34px;height:34px;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;font-size:.95rem;line-height:1;color:#061A13;
+  background:linear-gradient(135deg,#E3C891 0%,#C9A96E 45%,#B48F52 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45);transition:transform .15s}
+.sello:hover,.sello:focus-visible{transform:scale(1.12);outline:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),0 0 0 3px rgba(13,127,87,.35)}
+.sello.voz{background:linear-gradient(135deg,#bfe3d2,#7cc3a3 50%,#3f9a77)}
+.sello.clase{background:linear-gradient(135deg,#f3d9c8,#d99f7c 50%,#b86b45)}
+.sello.pendiente{background:#fff;border:1.5px dashed #c9b48a;color:#a08758}
+.sello.mas{background:#fff;border:1px solid var(--line);color:var(--muted);font:700 .72rem var(--sans)}
+.cuenta{font-size:.78rem;color:var(--muted)}
+/* Por fecha */
+.mes{margin-top:26px}
+.mes>h3{font-size:1.6rem;color:var(--em);text-transform:capitalize;border-bottom:1px solid rgba(165,130,74,.35);padding-bottom:.3rem}
+.dia{display:grid;grid-template-columns:120px 1fr;gap:14px;margin-top:14px}
+.dia>.f{font-family:var(--display);font-size:1.15rem;color:var(--goldink);text-align:right;padding-top:10px;line-height:1.2}
+.dia>.f small{display:block;font-family:var(--sans);font-size:.72rem;color:var(--muted)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.tarjeta{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:.2s}
+.tarjeta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,45,32,.12);border-color:rgba(165,130,74,.6)}
+.tarjeta .sello{width:44px;height:44px;font-size:1.15rem;pointer-events:none}
+.tarjeta b{display:block;font-family:var(--display);font-size:1.15rem;line-height:1.15}
+.tarjeta span{display:block;font-size:.78rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{font-size:.68rem;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:.1rem .5rem;background:#eef5f1;color:#0d6b49}
+.chip.val{background:#f5e9cf;color:#6c4f1f}
+.chip.ref{background:#f4e3e0;color:var(--rojo)}
+/* Por nivel */
+.nivel-fila{display:grid;grid-template-columns:90px 1fr 130px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.nivel-fila>b{font-family:var(--display);font-size:2.4rem;color:var(--em);line-height:1}
+.barra{height:12px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em2),var(--gold));transition:width .9s}
+.nivel-fila .det{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.punto{width:16px;height:16px;border-radius:50%;background:#e4dfd3}
+.punto.adquirido{background:var(--em2)}.punto.consolidado{background:linear-gradient(135deg,#E3C891,#B48F52)}.punto.en-curso{background:#fff;border:2px solid #d6b56f}
+.nivel-fila .pct{font-family:var(--display);font-size:1.5rem;text-align:right}
+.nivel-fila .pct small{display:block;font-family:var(--sans);font-size:.74rem;color:var(--muted)}
+.leyenda{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:.8rem;color:var(--muted)}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+/* Descriptivos */
+.doc{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 16px;margin-top:10px}
+.doc .mono{background:linear-gradient(135deg,#E3C891 0%,#C9A96E 45%,#B48F52 100%);color:#061A13}
+.doc b{display:block;font-family:var(--display);font-size:1.25rem;line-height:1.15}
+.doc span{font-size:.8rem;color:var(--muted)}
+.doc .sp{flex:1}
+.btn{font:600 .88rem var(--sans);border:0;border-radius:999px;padding:.55rem 1.1rem;cursor:pointer;background:var(--gold);color:#fff;display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
+.btn.verde{background:var(--em2)}
+.btn.claro{background:#fff;color:var(--em);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+/* Herramientas del docente */
+.docente{margin-top:18px;border:1.5px solid rgba(46,111,149,.35);border-radius:18px;background:#f4f8fb;padding:16px}
+.docente h3{font-size:1.4rem;color:var(--azul)}
+.docente label{display:grid;gap:4px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.docente input,.docente textarea,.docente select{font:inherit;font-size:.95rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--fg)}
+.docente textarea{min-height:110px;resize:vertical;line-height:1.55;text-align:justify}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.marcas{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.marcas label{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;color:var(--fg)}
+.tabla{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px;background:#fff}
+.tabla td,.tabla th{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tabla th{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.msg{font-size:.85rem;font-weight:600;color:var(--em2);min-height:1.2em}
+.msg.error{color:var(--rojo)}
+/* Ficha de un logro */
+dialog{border:0;border-radius:22px;padding:0;max-width:560px;width:calc(100% - 28px);box-shadow:0 30px 80px rgba(4,17,12,.45);color:var(--fg)}
+dialog::backdrop{background:rgba(6,26,19,.6);backdrop-filter:blur(2px)}
+.ficha-cab{background:linear-gradient(135deg,#082a1f 0%,#0d4b38 60%,#0b3a2c 100%);color:#fff;padding:22px 22px 18px;display:flex;gap:16px;align-items:center;position:relative}
+.ficha-cab .sello{width:64px;height:64px;font-size:1.7rem;pointer-events:none;flex:0 0 64px}
+.ficha-cab b{display:block;font-family:var(--display);font-size:1.6rem;line-height:1.1}
+.ficha-cab span{font-size:.82rem;color:var(--gold2)}
+.ficha-cuerpo{padding:18px 22px 22px}
+.ficha-cuerpo dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.9rem}
+.ficha-cuerpo dt{color:var(--muted);font-weight:700;font-size:.78rem;letter-spacing:.04em}
+.ficha-cuerpo dd{margin:0}
+.ficha-cuerpo .yo{margin-top:12px;border-left:3px solid var(--gold);padding:6px 12px;background:#fbf8f1;border-radius:0 12px 12px 0;font-size:.9rem;text-align:justify}
+.ficha-pie{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px}
+.cerrar{position:absolute;top:10px;right:14px;border:0;background:none;color:rgba(255,255,255,.75);font-size:1.6rem;cursor:pointer;line-height:1}
+@media (max-width:720px){.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}.dia{grid-template-columns:1fr}.dia>.f{text-align:left;padding:0}.nivel-fila{grid-template-columns:60px 1fr}.nivel-fila .pct{grid-column:1/-1;text-align:left}}
+@media print{.pestanas,.volver,.docente,.btn{display:none!important}body{background:#fff}.hoja{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <a class="volver" id="volver" href="mon-espace.html">← Volver a mi espacio</a>
+  <div><span class="pill" id="pill">Mon album</span></div>
+  <h1>Mes <em>réussites</em></h1>
+  <p class="quien" id="quien"></p>
+  <p class="lema">Cada logro que consigues en tus materiales y en clase queda aquí, con su fecha y la competencia que demuestra. Un álbum para coleccionar éxitos, página a página.</p>
+  <div class="cifras">
+    <div class="cifra"><b id="c-logros">0</b><span>réussites coleccionadas</span></div>
+    <div class="cifra"><b id="c-comp">0</b><span id="c-comp-txt">competencias alcanzadas</span></div>
+    <div class="cifra"><b id="c-val">0</b><span>validadas por Miguel</span></div>
+    <div class="cifra"><b id="c-int">0</b><span>intentos de práctica</span></div>
+  </div>
+  <nav class="pestanas" aria-label="Maneras de ver el álbum">
+    <a href="#competences" data-v="competences">Par compétence</a>
+    <a href="#dates" data-v="dates">Par date</a>
+    <a href="#niveaux" data-v="niveaux">Par niveau</a>
+    <a href="#descriptifs" data-v="descriptifs">Mes descriptifs</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hoja" id="hoja"><p class="aviso">Abriendo tu álbum…</p></div>
+</main>
+
+<dialog id="ficha" aria-labelledby="ficha-titulo"></dialog>
+
+<script>
+(function () {
+'use strict';
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const url = u => /^[a-z0-9_-]+\.html(#[\w-]*)?$/i.test(String(u || '')) ? u : '';
+const qs = new URLSearchParams(location.search);
+const ID = qs.get('e');
+const TZ = 'America/Mexico_City';
+const fLarga = t => new Date(t).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ });
+const fDia = t => new Date(t).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', timeZone: TZ });
+const fMes = t => new Date(t).toLocaleDateString('es-MX', { month: 'long', year: 'numeric', timeZone: TZ });
+const clave = t => new Date(t).toLocaleDateString('en-CA', { timeZone: TZ });
+const hoy = clave(Date.now());
+const pct = x => Math.round(Number(x || 0) * 100);
+
+const DOM = {
+  'comprension-oral':    ['CO', 'Comprensión oral', 'Compréhension orale'],
+  'comprension-escrita': ['CE', 'Comprensión escrita', 'Compréhension écrite'],
+  'produccion-oral':     ['PO', 'Expresión oral', 'Production orale'],
+  'produccion-escrita':  ['PE', 'Expresión escrita', 'Production écrite'],
+  'interaccion-oral':    ['IO', 'Interacción oral', 'Interaction orale'],
+  'interaccion-escrita': ['IE', 'Interacción escrita', 'Interaction écrite'],
+  'mediacion':           ['MÉ', 'Mediación', 'Médiation'],
+  'fonologia':           ['FO', 'Fonética y pronunciación', 'Phonétique'],
+  'gramatica':           ['GR', 'Gramática', 'Grammaire'],
+  'lexico':              ['LE', 'Vocabulario', 'Lexique'],
+  'ortografia':          ['OR', 'Ortografía', 'Orthographe'],
+  'sociolinguistica':    ['SO', 'Uso social de la lengua', 'Sociolinguistique']
+};
+const GRUPOS = [
+  ['Actividades de comunicación', 'Activités langagières', ['comprension-oral','comprension-escrita','produccion-oral','produccion-escrita','interaccion-oral','interaccion-escrita','mediacion']],
+  ['Competencias de la lengua', 'Compétences linguistiques', ['fonologia','gramatica','lexico','ortografia','sociolinguistica']]
+];
+const ESTADO = { consolidado: 'Consolidé', adquirido: 'Acquis', 'en-curso': 'En route', vacio: 'À conquérir' };
+const NIVELES = ['A1', 'A2', 'B1', 'B2'];
+
+let D = null, nivelSel = null;
+
+/* ── Cálculos ─────────────────────────────────────────────────────────────
+   El mismo criterio que la función descriptivo_calcular de la base:
+   consolidado con tres logros y una media del 85 % o más, o con dos logros
+   validados por Miguel; adquirido con un logro; en ruta si hay intentos. */
+function estadoDe(cod) {
+  const ls = D.logros.filter(l => (l.descriptores || []).includes(cod));
+  const ok = ls.filter(l => l.conseguido);
+  const val = ok.filter(l => l.validado).length;
+  const media = ok.length ? ok.reduce((a, l) => a + Number(l.mejor || 0), 0) / ok.length : 0;
+  let e = 'vacio';
+  if ((ok.length >= 3 && media >= .85) || val >= 2) e = 'consolidado';
+  else if (ok.length) e = 'adquirido';
+  else if (ls.length) e = 'en-curso';
+  return { ls, ok, e, val, intentos: ls.reduce((a, l) => a + (l.intentos || 0), 0) };
+}
+const nombreDe = l => {
+  if (l.origen === 'voz') return l.ficha || l.titulo || 'Grabación';
+  if (l.origen === 'docente') return l.titulo || 'Logro de clase';
+  if (/^\d+$/.test(l.ejercicio)) return (l.ficha_titulo || l.titulo || l.material || l.ficha) + ', ejercicio ' + (Number(l.ejercicio) + 1);
+  return l.titulo || l.ficha_titulo || l.ejercicio || l.ficha;
+};
+const materialDe = l => l.origen === 'docente' ? 'En clase con Miguel'
+  : (l.origen === 'voz' ? (l.material || 'Grabación') : (/^\d+$/.test(l.ejercicio) ? (l.material || '') : (l.material || l.ficha_titulo || '')));
+const icono = l => l.origen === 'voz' ? '♪' : (l.origen === 'docente' ? '★' : '✦');
+const claseSello = l => (l.conseguido ? '' : 'pendiente ') + (l.origen === 'voz' ? 'voz' : (l.origen === 'docente' ? 'clase' : ''));
+const descr = cod => D.descriptores.find(d => d.codigo === cod);
+const corto = cod => { const d = descr(cod); return d ? d.nivel + ' · ' + DOM[d.dominio][1] : cod; };
+function resumenIntento(l) {
+  if (l.origen === 'voz') return l.intentos > 1 ? 'Grabada ' + l.intentos + ' veces' : 'Grabada y validada por ti';
+  if (l.origen === 'docente') return 'Observado en clase';
+  const r = l.total ? l.bien + '/' + l.total : '';
+  if (!l.conseguido) return (r ? 'Mejor resultado ' + r + '. ' : '') + (Number(l.mejor || 0) >= .5 ? 'Te falta poco.' : 'Un repaso y un nuevo intento lo traerán a tu álbum.');
+  if (l.intentos <= 1 || pct(l.primera) >= pct(l.mejor)) return (r ? r + ', ' : '') + 'a la primera';
+  return (r ? r + ', ' : '') + 'tras ' + l.intentos + ' intentos (empezaste en ' + pct(l.primera) + ' %)';
+}
+
+/* ── Vistas ─────────────────────────────────────────────────────────────── */
+function cifras() {
+  const ok = D.logros.filter(l => l.conseguido);
+  $('#c-logros').textContent = ok.length;
+  const alcanzadas = D.descriptores.filter(d => ['adquirido', 'consolidado'].includes(estadoDe(d.codigo).e)).length;
+  $('#c-comp').textContent = alcanzadas;
+  $('#c-val').textContent = ok.filter(l => l.validado).length;
+  $('#c-int').textContent = D.logros.reduce((a, l) => a + (l.intentos || 0), 0);
+}
+
+function selectorNivel() {
+  return '<div class="niveles" role="group" aria-label="Nivel">' + NIVELES.map(n => {
+    const total = D.descriptores.filter(d => d.nivel === n).length;
+    const hechos = D.descriptores.filter(d => d.nivel === n && ['adquirido', 'consolidado'].includes(estadoDe(d.codigo).e)).length;
+    return '<button type="button" data-nivel="' + n + '" class="' + (n === nivelSel ? 'on' : '') + '">' + n + ' <small>' + hechos + '/' + total + '</small></button>';
+  }).join('') + '</div>';
+}
+
+function sellos(ls) {
+  const max = 14;
+  const orden = ls.slice().sort((a, b) => (b.conseguido - a.conseguido) || String(a.fecha).localeCompare(String(b.fecha)));
+  return '<div class="sellos">' + orden.slice(0, max).map(l =>
+    '<button type="button" class="sello ' + claseSello(l) + '" data-logro="' + esc(l.id) + '" title="' + esc(nombreDe(l) + ' · ' + fLarga(l.fecha)) + '" aria-label="' + esc(nombreDe(l)) + '">' + icono(l) + '</button>').join('')
+    + (orden.length > max ? '<span class="sello mas" aria-hidden="true">+' + (orden.length - max) + '</span>' : '') + '</div>';
+}
+
+function vistaCompetencias() {
+  let h = '<div class="kicker">Les pages de mon album</div><h2 class="h2">Mis competencias</h2>'
+    + '<p class="intro just">Cada tarjeta es una competencia del Marco Común Europeo de Referencia. Los sellos dorados son los logros que la demuestran: tócalos para ver cuándo y cómo los conseguiste. Una competencia queda consolidada cuando reúne varios logros sólidos o la valida Miguel.</p>'
+    + selectorNivel();
+  GRUPOS.forEach(([es, fr, doms]) => {
+    const ds = D.descriptores.filter(d => d.nivel === nivelSel && doms.includes(d.dominio));
+    if (!ds.length) return;
+    h += '<section class="bloque"><h3>' + es + ' <small lang="fr">' + fr + '</small></h3><div class="paginas">';
+    ds.forEach(d => {
+      const s = estadoDe(d.codigo);
+      h += '<article class="desc ' + s.e + '"><div class="desc-cab"><div class="mono" aria-hidden="true">' + DOM[d.dominio][0] + '</div><div><b>' + esc(DOM[d.dominio][1]) + '</b>'
+        + '<span>' + esc(d.escala) + ' · ' + d.nivel + '</span></div></div>'
+        + '<span class="estado ' + s.e + '" lang="fr">' + ESTADO[s.e] + '</span>'
+        + '<p>' + esc(d.yo_puedo) + '</p>'
+        + (s.ls.length ? sellos(s.ls) + '<span class="cuenta">' + s.ok.length + (s.ok.length === 1 ? ' logro' : ' logros') + ' · ' + s.intentos + (s.intentos === 1 ? ' intento' : ' intentos') + (s.val ? ' · ' + s.val + ' validado' + (s.val > 1 ? 's' : '') + ' por Miguel' : '') + '</span>'
+                       : '<span class="cuenta">Esta página espera su primer sello.</span>')
+        + '</article>';
+    });
+    h += '</div></section>';
+  });
+  const otros = D.logros.filter(l => !(l.descriptores || []).length);
+  if (otros.length) h += '<section class="bloque"><h3>Otros logros <small lang="fr">Autres réussites</small></h3>' + sellos(otros) + '</section>';
+  return h;
+}
+
+function tarjeta(l) {
+  const chips = (l.descriptores || []).map(c => '<span class="chip">' + esc(corto(c)) + '</span>').join('')
+    + (l.validado ? '<span class="chip val">Validado por Miguel</span>' : '')
+    + (l.a_refaire ? '<span class="chip ref">Para repetir</span>' : '');
+  return '<button type="button" class="tarjeta" data-logro="' + esc(l.id) + '"><span class="sello ' + claseSello(l) + '" aria-hidden="true">' + icono(l) + '</span><div>'
+    + '<b>' + esc(nombreDe(l)) + '</b><span>' + esc(materialDe(l)) + '</span><span>' + esc(resumenIntento(l)) + '</span>'
+    + (chips ? '<div class="chips">' + chips + '</div>' : '') + '</div></button>';
+}
+
+function vistaFechas() {
+  const ok = D.logros.filter(l => l.conseguido).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  const camino = D.logros.filter(l => !l.conseguido);
+  let h = '<div class="kicker">Mon parcours</div><h2 class="h2">Mis logros, día a día</h2>'
+    + '<p class="intro just">Tu recorrido en orden, del más reciente al primero. Cada tarjeta guarda el resultado, los intentos que te llevó y la competencia que demuestra.</p>';
+  if (camino.length) {
+    h += '<section class="bloque"><h3>En camino <small lang="fr">Presque là</small></h3><p class="intro just">Lo que ya intentaste y está a un paso del sello. Un nuevo intento basta para que entre en tu álbum.</p><div class="tarjetas">'
+      + camino.map(tarjeta).join('') + '</div></section>';
+  }
+  if (!ok.length) return h + '<p class="aviso">Tu primer logro aparecerá aquí en cuanto completes una etapa de tus materiales.</p>';
+  let mes = '', dia = '';
+  ok.forEach(l => {
+    const m = fMes(l.fecha), d = clave(l.fecha);
+    if (m !== mes) { if (mes) h += '</div></div></section>'; mes = m; dia = ''; h += '<section class="mes"><h3>' + esc(m) + '</h3>'; }
+    if (d !== dia) { if (dia) h += '</div></div>'; dia = d; h += '<div class="dia"><div class="f">' + esc(fDia(l.fecha)) + (d === hoy ? '<small>hoy</small>' : '') + '</div><div class="tarjetas">'; }
+    h += tarjeta(l);
+  });
+  return h + '</div></div></section>';
+}
+
+function vistaNiveles() {
+  let h = '<div class="kicker">Mon niveau</div><h2 class="h2">Lo conquistado en cada nivel</h2>'
+    + '<p class="intro just">Cada punto es una de las competencias del nivel: verde cuando ya tiene su logro, dorado cuando está consolidada.</p>';
+  NIVELES.forEach(n => {
+    const ds = D.descriptores.filter(d => d.nivel === n);
+    const est = ds.map(d => estadoDe(d.codigo).e);
+    const hechos = est.filter(e => e === 'adquirido' || e === 'consolidado').length;
+    const cons = est.filter(e => e === 'consolidado').length;
+    const p = ds.length ? Math.round(hechos / ds.length * 100) : 0;
+    h += '<div class="nivel-fila"><b>' + n + '</b><div><div class="barra"><i data-w="' + p + '"></i></div><div class="det">'
+      + ds.map((d, i) => '<span class="punto ' + est[i] + '" title="' + esc(DOM[d.dominio][1] + ': ' + ESTADO[est[i]]) + '"></span>').join('') + '</div></div>'
+      + '<div class="pct">' + p + ' %<small>' + hechos + ' de ' + ds.length + (cons ? ', ' + cons + ' consolidadas' : '') + '</small></div></div>';
+  });
+  return h + '<div class="leyenda"><span><i class="punto consolidado"></i>Consolidada</span><span><i class="punto adquirido"></i>Alcanzada</span><span><i class="punto en-curso"></i>En camino</span><span><i class="punto"></i>Por conquistar</span></div>';
+}
+
+function vistaDescriptivos() {
+  const pub = D.descriptivos.filter(x => x.publicado || D.docente);
+  let h = '<div class="kicker">Mes descriptifs</div><h2 class="h2">Mis descriptivos de competencias</h2>'
+    + '<p class="intro just">Al cerrar cada ciclo o paquete, Miguel redacta tu descriptivo: lo que lograste, competencia por competencia, según el Marco Común Europeo de Referencia. Aquí se guardan todos, para que veas tu progresión de un ciclo a otro.</p>';
+  if (!pub.length) h += '<p class="aviso">Tu primer descriptivo llegará al cierre de tu ciclo.</p>';
+  pub.forEach(x => {
+    h += '<div class="doc"><div class="mono" aria-hidden="true">✦</div><div><b>' + esc(x.ciclo) + '</b><span>' + esc(fLarga(x.desde + 'T12:00:00') + ' al ' + fLarga(x.hasta + 'T12:00:00')) + (x.nivel ? ' · nivel ' + esc(x.nivel) : '')
+      + (D.docente ? (x.publicado ? ' · publicado' : ' · borrador, el alumno aún no lo ve') : '') + '</span></div><span class="sp"></span>'
+      + (D.docente ? '<button type="button" class="btn claro" data-editar="' + esc(x.id) + '">Editar</button>' : '')
+      + '<a class="btn verde" href="descriptif.html?id=' + encodeURIComponent(x.id) + '">Abrir</a></div>';
+  });
+  if (D.docente) h += panelDescriptivo();
+  return h;
+}
+
+/* ── Herramientas del docente ──────────────────────────────────────────── */
+function opcionesDescriptores(nombre, marcados) {
+  return NIVELES.map(n => '<details' + (n === nivelSel ? ' open' : '') + '><summary style="cursor:pointer;font-weight:700;font-size:.8rem;margin-top:6px">' + n + '</summary><div class="marcas">'
+    + D.descriptores.filter(d => d.nivel === n).map(d => '<label><input type="checkbox" name="' + nombre + '" value="' + d.codigo + '"' + ((marcados || []).includes(d.codigo) ? ' checked' : '') + '>' + esc(DOM[d.dominio][1]) + '</label>').join('')
+    + '</div></details>').join('');
+}
+function panelClase() {
+  return '<section class="docente" id="p-clase"><h3>Añadir un logro de clase</h3><p class="aviso just">Lo que felicitas en clase también entra al álbum, con tu sello de validación. Por ejemplo: «Leyó en voz alta tres estrofas de su carta cuidando las nasales y las silbantes».</p>'
+    + '<div class="rejilla"><label style="grid-column:1/-1">Qué logró<input id="lc-titulo" maxlength="200"></label><label>Fecha<input type="date" id="lc-fecha" value="' + hoy + '"></label></div>'
+    + '<label style="margin-top:8px">Nota (opcional, la ve el alumno)<textarea id="lc-nota" style="min-height:70px"></textarea></label>'
+    + '<div style="margin-top:8px;font-size:.78rem;font-weight:700;color:var(--muted)">Competencias que demuestra</div>' + opcionesDescriptores('lc-d')
+    + '<p style="margin-top:12px"><button type="button" class="btn" id="lc-guardar">Añadir al álbum</button> <span class="msg" id="lc-msg"></span></p></section>';
+}
+function panelDescriptivo(x) {
+  const g = (D.estudiante.grupo || {});
+  return '<section class="docente" id="p-desc"><h3>' + (x ? 'Editar el descriptivo' : 'Nuevo descriptivo de fin de ciclo') + '</h3>'
+    + '<p class="aviso just">Calcula el estado de cada competencia con los logros del periodo. La síntesis se propone como borrador a partir de los datos: reescríbela con lo que observaste en clase antes de publicarla. Hasta que la publiques, el alumno no la ve.</p>'
+    + '<div class="rejilla"><label>Ciclo o paquete<input id="dc-ciclo" value="' + esc(x ? x.ciclo : (D.estudiante.curso || g.codigo || '')) + '"></label>'
+    + '<label>Desde<input type="date" id="dc-desde" value="' + esc(x ? x.desde : (g.inicio || hoy)) + '"></label>'
+    + '<label>Hasta<input type="date" id="dc-hasta" value="' + esc(x ? x.hasta : hoy) + '"></label>'
+    + '<label>Nivel de referencia<select id="dc-nivel">' + NIVELES.map(n => '<option' + (n === (x ? x.nivel : nivelSel) ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label></div>'
+    + '<p style="margin-top:10px"><button type="button" class="btn verde" id="dc-calcular">Calcular con los logros del periodo</button> <span class="msg" id="dc-msg"></span></p>'
+    + '<div id="dc-res"></div>'
+    + '<label style="margin-top:10px">Síntesis (la carta del descriptivo)<textarea id="dc-sintesis" style="min-height:220px">' + esc(x ? x.sintesis || '' : '') + '</textarea></label>'
+    + '<p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn claro" id="dc-borrador">Guardar borrador</button>'
+    + '<button type="button" class="btn" id="dc-publicar">Guardar y publicar</button>'
+    + (x && x.publicado ? '<button type="button" class="btn claro" id="dc-retirar">Retirar la publicación</button>' : '') + '</p></section>';
+}
+
+let calculo = null, editando = null;
+function nombreAlumno() { return D.estudiante.preferido || String(D.estudiante.nombre || '').split(' ')[0] || 'El alumno'; }
+function sintesisBorrador(c) {
+  const n = nombreAlumno();
+  const ds = c.descriptores || [];
+  const cons = ds.filter(d => d.estado === 'consolidado'), adq = ds.filter(d => d.estado === 'adquirido'), cur = ds.filter(d => d.estado === 'en-curso');
+  const lista = arr => arr.map(d => DOM[d.dominio][1].toLowerCase()).filter((v, i, a) => a.indexOf(v) === i);
+  const unir = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : (a[0] || '');
+  const p = [];
+  p.push('Entre el ' + fLarga(c.desde + 'T12:00:00') + ' y el ' + fLarga(c.hasta + 'T12:00:00') + ', ' + n + ' reunió ' + c.totales.logros + ' logros a lo largo de ' + c.totales.intentos + ' intentos de práctica. Cada uno de ellos da cuenta de su constancia y de su disposición para aprender, y es justo reconocerlo y celebrarlo.');
+  if (cons.length || adq.length) p.push(((cons.length ? n + ' ya tiene consolidadas estas competencias: ' + unir(lista(cons)) + '. ' : '') + (adq.length ? (cons.length ? 'Ha alcanzado además' : 'Ha alcanzado') + ' los objetivos de ' + unir(lista(adq)) + ', que conviene seguir afianzando con la práctica.' : '')).trim());
+  if (cur.length) p.push('Está en camino en ' + unir(lista(cur)) + ': los intentos ya están ahí, y un poco más de práctica los convertirá en logros.');
+  p.push('Animo a ' + n + ' a seguir practicando en la plataforma y en clase, con la confianza de que cada paso suma y de que cuenta con todo mi apoyo para ir por más.');
+  return p.join('\n\n');
+}
+function tablaCalculo(c) {
+  const ds = c.descriptores || [];
+  if (!ds.length) return '<p class="aviso">No hay logros en ese periodo.</p>';
+  return '<table class="tabla"><thead><tr><th>Competencia</th><th>Estado</th><th>Logros</th><th>Intentos</th><th>1.º / mejor</th></tr></thead><tbody>'
+    + ds.map(d => '<tr><td><b>' + d.nivel + '</b> ' + esc(DOM[d.dominio][1]) + '<br><small style="color:var(--muted)">' + esc(d.escala) + '</small></td><td><span class="estado ' + d.estado + '" lang="fr">' + ESTADO[d.estado] + '</span></td><td>' + d.logros + (d.validados ? ' (' + d.validados + ' validados)' : '') + '</td><td>' + d.intentos + '</td><td>' + (d.primera != null ? d.primera + ' % / ' + d.mejor + ' %' : '') + '</td></tr>').join('')
+    + '</tbody></table><p class="aviso">' + c.totales.logros + ' logros y ' + c.totales.intentos + ' intentos en el periodo.</p>';
+}
+
+async function calcular() {
+  const m = $('#dc-msg'); m.className = 'msg'; m.textContent = 'Calculando…';
+  const { data, error } = await sb.rpc('descriptivo_calcular', { p_estudiante: D.estudiante.id, p_desde: $('#dc-desde').value, p_hasta: $('#dc-hasta').value });
+  if (error) { m.className = 'msg error'; m.textContent = error.message; return; }
+  calculo = data; m.textContent = '';
+  $('#dc-res').innerHTML = tablaCalculo(data);
+  if (!$('#dc-sintesis').value.trim()) $('#dc-sintesis').value = sintesisBorrador(data);
+}
+async function guardarDescriptivo(publicar) {
+  const m = $('#dc-msg'); m.className = 'msg';
+  if (!calculo) await calcular();
+  if (!calculo) return;
+  const fila = { estudiante_id: D.estudiante.id, ciclo: $('#dc-ciclo').value.trim() || 'Ciclo', nivel: $('#dc-nivel').value,
+    desde: $('#dc-desde').value, hasta: $('#dc-hasta').value, sintesis: $('#dc-sintesis').value.trim(),
+    contenido: Object.assign({}, calculo, { estudiante: { nombre: D.estudiante.nombre, preferido: D.estudiante.preferido } }),
+    actualizado_en: new Date().toISOString() };
+  if (publicar === true) { fila.publicado = true; fila.publicado_en = new Date().toISOString(); }
+  if (publicar === 'retirar') { fila.publicado = false; }
+  const q = editando ? sb.from('descriptivos_ciclo').update(fila).eq('id', editando).select('id').single()
+                     : sb.from('descriptivos_ciclo').insert(fila).select('id').single();
+  const { data, error } = await q;
+  if (error) { m.className = 'msg error'; m.textContent = error.message; return; }
+  editando = data.id;
+  m.textContent = publicar === true ? 'Publicado: el alumno ya lo ve en su álbum.' : (publicar === 'retirar' ? 'Retirado: vuelve a ser un borrador.' : 'Borrador guardado.');
+  await cargar(true);
+}
+
+/* ── Ficha de un logro ─────────────────────────────────────────────────── */
+function abrirFicha(id) {
+  const l = D.logros.find(x => x.id === id); if (!l) return;
+  const dlg = $('#ficha');
+  const ds = (l.descriptores || []).map(descr).filter(Boolean);
+  let h = '<div class="ficha-cab"><span class="sello ' + claseSello(l) + '" aria-hidden="true">' + icono(l) + '</span><div><b id="ficha-titulo">' + esc(nombreDe(l)) + '</b><span>' + esc(materialDe(l)) + '</span></div>'
+    + '<button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div><div class="ficha-cuerpo"><dl>'
+    + (l.conseguido_en ? '<dt>Conseguido</dt><dd>' + esc(fLarga(l.conseguido_en)) + '</dd>' : '<dt>Estado</dt><dd>En camino: un intento más y entra en tu álbum</dd>')
+    + '<dt>Resultado</dt><dd>' + esc(resumenIntento(l)) + '</dd>'
+    + (l.intentos > 1 ? '<dt>Práctica</dt><dd>' + l.intentos + ' intentos, entre el ' + esc(fLarga(l.primer_intento)) + ' y el ' + esc(fLarga(l.ultimo_intento)) + '</dd>' : '')
+    + (l.validado ? '<dt>Sello</dt><dd>Validado por Miguel</dd>' : '')
+    + (l.a_refaire ? '<dt>Miguel</dt><dd>Te pide grabarlo de nuevo</dd>' : '')
+    + (l.nota ? '<dt>Nota de Miguel</dt><dd class="just">' + esc(l.nota) + '</dd>' : '')
+    + '</dl>'
+    + ds.map(d => '<div class="yo"><b>' + d.nivel + ' · ' + esc(DOM[d.dominio][1]) + '.</b> ' + esc(d.yo_puedo) + '</div>').join('');
+  if (D.docente) {
+    h += '<div class="docente" style="margin-top:14px"><h3 style="font-size:1.15rem">Para Miguel</h3>'
+      + (l.historial && l.historial.length ? '<table class="tabla"><thead><tr><th>Intento</th><th>Fecha</th><th>Resultado</th></tr></thead><tbody>'
+        + l.historial.map((x, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(new Date(x.t).toLocaleString('es-MX', { timeZone: TZ, dateStyle: 'medium', timeStyle: 'short' })) + '</td><td>' + (x.n ? x.b + '/' + x.n : (x.s ? Math.round(x.s) + ' s de audio' : '')) + '</td></tr>').join('') + '</tbody></table>' : '')
+      + '<label style="margin-top:8px">Nota para el alumno<textarea id="f-nota" style="min-height:70px">' + esc(l.nota || '') + '</textarea></label>'
+      + '<p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button type="button" class="btn claro" id="f-validar">' + (l.validado ? 'Quitar mi validación' : 'Validar este logro') + '</button>'
+      + '<button type="button" class="btn" id="f-guardar">Guardar la nota</button></p><span class="msg" id="f-msg"></span></div>';
+  }
+  h += '<div class="ficha-pie"><button type="button" class="btn claro" data-cerrar>← Volver al álbum</button>'
+    + (url(l.url) && !D.docente ? '<a class="btn verde" href="' + esc(url(l.url)) + '">Practicar otra vez</a>' : '') + '</div></div>';
+  dlg.innerHTML = h;
+  dlg.showModal();
+  if (D.docente) {
+    $('#f-validar').onclick = async () => { const { error } = await sb.from('logros').update({ validado_docente: !l.validado }).eq('id', l.id); if (error) { $('#f-msg').className = 'msg error'; $('#f-msg').textContent = error.message; return; } l.validado = !l.validado; dlg.close(); pintar(); };
+    $('#f-guardar').onclick = async () => { const t = $('#f-nota').value.trim(); const { error } = await sb.from('logros').update({ nota_docente: t || null }).eq('id', l.id); const m = $('#f-msg'); if (error) { m.className = 'msg error'; m.textContent = error.message; return; } l.nota = t; m.className = 'msg'; m.textContent = 'Nota guardada.'; };
+  }
+}
+$('#ficha').addEventListener('click', e => { if (e.target.closest('[data-cerrar]') || e.target === $('#ficha')) $('#ficha').close(); });
+
+/* ── Pintar y navegar (las pestañas usan el historial: «atrás» vuelve a la anterior) ── */
+function vista() { const v = location.hash.slice(1); return ['competences', 'dates', 'niveaux', 'descriptifs'].includes(v) ? v : 'competences'; }
+function pintar() {
+  if (!D) return;
+  const v = vista();
+  document.querySelectorAll('.pestanas a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  cifras();
+  let h = v === 'dates' ? vistaFechas() : v === 'niveaux' ? vistaNiveles() : v === 'descriptifs' ? vistaDescriptivos() : vistaCompetencias();
+  if (D.docente && v === 'competences') h += panelClase();
+  const hoja = $('#hoja');
+  hoja.innerHTML = h;
+  requestAnimationFrame(() => hoja.querySelectorAll('.barra i[data-w]').forEach(i => { i.style.width = i.dataset.w + '%'; }));
+  if (D.docente) enlazarDocente();
+}
+function enlazarDocente() {
+  const lc = $('#lc-guardar');
+  if (lc) lc.onclick = async () => {
+    const m = $('#lc-msg'); m.className = 'msg';
+    const ds = [...document.querySelectorAll('input[name="lc-d"]:checked')].map(i => i.value);
+    const t = $('#lc-titulo').value.trim();
+    if (!t || !ds.length) { m.className = 'msg error'; m.textContent = 'Escribe qué logró y marca al menos una competencia.'; return; }
+    lc.disabled = true;
+    const { error } = await sb.rpc('logro_de_clase', { p_estudiante: D.estudiante.id, p_titulo: t, p_descriptores: ds, p_fecha: $('#lc-fecha').value || hoy, p_nota: $('#lc-nota').value.trim() || null });
+    lc.disabled = false;
+    if (error) { m.className = 'msg error'; m.textContent = error.message; return; }
+    await cargar(true);
+    const m2 = $('#lc-msg'); if (m2) m2.textContent = 'Añadido al álbum.';
+  };
+  const c = $('#dc-calcular'); if (c) c.onclick = calcular;
+  const b = $('#dc-borrador'); if (b) b.onclick = () => guardarDescriptivo(false);
+  const p = $('#dc-publicar'); if (p) p.onclick = () => guardarDescriptivo(true);
+  const r = $('#dc-retirar'); if (r) r.onclick = () => guardarDescriptivo('retirar');
+}
+document.addEventListener('click', async e => {
+  const s = e.target.closest('[data-logro]'); if (s) { abrirFicha(s.dataset.logro); return; }
+  const n = e.target.closest('[data-nivel]'); if (n) { nivelSel = n.dataset.nivel; pintar(); return; }
+  const ed = e.target.closest('[data-editar]');
+  if (ed) {
+    const { data, error } = await sb.from('descriptivos_ciclo').select('*').eq('id', ed.dataset.editar).single();
+    if (error) return;
+    editando = data.id; calculo = data.contenido;
+    const viejo = $('#p-desc'); if (viejo) viejo.outerHTML = panelDescriptivo(data);
+    $('#dc-res').innerHTML = tablaCalculo(calculo);
+    enlazarDocente();
+    $('#p-desc').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+window.addEventListener('hashchange', () => { pintar(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} });
+
+async function cargar(mantener) {
+  if (!sb) { $('#hoja').innerHTML = '<p class="aviso">La plataforma no está disponible en este momento.</p>'; return; }
+  const { data: ses } = await sb.auth.getSession();
+  if (!ses || !ses.session) { $('#hoja').innerHTML = '<p class="aviso">Entra con tu cuenta para ver tu álbum.</p>'; return; }
+  const { data, error } = await sb.rpc('album_de', ID ? { p_estudiante: ID } : {});
+  if (error || !data || data.error) { $('#hoja').innerHTML = '<p class="aviso">No pudimos abrir el álbum' + (data && data.error === 'sin permiso' ? ': este álbum no es tuyo.' : '. Vuelve a intentarlo en un momento.') + '</p>'; return; }
+  D = data;
+  if (!mantener) nivelSel = D.estudiante.nivel || 'A1';
+  const nombre = D.estudiante.preferido || D.estudiante.nombre || '';
+  $('#quien').textContent = nombre + (D.estudiante.nivel ? ' · nivel ' + D.estudiante.nivel : '');
+  if (D.docente && ID) {
+    $('#pill').textContent = 'Vista del docente';
+    const v = $('#volver'); v.href = '../evaluaciones/album.html'; v.textContent = '← Volver a los álbumes';
+  }
+  pintar();
+}
+cargar();
+})();
+</script>
+</body>
+</html>
