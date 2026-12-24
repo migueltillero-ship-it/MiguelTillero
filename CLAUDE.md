@@ -55,6 +55,27 @@ botón de copiar:
   solo en la función, nunca en una página. Pruebas: `node
   --experimental-strip-types supabase/functions/invitar-prospecto/prueba.mjs`.
 
+## Voz natural del material (Gemini)
+
+- Toda página que lee frases en francés carga `assets/js/voz-natural.js` en el
+  `<head>`. Las páginas siguen usando `speechSynthesis.speak(...)`; ese archivo
+  lo intercepta y hace sonar una voz de Gemini guardada en el almacén público
+  `voz` de Supabase. Si falla, suena la mejor voz francesa del navegador.
+  **Una página nueva con audio también lleva esa línea.**
+- La primera vez que se pide una frase la genera la función
+  `supabase/functions/voz` (sin JWT) y la guarda; después carga directo.
+- La clave vive solo en los secretos de Supabase (`GEMINI_API_KEY`), la pone
+  Miguel en https://supabase.com/dashboard/project/yfrdlzveleevkjqekdoq/functions/secrets
+  y nunca se pide ni se escribe en un archivo. Azure se descartó (dic 2026): el
+  portal no le dejaba iniciar sesión.
+- Plan gratuito de Gemini: unas 3 frases por minuto por modelo; la función
+  pasa al siguiente modelo cuando uno llega al límite, y cada frase se genera
+  una sola vez.
+- Voz de todo el sitio: `VOZ_POR_DEFECTO` en `voz-natural.js` (vacía = las
+  páginas usan la mejor voz del aparato; solo las muestras piden Gemini). Muestras:
+  `estudiantes/voces.html`. Pruebas: `node pruebas-navegador/voz-natural.js` y
+  `node --experimental-strip-types supabase/functions/voz/prueba.mjs`.
+
 ## Sistema visual «Atelier Privé de Français»
 
 ### Sistema visual Atelier Privé

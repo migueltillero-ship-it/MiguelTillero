@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Las voces del material · muestras | Miguel Tillero</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Muestras de las voces neuronales que pueden leer el material de francés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/atelier-tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0; background:var(--at-velvet); background-attachment:fixed; color:var(--at-ink-on-dark);
+  font-family:var(--at-font-body); line-height:1.6;}
+button{font:inherit}
+.marco{max-width:60rem; margin:0 auto; padding:clamp(1.2rem,4vw,3rem) clamp(1rem,4vw,2rem) 4rem;}
+a.volver{color:var(--at-ink-on-dark-soft); text-decoration:none; font-size:0.85rem;
+  display:inline-flex; gap:0.45rem; align-items:center; min-height:var(--at-tap-min);}
+a.volver:hover{color:var(--at-gold)}
+header{text-align:center; margin:1.2rem 0 2.4rem}
+h1{font-family:var(--at-font-display); font-weight:400; font-size:clamp(2.1rem,5vw,3.2rem);
+  line-height:1.12; margin:0 0 0.5rem; text-wrap:balance}
+.lema{font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--at-gold); margin:0 0 1.2rem}
+.intro{max-width:44rem; margin:0 auto; text-align:justify; hyphens:auto; color:var(--at-ink-on-dark-soft)}
+.frase{max-width:44rem; margin:1.6rem auto 0; padding:1.1rem 1.3rem; border:1px solid var(--at-gold-line);
+  border-radius:var(--at-radius-lg, 18px); font-family:var(--at-font-display); font-style:italic;
+  font-size:1.25rem; text-align:center; text-wrap:balance}
+.rejilla{display:grid; grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr)); gap:1.1rem; margin-top:2.2rem}
+.voz{background:rgba(246,242,234,.04); border:1px solid var(--at-gold-line); border-radius:var(--at-radius-lg, 18px);
+  padding:1.3rem 1.3rem 1.2rem; display:flex; flex-direction:column; gap:0.6rem}
+.voz h2{font-family:var(--at-font-display); font-weight:600; font-size:1.6rem; margin:0; line-height:1.15}
+.voz .origen{font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--at-gold); margin:0}
+.voz p.desc{margin:0; text-align:justify; hyphens:auto; font-size:0.93rem; color:var(--at-ink-on-dark-soft); flex:1}
+.botones{display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.3rem}
+.btn{display:inline-flex; align-items:center; gap:0.5rem; min-height:var(--at-tap-min); padding:0 1.05rem;
+  border-radius:var(--at-radius-pill); border:1px solid var(--at-gold-line); background:transparent;
+  color:var(--at-ink-on-dark); cursor:pointer}
+.btn.lleno{background:var(--at-gold-brush); color:#12211B; border-color:transparent; font-weight:600}
+.btn:hover{border-color:var(--at-gold)}
+.btn.sonando{outline:2px solid var(--at-gold); outline-offset:2px}
+.propia{max-width:44rem; margin:2rem auto 0; display:flex; flex-direction:column; gap:0.5rem}
+.propia label{font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--at-gold)}
+.propia textarea{font:inherit; font-size:1rem; color:var(--at-ink-on-dark); background:rgba(246,242,234,.05);
+  border:1px solid var(--at-gold-line); border-radius:var(--at-radius-md); padding:0.8rem 1rem; resize:vertical}
+.propia textarea:focus{outline:2px solid var(--at-gold); outline-offset:1px}
+.paciencia{font-size:0.8rem; font-style:italic; color:var(--at-ink-on-dark-soft); text-align:center;
+  margin:2rem auto 0; max-width:46ch; text-wrap:balance}
+</style>
+<script src="../assets/js/voz-natural.js"></script>
+</head>
+<body>
+<main class="marco">
+  <a class="volver" href="javascript:history.back()">Volver</a>
+  <header>
+    <p class="lema">Vive el francés</p>
+    <h1>Las voces del material</h1>
+    <p class="intro">Doce voces leen la misma frase, a ritmo natural o despacio, como en los ejercicios. Puedes escribir tu propia frase para compararlas mejor. Escúchalas con calma y elige la que acompañará a tus alumnos en todas las páginas.</p>
+    <p class="frase" id="frase">Maître Corbeau, sur un arbre perché, tenait en son bec un fromage. Bonjour, je m’appelle Lucie et j’habite à Lyon.</p>
+  </header>
+  <div class="propia">
+    <label for="texto">Prueba con tu propia frase</label>
+    <textarea id="texto" rows="2" placeholder="Escribe aquí una frase en francés y pulsa Escuchar en la voz que quieras."></textarea>
+  </div>
+  <section class="rejilla" id="rejilla"></section>
+  <p class="paciencia">La primera vez, cada muestra puede tardar algunos segundos en sonar. Después carga al instante.</p>
+</main>
+<script>
+const VOCES = [
+  { id: 'Sulafat', nombre: 'Sulafat', origen: 'Voz cálida',
+    desc: 'Cercana y amable, acompaña sin imponerse. Agradable para escuchar muchas veces.' },
+  { id: 'Achernar', nombre: 'Achernar', origen: 'Voz suave',
+    desc: 'Serena y delicada, ideal para poemas, cartas y lecturas pausadas.' },
+  { id: 'Vindemiatrix', nombre: 'Vindemiatrix', origen: 'Voz dulce',
+    desc: 'Tranquila y paciente, transmite calma a quien empieza.' },
+  { id: 'Aoede', nombre: 'Aoede', origen: 'Voz ligera',
+    desc: 'Fresca y natural, con la soltura de una conversación entre amigos.' },
+  { id: 'Despina', nombre: 'Despina', origen: 'Voz fluida',
+    desc: 'Elegante y sin asperezas, buena para textos largos y diálogos.' },
+  { id: 'Gacrux', nombre: 'Gacrux', origen: 'Voz madura',
+    desc: 'Serena y con aplomo, con la autoridad tranquila de un buen docente.' },
+  { id: 'Schedar', nombre: 'Schedar', origen: 'Voz pareja',
+    desc: 'Constante y equilibrada, sin sobresaltos: perfecta para conjugaciones.' },
+  { id: 'Algieba', nombre: 'Algieba', origen: 'Voz aterciopelada',
+    desc: 'Redonda y agradable, con un timbre que invita a escuchar.' },
+  { id: 'Charon', nombre: 'Charon', origen: 'Voz informativa',
+    desc: 'Clara y bien timbrada, con el ritmo de un locutor.' },
+  { id: 'Iapetus', nombre: 'Iapetus', origen: 'Voz nítida',
+    desc: 'Pronunciación muy precisa, útil para la fonética y los sonidos difíciles.' },
+  { id: 'Sadaltager', nombre: 'Sadaltager', origen: 'Voz experta',
+    desc: 'Segura y explicativa, como quien cuenta algo que domina.' },
+  { id: 'Achird', nombre: 'Achird', origen: 'Voz amistosa',
+    desc: 'Simpática y cercana, ideal para saludos y mensajes de ánimo.' }
+];
+const fraseBase = document.getElementById('frase').textContent;
+const campo = document.getElementById('texto');
+const frase = () => (campo.value.trim() || fraseBase);
+const rejilla = document.getElementById('rejilla');
+VOCES.forEach(v => {
+  const art = document.createElement('article');
+  art.className = 'voz';
+  art.innerHTML = `<p class="origen">${v.origen}</p><h2>${v.nombre}</h2><p class="desc">${v.desc}</p>
+    <div class="botones">
+      <button class="btn lleno" data-r="0.95">Escuchar</button>
+      <button class="btn" data-r="0.78">Despacio</button>
+    </div>`;
+  art.querySelectorAll('button').forEach(b => b.addEventListener('click', () => decir(v.id, Number(b.dataset.r), b)));
+  rejilla.appendChild(art);
+});
+function decir(voz, rate, btn){
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  document.querySelectorAll('.btn.sonando').forEach(x => x.classList.remove('sonando'));
+  const u = new SpeechSynthesisUtterance(frase());
+  u.lang = 'fr-FR'; u.rate = rate; u.vozNatural = voz;
+  btn.classList.add('sonando');
+  u.onend = u.onerror = () => btn.classList.remove('sonando');
+  speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>
