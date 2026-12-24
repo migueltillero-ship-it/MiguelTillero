@@ -46,6 +46,37 @@
     b.addEventListener('click', accion);
     return b;
   }
+  /* Fondos fotográficos por tema (Miguel, 24 dic 2026: imágenes realistas
+     de alto impacto en lugar de iconos). Cada acuerdo toma el fondo de su
+     tema; mientras la foto no está en assets/img/reglamento/, queda el
+     terciopelo de siempre, que también se ve terminado. */
+  var CARPETA = 'assets/img/reglamento/';
+  var FONDOS = {
+    reserva: 'agenda', calendario: 'agenda', cambio: 'agenda',
+    reloj: 'reloj', libro: 'cuaderno', cuaderno: 'cuaderno', carpeta: 'cuaderno',
+    material: 'libros', diploma: 'diploma', escudo: 'privacidad',
+    voz: 'conversacion', conversar: 'conversacion', grupo: 'conversacion',
+    mano: 'acuerdo', aula: 'aula', seguir: 'aula',
+    camara: 'camara', audifonos: 'audio', portatil: 'escritorio', conexion: 'escritorio', alternar: 'escritorio',
+    lugar: 'cabanas', lluvia: 'lluvia', silencio: 'telefono'
+  };
+  var cargadas = {};
+  function fondo(capa, tema) {
+    var nombre = FONDOS[tema] || tema || 'portada';
+    var ruta = CARPETA + nombre + '.webp';
+    capa.setAttribute('data-tema', nombre);
+    if (cargadas[ruta] === false) { capa.style.removeProperty('--ri-fondo'); capa.classList.remove('ri-con-foto'); return; }
+    if (cargadas[ruta]) { capa.style.setProperty('--ri-fondo', 'url("' + ruta + '")'); capa.classList.add('ri-con-foto'); return; }
+    capa.classList.remove('ri-con-foto');
+    var img = new Image();
+    img.onload = function () {
+      cargadas[ruta] = true;
+      if (capa.getAttribute('data-tema') === nombre) { capa.style.setProperty('--ri-fondo', 'url("' + ruta + '")'); capa.classList.add('ri-con-foto'); }
+    };
+    img.onerror = function () { cargadas[ruta] = false; };
+    img.src = ruta;
+  }
+
   function icono(nombre) {
     var s = nodo('span', 'ri-icono');
     s.setAttribute('aria-hidden', 'true');
@@ -174,15 +205,14 @@
     function acuerdo(i, sentido) {
       var a = lista[i - 1];
       var caja = escena(sentido);
-      caja.appendChild(icono(a.i));
       caja.appendChild(nodo('p', 'ri-kicker', a.rotulo));
       caja.appendChild(nodo('h2', 'ri-titulo ri-titulo-acuerdo', a.t));
       caja.appendChild(nodo('p', 'ri-texto', a.p));
       if (a.alerta) {
         var alerta = nodo('p', 'ri-alerta');
         alerta.setAttribute('role', 'note');
-        alerta.appendChild(icono('escudo'));
-        alerta.appendChild(nodo('span', '', a.alerta));
+        alerta.appendChild(nodo('strong', '', 'Importante'));
+        alerta.appendChild(nodo('span', '', a.alerta.replace(/^Importante:\s*/, '')));
         caja.appendChild(alerta);
       }
       var bs = nodo('div', 'ri-botones ri-respuesta');
@@ -229,7 +259,6 @@
 
     function esencial(a, i) {
       var caja = escena(1);
-      caja.appendChild(icono('conversar'));
       caja.appendChild(nodo('p', 'ri-kicker', 'Un acuerdo esencial'));
       caja.appendChild(nodo('h2', 'ri-titulo ri-titulo-acuerdo', a.t));
       caja.appendChild(nodo('p', 'ri-texto', 'Este punto es parte esencial de cómo funcionan tus clases. Gracias por decírmelo con franqueza: si quieres, lo conversamos y buscamos juntos la mejor forma de trabajar; si prefieres no continuar, también puedes declinar las clases.'));
@@ -367,6 +396,7 @@
     function mostrar(i, sentido) {
       actual = Math.max(0, Math.min(i, total + 1));
       escenario.innerHTML = '';
+      fondo(capa, actual >= 1 && actual <= total ? lista[actual - 1].i : 'portada');
       var caja = actual === 0 ? entrada() : (actual <= total ? acuerdo(actual, sentido || 1) : cierre());
       escenario.appendChild(caja);
       progreso(actual);

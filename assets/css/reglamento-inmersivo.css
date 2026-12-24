@@ -98,3 +98,18 @@ body.ri-abierta{overflow:hidden;}
 .ri-enlace{background:none; border:0; padding:.4rem .2rem; color:var(--at-ink-on-dark-soft, rgba(246,242,234,.75)); font:inherit; font-size:.92rem;
   cursor:pointer; text-decoration:underline; text-decoration-color:rgba(201,169,110,.5); text-underline-offset:4px;}
 .ri-enlace:hover{color:var(--at-gold, #C9A96E);}
+
+/* Fondo fotográfico por tema, con un velo esmeralda que asegura la lectura.
+   Sin foto, el terciopelo de siempre. */
+.ri-capa::before{content:""; position:absolute; inset:0; background-image:var(--ri-fondo, none); background-size:cover; background-position:center;
+  opacity:0; transform:scale(1.04); transition:opacity .9s ease, transform 6s ease; pointer-events:none;}
+.ri-capa::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .9s ease;
+  background:linear-gradient(180deg, rgba(6,26,19,.78) 0%, rgba(6,26,19,.62) 45%, rgba(6,26,19,.86) 100%);}
+.ri-capa.ri-con-foto::before{opacity:1; transform:scale(1);}
+.ri-capa.ri-con-foto::after{opacity:1;}
+.ri-cabeza, .ri-escenario{z-index:1;}
+.ri-con-foto .ri-texto{color:var(--at-ink-on-dark, #F6F2EA); text-shadow:0 1px 12px rgba(0,0,0,.45);}
+.ri-con-foto .ri-titulo{text-shadow:0 2px 24px rgba(0,0,0,.5);}
+.ri-alerta strong{flex:none; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--at-gold, #C9A96E); padding-top:.2rem;}
+@media (max-width:560px){ .ri-alerta{flex-direction:column; gap:.35rem;} }
+@media (prefers-reduced-motion: reduce){ .ri-capa::before{transition:none; transform:none;} }
