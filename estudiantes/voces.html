@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/atelier-tokens.css">
 <style>
 *{box-sizing:border-box}
@@ -53,7 +52,7 @@ h1{font-family:var(--at-font-display); font-weight:400; font-size:clamp(2.1rem,5
 </head>
 <body>
 <main class="marco">
-  <a class="volver" href="javascript:history.back()"><i class="fa-solid fa-arrow-left"></i> Volver</a>
+  <a class="volver" href="javascript:history.back()">Volver</a>
   <header>
     <p class="lema">Vive el francés</p>
     <h1>Las voces del material</h1>
@@ -65,7 +64,7 @@ h1{font-family:var(--at-font-display); font-weight:400; font-size:clamp(2.1rem,5
     <textarea id="texto" rows="2" placeholder="Escribe aquí una frase en francés y pulsa Escuchar en la voz que quieras."></textarea>
   </div>
   <section class="rejilla" id="rejilla"></section>
-  <p class="paciencia"><i class="fa-regular fa-clock"></i> La primera vez, cada muestra puede tardar algunos segundos en sonar. Después carga al instante.</p>
+  <p class="paciencia">La primera vez, cada muestra puede tardar algunos segundos en sonar. Después carga al instante.</p>
 </main>
 <script>
 const VOCES = [
@@ -103,8 +102,8 @@ VOCES.forEach(v => {
   art.className = 'voz';
   art.innerHTML = `<p class="origen">${v.origen}</p><h2>${v.nombre}</h2><p class="desc">${v.desc}</p>
     <div class="botones">
-      <button class="btn lleno" data-r="0.95"><i class="fa-solid fa-play"></i> Escuchar</button>
-      <button class="btn" data-r="0.78"><i class="fa-solid fa-person-walking"></i> Despacio</button>
+      <button class="btn lleno" data-r="0.95">Escuchar</button>
+      <button class="btn" data-r="0.78">Despacio</button>
     </div>`;
   art.querySelectorAll('button').forEach(b => b.addEventListener('click', () => decir(v.id, Number(b.dataset.r), b)));
   rejilla.appendChild(art);
