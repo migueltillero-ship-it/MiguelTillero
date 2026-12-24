@@ -10,7 +10,7 @@ let fallos = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function montar(modo) {
-  const pedidos = []; const nativo = [];
+  const pedidos = []; const nativo = []; const elegidas = [];
   class Evento { constructor(t) { this.type = t; } }
   class Frase {
     constructor(t) { this.text = t; this.lang = ''; this.rate = 1; this.l = {}; }
@@ -33,7 +33,8 @@ function montar(modo) {
     pause() { this.pausado = true; }
   }
   const ss = {
-    speak(u) { nativo.push(u.text); setTimeout(() => u.dispatchEvent(new Evento('end')), 20); },
+    speak(u) { nativo.push(u.text); elegidas.push(u.voice && u.voice.name); setTimeout(() => u.dispatchEvent(new Evento('end')), 20); },
+    getVoices() { return [{ name: 'Microsoft Hortense - French (France)', lang: 'fr-FR' }, { name: 'Microsoft Denise Online (Natural) - French (France)', lang: 'fr-FR' }, { name: 'Google US English', lang: 'en-US' }]; },
     cancel() {},
   };
   const window = { speechSynthesis: ss, Audio };
@@ -45,14 +46,14 @@ function montar(modo) {
     u.onstart = () => ev.push('start'); u.onend = () => { ev.push('end'); res(ev); };
     ss.speak(u); setTimeout(() => res(ev.concat('tiempo')), 1500);
   });
-  return { ss, Frase, pedidos, nativo, decir };
+  return { ss, Frase, pedidos, nativo, elegidas, decir };
 }
 
 (async () => {
   let m = montar({ guardado: true });
   let ev = await m.decir('Bonjour à tous');
   ok(ev.join() === 'start,end', 'audio guardado: suena y avisa start y end (' + ev + ')');
-  ok(m.pedidos.length === 1 && m.pedidos[0].includes('/storage/v1/object/public/voz/fr-FR-DeniseNeural/normal/'), 'lo carga directo del almacén');
+  ok(m.pedidos.length === 1 && m.pedidos[0].includes('/storage/v1/object/public/voz/gemini/Sulafat/normal/'), 'lo carga directo del almacén');
   ok(m.nativo.length === 0, 'no usa la voz del navegador');
   m.pedidos.length = 0; await m.decir('Lentement', 'fr-FR', 0.78);
   ok(m.pedidos[0].includes('/lento/'), 'ritmo lento para rate 0.78');
@@ -71,15 +72,16 @@ function montar(modo) {
   m = montar({ funcion: true });
   ev = await m.decir('Je finis mes devoirs.');
   ok(ev.join() === 'start,end', 'frase nueva: la genera la función y suena (' + ev + ')');
-  ok(m.pedidos.length === 2 && m.pedidos[1].includes('/functions/v1/voz?v=fr-FR-DeniseNeural&r=normal&t=Je%20finis'), 'pide la frase a la función');
+  ok(m.pedidos.length === 2 && m.pedidos[1].includes('/functions/v1/voz?v=Sulafat&r=normal&t=Je%20finis'), 'pide la frase a la función');
   ok(m.nativo.length === 0, 'sin voz del navegador');
 
   m = montar({});
   ev = await m.decir('Maître Corbeau');
   ok(ev.includes('end') && m.nativo.includes('Maître Corbeau'), 'sin servicio: suena con la voz del navegador');
-  const u = new m.Frase('Henri lit'); u.lang = 'fr-FR'; u.vozNatural = 'fr-FR-HenriNeural';
+  ok(/Natural/.test(m.elegidas[0] || ''), 'y escoge la voz natural del aparato (' + m.elegidas[0] + ')');
+  const u = new m.Frase('Henri lit'); u.lang = 'fr-FR'; u.vozNatural = 'Kore';
   m.pedidos.length = 0; m.ss.speak(u); await espera(30);
-  ok(m.pedidos[0].includes('/voz/fr-FR-HenriNeural/'), 'una frase puede pedir otra voz');
+  ok(m.pedidos[0].includes('/voz/gemini/Kore/'), 'una frase puede pedir otra voz');
   console.log(fallos ? `${fallos} con error` : 'Sin errores');
   process.exit(fallos ? 1 : 0);
 })();

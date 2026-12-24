@@ -3,19 +3,20 @@
    Las páginas siguen escribiendo, como siempre:
        speechSynthesis.speak(new SpeechSynthesisUtterance('Bonjour'))
    Este archivo intercepta esa llamada cuando la frase es en francés y la
-   hace sonar con una voz neuronal de Microsoft Azure, grabada una sola
+   hace sonar con una voz natural de Gemini (Google), grabada una sola
    vez y guardada en la plataforma. La primera vez que alguien pide una
    frase, la función «voz» de Supabase la genera y la guarda; desde ahí
    carga directo del almacén, igual para todos los aparatos.
 
    Si algo falla (sin conexión, servicio en pausa, navegador antiguo), la
-   frase suena con la voz del navegador, como antes. Los eventos de la
+   frase suena con la mejor voz que traiga el navegador (las «Natural» de
+   Edge, la de Google en Chrome, las mejoradas de Apple). Los eventos de la
    frase (onstart, onend, onerror) se disparan igual, para que botones,
    grabadoras y secuencias sigan funcionando.
 
    Cambiar la voz de todo el sitio: VOZ_POR_DEFECTO.
-   Probar otra voz en una página: ?voz=fr-FR-HenriNeural en la dirección,
-   o en una sola frase: u.vozNatural = 'fr-FR-HenriNeural'.
+   Probar otra voz en una página: ?voz=Kore en la dirección,
+   o en una sola frase: u.vozNatural = 'Kore'.
 */
 (function () {
   'use strict';
@@ -26,12 +27,11 @@
   var SB = 'https://yfrdlzveleevkjqekdoq.supabase.co';
   var ALMACEN = SB + '/storage/v1/object/public/voz/';
   var FUNCION = SB + '/functions/v1/voz';
-  var VOZ_POR_DEFECTO = 'fr-FR-DeniseNeural';
-  var VOCES = ['fr-FR-DeniseNeural', 'fr-FR-HenriNeural', 'fr-FR-VivienneMultilingualNeural',
-    'fr-FR-RemyMultilingualNeural', 'fr-FR-EloiseNeural', 'fr-CA-SylvieNeural',
-    'fr-CA-AntoineNeural', 'fr-BE-CharlineNeural', 'fr-CH-ArianeNeural'];
+  var VOZ_POR_DEFECTO = 'Sulafat';
+  var VOCES = ['Sulafat', 'Kore', 'Achernar', 'Charon', 'Iapetus',
+    'Vindemiatrix', 'Aoede', 'Schedar', 'Algieba', 'Erinome'];
   /* Dos velocidades grabadas; el resto se ajusta con suavidad al reproducir. */
-  var BASE = { lento: 0.82, normal: 0.96 };
+  var BASE = { lento: 0.78, normal: 0.92 };
 
   function vozElegida() {
     try {
@@ -86,12 +86,32 @@
     sonar(cola.shift());
   }
 
+  /* La mejor voz francesa del aparato, para cuando no hay audio guardado. */
+  function mejorVoz() {
+    var vs = [];
+    try { vs = ss.getVoices().filter(function (v) { return /^fr/i.test(v.lang); }); } catch (e) {}
+    if (!vs.length) return null;
+    var puntos = function (v) {
+      var n = v.name || '', p = 0;
+      if (/natural|neural|online/i.test(n)) p += 8;
+      if (/google/i.test(n)) p += 6;
+      if (/enhanced|premium|améliorée|mejorada/i.test(n)) p += 5;
+      if (/fr-FR/i.test(v.lang)) p += 2;
+      if (/denise|vivienne|eloise|henri|remy|amélie|audrey|thomas/i.test(n)) p += 1;
+      return p;
+    };
+    return vs.sort(function (a, b) { return puntos(b) - puntos(a); })[0];
+  }
+  function nativa(u) {
+    if (esFrances(u)) { var v = mejorVoz(); if (v) { try { u.voice = v; } catch (e) {} } }
+    return hablar(u);
+  }
   function aLaVozDeSiempre(u) {
     /* El navegador dispara él mismo onstart/onend. */
     actual = null;
-    try { hablar(u); } catch (e) { avisar(u, 'error'); }
+    try { nativa(u); } catch (e) { avisar(u, 'error'); }
     /* Lo que quedaba en cola también pasa al navegador, en orden. */
-    while (cola.length) { var otra = cola.shift(); try { hablar(otra); } catch (e) {} }
+    while (cola.length) { var otra = cola.shift(); try { nativa(otra); } catch (e) {} }
   }
 
   function sonar(u) {
@@ -99,7 +119,7 @@
     var rate = Number(u.rate) || 1;
     var ritmo = rate < 0.85 ? 'lento' : 'normal';
     var voz = (u.vozNatural && VOCES.indexOf(u.vozNatural) >= 0) ? u.vozNatural : vozElegida();
-    var ruta = encodeURIComponent(voz) + '/' + ritmo + '/' + huella(voz, ritmo, texto) + '.mp3';
+    var ruta = 'gemini/' + encodeURIComponent(voz) + '/' + ritmo + '/' + huella(voz, ritmo, texto) + '.wav';
     var directo = ALMACEN + ruta;
     var generar = FUNCION + '?v=' + encodeURIComponent(voz) + '&r=' + ritmo + '&t=' + encodeURIComponent(texto);
     var intento = 0;
@@ -154,7 +174,7 @@
   }
 
   ss.speak = function (u) {
-    if (!u || !esFrances(u) || !normalizar(u.text) || fallos >= 3) return hablar(u);
+    if (!u || !esFrances(u) || !normalizar(u.text) || fallos >= 3) return nativa(u);
     if (actual) { cola.push(u); return; }
     sonar(u);
   };

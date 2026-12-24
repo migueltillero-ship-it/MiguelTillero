@@ -69,4 +69,4 @@ clases. `node pruebas-navegador/panel-docente-capturas.js <carpeta-de-salida>`.
 sumar y ver minutos de uso. El navegador avisa cada minuto (assets/js/actividad.js)
 solo con la página a la vista y en uso; las capturas del panel del estudiante y la
 prueba de `ficha-estudiante.js` ya incluyen la tarjeta de tiempo.
-| `voz-natural.js` | La voz natural (Azure) de todo el material: que el audio guardado suena directo, que una frase nueva se pide a la función `voz`, que sin servicio suena la voz del navegador, y que los avisos de inicio y fin, la cola y el corte siguen funcionando. |
+| `voz-natural.js` | La voz natural (Gemini) de todo el material: que el audio guardado suena directo, que una frase nueva se pide a la función `voz`, que sin servicio suena la mejor voz del navegador, y que los avisos de inicio y fin, la cola y el corte siguen funcionando. |
