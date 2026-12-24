@@ -71,8 +71,41 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 body:not(.flou) .tulipes{opacity:1}
 body.flou .tulipes{opacity:0}
 @media (max-width:620px){.tulipes{bottom:-3%;left:-11%;width:62vw;filter:blur(.8px) saturate(.96) brightness(.95) drop-shadow(0 14px 20px rgba(0,0,0,.55))}}
-#lueurs,#flocons{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#lueurs{z-index:1}
+#lueurs,#flocons,#etoiles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#etoiles{z-index:1;opacity:0;transition:opacity 4s ease}
+.nuit-voile{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 7s ease;
+  background:radial-gradient(135% 105% at 50% 4%,rgba(12,26,56,.78),rgba(6,14,34,.9) 52%,rgba(3,8,20,.96))}
+
+/* ---------- La bóveda final ---------- */
+#ciel{position:relative;z-index:15;display:none;min-height:74svh;padding:clamp(34px,11vh,104px) 24px clamp(56px,13vh,132px);
+  flex-direction:column;align-items:center;justify-content:center;text-align:center}
+body.fini #ciel{display:flex}
+.voute{position:relative;width:min(86vw,520px);height:clamp(140px,26vh,224px)}
+.etoile-une{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#FFF9EB;
+  box-shadow:0 0 10px 3px rgba(255,247,226,.95),0 0 36px 13px rgba(255,231,178,.48),0 0 96px 32px rgba(196,218,255,.24);
+  opacity:0;transform:scale(.25);
+  animation:naitre 3.6s cubic-bezier(.2,.72,.25,1) .6s forwards}
+.halo{position:absolute;left:50%;top:50%;width:clamp(210px,48vw,352px);height:clamp(210px,48vw,352px);
+  margin-left:calc(clamp(210px,48vw,352px) / -2);margin-top:calc(clamp(210px,48vw,352px) / -2);
+  background:radial-gradient(circle,rgba(255,238,196,.26),rgba(255,228,172,.10) 30%,rgba(168,198,255,.045) 56%,rgba(0,0,0,0) 72%);
+  opacity:0;animation:halo-naitre 5s ease 1s forwards, respirer 7s ease-in-out 6s infinite}
+@keyframes halo-naitre{from{opacity:0;transform:scale(.78)}to{opacity:.88;transform:scale(1)}}
+@keyframes respirer{0%,100%{opacity:.88;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.etoile-une::before,.etoile-une::after{content:"";position:absolute;left:50%;top:50%;height:1px;
+  background:linear-gradient(90deg,rgba(255,245,217,0),rgba(255,245,217,.78) 50%,rgba(255,245,217,0))}
+.etoile-une::before{width:clamp(140px,32vw,248px);margin-left:calc(clamp(140px,32vw,248px) / -2);margin-top:-.5px}
+.etoile-une::after{width:clamp(74px,17vw,128px);margin-left:calc(clamp(74px,17vw,128px) / -2);margin-top:-.5px;transform:rotate(90deg)}
+@keyframes naitre{0%{opacity:0;transform:scale(.25)}62%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+.mot-ciel{margin:0;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(26px,7.4vw,46px);letter-spacing:.035em;line-height:1.25;
+  background:linear-gradient(180deg,var(--or-3),var(--or-4) 54%,var(--or-2));-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;animation:venir 3.2s ease 2.8s forwards}
+.credit-ciel{margin:clamp(24px,4.6vh,38px) 0 0;font-family:var(--sans);font-size:clamp(10px,2.6vw,12px);font-weight:500;letter-spacing:.17em;text-transform:uppercase;
+  color:rgba(243,236,223,.4);opacity:0;animation:venir 2.8s ease 4.6s forwards;line-height:2}
+.credit-ciel a{color:rgba(243,236,223,.62);text-decoration:none;border-bottom:1px solid rgba(201,169,110,.34);padding-bottom:3px}
+.credit-ciel a:hover{color:var(--or-3);border-bottom-color:var(--or-4)}
+@keyframes venir{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.etoile-une,.halo,.mot-ciel,.credit-ciel{animation-duration:.01ms;animation-delay:0ms;opacity:1;transform:none}}
+#lueurs{z-index:1;transition:opacity 7s ease}
 #flocons{z-index:40}
 .mise-au-point{position:fixed;inset:0;z-index:0;transition:filter 2.6s cubic-bezier(.2,.7,.2,1)}
 body.flou .mise-au-point{filter:blur(14px) brightness(.4)}
@@ -219,11 +252,13 @@ body:not(.flou) .inviter{opacity:1}
 <body class="flou fige">
 <div class="mise-au-point" aria-hidden="true">
   <div class="mesa">
+    <div class="nuit-voile" aria-hidden="true"></div>
     <div class="vela" id="vela"></div>
     <img class="sapin a" src="../estudiantes/img/noel/sapin.png" alt="">
     <img class="tulipes" src="img/tulipes.svg" alt="">
   </div>
 </div>
+<canvas id="etoiles" aria-hidden="true"></canvas>
 <canvas id="lueurs" aria-hidden="true"></canvas>
 
 <section id="seuil" aria-labelledby="ouvrir">
@@ -283,6 +318,12 @@ body:not(.flou) .inviter{opacity:1}
     <div class="fin" id="fin"></div>
   </article>
 </main>
+
+<section id="ciel" aria-hidden="true">
+  <div class="voute"><span class="halo"></span><span class="etoile-une"></span></div>
+  <p class="mot-ciel">à ce même instant</p>
+  <p class="credit-ciel">« La Première Étoile »<br>Paul Mauriat &amp; André Pascal, 1969</p>
+</section>
 
 <canvas id="flocons" aria-hidden="true"></canvas>
 <div class="mandos">
@@ -518,12 +559,12 @@ ETAPES.push({sceau:true});
    ====================================================================== */
 var REDUIT=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var DPR=Math.min(2,window.devicePixelRatio||1),W=0,H=0;
-var cl=$('lueurs'),xl=cl.getContext('2d'),cf=$('flocons'),xf=cf.getContext('2d');
+var cl=$('lueurs'),xl=cl.getContext('2d'),cf=$('flocons'),xf=cf.getContext('2d'),cE=$('etoiles'),xE=cE.getContext('2d');
 var lumieres=[],flocons=[],paillettes=[];
 function eclat(x,y,n){if(REDUIT)return;for(var i=0;i<n;i++){var a=Math.random()*6.283,v=1+Math.random()*3.2;paillettes.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.2,r:.8+Math.random()*1.8,l:.9+Math.random()*.3});}}
 function taille(){
   W=innerWidth;H=innerHeight;
-  [cl,cf].forEach(function(c){c.width=W*DPR;c.height=H*DPR;c.getContext('2d').setTransform(DPR,0,0,DPR,0,0);});
+  [cl,cf,cE].forEach(function(c){c.width=W*DPR;c.height=H*DPR;c.getContext('2d').setTransform(DPR,0,0,DPR,0,0);});
   lumieres=[];
   var e=Math.min(W,H)/800;
   function guirlande(ax,ay,bx,by,cx,cy,n){
@@ -533,9 +574,22 @@ function taille(){
   guirlande(.55,1.06,1.06,.52,.92,.98,10);
   guirlande(-.06,.30,.34,-.06,.06,.04,8);
   flocons=[];for(var j=0;j<(W<600?22:36);j++)flocons.push(flocon(true));
+  etoiles=[];var ne=W<600?88:148;
+  for(var k=0;k<ne;k++){var zz=Math.random();
+    etoiles.push({x:Math.random()*W,y:Math.random()*H*.94,r:.5+zz*zz*1.9,o:.22+zz*.58,ph:Math.random()*6.3,v:.45+Math.random()*1.5});}
+}
+function cielAvance(){
+  if(!voile)voile=document.querySelector('.nuit-voile');
+  var k=ETAPES.length?(ecrit+1)/ETAPES.length:0;
+  k=Math.min(1,Math.max(0,k));k=k*k*(3-2*k);
+  if(k<=avNuit)return;
+  avNuit=k;
+  voile.style.opacity=(k*.93).toFixed(3);
+  cE.style.opacity=k.toFixed(3);
+  cl.style.opacity=(1-k*.62).toFixed(3);
 }
 function flocon(d){var z=Math.random();return {x:Math.random()*W,y:d?Math.random()*H:-20,z:z,r:1+z*z*6,v:.15+z*.55,o:.18+z*.4,ph:Math.random()*6.3};}
-var t0=performance.now(),bruitV=0;
+var t0=performance.now(),bruitV=0,etoiles=[],avNuit=0,voile=null;
 function boucle(now){
   var t=(now-t0)/1000;
   // vela: parpadeo suave, nunca brusco
@@ -554,6 +608,16 @@ function boucle(now){
     g.addColorStop(1,'hsla('+L.h+',100%,'+L.l+'%,0)');
     xl.fillStyle=g;xl.beginPath();xl.arc(L.x,L.y,L.r,0,6.283);xl.fill();
   });
+  xE.clearRect(0,0,W,H);
+  if(avNuit>0){xE.globalCompositeOperation='lighter';
+    etoiles.forEach(function(S){
+      var a=S.o*(.52+.48*Math.sin(t*S.v+S.ph));
+      var ge=xE.createRadialGradient(S.x,S.y,0,S.x,S.y,S.r*4);
+      ge.addColorStop(0,'rgba(255,251,238,'+a+')');
+      ge.addColorStop(.34,'rgba(212,226,255,'+(a*.34)+')');
+      ge.addColorStop(1,'rgba(178,204,255,0)');
+      xE.fillStyle=ge;xE.beginPath();xE.arc(S.x,S.y,S.r*4,0,6.283);xE.fill();});
+    xE.globalCompositeOperation='source-over';}
   xf.clearRect(0,0,W,H);
   if(paillettes.length){xf.globalCompositeOperation='lighter';
     for(var q=paillettes.length-1;q>=0;q--){var pp=paillettes[q];pp.x+=pp.vx;pp.y+=pp.vy;pp.vx*=.97;pp.vy=pp.vy*.97-.02;pp.l-=.012;
@@ -574,25 +638,24 @@ taille();addEventListener('resize',function(){taille();if(typeof ajusterVers==='
 if(!REDUIT)requestAnimationFrame(boucle);else{boucle(t0);}
 
 /* ======================================================================
-   5 · Música: «Vive le vent» (Jingle Bells, dominio público) en caja de
-   música con bajo suave, acordes y cascabeles. Se programa por adelantado
-   y se repite con una pausa.
+   5 · Música: aire original compuesto para esta carta, en caja de música,
+   con bajo suave, acordes tenidos y una campana lejana cada dos compases.
+   En la menor; la frase se eleva y vuelve a posarse. Se programa por
+   adelantado y se repite tras una pausa.
    ====================================================================== */
 var AC=null,master=null,rev=null,jouant=false,muet=false,prochain=0,idx=0,minuteur=null;
-var NOTE={D4:62,E4:64,'F#4':66,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76,_:0};
+var NOTE={D4:62,E4:64,F4:65,'F#4':66,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76,F5:77,_:0};
 function m(s){return s.split(' ').map(function(x){var a=x.split(':');return [NOTE[a[0]],parseFloat(a[1]||1)];});}
-var refA=m('B4 B4 B4:2 B4 B4 B4:2 B4 D5 G4:1.5 A4:.5 B4:4 C5 C5 C5:1.5 C5:.5 C5 B4 B4 B4:.5 B4:.5 B4 A4 A4 B4 A4:2 D5:2');
-var refB=m('B4 B4 B4:2 B4 B4 B4:2 B4 D5 G4:1.5 A4:.5 B4:4 C5 C5 C5:1.5 C5:.5 C5 B4 B4 B4:.5 B4:.5 D5 D5 C5 A4 G4:4');
-var cou1=m('D4 B4 A4 G4 D4:3 D4:.5 D4:.5 D4 B4 A4 G4 E4:4 E4 C5 B4 A4 F#4:4 D5 D5 C5 A4 B4:4');
-var cou2=m('D4 B4 A4 G4 D4:4 D4 B4 A4 G4 E4:3 E4 E4 C5 B4 A4 D5 D5 D5 D5 E5 D5 C5 A4 G4:2 D5:2');
-var ACC={G:[43,59,62,67],C:[48,60,64,67],D:[50,62,66,69],A:[45,61,64,69],Am:[45,60,64,69],E:[40,59,64,68]};
-var hRefA='G G G G C G A D'.split(' '),hRefB='G G G G C G D G'.split(' ');
-var hC1='G G G C C D D G'.split(' '),hC2='G G G C C D D G'.split(' ');
-var MEL=[].concat(refA,refB,cou1,cou2,refA,refB),HAR=[].concat(hRefA,hRefB,hC1,hC2,hRefA,hRefB);
-var BEAT=.46,EV=[];
+var airA=m('E4 A4 C5:2 B4 A4 F4:2 G4 C5 E5:2 D5:2 B4:2 E5 D5 C5:2 A4 C5 F5:2 D5:2 C5 B4 A4:4');
+var airB=m('F4 A4 C5 F5 E5:2 C5:2 D5 F5 E5 D5 B4:4 A4 C5 E5:2 D5:2 C5:2 B4:2 D5:2 A4:4');
+var ACC={Am:[45,60,64,69],F:[41,57,60,65],C:[48,60,64,67],G:[43,59,62,67],Dm:[38,57,62,65],E:[40,59,64,68]};
+var hA='Am F C G Am F Dm Am'.split(' '),hB='F C Dm E Am F G Am'.split(' ');
+var MEL=[].concat(airA,airB,airA),HAR=[].concat(hA,hB,hA);
+var BEAT=.56,EV=[];
 (function construire(){
   var t=0;MEL.forEach(function(n){EV.push({t:t,type:'m',f:n[0],d:n[1]});t+=n[1];});
-  HAR.forEach(function(c,b){for(var i=0;i<4;i++){EV.push({t:b*4+i,type:i%2?'c':'b',ch:ACC[c]});EV.push({t:b*4+i,type:'s',fort:i%2===0});if(i<3)EV.push({t:b*4+i+.5,type:'s',fort:false,leger:true});}});
+  HAR.forEach(function(c,b){for(var i=0;i<4;i++){EV.push({t:b*4+i,type:i%2?'c':'b',ch:ACC[c]});}
+    if(b%2===0)EV.push({t:b*4,type:'s',fort:false,leger:true});});
   EV.sort(function(a,b){return a.t-b.t;});
   EV.total=t+4;
 })();
@@ -784,7 +847,7 @@ function suivant(){
   ecrit++;
   if(ecrit>=ETAPES.length){terminer();return;}
   var e=ETAPES[ecrit],d=revele(e,false);
-  suivre(e);
+  suivre(e);cielAvance();
   var pause=e.seing||e.sceau?500:(e.v?Math.min(1500,420+e.n*9):Math.min(2600,500+e.n*13));
   minuteurE=setTimeout(suivant,d+pause);
 }
@@ -796,16 +859,17 @@ function suivre(e){
   if(r.bottom>innerHeight*.8)scrollBy({top:r.bottom-innerHeight*.62,behavior:'smooth'});
 }
 function terminer(){
-  fini=true;corps.classList.remove('lecture');[].forEach.call(corps.querySelectorAll('.v.cur'),function(x){x.classList.remove('cur');});action.textContent=UI.relire;
+  fini=true;document.body.classList.add('fini');corps.classList.remove('lecture');[].forEach.call(corps.querySelectorAll('.v.cur'),function(x){x.classList.remove('cur');});action.textContent=UI.relire;
   setTimeout(function(){$('titre').classList.remove('brille');void $('titre').offsetWidth;$('titre').classList.add('brille');},800);
 }
 function toutAfficher(){
   clearTimeout(minuteurE);
   for(var i=ecrit<0?0:ecrit;i<ETAPES.length;i++)revele(ETAPES[i],true);
-  ecrit=ETAPES.length;terminer();
+  ecrit=ETAPES.length;cielAvance();terminer();
 }
 function relire(){
-  fini=false;ecrit=-1;
+  fini=false;ecrit=-1;document.body.classList.remove('fini');
+  avNuit=0;if(voile)voile.style.opacity='0';cE.style.opacity='0';cl.style.opacity='1';
   [].forEach.call(lettre.querySelectorAll('.m'),function(w){w.style.transitionDelay='0ms';w.classList.remove('e');});
   [].forEach.call(lettre.querySelectorAll('.v'),function(v){v.style.transition='none';v.classList.remove('e','cur');void v.offsetWidth;v.style.transition='';});
   sceauFin.style.transition='none';sceauFin.classList.remove('e');void sceauFin.offsetWidth;sceauFin.style.transition='';
