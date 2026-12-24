@@ -23,6 +23,17 @@
   var CLAVE = 'mt_reglamento_inmersivo';
   var WHATSAPP = 'https://wa.me/529671836405?text=';
 
+  /* Respuestas según lo que propone cada acuerdo (Miguel, 24 dic 2026:
+     «estoy de acuerdo, me considero informado, doy mi consentimiento»).
+     «Lo tengo claro» en lugar de «me considero informado» para que se lea
+     bien sea quien sea la persona. */
+  var RESPUESTAS = {
+    acuerdo: ['Sí, estoy de acuerdo', 'No estoy de acuerdo'],
+    informado: ['Lo tengo claro', 'Tengo una duda'],
+    compromiso: ['Me comprometo', 'Prefiero conversarlo'],
+    consentimiento: ['Doy mi consentimiento', 'No doy mi consentimiento']
+  };
+
   function nodo(tag, clase, txt) {
     var n = document.createElement(tag);
     if (clase) n.className = clase;
@@ -68,14 +79,14 @@
     datos.grupos.forEach(function (g) {
       g.reglas.forEach(function (r) {
         if (r.dinero && becado) return;
-        lista.push({ id: g.rotulo + '|' + r.t, rotulo: g.rotulo, i: r.i, t: r.t, p: r.p });
+        lista.push({ id: g.rotulo + '|' + r.t, rotulo: g.rotulo, i: r.i, t: r.t, p: r.p, alerta: r.alerta, r: RESPUESTAS[r.r] ? r.r : 'acuerdo', clave: r.r === 'acuerdo' || !!r.clave });
       });
     });
     lista.push({
-      id: 'imagen', rotulo: 'Tu imagen y tu voz', i: 'escudo', t: 'Uso educativo de las grabaciones',
-      p: 'Acepto el uso educativo de mi imagen y mi voz en las grabaciones de clase, que solo se ven dentro de la plataforma.'
+      id: 'imagen', rotulo: 'Tu imagen y tu voz', i: 'escudo', t: 'Uso educativo de las grabaciones', r: 'consentimiento',
+      p: 'Autorizo el uso educativo de mi imagen y mi voz en las grabaciones de clase, que solo se ven dentro de la plataforma.'
     });
-    return { modalidad: datos.modalidad, lista: lista };
+    return { modalidad: datos.modalidad, clases: datos.clases || datos.modalidad, lista: lista };
   }
 
   function abrir() {
@@ -148,7 +159,7 @@
       var caja = escena(1);
       caja.appendChild(nodo('p', 'ri-kicker', 'Tu reglamento'));
       caja.appendChild(nodo('h2', 'ri-titulo', 'Lo que acordamos, con claridad'));
-      caja.appendChild(nodo('p', 'ri-texto', 'Te muestro uno por uno los acuerdos de tus clases (' + datos.modalidad + '). Léelos con calma y dime, en cada uno, si estás de acuerdo. Puedes volver atrás cuando quieras.'));
+      caja.appendChild(nodo('p', 'ri-texto', 'Te muestro uno por uno los acuerdos de tus clases ' + datos.clases + '. Léelos con calma y respóndeme en cada uno; si quieres cambiar una respuesta, puedes volver atrás cuando quieras.'));
       var bs = nodo('div', 'ri-botones');
       bs.appendChild(boton('ri-btn', 'Comenzar', function () { mostrar(primeraSinResponder() || 1, 1); }));
       caja.appendChild(bs);
@@ -167,9 +178,17 @@
       caja.appendChild(nodo('p', 'ri-kicker', a.rotulo));
       caja.appendChild(nodo('h2', 'ri-titulo ri-titulo-acuerdo', a.t));
       caja.appendChild(nodo('p', 'ri-texto', a.p));
+      if (a.alerta) {
+        var alerta = nodo('p', 'ri-alerta');
+        alerta.setAttribute('role', 'note');
+        alerta.appendChild(icono('escudo'));
+        alerta.appendChild(nodo('span', '', a.alerta));
+        caja.appendChild(alerta);
+      }
       var bs = nodo('div', 'ri-botones ri-respuesta');
-      var si = boton('ri-btn', 'Sí, estoy de acuerdo', function () { responder(i, 'si'); });
-      var no = boton('ri-btn linea', 'No estoy de acuerdo', function () { responder(i, 'no'); });
+      var textos = RESPUESTAS[a.r];
+      var si = boton('ri-btn', textos[0], function () { responder(i, 'si'); });
+      var no = boton('ri-btn linea', textos[1], function () { responder(i, 'no'); });
       var previa = respuestas[a.id];
       if (previa === 'si') si.classList.add('ri-elegido');
       if (previa === 'no') no.classList.add('ri-elegido');
@@ -182,11 +201,63 @@
     }
 
     function responder(i, valor) {
-      respuestas[lista[i - 1].id] = valor;
+      var a = lista[i - 1];
+      respuestas[a.id] = valor;
       guardar({ modalidad: datos.modalidad, r: respuestas });
       var marca = escenario.querySelector(valor === 'si' ? '.ri-respuesta .ri-btn:not(.linea)' : '.ri-respuesta .ri-btn.linea');
       if (marca) marca.classList.add('ri-elegido');
-      setTimeout(function () { mostrar(i + 1, 1); }, menos ? 0 : 260);
+      /* Un «no» a un acuerdo esencial no se deja para el final: en ese
+         momento la persona elige conversarlo con Miguel o declinar las
+         clases (Miguel, 24 dic 2026). */
+      var siguiente = valor === 'no' && a.clave ? function () { pintar(esencial(a, i)); } : function () { mostrar(i + 1, 1); };
+      setTimeout(siguiente, menos ? 0 : 260);
+    }
+
+    function pintar(caja) {
+      escenario.innerHTML = '';
+      escenario.appendChild(caja);
+      var foco = caja.querySelector('.ri-btn');
+      if (foco) foco.focus({ preventScroll: true });
+    }
+
+    function mensajeWhatsApp(texto) {
+      var wa = enlace('ri-btn', '', WHATSAPP + encodeURIComponent(texto));
+      wa.target = '_blank';
+      wa.rel = 'noopener';
+      return wa;
+    }
+
+    function esencial(a, i) {
+      var caja = escena(1);
+      caja.appendChild(icono('conversar'));
+      caja.appendChild(nodo('p', 'ri-kicker', 'Un acuerdo esencial'));
+      caja.appendChild(nodo('h2', 'ri-titulo ri-titulo-acuerdo', a.t));
+      caja.appendChild(nodo('p', 'ri-texto', 'Este punto es parte esencial de cómo funcionan tus clases. Gracias por decírmelo con franqueza: si quieres, lo conversamos y buscamos juntos la mejor forma de trabajar; si prefieres no continuar, también puedes declinar las clases.'));
+      var bs = nodo('div', 'ri-botones');
+      var wa = mensajeWhatsApp('Hola Miguel, leí mi reglamento y me gustaría conversar contigo este punto: ' + a.t + '.');
+      wa.textContent = 'Conversarlo con Miguel';
+      bs.appendChild(wa);
+      bs.appendChild(boton('ri-btn linea', 'Declinar las clases', function () { pintar(declinar(a, i)); }));
+      bs.appendChild(boton('ri-btn linea', 'Volver a leerlo', function () { mostrar(i, -1); }));
+      caja.appendChild(bs);
+      var seguir = nodo('p', 'ri-nota');
+      seguir.appendChild(boton('ri-enlace', 'Seguir leyendo el reglamento', function () { mostrar(i + 1, 1); }));
+      caja.appendChild(seguir);
+      return caja;
+    }
+
+    function declinar(a, i) {
+      var caja = escena(1);
+      caja.appendChild(nodo('p', 'ri-kicker', 'Tu decisión'));
+      caja.appendChild(nodo('h2', 'ri-titulo', 'Entiendo y lo respeto'));
+      caja.appendChild(nodo('p', 'ri-texto', 'Gracias por tomarte el tiempo de leerlo con atención. Para cerrar tu inscripción con claridad, avísame por WhatsApp; con tu mensaje lo dejo todo en orden. Si cambias de opinión, aquí te espera el reglamento.'));
+      var bs = nodo('div', 'ri-botones');
+      var wa = mensajeWhatsApp('Hola Miguel, leí mi reglamento y prefiero no continuar con las clases, porque no estoy de acuerdo con este punto: ' + a.t + '.');
+      wa.textContent = 'Avisarle a Miguel';
+      bs.appendChild(wa);
+      bs.appendChild(boton('ri-btn linea', 'Cambié de opinión', function () { mostrar(i, -1); }));
+      caja.appendChild(bs);
+      return caja;
     }
 
     function pendientes() {
@@ -201,14 +272,14 @@
 
       if (!faltan.length) {
         caja.appendChild(nodo('p', 'ri-kicker', 'Todo claro'));
-        caja.appendChild(nodo('h2', 'ri-titulo', est.hecho ? 'Ya lo tenías aceptado' : 'Merci, estamos de acuerdo'));
+        caja.appendChild(nodo('h2', 'ri-titulo', est.hecho ? 'Ya lo tenías aceptado' : 'Merci, todo en orden'));
         var msg = nodo('p', 'ri-texto');
         var bs = nodo('div', 'ri-botones');
         if (est.hecho) {
           msg.textContent = 'Tu aceptación ya está registrada en la plataforma. Puedes volver a leer el reglamento cuando quieras.';
           bs.appendChild(enlace('ri-btn', 'Volver a mi espacio', 'panel-estudiante.html'));
         } else if (est.sesion) {
-          msg.textContent = 'Leíste los ' + total + ' acuerdos y estás de acuerdo con todos. Con un clic queda registrada tu aceptación.';
+          msg.textContent = 'Recorriste los ' + total + ' puntos de tu reglamento y estás conforme con todos. Con un clic queda registrada tu aceptación.';
           var reg = boton('ri-btn', 'Registrar mi aceptación', async function () {
             reg.disabled = true;
             reg.textContent = 'Un momento…';
@@ -226,7 +297,7 @@
           });
           bs.appendChild(reg);
         } else {
-          msg.textContent = 'Leíste los ' + total + ' acuerdos y estás de acuerdo con todos. Para dejarlo registrado, entra a tu espacio: vuelves directo aquí, con tus respuestas guardadas.';
+          msg.textContent = 'Recorriste los ' + total + ' puntos de tu reglamento y estás conforme con todos. Para dejarlo registrado, entra a tu espacio: vuelves directo aquí, con tus respuestas guardadas.';
           var entrar = enlace('ri-btn', 'Entrar a mi espacio', 'login.html');
           entrar.addEventListener('click', function () {
             try { sessionStorage.setItem('mt_volver', 'reglamento-ilustrado.html?inmersiva=1'); } catch (e) {}
@@ -244,16 +315,19 @@
            marcó, puede revisarlos y escribirle para conversarlos. */
         caja.appendChild(nodo('p', 'ri-kicker', 'Lo conversamos'));
         caja.appendChild(nodo('h2', 'ri-titulo', noAcuerdo.length === 1 ? 'Un punto por conversar' : noAcuerdo.length + ' puntos por conversar'));
-        caja.appendChild(nodo('p', 'ri-texto', 'Gracias por decírmelo con franqueza. Tu aceptación queda pendiente hasta que conversemos estos puntos y encontremos juntos la mejor forma de trabajar.'));
+        caja.appendChild(nodo('p', 'ri-texto', 'Gracias por decírmelo con franqueza. Tu aceptación queda pendiente hasta que conversemos estos puntos y encontremos la mejor forma de trabajar.'));
         var ul = nodo('ul', 'ri-puntos');
         noAcuerdo.forEach(function (a) { ul.appendChild(nodo('li', '', a.t)); });
         caja.appendChild(ul);
         var bs2 = nodo('div', 'ri-botones');
         var texto = 'Hola Miguel, leí mi reglamento y quisiera conversar estos puntos: ' + noAcuerdo.map(function (a) { return a.t; }).join('; ') + '.';
-        var wa = enlace('ri-btn', 'Conversarlo por WhatsApp', WHATSAPP + encodeURIComponent(texto));
-        wa.target = '_blank';
-        wa.rel = 'noopener';
+        var wa = mensajeWhatsApp(texto);
+        wa.textContent = 'Conversarlo con Miguel';
         bs2.appendChild(wa);
+        var esenciales = noAcuerdo.filter(function (x) { return x.clave; });
+        if (esenciales.length) {
+          bs2.appendChild(boton('ri-btn linea', 'Declinar las clases', function () { pintar(declinar(esenciales[0], lista.indexOf(esenciales[0]) + 1)); }));
+        }
         bs2.appendChild(boton('ri-btn linea', 'Revisar mis respuestas', function () { mostrar(lista.indexOf(noAcuerdo[0]) + 1, -1); }));
         caja.appendChild(bs2);
         return caja;
@@ -261,8 +335,8 @@
 
       /* Quedó alguno sin responder (por ejemplo, si cerró y volvió). */
       caja.appendChild(nodo('p', 'ri-kicker', 'Casi listo'));
-      caja.appendChild(nodo('h2', 'ri-titulo', 'Te falta responder un acuerdo'));
-      caja.appendChild(nodo('p', 'ri-texto', 'Para terminar tu lectura, responde los acuerdos que quedaron sin respuesta.'));
+      caja.appendChild(nodo('h2', 'ri-titulo', 'Te falta responder un punto'));
+      caja.appendChild(nodo('p', 'ri-texto', 'Para terminar tu lectura, responde los puntos que quedaron sin respuesta.'));
       var bs3 = nodo('div', 'ri-botones');
       bs3.appendChild(boton('ri-btn', 'Ir al primero', function () {
         var sin = lista.filter(function (a) { return !respuestas[a.id]; })[0] || faltan[0];
