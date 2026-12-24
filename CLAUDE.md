@@ -55,6 +55,23 @@ botón de copiar:
   solo en la función, nunca en una página. Pruebas: `node
   --experimental-strip-types supabase/functions/invitar-prospecto/prueba.mjs`.
 
+## Voz natural del material (Azure)
+
+- Toda página que lee frases en francés carga `assets/js/voz-natural.js` en el
+  `<head>`. Las páginas siguen usando `speechSynthesis.speak(...)`; ese archivo
+  lo intercepta y hace sonar una voz neuronal de Microsoft Azure guardada en el
+  almacén público `voz` de Supabase. Si falla, suena la voz del navegador.
+  **Una página nueva con audio también lleva esa línea.**
+- La primera vez que se pide una frase la genera la función
+  `supabase/functions/voz` (sin JWT) y la guarda; después carga directo.
+- La clave vive solo en los secretos de Supabase (`AZURE_SPEECH_KEY`,
+  `AZURE_SPEECH_REGION`), los pone Miguel en
+  https://supabase.com/dashboard/project/yfrdlzveleevkjqekdoq/functions/secrets
+  y nunca se pide ni se escribe en un archivo. Recurso de Azure en plan Free F0.
+- Voz de todo el sitio: `VOZ_POR_DEFECTO` en `voz-natural.js`. Muestras:
+  `estudiantes/voces.html`. Pruebas: `node pruebas-navegador/voz-natural.js` y
+  `node --experimental-strip-types supabase/functions/voz/prueba.mjs`.
+
 ## Sistema visual «Atelier Privé de Français»
 
 ### Sistema visual Atelier Privé

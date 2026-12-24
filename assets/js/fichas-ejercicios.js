@@ -56,8 +56,9 @@ function mezclar(a){
 }
 
 /* ── Voz ──────────────────────────────────────────────────────────────
-   La voz del navegador no es un locutor nativo, pero sirve para oír el
-   ritmo y para dictarse una frase tantas veces como haga falta. */
+   Suena con la voz natural de assets/js/voz-natural.js; si no está a mano,
+   con la del navegador. Sirve para oír el ritmo y para dictarse una frase
+   tantas veces como haga falta. */
 function hablar(texto, btn){
   if(!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();

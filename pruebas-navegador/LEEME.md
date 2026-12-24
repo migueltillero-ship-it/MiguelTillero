@@ -13,6 +13,7 @@ PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node pruebas-navegador/filtro-de-ciclo
 PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node pruebas-navegador/paliers.js
 PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node pruebas-navegador/sync-a1.js
 node pruebas-navegador/catalogo-al-dia.js   # esta no necesita navegador
+node pruebas-navegador/voz-natural.js      # tampoco: la voz natural y su respaldo
 ```
 
 (En otra máquina, cambia la ruta de Playwright por la que tengas instalada.)
@@ -68,3 +69,4 @@ clases. `node pruebas-navegador/panel-docente-capturas.js <carpeta-de-salida>`.
 sumar y ver minutos de uso. El navegador avisa cada minuto (assets/js/actividad.js)
 solo con la página a la vista y en uso; las capturas del panel del estudiante y la
 prueba de `ficha-estudiante.js` ya incluyen la tarjeta de tiempo.
+| `voz-natural.js` | La voz natural (Azure) de todo el material: que el audio guardado suena directo, que una frase nueva se pide a la función `voz`, que sin servicio suena la voz del navegador, y que los avisos de inicio y fin, la cola y el corte siguen funcionando. |
