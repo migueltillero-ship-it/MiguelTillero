@@ -58,7 +58,7 @@
     voz: 'conversacion', conversar: 'conversacion', grupo: 'conversacion',
     mano: 'acuerdo', aula: 'aula', seguir: 'aula',
     camara: 'camara', audifonos: 'audio', portatil: 'escritorio', conexion: 'escritorio', alternar: 'escritorio',
-    lugar: 'cabanas', lluvia: 'lluvia', silencio: 'telefono'
+    lugar: 'aula', lluvia: 'lluvia', silencio: 'telefono'
   };
   var cargadas = {};
   function fondo(capa, tema) {
