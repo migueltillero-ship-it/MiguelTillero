@@ -102,8 +102,9 @@ if (!M || !Array.isArray(M.p) || !M.p.length){
     <h1>${titulo}</h1>
     <div class="para" id="para">${M.p.slice(0, 12).map(x => '<p>' + esc(x) + '</p>').join('')}</div>
     <p class="firma" id="firma">${(Array.isArray(M.f) ? M.f : ['Miguel']).slice(0, 3).map(x => '<span>' + esc(x, 80) + '</span>').join('')}</p>
-    <div class="seguir" id="seguir"><button class="btn fantasma" id="mas"><i class="fa-solid fa-feather"></i> Seguir leyendo</button></div>
+    <div class="seguir" id="seguir"><button class="btn fantasma oculto" id="menos"><i class="fa-solid fa-arrow-left"></i> Párrafo anterior</button> <button class="btn fantasma" id="mas"><i class="fa-solid fa-feather"></i> Seguir leyendo</button></div>
     <div class="acciones" id="acciones">
+      <button class="btn fantasma" id="releer"><i class="fa-solid fa-rotate-left"></i> Volver a leer</button>
       ${b ? `<a class="btn" href="${b.u}"><i class="fa-solid fa-microphone"></i> ${esc(b.t, 60)}</a>` : ''}
       <a class="btn fantasma" href="mon-espace.html"><i class="fa-solid fa-house"></i> Volver a mi espacio</a>
     </div>
@@ -111,8 +112,16 @@ if (!M || !Array.isArray(M.p) || !M.p.length){
   const ps = [...document.querySelectorAll('#para p')];
   let k = 0;
   const lento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const menos = document.getElementById('menos');
+  function botones(){ menos.classList.toggle('oculto', k < 2); }
+  function ocultar(){
+    if (k < 2) return;
+    ps[--k].classList.remove('ve'); botones();
+    ps[k - 1].scrollIntoView({ behavior: lento ? 'auto' : 'smooth', block: 'center' });
+  }
   function mostrar(){
     if (k < ps.length){ ps[k++].classList.add('ve'); if (k > 1) document.getElementById('seguir').scrollIntoView({ behavior: lento ? 'auto' : 'smooth', block: 'end' }); }
+    botones();
     if (k >= ps.length){
       document.getElementById('seguir').classList.add('oculto');
       setTimeout(() => { document.getElementById('firma').classList.add('ve'); }, 500);
@@ -120,6 +129,15 @@ if (!M || !Array.isArray(M.p) || !M.p.length){
     }
   }
   document.getElementById('mas').onclick = mostrar;
+  menos.onclick = ocultar;
+  document.getElementById('releer').onclick = () => {
+    ps.forEach(x => x.classList.remove('ve')); k = 0;
+    document.getElementById('firma').classList.remove('ve');
+    document.getElementById('acciones').classList.remove('ve');
+    document.getElementById('seguir').classList.remove('oculto');
+    window.scrollTo({ top: 0, behavior: lento ? 'auto' : 'smooth' });
+    mostrar();
+  };
   if (lento){ while (k < ps.length) mostrar(); } else { setTimeout(mostrar, 700); }
 }
 }
