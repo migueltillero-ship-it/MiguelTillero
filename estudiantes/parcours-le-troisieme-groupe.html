@@ -42,7 +42,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 .prog .in{padding:9px 16px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .chips span{flex:none;font-size:.74rem;font-weight:700;padding:.28rem .7rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
-.chips span.on{background:var(--em);color:#fff;border-color:var(--em)}
+.chips span{cursor:pointer}.chips span.on{background:var(--em);color:#fff;border-color:var(--em)}
 .chips span.hecha{background:#e3f1ea;color:var(--em2);border-color:rgba(13,127,87,.35)}
 .barra{height:6px;border-radius:99px;background:rgba(13,75,56,.12);overflow:hidden;margin-top:8px}
 .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em2),var(--gold));transition:width .5s}
@@ -361,7 +361,8 @@ function guardarEtapa(id, bien, total, primera){
 
 function pintaChips(){
   const idx = ETAPAS.findIndex(e => pos.split(':')[0] === e.id);
-  $('#chips').innerHTML = ETAPAS.map((e, i) => `<span class="${i === idx ? 'on' : (R[e.id] ? 'hecha' : '')}">${e.chip}</span>`).join('') + `<span class="${pos === 'balance' ? 'on' : ''}">Mi balance</span>`;
+  $('#chips').innerHTML = `<span data-go="inicio" class="${pos === 'inicio' ? 'on' : ''}">Inicio</span>` + ETAPAS.map((e, i) => `<span data-go="${e.id}:expl" class="${i === idx ? 'on' : (R[e.id] ? 'hecha' : '')}">${e.chip}</span>`).join('') + `<span data-go="balance" class="${pos === 'balance' ? 'on' : ''}">Mi balance</span>`;
+  $('#chips').querySelectorAll('[data-go]').forEach(c => c.onclick = () => ir(c.dataset.go));
   const on = $('#chips .on'); if (on) on.scrollIntoView({ block:'nearest', inline:'center' });
   const hechas = ETAPAS.filter(e => R[e.id]).length;
   $('#barra').style.width = (pos === 'balance' ? 100 : Math.round(hechas / ETAPAS.length * 100)) + '%';
@@ -376,8 +377,10 @@ function pinta(){
   if (pos === 'balance') return pintaBalance(w);
   const [id, fase] = pos.split(':');
   if (!EJ[id]) return ir('inicio');
-  if (fase === 'expl') { w.innerHTML = `<section class="pant on"><div class="card${id === 'defi' ? ' reto' : ''}">${EXPL[id]}<div class="fila"><button class="btn${id === 'defi' ? ' gold' : ''}" id="b-prac">${id === 'defi' ? 'Empezar el reto →' : 'A practicar →'}</button></div></div></section>`;
-    $('#b-prac').onclick = () => ir(id + ':ej'); conVoz(w); return; }
+  if (fase === 'expl') { w.innerHTML = `<section class="pant on"><div class="card${id === 'defi' ? ' reto' : ''}">${EXPL[id]}<div class="fila"><button class="btn borde" id="b-ant">← ${ETAPAS.findIndex(e => e.id === id) > 0 ? 'Etapa anterior' : 'Inicio'}</button><button class="btn${id === 'defi' ? ' gold' : ''}" id="b-prac">${id === 'defi' ? 'Empezar el reto →' : 'A practicar →'}</button></div></div></section>`;
+    $('#b-prac').onclick = () => ir(id + ':ej'); conVoz(w);
+    $('#b-ant').onclick = () => { const k = ETAPAS.findIndex(e => e.id === id); ir(k > 0 ? ETAPAS[k - 1].id + ':expl' : 'inicio'); };
+    return; }
   pintaEjercicio(w, id);
 }
 
@@ -403,7 +406,9 @@ function pintaInicio(w){
 const junta = (pr, v) => pr.includes('___') ? pr.replace('___', v) : pr.endsWith('’') ? pr + v : pr + ' ' + v;
 function pintaEjercicio(w, id){
   const D = EJ[id], et = ETAPAS.find(e => e.id === id), esReto = id === 'defi';
-  let i = 0, bien = 0, primera = 0, intento = 1, respondido = false; const marcas = [];
+  let i = 0, intento = 1, respondido = false; const marcas = [], res = [];
+  /* res[k]: 2 = bien a la primera, 1 = bien con el segundo intento, 0 = no; al volver a una pregunta se recalcula */
+  const cuenta = () => ({ bien: res.filter(x => x > 0).length, primera: res.filter(x => x === 2).length });
   const siguienteEtapa = () => { const k = ETAPAS.findIndex(e => e.id === id), sig = ETAPAS[k + 1]; return sig ? sig.id + ':expl' : 'balance'; };
   const pistaDe = it => PISTA[FAMDE[it[1]] || id] || PISTA[id] || '';
   function item(){
@@ -416,15 +421,16 @@ function pintaEjercicio(w, id){
       : `<div class="ej-pregunta${it[0].length > 16 ? ' lista' : ''}" lang="fr" style="color:${et.c}">${esc(it[0])}<small>${esc(it[1])}</small></div>
          <div class="opciones" lang="fr">${opts.map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
     w.innerHTML = `<section class="pant on"><div class="card${esReto ? ' reto' : ''}">
-      <div class="ej-num">${et.chip.toUpperCase()} · ${i + 1} / ${D.items.length}${esReto ? '' : ' · ' + bien + ' ✓'}</div>${pregunta}
+      <div class="ej-num">${et.chip.toUpperCase()} · ${i + 1} / ${D.items.length}${esReto ? '' : ' · ' + cuenta().bien + ' ✓'}</div>${pregunta}
       ${esReto ? `<div class="puntos">${D.items.map((_, k) => `<i class="${marcas[k] === true ? 'si' : marcas[k] === false ? 'no' : ''}"></i>`).join('')}</div>` : ''}
       <div class="fb" id="fb"></div>
-      <div class="centro">${D.tipo === 'escribir' ? '<button class="btn" id="b-ver">Comprobar</button>' : ''}<button class="btn gold" id="b-sig" style="display:none">${i + 1 < D.items.length ? 'Siguiente →' : 'Ver mi resultado →'}</button></div>
+      <div class="centro">${i > 0 ? '<button class="btn borde" id="b-prev">← Anterior</button>' : ''}${D.tipo === 'escribir' ? '<button class="btn" id="b-ver">Comprobar</button>' : ''}<button class="btn gold" id="b-sig" style="display:none">${i + 1 < D.items.length ? 'Siguiente →' : 'Ver mi resultado →'}</button></div>
       ${esReto ? '' : '<div class="centro"><button class="btn borde" id="b-expl">Volver a la explicación</button></div>'}</div></section>`;
     if ($('#b-expl')) $('#b-expl').onclick = () => ir(id + ':expl');
+    if ($('#b-prev')) $('#b-prev').onclick = () => { i--; res.length = i; marcas.length = i; item(); };
     $('#b-sig').onclick = () => { if (i + 1 < D.items.length){ i++; item(); } else fin(); };
     const marca = ok => { marcas[i] = ok; const p = w.querySelectorAll('.puntos i')[i]; if (p) p.className = ok ? 'si' : 'no'; };
-    const acierto = () => { bien++; if (intento === 1) primera++; marca(true); };
+    const acierto = () => { res[i] = intento === 1 ? 2 : 1; marca(true); };
     if (D.tipo === 'escribir'){
       const inp = $('#resp'); inp.focus();
       inp.addEventListener('input', () => inp.classList.remove('ko'));
@@ -442,7 +448,7 @@ function pintaEjercicio(w, id){
           $('#fb').innerHTML = `<span class="mal">Todavía no.</span> Inténtalo otra vez.<div class="pista">${esc(pistaDe(it))}</div>`;
           return;
         } else {
-          respondido = true; marca(false); inp.classList.add('ko'); inp.readOnly = true;
+          respondido = true; res[i] = 0; marca(false); inp.classList.add('ko'); inp.readOnly = true;
           $('#fb').innerHTML = `<span class="mal">Fíjate:</span> se dice <b lang="fr">${esc(junta(it[0], it[2]))}</b>${esReto ? `<div class="pista">${esc(pistaDe(it))}</div>` : ''}`;
         }
         hablar(junta(it[0], it[2]));
@@ -458,7 +464,7 @@ function pintaEjercicio(w, id){
           $('#fb').innerHTML = `<span class="bien">${intento === 1 ? '¡Bien!' : '¡Ahora sí!'}</span>`; }
         else if (intento === 1){ intento = 2; b.classList.add('ko'); b.disabled = true;
           $('#fb').innerHTML = `<span class="mal">Todavía no.</span> Mira la explicación con calma y elige otra vez.`; return; }
-        else { respondido = true; marca(false); b.classList.add('ko');
+        else { respondido = true; res[i] = 0; marca(false); b.classList.add('ko');
           w.querySelectorAll('.opciones button').forEach(x => { if (x.dataset.o === it[2]) x.classList.add('ok'); });
           $('#fb').innerHTML = `<span class="mal">Fíjate:</span> es <b lang="fr">${esc(it[2])}</b>`; }
         hablar(it[0].replace(/·/g, ','));
@@ -467,7 +473,7 @@ function pintaEjercicio(w, id){
     }
   }
   function fin(){
-    const total = D.items.length;
+    const total = D.items.length, { bien, primera } = cuenta();
     guardarEtapa(id, bien, total, primera);
     if (esReto) return finReto(bien);
     const pct = Math.round(bien * 100 / total);
