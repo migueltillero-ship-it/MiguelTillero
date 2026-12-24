@@ -1413,7 +1413,7 @@ window.addEventListener('DOMContentLoaded', function() {
        que no puede funcionar: en su lugar, un WhatsApp para hablar conmigo. */
     function cuentaLista() { return d.cuenta === 'creada' || d.cuenta === 'ya-existia'; }
     function accionesFinales() {
-      var reglamento = { texto: 'Ver mi reglamento', href: 'reglamento-ilustrado.html?formato=' + encodeURIComponent(d.formato || 'particular') + '&lugar=' + encodeURIComponent(d.lugar || 'en_linea') };
+      var reglamento = { texto: 'Ver mi reglamento', href: 'reglamento-ilustrado.html?inmersiva=1&formato=' + encodeURIComponent(d.formato || 'particular') + '&lugar=' + encodeURIComponent(d.lugar || 'en_linea') };
       if (cuentaLista()) return [{ texto: 'Entrar a mi espacio', href: 'login.html' }, reglamento];
       return [{ texto: 'Escribirme por WhatsApp', href: 'https://wa.me/529671836405?text=' + encodeURIComponent('Hola Miguel, acabo de enviar mi inscripción.') }, reglamento];
     }

@@ -29,7 +29,10 @@
   var vigencia = AJUSTES.vigencia
     ? 'dentro de la vigencia de tu paquete de horas, que es de ' + AJUSTES.vigencia + ' desde tu primera clase'
     : 'dentro de la vigencia de tu paquete de horas';
-  function veces(n) { return n === 1 ? 'un cambio' : n + ' cambios'; }
+  /* Cifras pequeñas en letra, como se escriben en un texto cuidado. */
+  var LETRA = { 1: 'una', 2: 'dos', 3: 'tres', 4: 'cuatro', 6: 'seis', 12: 'doce', 24: 'veinticuatro', 48: 'cuarenta y ocho' };
+  function horas(n) { return (LETRA[n] || n) + (n === 1 ? ' hora' : ' horas'); }
+  function veces(n) { return n === 1 ? 'un cambio' : (LETRA[n] || n) + ' cambios'; }
 
   var RECORRIDO = [
     ['mensaje', 'Primer contacto', 'Me escribes por WhatsApp para contarme tus objetivos y tu nivel actual.'],
@@ -38,52 +41,63 @@
     ['francia', 'Primera clase', 'Con tu pago confirmado, tu horario queda reservado formalmente. Bienvenue : comenzamos.']
   ];
 
-  var COMUNES = [
-    { i: 'reserva', t: 'Reserva de lugar', p: 'Tu horario queda asegurado al confirmar el calendario y realizar el pago correspondiente antes de iniciar el periodo. Así nuestro tiempo juntos se dedica por completo a tu aprendizaje.', dinero: true },
-    { i: 'reloj', t: 'Puntualidad', p: 'Cada sesión comienza y termina a la hora pactada. La tolerancia de espera es de quince minutos; pasado ese tiempo, la clase se registra como impartida.' },
-    { i: 'libro', t: 'Continuidad si faltas', p: 'Si no puedes asistir, encuentras en tu espacio el resumen de la sesión, los materiales trabajados y una guía breve para mantener el ritmo por tu cuenta.' },
-    { i: 'material', t: 'Materiales de estudio', p: 'Todos los recursos digitales están incluidos en tu plataforma. Si tu itinerario requiere un libro físico de apoyo, su adquisición corre por cuenta del estudiante.' },
-    { i: 'diploma', t: 'Certificaciones oficiales', p: 'Te acompaño en la preparación integral para el DELF, el DALF, el TCF o el TEF. La inscripción y los derechos de examen se gestionan directamente con el centro evaluador oficial.' },
-    { i: 'escudo', t: 'Privacidad y grabaciones', p: 'Algunas sesiones se graban como herramienta de repaso. El acceso es privado (tú, tu grupo si aplica, tu representante si eres menor de edad y yo) y el material nunca sale de la plataforma.' },
-    { i: 'voz', t: 'Participación activa', p: 'El francés se consolida al hablarlo. El aula es un espacio seguro para intentar, corregir y avanzar desde el primer día.' }
-  ];
+  /* Cada acuerdo dice cómo se responde (r): «acuerdo», «informado»,
+     «compromiso» o «consentimiento». La lectura guiada usa una respuesta
+     distinta para cada tipo (Miguel, 24 dic 2026: variar las frases según
+     lo que se propone). Los textos de todos se adaptan al formato, para que
+     a quien toma clases particulares no le hablen de grupo ni compañeros.
+     Los de tipo «acuerdo» y los marcados con «clave» son esenciales: si la
+     persona no está de acuerdo, la lectura guiada le ofrece conversarlo o
+     declinar las clases (Miguel, 24 dic 2026). */
+  function comunes(formato) {
+    var enGrupo = formato === 'semigrupal' || formato === 'grupal';
+    return [
+    { i: 'reserva', r: 'acuerdo', t: 'Reserva de lugar', p: enGrupo ? 'Tu lugar en el grupo queda asegurado al confirmar el calendario y realizar el pago correspondiente antes de iniciar el periodo. Así el tiempo de cada sesión se dedica por completo a aprender.' : 'Tu horario queda asegurado al confirmar el calendario y realizar el pago correspondiente antes de iniciar el periodo. Así nuestro tiempo juntos se dedica por completo a tu aprendizaje.', dinero: true },
+    { i: 'reloj', r: 'acuerdo', t: 'Puntualidad', p: 'Cada sesión comienza y termina a la hora pactada. La tolerancia de espera es de quince minutos; pasado ese tiempo, la clase se registra como impartida.' },
+    { i: 'libro', r: 'informado', t: 'Continuidad si faltas', p: 'Si no puedes asistir, encuentras en tu espacio el resumen de la sesión, los materiales trabajados y una guía breve para mantener el ritmo por tu cuenta.' },
+    { i: 'material', r: 'informado', t: 'Materiales de estudio', p: 'Todos los recursos digitales están incluidos en tu plataforma. Si tu itinerario requiere un libro físico de apoyo, su adquisición corre por tu cuenta.' },
+    { i: 'diploma', r: 'informado', t: 'Certificaciones oficiales', p: 'Te acompaño en la preparación integral para el DELF, el DALF, el TCF o el TEF. La inscripción y los derechos de examen se gestionan directamente con el centro evaluador oficial.' },
+    { i: 'escudo', r: 'informado', t: 'Privacidad y grabaciones', p: enGrupo ? 'Algunas sesiones se graban como herramienta de repaso. Solo las ven tú, tus compañeros del grupo, yo y, si eres menor de edad, tu representante; el material nunca sale de la plataforma.' : 'Algunas sesiones se graban como herramienta de repaso. Solo las vemos tú, yo y, si eres menor de edad, tu representante; el material nunca sale de la plataforma.' },
+    { i: 'voz', r: 'compromiso', clave: true, t: 'Participación activa', p: enGrupo ? 'El francés se consolida al hablarlo. Cada sesión es un espacio seguro para intentar, corregir y avanzar junto a tus compañeros desde el primer día.' : 'El francés se consolida al hablarlo. Cada sesión es un espacio seguro para intentar, corregir y avanzar desde el primer día.' }
+    ];
+  }
 
   var LUGAR = {
-    en_linea: { nombre: 'en línea', reglas: [
-      { i: 'camara', t: 'Cámara encendida toda la sesión', p: 'Ver tu articulación es indispensable para corregir la pronunciación, y tus gestos me dicen en tiempo real si un concepto quedó claro.' },
-      { i: 'audifonos', t: 'Audio y micrófono probados', p: 'Usa audífonos o parlantes para evitar el eco y prueba tu micrófono antes de conectarte: vas a tener un papel muy activo durante toda la sesión.' },
-      { i: 'portatil', t: 'Dispositivo estable y entorno tranquilo', p: 'Conéctate desde una computadora o una tableta apoyada sobre la mesa, en un lugar donde puedas hablar en voz alta con comodidad.' },
-      { i: 'conexion', t: 'Conexión y plataforma', p: 'Nos reunimos por Microsoft Teams, con el enlace fijo de tu espacio. Si un día falla tu conexión, avísame de inmediato por WhatsApp y buscamos una solución.' }
+    en_linea: { nombre: 'en línea', plural: 'en línea', rotulo: 'Cómo nos conectamos', reglas: [
+      { i: 'camara', r: 'compromiso', clave: true, t: 'Cámara encendida toda la sesión', p: 'Te comprometes a mantener la cámara encendida durante toda la sesión, o el mayor tiempo posible: ver tu articulación es indispensable para corregir la pronunciación, y tus gestos me dicen en tiempo real si un concepto quedó claro.', alerta: 'Importante: si no enciendes la cámara o no participas en la sesión, me reservo la facultad de darla por impartida sin previo aviso, porque se considera una falta de respeto al trabajo de ambos.' },
+      { i: 'audifonos', r: 'compromiso', t: 'Audio y micrófono probados', p: 'Usa audífonos o parlantes para evitar el eco y prueba tu micrófono antes de conectarte: vas a tener un papel muy activo durante toda la sesión.' },
+      { i: 'portatil', r: 'compromiso', t: 'Dispositivo estable y entorno tranquilo', p: 'Conéctate desde una computadora o una tableta apoyada sobre la mesa, en un lugar donde puedas hablar en voz alta con comodidad.' },
+      { i: 'conexion', r: 'informado', t: 'Conexión y plataforma', p: 'Nos reunimos por Microsoft Teams, con el enlace fijo de tu espacio. Si un día falla tu conexión, avísame de inmediato por WhatsApp y buscamos una solución.' }
     ] },
-    presencial: { nombre: 'presencial', reglas: [
-      { i: 'lugar', t: 'Nuestro lugar de clase', p: 'Las sesiones presenciales son en las Cabañas San Nicolás, en San Cristóbal de Las Casas: un espacio tranquilo, pensado para concentrarte y practicar.' },
-      { i: 'lluvia', t: 'Llegada y contratiempos', p: 'Llegar a la hora nos deja aprovechar la sesión completa. Si una lluvia intensa o un problema de traslado te detiene, avísame con al menos ' + AJUSTES.avisoContratiempo + ' horas y la pasamos a en línea.' },
-      { i: 'cuaderno', t: 'Tu material a la mano', p: 'Trae tu cuaderno y el material del día revisado: así la clase se dedica a practicar.' },
-      { i: 'silencio', t: 'El teléfono en silencio', p: 'Durante la sesión, el francés merece tu atención completa; al terminar tienes todo el tiempo para tus mensajes.' }
+    presencial: { nombre: 'presencial', plural: 'presenciales', rotulo: 'Dónde nos vemos', reglas: [
+      { i: 'lugar', r: 'informado', t: 'Nuestro lugar de clase', p: 'Las sesiones presenciales son en San Cristóbal de Las Casas, en un espacio tranquilo, pensado para concentrarte y practicar.' },
+      { i: 'lluvia', r: 'acuerdo', t: 'Llegada y contratiempos', p: 'Llegar a la hora nos deja aprovechar la sesión completa. Si una lluvia intensa o un problema de traslado te detiene, avísame con al menos ' + horas(AJUSTES.avisoContratiempo) + ' y la hacemos en línea.' },
+      { i: 'cuaderno', r: 'compromiso', t: 'Tu material a la mano', p: 'Trae tu cuaderno y el material del día revisado: así la clase se dedica a practicar.' },
+      { i: 'silencio', r: 'compromiso', t: 'El teléfono en silencio', p: 'Durante la sesión, el francés merece tu atención completa; al terminar tienes todo el tiempo para tus mensajes.' }
     ] },
-    hibrida: { nombre: 'híbrida', reglas: [
-      { i: 'alternar', t: 'Dos formatos, un solo plan', p: 'Acordamos qué sesiones son en línea y cuáles presenciales, y queda escrito en tu calendario.' },
-      { i: 'reloj', t: 'Cambio de formato', p: 'Para pasar una sesión de presencial a en línea, avísame con al menos ' + AJUSTES.avisoHibrida + ' horas de anticipación.' },
-      { i: 'camara', t: 'En línea, como en el aula', p: 'Cámara encendida, audífonos o parlantes, micrófono probado y buena conexión, en un lugar tranquilo.' },
-      { i: 'lugar', t: 'En presencial, a la hora', p: 'En las Cabañas San Nicolás, con tu cuaderno y el material del día revisado.' }
+    hibrida: { nombre: 'híbrida', plural: 'híbridas', rotulo: 'Dónde y cómo nos vemos', reglas: [
+      { i: 'alternar', r: 'acuerdo', t: 'Dos formatos, un solo plan', p: 'Acordamos qué sesiones son en línea y cuáles presenciales, y queda escrito en tu calendario.' },
+      { i: 'reloj', r: 'acuerdo', t: 'Cambio de formato', p: 'Para pasar una sesión de presencial a en línea, avísame con al menos ' + horas(AJUSTES.avisoHibrida) + ' de anticipación.' },
+      { i: 'camara', r: 'compromiso', clave: true, t: 'En línea, como en el aula', p: 'En tus sesiones en línea te comprometes a mantener la cámara encendida durante toda la sesión, o el mayor tiempo posible, con audífonos o parlantes, el micrófono probado y buena conexión, en un lugar tranquilo.', alerta: 'Importante: si no enciendes la cámara o no participas en la sesión, me reservo la facultad de darla por impartida sin previo aviso, porque se considera una falta de respeto al trabajo de ambos.' },
+      { i: 'lugar', r: 'compromiso', t: 'En presencial, a la hora', p: 'Tus sesiones presenciales son en San Cristóbal de Las Casas: llegas a la hora, con tu cuaderno y el material del día revisado.' }
     ] }
   };
 
   var FORMATO = {
-    particular: { nombre: 'particular', reglas: [
-      { i: 'calendario', t: 'Agenda a tu medida', p: 'Tu horario se acuerda contigo y queda escrito en tu acuerdo de aprendizaje.' },
-      { i: 'cambio', t: 'Reprogramación', p: 'Puedes reprogramar una sesión avisando con al menos ' + AJUSTES.avisoCambio + ' horas, hasta ' + veces(AJUSTES.cambiosParticular) + ' por mes y ' + vigencia + '.' },
-      { i: 'mano', t: 'Reciprocidad', p: 'Si por un imprevisto debo cancelar una clase, la reponemos sin afectar tu paquete de horas.' }
+    particular: { nombre: 'particular', plural: 'particulares', reglas: [
+      { i: 'calendario', r: 'acuerdo', t: 'Agenda a tu medida', p: 'Tu horario se acuerda contigo y queda escrito en tu acuerdo de aprendizaje.' },
+      { i: 'cambio', r: 'acuerdo', t: 'Reprogramación', p: 'Puedes reprogramar una sesión avisando con al menos ' + horas(AJUSTES.avisoCambio) + ', hasta ' + veces(AJUSTES.cambiosParticular) + ' por mes y ' + vigencia + '.' },
+      { i: 'mano', r: 'informado', t: 'Reciprocidad', p: 'Si por un imprevisto debo cancelar una clase, la reponemos sin afectar tu paquete de horas.' }
     ] },
-    semigrupal: { nombre: 'semigrupal', reglas: [
-      { i: 'grupo', t: 'De dos a cuatro personas', p: 'El horario se acuerda entre todos y queda escrito en el acuerdo compartido.' },
-      { i: 'seguir', t: 'La sesión continúa', p: 'Si alguien no puede asistir, la clase se imparte con quienes llegan, y quien faltó encuentra todo en su espacio.' },
-      { i: 'conversar', t: 'Reprogramación en grupo', p: 'Una sesión se reprograma solo por acuerdo de todo el grupo, con al menos ' + AJUSTES.avisoCambio + ' horas de aviso y hasta ' + veces(AJUSTES.cambiosSemigrupal) + ' por mes.' }
+    semigrupal: { nombre: 'semigrupal', plural: 'semigrupales', reglas: [
+      { i: 'grupo', r: 'acuerdo', t: 'De dos a cuatro personas', p: 'El horario se acuerda entre todos y queda escrito en el acuerdo compartido.' },
+      { i: 'seguir', r: 'acuerdo', t: 'La sesión continúa', p: 'Si alguien no puede asistir, la clase se imparte con quienes llegan, y quien faltó encuentra todo en su espacio.' },
+      { i: 'conversar', r: 'acuerdo', t: 'Reprogramación en grupo', p: 'Una sesión se reprograma solo por acuerdo de todo el grupo, con al menos ' + horas(AJUSTES.avisoCambio) + ' de aviso y hasta ' + veces(AJUSTES.cambiosSemigrupal) + ' por mes.' }
     ] },
-    grupal: { nombre: 'grupal', reglas: [
-      { i: 'aula', t: 'Horario del ciclo', p: 'El grupo tiene su horario fijo durante todo el ciclo, para que cada sesión avance con todos.' },
-      { i: 'seguir', t: 'Sesiones sin reprogramar', p: 'Las clases de grupo no se mueven de manera individual; se imparten en su horario con quienes asisten.' },
-      { i: 'carpeta', t: 'Nada se pierde', p: 'Si faltas, la presentación y la práctica de la sesión te esperan en tu espacio.' }
+    grupal: { nombre: 'grupal', plural: 'grupales', reglas: [
+      { i: 'aula', r: 'acuerdo', t: 'Horario del ciclo', p: 'El grupo tiene su horario fijo durante todo el ciclo, para que cada sesión avance con todos.' },
+      { i: 'seguir', r: 'acuerdo', t: 'Sesiones sin reprogramar', p: 'Las clases de grupo no se mueven de manera individual; se imparten en su horario con quienes asisten.' },
+      { i: 'carpeta', r: 'informado', t: 'Nada se pierde', p: 'Si faltas, la presentación y la práctica de la sesión te esperan en tu espacio.' }
     ] }
   };
 
@@ -106,6 +120,7 @@
     a.appendChild(icono(r.i));
     a.appendChild(nodo('h3', '', r.t));
     a.appendChild(nodo('p', '', r.p));
+    if (r.alerta) a.appendChild(nodo('p', 'alerta', r.alerta));
     return a;
   }
   function pintar(destino, lista) {
@@ -126,8 +141,10 @@
     var f = FORMATO[elegido('formato')] || FORMATO.particular;
     var l = LUGAR[elegido('lugar')] || LUGAR.en_linea;
     el('rotulo-modalidad').textContent = 'Tu modalidad · ' + f.nombre + ' · ' + l.nombre;
+    pintar('comunes', comunes(elegido('formato')));
     pintar('propias', f.reglas);
     pintar('propias-lugar', l.reglas);
+    el('subrotulo-lugar').textContent = l.rotulo;
     try { sessionStorage.setItem('mt_reglamento_modalidad', JSON.stringify({ formato: elegido('formato'), lugar: elegido('lugar') })); } catch (e) {}
   }
 
@@ -146,7 +163,6 @@
     li.appendChild(nodo('small', '', p[2]));
     ol.appendChild(li);
   });
-  pintar('comunes', COMUNES);
 
   /* Las fotos son tres anclas editoriales. Mientras Miguel no sube la suya,
      queda el marco con su veta, que también se ve terminado. */
@@ -237,6 +253,51 @@
     el('con-sesion').classList.remove('oculto');
     revisar();
   }
+
+  /* ── Para la lectura inmersiva (assets/js/reglamento-inmersivo.js) ──
+     Le da los acuerdos de la modalidad que se está leyendo y registra la
+     aceptación con el mismo botón de esta página, para que haya una sola
+     forma de dejarla guardada. */
+  window.ReglamentoIlustrado = {
+    acuerdos: function () {
+      var f = FORMATO[elegido('formato')] || FORMATO.particular;
+      var l = LUGAR[elegido('lugar')] || LUGAR.en_linea;
+      return {
+        modalidad: f.nombre + ', ' + l.nombre,
+        clases: f.plural + ' ' + l.plural,
+        grupos: [
+          { rotulo: 'En cualquier modalidad', reglas: comunes(elegido('formato')) },
+          { rotulo: 'Agenda y cambios', reglas: f.reglas },
+          { rotulo: l.rotulo, reglas: l.reglas }
+        ]
+      };
+    },
+    estado: function () {
+      return {
+        listo: !el('sin-sesion').classList.contains('oculto') || !el('con-sesion').classList.contains('oculto') || !el('hecho').classList.contains('oculto'),
+        sesion: !!perfil,
+        hecho: !el('hecho').classList.contains('oculto')
+      };
+    },
+    /* Marca las casillas que faltan y pulsa «Acepto». Responde true si quedó
+       registrado y false si la base no lo guardó. */
+    registrar: function () {
+      return new Promise(function (resolver) {
+        if (!perfil) { resolver(false); return; }
+        if (!el('hecho').classList.contains('oculto')) { resolver(true); return; }
+        ['c-reglamento', 'c-imagen'].forEach(function (id) { if (!el(id).disabled) el(id).checked = true; });
+        revisar();
+        el('msg').innerHTML = '';
+        el('btn-aceptar').click();
+        var vueltas = 0;
+        var mirar = setInterval(function () {
+          vueltas++;
+          if (!el('hecho').classList.contains('oculto')) { clearInterval(mirar); resolver(true); }
+          else if (el('msg').firstChild || vueltas > 80) { clearInterval(mirar); resolver(false); }
+        }, 150);
+      });
+    }
+  };
 
   el('c-reglamento').addEventListener('change', revisar);
   el('c-imagen').addEventListener('change', revisar);
