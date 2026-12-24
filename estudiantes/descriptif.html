@@ -94,6 +94,8 @@ const GRUPOS = [
   ['Actividades de comunicación', 'Activités langagières', ['comprension-oral','comprension-escrita','produccion-oral','produccion-escrita','interaccion-oral','interaccion-escrita','mediacion']],
   ['Competencias de la lengua', 'Compétences linguistiques', ['fonologia','gramatica','lexico','ortografia','sociolinguistica']]
 ];
+const nomDe = d => d.dominio === 'fonologia' && /prosód/.test(d.escala || '') ? 'Ritmo y entonación'
+  : d.dominio === 'fonologia' && /articulación/.test(d.escala || '') ? 'Pronunciación de los sonidos' : (DOM[d.dominio] || d.dominio);
 const ESTADO = { consolidado: 'Consolidada', adquirido: 'Alcanzada', 'en-curso': 'En desarrollo' };
 
 async function abrir() {
@@ -126,7 +128,7 @@ async function abrir() {
     const lista = ds.filter(d => doms.includes(d.dominio));
     if (!lista.length) return;
     h += '<section class="seccion"><h2>' + es + ' <small lang="fr">' + fr + '</small></h2>'
-      + lista.map(d => '<div class="comp"><h3>' + esc(DOM[d.dominio] || d.dominio) + '<small>' + esc(d.nivel + ' · ' + d.escala) + '</small></h3>'
+      + lista.map(d => '<div class="comp"><h3>' + esc(nomDe(d)) + '<small>' + esc(d.nivel + ' · ' + d.escala) + '</small></h3>'
         + '<span class="estado ' + esc(d.estado) + '">' + esc(ESTADO[d.estado] || '') + '</span>'
         + '<p>' + esc(d.es_capaz) + '</p>'
         + '<span class="ev">' + d.logros + (d.logros === 1 ? ' logro' : ' logros') + ' en ' + d.intentos + (d.intentos === 1 ? ' intento' : ' intentos')

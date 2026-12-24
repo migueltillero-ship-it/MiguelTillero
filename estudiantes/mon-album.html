@@ -36,7 +36,7 @@ if (new URLSearchParams(location.search).get('muestra') !== '1') document.write(
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;
-  background:radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) fixed;min-height:100vh}
+  background:#b9d8ca radial-gradient(ellipse 90% 70% at 50% 0%,#d6ebe0 0%,#c5e0d3 45%,#a9cfc0 100%) no-repeat;background-size:100% 100%;min-height:100vh}
 h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;font-weight:600}
 a{color:var(--em2)}
 p{margin:.5rem 0}
@@ -100,7 +100,7 @@ p{margin:.5rem 0}
 .cuenta{font-size:.78rem;color:var(--muted)}
 /* Por fecha */
 .mes{margin-top:26px}
-.mes>h3{font-size:1.6rem;color:var(--em);text-transform:capitalize;border-bottom:1px solid rgba(165,130,74,.35);padding-bottom:.3rem}
+.mes>h3{font-size:1.6rem;color:var(--em);border-bottom:1px solid rgba(165,130,74,.35);padding-bottom:.3rem}
 .dia{display:grid;grid-template-columns:120px 1fr;gap:14px;margin-top:14px}
 .dia>.f{font-family:var(--display);font-size:1.15rem;color:var(--goldink);text-align:right;padding-top:10px;line-height:1.2}
 .dia>.f small{display:block;font-family:var(--sans);font-size:.72rem;color:var(--muted)}
@@ -108,7 +108,7 @@ p{margin:.5rem 0}
 .tarjeta{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;
   background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:.2s}
 .tarjeta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,45,32,.12);border-color:rgba(165,130,74,.6)}
-.tarjeta .sello{width:44px;height:44px;font-size:1.15rem;pointer-events:none}
+.tarjeta .sello{display:grid;place-items:center;width:44px;height:44px;font-size:1.15rem;line-height:1;color:#061A13;pointer-events:none}
 .tarjeta b{display:block;font-family:var(--display);font-size:1.15rem;line-height:1.15}
 .tarjeta span{display:block;font-size:.78rem;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
@@ -176,6 +176,8 @@ dialog::backdrop{background:rgba(6,26,19,.6);backdrop-filter:blur(2px)}
   .desc{padding:14px}
   .tarjeta{grid-template-columns:40px 1fr;padding:12px}
   .tarjeta .sello{width:40px;height:40px}
+  .bloque>h3{flex-wrap:wrap;row-gap:0}
+  .nivel-fila{grid-template-columns:52px 1fr;gap:6px 14px}.nivel-fila>b{font-size:2rem}.nivel-fila .pct{grid-column:2;text-align:left;font-size:1.2rem}.nivel-fila .pct small{display:inline;margin-left:.4rem}
 }
 @media (max-width:720px){.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}.dia{grid-template-columns:1fr}.dia>.f{text-align:left;padding:0}.nivel-fila{grid-template-columns:60px 1fr}.nivel-fila .pct{grid-column:1/-1;text-align:left}}
 @media print{.pestanas,.volver,.docente,.btn{display:none!important}body{background:#fff}.hoja{box-shadow:none;border:0}}
@@ -274,9 +276,12 @@ const materialDe = l => l.origen === 'docente' ? 'En clase con Miguel'
 const icono = l => l.origen === 'voz' ? '♪' : (l.origen === 'docente' ? '★' : '✦');
 const claseSello = l => (l.conseguido ? '' : 'pendiente ') + (l.origen === 'voz' ? 'voz' : (l.origen === 'docente' ? 'clase' : ''));
 const descr = cod => D.descriptores.find(d => d.codigo === cod);
-const corto = cod => { const d = descr(cod); return d ? d.nivel + ' · ' + DOM[d.dominio][1] : cod; };
+/* Las dos escalas de fonética del MCER llevan nombre propio, para no repetir «Fonética» dos veces. */
+const domDe = d => d.dominio === 'fonologia' && /prosód/.test(d.escala) ? 'Ritmo y entonación'
+  : d.dominio === 'fonologia' && /articulación/.test(d.escala) ? 'Pronunciación de los sonidos' : DOM[d.dominio][1];
+const corto = cod => { const d = descr(cod); return d ? d.nivel + ' · ' + domDe(d) : cod; };
 function resumenIntento(l) {
-  if (l.origen === 'voz') return l.intentos > 1 ? 'Grabada ' + l.intentos + ' veces' : 'Grabada y validada por ti';
+  if (l.origen === 'voz') return l.intentos > 1 ? 'Grabada en voz alta, ' + l.intentos + ' tomas' : 'Grabada en voz alta';
   if (l.origen === 'docente') return 'Observado en clase';
   const r = l.total ? l.bien + '/' + l.total : '';
   if (!l.conseguido) return (r ? 'Mejor resultado ' + r + '. ' : '') + (Number(l.mejor || 0) >= .5 ? 'Te falta poco.' : 'Un repaso y un nuevo intento lo traerán a tu álbum.');
@@ -320,7 +325,7 @@ function vistaCompetencias() {
     h += '<section class="bloque"><h3>' + es + ' <small lang="fr">' + fr + '</small></h3><div class="paginas">';
     ds.forEach(d => {
       const s = estadoDe(d.codigo);
-      h += '<article class="desc ' + s.e + '"><div class="desc-cab"><div class="mono" aria-hidden="true">' + DOM[d.dominio][0] + '</div><div><b>' + esc(DOM[d.dominio][1]) + '</b>'
+      h += '<article class="desc ' + s.e + '"><div class="desc-cab"><div class="mono" aria-hidden="true">' + DOM[d.dominio][0] + '</div><div><b>' + esc(domDe(d)) + '</b>'
         + '<span>' + esc(d.escala) + ' · ' + d.nivel + '</span></div></div>'
         + '<span class="estado ' + s.e + '" lang="fr">' + ESTADO[s.e] + '</span>'
         + '<p>' + esc(d.yo_puedo) + '</p>'
@@ -357,7 +362,7 @@ function vistaFechas() {
   let mes = '', dia = '';
   ok.forEach(l => {
     const m = fMes(l.fecha), d = clave(l.fecha);
-    if (m !== mes) { if (mes) h += '</div></div></section>'; mes = m; dia = ''; h += '<section class="mes"><h3>' + esc(m) + '</h3>'; }
+    if (m !== mes) { if (mes) h += '</div></div></section>'; mes = m; dia = ''; h += '<section class="mes"><h3>' + esc(m.charAt(0).toUpperCase() + m.slice(1)) + '</h3>'; }
     if (d !== dia) { if (dia) h += '</div></div>'; dia = d; h += '<div class="dia"><div class="f">' + esc(fDia(l.fecha)) + (d === hoy ? '<small>hoy</small>' : '') + '</div><div class="tarjetas">'; }
     h += tarjeta(l);
   });
@@ -374,7 +379,7 @@ function vistaNiveles() {
     const cons = est.filter(e => e === 'consolidado').length;
     const p = ds.length ? Math.round(hechos / ds.length * 100) : 0;
     h += '<div class="nivel-fila"><b>' + n + '</b><div><div class="barra"><i data-w="' + p + '"></i></div><div class="det">'
-      + ds.map((d, i) => '<span class="punto ' + est[i] + '" title="' + esc(DOM[d.dominio][1] + ': ' + ESTADO[est[i]]) + '"></span>').join('') + '</div></div>'
+      + ds.map((d, i) => '<span class="punto ' + est[i] + '" title="' + esc(domDe(d) + ': ' + ESTADO[est[i]]) + '"></span>').join('') + '</div></div>'
       + '<div class="pct">' + p + ' %<small>' + hechos + ' de ' + ds.length + (cons ? ', ' + cons + ' consolidadas' : '') + '</small></div></div>';
   });
   return h + '<div class="leyenda"><span><i class="punto consolidado"></i>Consolidada</span><span><i class="punto adquirido"></i>Alcanzada</span><span><i class="punto en-curso"></i>En camino</span><span><i class="punto"></i>Por conquistar</span></div>';
@@ -398,7 +403,7 @@ function vistaDescriptivos() {
 /* ── Herramientas del docente ──────────────────────────────────────────── */
 function opcionesDescriptores(nombre, marcados) {
   return NIVELES.map(n => '<details' + (n === nivelSel ? ' open' : '') + '><summary style="cursor:pointer;font-weight:700;font-size:.8rem;margin-top:6px">' + n + '</summary><div class="marcas">'
-    + D.descriptores.filter(d => d.nivel === n).map(d => '<label><input type="checkbox" name="' + nombre + '" value="' + d.codigo + '"' + ((marcados || []).includes(d.codigo) ? ' checked' : '') + '>' + esc(DOM[d.dominio][1]) + '</label>').join('')
+    + D.descriptores.filter(d => d.nivel === n).map(d => '<label><input type="checkbox" name="' + nombre + '" value="' + d.codigo + '"' + ((marcados || []).includes(d.codigo) ? ' checked' : '') + '>' + esc(domDe(d)) + '</label>').join('')
     + '</div></details>').join('');
 }
 function panelClase() {
@@ -430,7 +435,7 @@ function sintesisBorrador(c) {
   const n = nombreAlumno();
   const ds = c.descriptores || [];
   const cons = ds.filter(d => d.estado === 'consolidado'), adq = ds.filter(d => d.estado === 'adquirido'), cur = ds.filter(d => d.estado === 'en-curso');
-  const lista = arr => arr.map(d => DOM[d.dominio][1].toLowerCase()).filter((v, i, a) => a.indexOf(v) === i);
+  const lista = arr => arr.map(d => domDe(d).toLowerCase()).filter((v, i, a) => a.indexOf(v) === i);
   const unir = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : (a[0] || '');
   const p = [];
   p.push('Entre el ' + fLarga(c.desde + 'T12:00:00') + ' y el ' + fLarga(c.hasta + 'T12:00:00') + ', ' + n + ' reunió ' + c.totales.logros + ' logros a lo largo de ' + c.totales.intentos + ' intentos de práctica. Cada uno de ellos da cuenta de su constancia y de su disposición para aprender, y es justo reconocerlo y celebrarlo.');
@@ -443,7 +448,7 @@ function tablaCalculo(c) {
   const ds = c.descriptores || [];
   if (!ds.length) return '<p class="aviso">No hay logros en ese periodo.</p>';
   return '<table class="tabla"><thead><tr><th>Competencia</th><th>Estado</th><th>Logros</th><th>Intentos</th><th>1.º / mejor</th></tr></thead><tbody>'
-    + ds.map(d => '<tr><td><b>' + d.nivel + '</b> ' + esc(DOM[d.dominio][1]) + '<br><small style="color:var(--muted)">' + esc(d.escala) + '</small></td><td><span class="estado ' + d.estado + '" lang="fr">' + ESTADO[d.estado] + '</span></td><td>' + d.logros + (d.validados ? ' (' + d.validados + ' validados)' : '') + '</td><td>' + d.intentos + '</td><td>' + (d.primera != null ? d.primera + ' % / ' + d.mejor + ' %' : '') + '</td></tr>').join('')
+    + ds.map(d => '<tr><td><b>' + d.nivel + '</b> ' + esc(domDe(d)) + '<br><small style="color:var(--muted)">' + esc(d.escala) + '</small></td><td><span class="estado ' + d.estado + '" lang="fr">' + ESTADO[d.estado] + '</span></td><td>' + d.logros + (d.validados ? ' (' + d.validados + ' validados)' : '') + '</td><td>' + d.intentos + '</td><td>' + (d.primera != null ? d.primera + ' % / ' + d.mejor + ' %' : '') + '</td></tr>').join('')
     + '</tbody></table><p class="aviso">' + c.totales.logros + ' logros y ' + c.totales.intentos + ' intentos en el periodo.</p>';
 }
 
@@ -488,7 +493,7 @@ function abrirFicha(id) {
     + (l.a_refaire ? '<dt>Miguel</dt><dd>Te pide grabarlo de nuevo</dd>' : '')
     + (l.nota ? '<dt>Nota de Miguel</dt><dd class="just">' + esc(l.nota) + '</dd>' : '')
     + '</dl>'
-    + ds.map(d => '<div class="yo"><b>' + d.nivel + ' · ' + esc(DOM[d.dominio][1]) + '.</b> ' + esc(d.yo_puedo) + '</div>').join('');
+    + ds.map(d => '<div class="yo"><b>' + d.nivel + ' · ' + esc(domDe(d)) + '.</b> ' + esc(d.yo_puedo) + '</div>').join('');
   if (D.docente) {
     h += '<div class="docente" style="margin-top:14px"><h3 style="font-size:1.15rem">Para Miguel</h3>'
       + (l.historial && l.historial.length ? '<table class="tabla"><thead><tr><th>Intento</th><th>Fecha</th><th>Resultado</th></tr></thead><tbody>'
