@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08180F">
+<title>Mi voz para la carta · Grabación privada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===========================================================================
+   MI VOZ PARA LA CARTA · página privada de grabación (solo para Miguel)
+   ---------------------------------------------------------------------------
+   Miguel lee la carta de Navidad para la profesora Raquel estrofa por
+   estrofa: graba, se escucha, repite cuantas veces quiera y valida. Las
+   tomas se guardan solo en este teléfono o computadora (IndexedDB), nunca
+   en un servidor. Al final las descarga en un .zip y se las envía a Claude,
+   que limpia el sonido y monta la lectura sobre la carta.
+   Siempre se puede volver atrás: botón Anterior, mapa de estrofas y
+   teclas ← →. El texto de las estrofas se copia de cartes/pour-raquel.html.
+   =========================================================================== */
+:root{
+  --velours:#0B2219; --nuit:#06130D;
+  --coton:#F3ECDF; --coton-2:#E2D8C6;
+  --encre:#1F2B40; --encre-douce:#47536A;
+  --or:#C9A96E; --or-clair:#F1DFAE; --or-fonce:#8C6A30;
+  --rouge:#B23A48; --vert:#7FC8A0;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --caps:'Cormorant SC','Cormorant Garamond',Georgia,serif;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--nuit);-webkit-text-size-adjust:100%}
+body{min-height:100svh;color:var(--coton);font-family:var(--sans);
+  background:radial-gradient(120% 80% at 50% 0%,#123526 0%,var(--velours) 45%,var(--nuit) 100%) fixed;
+  -webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:8px}
+.cadre{max-width:680px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom))}
+.ecran{display:none}
+.ecran.actif{display:block;animation:monte .5s ease}
+@keyframes monte{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* encabezado */
+.marque{font-family:var(--caps);letter-spacing:.32em;font-size:12px;color:var(--or);text-align:center;text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,8.5vw,48px);line-height:1.08;text-align:center;margin:14px 0 6px;
+  background:linear-gradient(100deg,var(--or-fonce),var(--or-clair) 45%,var(--or) 70%,var(--or-fonce));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sous{font-family:var(--serif);font-style:italic;font-size:15px;color:#cfc6b4;text-align:center;margin-bottom:26px}
+
+/* tarjetas de texto */
+.feuille{background:var(--coton);color:var(--encre);border-radius:6px;padding:26px 24px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.feuille h2{font-family:var(--serif);font-weight:600;font-size:22px;margin-bottom:12px;color:var(--encre)}
+.feuille p,.feuille li{font-size:15px;line-height:1.6;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.feuille ol{padding-left:20px;margin:6px 0 4px}
+.feuille li{margin:6px 0}
+.feuille li b{color:#6b4a1c}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:999px;
+  font-weight:600;font-size:15px;border:1px solid rgba(201,169,110,.55);background:rgba(6,19,13,.45);color:var(--coton);transition:background .2s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.or{background:linear-gradient(180deg,#d9bd83,#b38f4f);color:#21180a;border-color:transparent}
+.btn.plein{width:100%}
+.rangee{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+
+/* medidor */
+.niveau{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:14px 0 6px}
+.niveau i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vert),var(--or-clair),var(--rouge));transition:width .06s linear}
+.etat{font-size:13px;color:#cfc6b4;text-align:center;min-height:1.4em}
+
+/* pantalla de estrofa */
+.barre{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.barre .compte{font-family:var(--caps);letter-spacing:.18em;font-size:13px;color:var(--or)}
+.mini{font-size:13px;font-weight:600;color:var(--or);border:1px solid rgba(201,169,110,.4);border-radius:99px;padding:7px 14px}
+.progres{height:3px;background:rgba(255,255,255,.08);border-radius:3px;margin-bottom:18px;overflow:hidden}
+.progres i{display:block;height:100%;width:0;background:var(--or);transition:width .4s}
+.strophe{font-family:var(--serif);font-size:clamp(20px,5.3vw,25px);line-height:1.55;color:var(--encre);text-align:left}
+.strophe .v{display:block;padding-left:1.1em;text-indent:-1.1em}
+.strophe .salut,.strophe .cierre{font-style:italic;color:var(--encre-douce)}
+.strophe .salut{margin-bottom:.5em}.strophe .cierre{margin-top:.6em}
+.consigne{font-size:13px;color:var(--encre-douce);border-top:1px solid #d8ccb5;margin-top:18px;padding-top:12px;text-align:justify}
+.studio{margin-top:20px;text-align:center}
+.micro{width:84px;height:84px;border-radius:50%;display:inline-grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d4566a,#8f1f2f);
+  box-shadow:0 0 0 6px rgba(178,58,72,.18),0 12px 30px rgba(0,0,0,.4);color:#fff;transition:transform .15s}
+.micro svg{width:34px;height:34px}
+.micro.rec{animation:pulse 1.3s ease-in-out infinite}
+.micro.rec .ic-mic{display:none}.micro .ic-stop{display:none}.micro.rec .ic-stop{display:block}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px rgba(178,58,72,.25),0 12px 30px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 16px rgba(178,58,72,.05),0 12px 30px rgba(0,0,0,.4)}}
+.chrono{font-variant-numeric:tabular-nums;font-size:14px;color:#cfc6b4;margin-top:10px}
+.prise{display:none;margin-top:16px}
+.prise.voir{display:block}
+.prise audio{width:100%;margin-bottom:6px}
+.valide{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--vert);margin-top:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.nav .btn{flex:1}
+
+/* mapa de estrofas */
+.carte{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:10px;margin-top:8px}
+.carte button{height:52px;border-radius:12px;border:1px solid rgba(201,169,110,.35);font-weight:600;font-size:15px;background:rgba(255,255,255,.03)}
+.carte button.ok{background:rgba(127,200,160,.18);border-color:var(--vert);color:#d8f3e4}
+.carte button.ici{outline:2px solid var(--or-clair);outline-offset:2px}
+.legende{font-size:13px;color:#cfc6b4;margin-top:14px;text-align:center}
+
+/* final */
+.bravo{text-align:center;font-family:var(--serif);font-size:clamp(26px,7vw,34px);color:var(--or-clair);margin:8px 0 10px}
+.resume{text-align:center;color:#cfc6b4;font-size:15px;margin-bottom:18px}
+.aviso{font-size:13px;color:#cfc6b4;text-align:center;margin-top:16px;line-height:1.55}
+</style>
+</head>
+<body>
+<main class="cadre">
+
+  <!-- 1 · Bienvenida y consejos -->
+  <section class="ecran actif" id="e-intro" aria-labelledby="t-intro">
+    <p class="marque">Joyeux Noël · Pour Madame Raquel</p>
+    <h1 id="t-intro">Mi voz para la carta</h1>
+    <p class="sous">Página privada de grabación, estrofa por estrofa</p>
+    <div class="feuille">
+      <h2>Antes de empezar</h2>
+      <ol>
+        <li><b>Un lugar blando:</b> una habitación con cama, cortinas o ropa colgada, nunca el baño ni un cuarto vacío.</li>
+        <li><b>El teléfono a un palmo:</b> un poco de lado de la boca, para que las «p» no golpeen el micrófono.</li>
+        <li><b>Más lento de lo natural:</b> al escucharte siempre suena más rápido de lo que leíste.</li>
+        <li><b>Respira al final de cada verso</b> y haz una pausa leve en la mitad, donde el alejandrino descansa.</li>
+        <li><b>Dos segundos de silencio</b> antes de empezar y al terminar cada estrofa.</li>
+        <li><b>Si te equivocas, no cortes:</b> vuelve a grabar la estrofa entera, cuantas veces quieras.</li>
+      </ol>
+      <p style="margin-top:12px">Tus grabaciones se guardan solo en este dispositivo. Al final las descargas en un archivo y me las envías en la tarea de la carta: yo limpio el sonido y hago que cada verso aparezca en el papel cuando tú lo dices.</p>
+    </div>
+    <div class="niveau" aria-hidden="true"><i id="niv-test"></i></div>
+    <p class="etat" id="etat-test"></p>
+    <div class="rangee">
+      <button class="btn" id="b-test" type="button">Probar el micrófono</button>
+      <button class="btn or" id="b-commencer" type="button">Empezar a grabar</button>
+    </div>
+  </section>
+
+  <!-- 2 · Una estrofa -->
+  <section class="ecran" id="e-strophe" aria-live="polite">
+    <div class="barre">
+      <span class="compte" id="compte"></span>
+      <button class="mini" id="b-carte" type="button">Ver todas</button>
+    </div>
+    <div class="progres"><i id="prog"></i></div>
+    <div class="feuille">
+      <div class="strophe" id="texte"></div>
+      <p class="consigne">Respira al final de cada verso. Graba la estrofa completa de una vez.</p>
+    </div>
+    <div class="studio">
+      <button class="micro" id="b-micro" type="button" aria-label="Grabar esta estrofa">
+        <svg class="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <svg class="ic-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+      </button>
+      <div class="niveau" aria-hidden="true"><i id="niv"></i></div>
+      <p class="chrono" id="chrono">Toca el micrófono para grabar</p>
+      <div class="prise" id="prise">
+        <audio id="lecteur" controls preload="auto"></audio>
+        <div class="rangee" style="margin-top:8px">
+          <button class="btn" id="b-refaire" type="button">Grabar de nuevo</button>
+          <button class="btn or" id="b-valider" type="button">Me gusta, siguiente</button>
+        </div>
+        <span class="valide" id="marque-ok" hidden>✓ Toma guardada</span>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="b-prec" type="button">‹ Anterior</button>
+      <button class="btn" id="b-suiv" type="button">Siguiente ›</button>
+    </div>
+  </section>
+
+  <!-- 3 · Mapa de estrofas -->
+  <section class="ecran" id="e-carte" aria-labelledby="t-carte">
+    <p class="marque">Mi voz para la carta</p>
+    <h1 id="t-carte" style="font-size:34px">Todas las estrofas</h1>
+    <div class="carte" id="grille"></div>
+    <p class="legende">En verde, las que ya tienen toma. Toca cualquiera para ir a ella.</p>
+    <div class="rangee">
+      <button class="btn" id="b-retour" type="button">‹ Volver a la estrofa</button>
+      <button class="btn or" id="b-fin" type="button">Terminar y descargar</button>
+    </div>
+  </section>
+
+  <!-- 4 · Final -->
+  <section class="ecran" id="e-fin" aria-labelledby="t-fin">
+    <p class="marque">Mi voz para la carta</p>
+    <p class="bravo" id="t-fin">Bravo, Miguel</p>
+    <p class="resume" id="resume"></p>
+    <div class="rangee" style="flex-direction:column;align-items:stretch">
+      <button class="btn or plein" id="b-zip" type="button">Descargar mis grabaciones (.zip)</button>
+      <button class="btn plein" id="b-partager" type="button" hidden>Compartir el archivo</button>
+      <button class="btn plein" id="b-tout" type="button">Escuchar toda la lectura</button>
+      <button class="btn plein" id="b-revoir" type="button">‹ Volver a las estrofas</button>
+    </div>
+    <audio id="lecteur-tout" hidden></audio>
+    <p class="aviso">Envíame el archivo en la tarea «Carta de Navidad para la profesora Raquel». Las tomas siguen guardadas en este dispositivo: puedes volver y cambiar cualquiera.</p>
+  </section>
+
+</main>
+<script>
+(function(){
+'use strict';
+var STROPHES = [{"v": ["Décembre a suspendu ses lanternes de fête ;", "la veille de Noël me fait signe et m’arrête ;", "il est une clarté que rien n’a pu ternir :", "c’est elle qui m’éclaire et qui me fait tenir."], "salut": "Chère Professeure,"}, {"v": ["Cette clarté, Madame, elle a nom et visage :", "c’est la vôtre, et les ans m’en ont appris l’usage ;", "il m’a fallu des ans pour comprendre mon sort,", "et je sais, à présent, que vous fûtes mon or."]}, {"v": ["Vous présidiez alors cette maison savante ;", "j’y entrai, plein d’élan, et la tête ignorante ;", "j’avais dix-sept printemps, j’étais le plus petit,", "et c’est vous qui régliez mes jours et mes écrits."]}, {"v": ["Nul n’avait, avant vous, parié sur ma chance ;", "vous, vous m’avez offert la première alliance ;", "vous avez, la première, accordé votre foi,", "ma fortune est venue de ce seul premier choix."]}, {"v": ["Ce ne fut pas l’emploi, ni le simple salaire :", "ce fut tout un métier, une école sévère ;", "l’art de peser les mots, de reprendre sans bruit,", "de corriger le jour sans assombrir la nuit."]}, {"v": ["Vous m’avez dit un jour, de votre voix tranquille,", "la phrase que j’ai mise au rang des inutiles :", "que la pédagogie est tout l’art de répéter ;", "et j’ai cru, ce jour-là, qu’il fallait m’insurger."]}, {"v": ["Je n’entendais que l’ombre et la besogne vaine,", "le pas qui recommence et la lourdeur humaine ;", "je n’ai pas su l’entendre, en mon jeune regard,", "et j’ignorais encor le petit mot : c’est l’art."]}, {"v": ["Car l’art, c’est de chercher la clarté sous les ombres,", "c’est voir ce qui s’allume au fond des âmes sombres ;", "c’est hausser le meilleur au-delà de l’erreur,", "c’est tailler la leçon à la taille du cœur."]}, {"v": ["Sous la poussière noire, il vous plut de descendre,", "et de voir un éclat là où tout semblait cendre ;", "vous avez tant frotté, tant repris chaque fois,", "et ce charbon obscur, vous le saviez : c’est moi."]}, {"v": ["Vous donniez sans compter, sans relâche et sans trêve,", "votre temps, votre voix, vos forces et vos rêves ;", "et rien ne comptait plus que de me voir grandir,", "me savoir plus solide, et jamais défaillir."]}, {"v": ["Vous avez pris pour moi le poids de vingt batailles,", "et tenu, contre tous, le haut de mes murailles ;", "aux heures où le monde avait le verbe dur,", "vous m’avez fait rempart, et votre bras fut sûr."]}, {"v": ["Je revois les Pepsi, nos chers électrolytes,", "nos veilles, nos travaux, et nos joies inédites ;", "les longs après-midi passés à travailler,", "et le jour se levait sans nous voir sommeiller."]}, {"v": ["Et les soirs où, bien tard, nous quittions notre table,", "vous me raccompagniez si loin, infatigable ;", "l’avenue Panteón n’était pas un jardin,", "et vous rentriez seule, et sans peur, au matin."]}, {"v": ["J’ouvrais votre portière, et c’était ma manière", "de dire, sans savoir, une sorte de prière ;", "j’étais gauche, ignorant, et je ne savais pas", "nommer ce que je sens et que je dis tout bas."]}, {"v": ["Vous m’avez transmis plus qu’un savoir : une oreille,", "un regard, une main, une voix sans pareille ;", "la mesure et le ton, la syntaxe et le soin,", "et le goût du mot juste, et cherché de si loin."]}, {"v": ["Si ma langue aujourd’hui se tient droite et fidèle,", "si l’on la trouve claire et si l’on la dit belle,", "le mérite est à vous, et chacun le sait bien :", "ce français vient de vous, et je n’y suis pour rien."]}, {"v": ["Mais plus que la science et plus que la sagesse,", "c’est l’être que j’ai vu : sa force et sa tendresse,", "son courage tranquille, et ses combats sans voix,", "sa parole tenue, et sa très haute foi."]}, {"v": ["Vous ne m’avez jamais prêché que par l’exemple :", "les conseils passent vite, et les actes sont amples ;", "car montrer, disiez-vous, vaut mieux que de parler,", "et prouver, c’est agir, et non pas raconter."]}, {"v": ["Chacun donne, en ce monde, à hauteur de courage ;", "vous, vous m’avez donné le meilleur en partage ;", "le plus clair de vos jours, le plus fort de vos soins,", "et jamais, une fois, vous n’en avez fait moins."]}, {"v": ["Je mesure à présent le poids du sacrifice,", "tout ce que vous coûtait d’être ainsi ma complice ;", "ce qu’il vous en coûta de temps et de sommeil,", "je l’ignorais alors ; je le vois au soleil."]}, {"v": ["Je songe quelquefois à ce qu’aurait pu être", "ma route, sans vos pas, sans vous, sans vous connaître ;", "elle eût pris, à coup sûr, un tout autre chemin ;", "et c’est vous qui tenez la clé de mon destin."]}, {"v": ["Vous ne le savez pas, et je vous le confie :", "dans ce métier, c’est vous ma mère et ma patrie ;", "vous êtes l’eau du puits où je bois chaque jour,", "et l’exemple vivant que je suis à mon tour."]}, {"v": ["Vous avez dans mon cœur la place d’une flamme,", "que ni le temps ni rien n’arrache de mon âme ;", "il n’est pas un matin, il n’est pas un seul soir,", "où je ne pense à vous : chacun peut le savoir."]}, {"v": ["Ne dites pas : c’était. Cela dure et demeure ;", "ce lien tient sans faiblir, et grandit d’heure en heure ;", "il a passé les mers, les silences, les ans,", "et le voici, intact, et chaud comme un printemps."]}, {"v": ["Des tulipes, ici, veillent sur l’écriture :", "ce ne sont pas les fleurs d’une saison qui dure ;", "elles dorment l’hiver et renaissent en mai :", "ainsi de vos leçons, qui ne meurent jamais."]}, {"v": ["Pardonnez si l’encre tremble un peu sur la page :", "il est des souvenirs qui forcent le passage ;", "j’écris, et je vous vois, et mes yeux sont mouillés :", "ce sont des pleurs heureux, qu’il ne faut pas cacher."]}, {"v": ["Vous m’avez fait aimer Mireille et son étoile,", "la première qui monte et qui lève le voile ;", "et ce mot que toujours vous gardiez avec vous,", "votre « à ce même instant », qui m’est resté si doux."]}, {"v": ["Et ce soir, s’il vous plaît, cherchez-la, la première,", "celle qui lèvera sa flamme singulière ;", "je la regarderai, moi aussi, du Chiapas,", "et nous serons ensemble, à ce même instant-là."]}, {"v": ["Que ces fêtes vous soient et douces et sereines,", "que l’an qui vient vous garde en santé, loin des peines ;", "qu’il vous donne la paix, et des jours clairs et beaux,", "et la joie de savoir ce que valent vos mots."]}, {"v": ["Joyeux Noël, Madame, et que l’an qui s’avance", "vous comble de santé, de joie et d’abondance !"]}];
+var CIERRE = "Bien affectueusement, toujours, Miguel";
+var N = STROPHES.length;
+function $(id){ return document.getElementById(id); }
+
+/* ── Almacén local (IndexedDB) ── */
+var db = null;
+function ouvrirDB(){
+  return new Promise(function(res){
+    if (!window.indexedDB){ res(null); return; }
+    var r = indexedDB.open('voix-raquel', 1);
+    r.onupgradeneeded = function(){ r.result.createObjectStore('prises'); };
+    r.onsuccess = function(){ db = r.result; res(db); };
+    r.onerror = function(){ res(null); };
+  });
+}
+var memoire = {};
+function lire(i){
+  if (!db) return Promise.resolve(memoire[i] || null);
+  return new Promise(function(res){
+    var t = db.transaction('prises').objectStore('prises').get(i);
+    t.onsuccess = function(){ res(t.result || null); }; t.onerror = function(){ res(null); };
+  });
+}
+function ecrire(i, v){
+  memoire[i] = v;
+  if (!db) return Promise.resolve();
+  return new Promise(function(res){
+    var tx = db.transaction('prises', 'readwrite'); tx.objectStore('prises').put(v, i);
+    tx.oncomplete = res; tx.onerror = res;
+  });
+}
+var faites = {};
+function charger(){
+  var p = [];
+  for (var i = 0; i < N; i++) (function(i){ p.push(lire(i).then(function(v){ if (v && v.ok) faites[i] = true; })); })(i);
+  return Promise.all(p);
+}
+
+/* ── Micrófono ── */
+var flux = null, ctx = null, analyseur = null, boucle = 0;
+function micro(){
+  if (flux) return Promise.resolve(flux);
+  if (!navigator.mediaDevices || !window.MediaRecorder) return Promise.reject(new Error('nomedia'));
+  return navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:false, noiseSuppression:false, autoGainControl:true, channelCount:1 } })
+    .then(function(f){
+      flux = f;
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      analyseur = ctx.createAnalyser(); analyseur.fftSize = 1024;
+      ctx.createMediaStreamSource(f).connect(analyseur);
+      return f;
+    });
+}
+function mesurer(barre){
+  cancelAnimationFrame(boucle);
+  var data = new Uint8Array(analyseur.fftSize);
+  (function pas(){
+    analyseur.getByteTimeDomainData(data);
+    var m = 0; for (var k = 0; k < data.length; k++){ var x = Math.abs(data[k] - 128); if (x > m) m = x; }
+    barre.style.width = Math.min(100, m / 128 * 160) + '%';
+    boucle = requestAnimationFrame(pas);
+  })();
+}
+function arreterMesure(barre){ cancelAnimationFrame(boucle); if (barre) barre.style.width = '0'; }
+function erreurMicro(e, ou){
+  ou.textContent = (e && e.message === 'nomedia')
+    ? 'Este navegador no permite grabar. Ábrela en Chrome.'
+    : 'Necesito permiso para el micrófono. Tócalo en la barra de dirección y elige Permitir.';
+}
+function tipo(){
+  var c = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
+  for (var k = 0; k < c.length; k++) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c[k])) return c[k];
+  return '';
+}
+function ext(t){ return /mp4/.test(t) ? 'm4a' : /ogg/.test(t) ? 'ogg' : 'webm'; }
+
+/* Pantalla encendida mientras graba */
+var verrou = null;
+function garderEcran(){ try { if (navigator.wakeLock && !verrou) navigator.wakeLock.request('screen').then(function(v){ verrou = v; v.addEventListener('release', function(){ verrou = null; }); }); } catch(e){} }
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && $('e-strophe').classList.contains('actif')) garderEcran(); });
+
+/* ── Navegación entre pantallas ── */
+function montrer(id){
+  ['e-intro', 'e-strophe', 'e-carte', 'e-fin'].forEach(function(e){ $(e).classList.toggle('actif', e === id); });
+  window.scrollTo(0, 0);
+}
+
+/* Prueba del micrófono */
+var enTest = false;
+$('b-test').addEventListener('click', function(){
+  if (enTest){ enTest = false; arreterMesure($('niv-test')); $('b-test').textContent = 'Probar el micrófono'; $('etat-test').textContent = ''; return; }
+  micro().then(function(){
+    if (ctx.state === 'suspended') ctx.resume();
+    enTest = true; mesurer($('niv-test'));
+    $('b-test').textContent = 'Terminar la prueba';
+    $('etat-test').textContent = 'Habla como vas a leer: la barra debe llegar más o menos a la mitad.';
+  }).catch(function(e){ erreurMicro(e, $('etat-test')); });
+});
+$('b-commencer').addEventListener('click', function(){
+  enTest = false; arreterMesure($('niv-test')); $('b-test').textContent = 'Probar el micrófono';
+  garderEcran();
+  var premiere = 0; for (var i = 0; i < N; i++){ if (!faites[i]){ premiere = i; break; } if (i === N - 1) premiere = 0; }
+  aller(premiere);
+});
+
+/* ── Una estrofa ── */
+var ici = 0, rec = null, morceaux = [], debut = 0, minuterie = 0, urlPrise = null, priseEnCours = null;
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+function aller(i){
+  if (rec) return;
+  ici = Math.max(0, Math.min(N - 1, i));
+  var s = STROPHES[ici], h = '';
+  if (s.salut) h += '<span class="v salut">' + esc(s.salut) + '</span>';
+  s.v.forEach(function(v){ h += '<span class="v">' + esc(v) + '</span>'; });
+  if (ici === N - 1) h += '<span class="v cierre">' + esc(CIERRE) + '</span>';
+  $('texte').innerHTML = h;
+  $('compte').textContent = 'Estrofa ' + (ici + 1) + ' de ' + N;
+  $('prog').style.width = (Object.keys(faites).length / N * 100) + '%';
+  $('b-prec').disabled = ici === 0;
+  $('b-suiv').textContent = ici === N - 1 ? 'Terminar ›' : 'Siguiente ›';
+  $('chrono').textContent = 'Toca el micrófono para grabar';
+  $('prise').classList.remove('voir'); $('marque-ok').hidden = true; priseEnCours = null;
+  montrer('e-strophe');
+  lire(ici).then(function(v){
+    if (!v || !v.blob) return;
+    priseEnCours = v; afficherPrise(v.blob);
+    $('marque-ok').hidden = !v.ok;
+    $('chrono').textContent = v.ok ? 'Ya tienes una toma guardada. Puedes escucharla o grabar otra.' : 'Escucha tu toma';
+  });
+}
+function afficherPrise(blob){
+  if (urlPrise) URL.revokeObjectURL(urlPrise);
+  urlPrise = URL.createObjectURL(blob);
+  $('lecteur').src = urlPrise;
+  $('prise').classList.add('voir');
+}
+function demarrer(){
+  micro().then(function(f){
+    if (ctx.state === 'suspended') ctx.resume();
+    garderEcran();
+    $('lecteur').pause();
+    var t = tipo();
+    rec = t ? new MediaRecorder(f, { mimeType:t, audioBitsPerSecond:128000 }) : new MediaRecorder(f);
+    morceaux = [];
+    rec.ondataavailable = function(e){ if (e.data && e.data.size) morceaux.push(e.data); };
+    rec.onstop = function(){
+      var type = rec.mimeType || t || 'audio/webm';
+      var blob = new Blob(morceaux, { type:type });
+      var duree = Math.round((Date.now() - debut) / 100) / 10;
+      rec = null;
+      priseEnCours = { blob:blob, type:type, duree:duree, ok:false, quand:Date.now() };
+      ecrire(ici, priseEnCours);
+      afficherPrise(blob);
+      $('marque-ok').hidden = true;
+      $('chrono').textContent = 'Escúchate. Si te gusta, pasa a la siguiente.';
+      verrouillerNav(false);
+    };
+    rec.start(1000);
+    debut = Date.now();
+    $('b-micro').classList.add('rec'); $('b-micro').setAttribute('aria-label', 'Detener la grabación');
+    $('prise').classList.remove('voir');
+    verrouillerNav(true);
+    mesurer($('niv'));
+    clearInterval(minuterie);
+    minuterie = setInterval(function(){
+      var s = Math.floor((Date.now() - debut) / 1000);
+      $('chrono').textContent = (s < 2 ? 'Respira… ' : 'Grabando ') + Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    }, 250);
+  }).catch(function(e){ erreurMicro(e, $('chrono')); });
+}
+function arreter(){
+  if (!rec) return;
+  clearInterval(minuterie); arreterMesure($('niv'));
+  $('b-micro').classList.remove('rec'); $('b-micro').setAttribute('aria-label', 'Grabar esta estrofa');
+  rec.stop();
+}
+function verrouillerNav(oui){ ['b-prec', 'b-suiv', 'b-carte'].forEach(function(id){ $(id).disabled = oui || (id === 'b-prec' && ici === 0); }); }
+$('b-micro').addEventListener('click', function(){ rec ? arreter() : demarrer(); });
+$('b-refaire').addEventListener('click', function(){ demarrer(); });
+$('b-valider').addEventListener('click', function(){
+  if (!priseEnCours) return;
+  priseEnCours.ok = true; faites[ici] = true;
+  ecrire(ici, priseEnCours).then(function(){
+    $('marque-ok').hidden = false;
+    if (ici < N - 1) setTimeout(function(){ aller(ici + 1); }, 450); else fin();
+  });
+});
+$('b-prec').addEventListener('click', function(){ aller(ici - 1); });
+$('b-suiv').addEventListener('click', function(){ if (ici === N - 1) fin(); else aller(ici + 1); });
+document.addEventListener('keydown', function(e){
+  if (!$('e-strophe').classList.contains('actif') || rec) return;
+  if (e.key === 'ArrowLeft') aller(ici - 1);
+  if (e.key === 'ArrowRight') aller(ici + 1);
+});
+
+/* ── Mapa ── */
+function carte(){
+  var g = $('grille'); g.innerHTML = '';
+  for (var i = 0; i < N; i++) (function(i){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+    b.setAttribute('aria-label', 'Estrofa ' + (i + 1) + (faites[i] ? ', grabada' : ''));
+    if (faites[i]) b.className = 'ok';
+    if (i === ici) b.classList.add('ici');
+    b.addEventListener('click', function(){ aller(i); });
+    g.appendChild(b);
+  })(i);
+  montrer('e-carte');
+}
+$('b-carte').addEventListener('click', carte);
+$('b-retour').addEventListener('click', function(){ aller(ici); });
+$('b-fin').addEventListener('click', fin);
+$('b-revoir').addEventListener('click', carte);
+
+/* ── Final ── */
+function fin(){
+  var n = Object.keys(faites).length;
+  $('resume').textContent = n === N
+    ? 'Las ' + N + ' estrofas tienen su toma. La carta ya tiene tu voz.'
+    : n + ' de ' + N + ' estrofas grabadas. Puedes descargar lo que llevas o volver a completar.';
+  $('b-partager').hidden = !(navigator.canShare && window.File);
+  montrer('e-fin');
+}
+
+/* ZIP sin compresión, armado aquí mismo */
+var CRC = (function(){ var t = []; for (var n = 0; n < 256; n++){ var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u){ var c = 0xFFFFFFFF; for (var i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zip(fichiers){
+  var enc = new TextEncoder(), parts = [], central = [], off = 0;
+  fichiers.forEach(function(f){
+    var nom = enc.encode(f.nom), d = f.data, crc = crc32(d);
+    var h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, nom.length, true);
+    parts.push(h.buffer, nom, d);
+    var c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, nom.length, true); c.setUint32(42, off, true);
+    central.push(c.buffer, nom);
+    off += 30 + nom.length + d.length;
+  });
+  var taille = central.reduce(function(s, x){ return s + (x.byteLength || x.length); }, 0);
+  var e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, fichiers.length, true); e.setUint16(10, fichiers.length, true);
+  e.setUint32(12, taille, true); e.setUint32(16, off, true);
+  return new Blob(parts.concat(central, [e.buffer]), { type:'application/zip' });
+}
+function preparerZip(){
+  var lots = [];
+  for (var i = 0; i < N; i++) lots.push(lire(i));
+  return Promise.all(lots).then(function(prises){
+    var p = [];
+    prises.forEach(function(v, i){
+      if (!v || !v.blob || !v.ok) return;
+      p.push(v.blob.arrayBuffer().then(function(b){ return { nom:'estrofa-' + ('0' + (i + 1)).slice(-2) + '.' + ext(v.type || v.blob.type), data:new Uint8Array(b) }; }));
+    });
+    return Promise.all(p);
+  }).then(function(f){ return f.length ? zip(f) : null; });
+}
+$('b-zip').addEventListener('click', function(){
+  var b = this; b.disabled = true; b.textContent = 'Preparando…';
+  preparerZip().then(function(z){
+    b.disabled = false; b.textContent = 'Descargar mis grabaciones (.zip)';
+    if (!z){ $('resume').textContent = 'Todavía no hay tomas guardadas. Graba al menos una estrofa.'; return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(z); a.download = 'mi-voz-carta-raquel.zip';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  });
+});
+$('b-partager').addEventListener('click', function(){
+  preparerZip().then(function(z){
+    if (!z) return;
+    var f = new File([z], 'mi-voz-carta-raquel.zip', { type:'application/zip' });
+    if (navigator.canShare && navigator.canShare({ files:[f] })) navigator.share({ files:[f], title:'Mi voz para la carta' }).catch(function(){});
+    else $('b-zip').click();
+  });
+});
+/* Escuchar toda la lectura seguida */
+var fileTout = [], lecteurTout = $('lecteur-tout');
+$('b-tout').addEventListener('click', function(){
+  if (!lecteurTout.paused){ lecteurTout.pause(); fileTout = []; this.textContent = 'Escuchar toda la lectura'; return; }
+  var b = this, lots = []; for (var i = 0; i < N; i++) lots.push(lire(i));
+  Promise.all(lots).then(function(prises){
+    fileTout = prises.filter(function(v){ return v && v.ok && v.blob; }).map(function(v){ return v.blob; });
+    if (!fileTout.length) return;
+    b.textContent = 'Detener la lectura';
+    suivant();
+  });
+  function suivant(){
+    var x = fileTout.shift();
+    if (!x){ b.textContent = 'Escuchar toda la lectura'; return; }
+    lecteurTout.src = URL.createObjectURL(x); lecteurTout.onended = suivant; lecteurTout.play();
+  }
+});
+
+ouvrirDB().then(charger).then(function(){
+  var n = Object.keys(faites).length;
+  if (n) $('b-commencer').textContent = n === N ? 'Revisar mis estrofas' : 'Seguir grabando (' + n + ' de ' + N + ')';
+});
+})();
+</script>
+</body>
+</html>
