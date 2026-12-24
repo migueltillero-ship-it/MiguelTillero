@@ -70,7 +70,7 @@
       { i: 'conexion', r: 'informado', t: 'Conexión y plataforma', p: 'Nos reunimos por Microsoft Teams, con el enlace fijo de tu espacio. Si un día falla tu conexión, avísame de inmediato por WhatsApp y buscamos una solución.' }
     ] },
     presencial: { nombre: 'presencial', plural: 'presenciales', rotulo: 'Dónde nos vemos', reglas: [
-      { i: 'lugar', r: 'informado', t: 'Nuestro lugar de clase', p: 'Las sesiones presenciales son en las Cabañas San Nicolás, en San Cristóbal de Las Casas: un espacio tranquilo, pensado para concentrarte y practicar.' },
+      { i: 'lugar', r: 'informado', t: 'Nuestro lugar de clase', p: 'Las sesiones presenciales son en San Cristóbal de Las Casas, en un espacio tranquilo, pensado para concentrarte y practicar.' },
       { i: 'lluvia', r: 'acuerdo', t: 'Llegada y contratiempos', p: 'Llegar a la hora nos deja aprovechar la sesión completa. Si una lluvia intensa o un problema de traslado te detiene, avísame con al menos ' + horas(AJUSTES.avisoContratiempo) + ' y la hacemos en línea.' },
       { i: 'cuaderno', r: 'compromiso', t: 'Tu material a la mano', p: 'Trae tu cuaderno y el material del día revisado: así la clase se dedica a practicar.' },
       { i: 'silencio', r: 'compromiso', t: 'El teléfono en silencio', p: 'Durante la sesión, el francés merece tu atención completa; al terminar tienes todo el tiempo para tus mensajes.' }
@@ -79,7 +79,7 @@
       { i: 'alternar', r: 'acuerdo', t: 'Dos formatos, un solo plan', p: 'Acordamos qué sesiones son en línea y cuáles presenciales, y queda escrito en tu calendario.' },
       { i: 'reloj', r: 'acuerdo', t: 'Cambio de formato', p: 'Para pasar una sesión de presencial a en línea, avísame con al menos ' + horas(AJUSTES.avisoHibrida) + ' de anticipación.' },
       { i: 'camara', r: 'compromiso', clave: true, t: 'En línea, como en el aula', p: 'En tus sesiones en línea te comprometes a mantener la cámara encendida durante toda la sesión, o el mayor tiempo posible, con audífonos o parlantes, el micrófono probado y buena conexión, en un lugar tranquilo.', alerta: 'Importante: si no enciendes la cámara o no participas en la sesión, me reservo la facultad de darla por impartida sin previo aviso, porque se considera una falta de respeto al trabajo de ambos.' },
-      { i: 'lugar', r: 'compromiso', t: 'En presencial, a la hora', p: 'Tus sesiones presenciales son en las Cabañas San Nicolás: llegas a la hora, con tu cuaderno y el material del día revisado.' }
+      { i: 'lugar', r: 'compromiso', t: 'En presencial, a la hora', p: 'Tus sesiones presenciales son en San Cristóbal de Las Casas: llegas a la hora, con tu cuaderno y el material del día revisado.' }
     ] }
   };
 
