@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#14060A">
+<meta name="theme-color" content="#0B1020">
 <title>Feliz Navidad, Cecilio</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Feliz Navidad, Cecilio">
@@ -23,10 +23,10 @@
 <style>
 /* Carta de Navidad para Cecilio, en coplas octosílabas y en español de todos
    los días. Misma puesta en escena que las demás cartas (sobre, pliego, noche
-   que cae al leer), en rojo de nochebuena y luces de la calle. Música original,
+   que cae al leer), con su taxi de noche de fondo y luces de Navidad. Música original,
    sintetizada con Web Audio. */
 :root{
-  --velours:#3A0E16; --nuit:#12040A;
+  --velours:#141B33; --nuit:#070A16;
   --coton:#F3ECDF; --coton-ombre:#E2D8C6;
   --encre:#1F2B40; --encre-douce:#47536A;
   --or-1:#7A5A26; --or-2:#B8924E; --or-3:#F1DFAE; --or-4:#C9A96E;
@@ -45,7 +45,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--or-4);outline-offset:4px;border-radius:6px}
 
 /* ---------- La mesa ---------- */
-.mesa{position:fixed;inset:0;z-index:0;background:#5A1820 url(../estudiantes/img/noel/velours.jpg) repeat;background-size:512px;background-blend-mode:luminosity;overflow:hidden}
+.mesa{position:fixed;inset:0;z-index:0;background:#0B1020 url(img/cecilio/fondo-taxi.jpg) 64% 50%/cover no-repeat;overflow:hidden}
+/* El fondo es su taxi de noche (fotograma del video de Miguel, desenfocado), con las luces de Navidad encima. */
+.mesa::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,14,30,.35),rgba(10,14,30,.1) 40%,rgba(8,10,22,.55))}
 .mesa::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(130% 90% at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.82) 100%)}
 .vela{position:absolute;inset:-20%;pointer-events:none;opacity:calc(.55 + .45*var(--flamme));mix-blend-mode:screen;
@@ -55,7 +57,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #lueurs,#flocons,#etoiles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #etoiles{z-index:1;opacity:0;transition:opacity 4s ease}
 .nuit-voile{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.4s ease;
-  background:radial-gradient(135% 105% at 50% 4%,rgba(44,10,18,.76),rgba(26,6,12,.9) 52%,rgba(14,3,7,.96))}
+  background:radial-gradient(135% 105% at 50% 4%,rgba(12,16,38,.76),rgba(8,10,26,.9) 52%,rgba(4,5,14,.96))}
 
 /* ---------- La bóveda final ---------- */
 #ciel{position:relative;z-index:15;display:none;min-height:58svh;padding:clamp(34px,11vh,104px) 24px clamp(56px,13vh,132px);
