@@ -11,9 +11,9 @@
 
    1. Volver.presentacion({ anterior, siguiente, alInicio, alFinal })
       Para las presentaciones de diapositivas. Pone dos botones redondos
-      (‹ y ›) abajo a la izquierda. Usan las mismas funciones que el teclado,
+      (‹ y ›) a media altura en los bordes, abajo en el teléfono. Usan las mismas funciones que el teclado,
       así que también deshacen los pasos que se revelan dentro de una
-      diapositiva. alInicio y alFinal (opcionales) apagan el botón que no
+      diapositiva. alInicio y alFinal (opcionales) esconden el botón que no
       lleva a ninguna parte.
 
    2. Volver.recorrido({ ir, contenedor, tarjeta, respaldo })
@@ -34,17 +34,19 @@
   if (window.Volver) return;
 
   const CSS = `
-.volver-nav{position:fixed;left:14px;bottom:16px;z-index:22;display:flex;gap:10px;transition:opacity .4s}
-.volver-nav button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
-  background:rgba(6,26,19,.74);color:#E3C891;border:1px solid rgba(201,169,110,.55);
-  font:500 30px/1 'Cormorant Garamond',Georgia,serif;padding:0 0 4px;
+.volver-nav{position:fixed;inset:0;z-index:22;pointer-events:none;transition:opacity .4s}
+.volver-nav button{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  pointer-events:auto;background:rgba(6,26,19,.66);color:#E3C891;border:1px solid rgba(201,169,110,.55);padding:0;
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.22);
   transition:background .25s,transform .25s,opacity .25s;-webkit-tap-highlight-color:transparent}
-.volver-nav button:hover{background:rgba(20,92,69,.92);transform:translateY(-1px)}
+.volver-nav .v-ant{left:12px}.volver-nav .v-sig{right:12px}
+.volver-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.volver-nav button:hover{background:rgba(20,92,69,.92);transform:scale(1.05)}
 .volver-nav button:focus-visible{outline:2px solid #DFC798;outline-offset:3px}
-.volver-nav button:disabled{opacity:.32;cursor:default;transform:none;background:rgba(6,26,19,.6)}
-body.quiet .volver-nav{opacity:.22}
+.volver-nav button:disabled{opacity:0;pointer-events:none}
+body.quiet .volver-nav{opacity:.25}
 body.quiet .volver-nav:hover,body.quiet .volver-nav:focus-within{opacity:1}
+@media (max-width:640px){.volver-nav button{width:44px;height:44px;margin-top:-22px;top:auto;bottom:54px}.volver-nav .v-ant{left:10px}.volver-nav .v-sig{right:10px}}
 .volver-fila{display:flex;justify-content:flex-start;margin:0 0 1rem}
 .volver-fila .volver-btn{font-size:.9rem;padding:.5rem 1.05rem}
 @media print{.volver-nav,.volver-fila{display:none!important}}`;
@@ -67,8 +69,9 @@ body.quiet .volver-nav:hover,body.quiet .volver-nav:focus-within{opacity:1}
     estilos();
     const nav = document.createElement('nav');
     nav.className = 'volver-nav'; nav.setAttribute('aria-label', 'Navegación de la presentación');
-    nav.innerHTML = '<button type="button" class="v-ant" aria-label="Anterior" title="Anterior">‹</button>'
-      + (o.siguiente ? '<button type="button" class="v-sig" aria-label="Siguiente" title="Siguiente">›</button>' : '');
+    const flecha = d => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+    nav.innerHTML = '<button type="button" class="v-ant" aria-label="Anterior" title="Anterior">' + flecha('M15 5l-7 7 7 7') + '</button>'
+      + (o.siguiente ? '<button type="button" class="v-sig" aria-label="Siguiente" title="Siguiente">' + flecha('M9 5l7 7-7 7') + '</button>' : '');
     aislar(nav);
     const bA = nav.querySelector('.v-ant'), bS = nav.querySelector('.v-sig');
     const refrescar = () => {
