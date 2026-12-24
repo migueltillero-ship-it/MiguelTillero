@@ -17,7 +17,11 @@ p{font-size:13px}
 <body>
 <div class="tel"><iframe id="f" title="Vista de celular"></iframe></div>
 <script>
-const u = new URLSearchParams(location.search).get('u') || '../estudiantes/mon-album.html?muestra=1';
+const q = new URLSearchParams(location.search);
+const u = q.get('u') || '../estudiantes/mon-album.html?muestra=1';
+// ?h=3000 alarga el teléfono para ver la página entera en una sola captura.
+const h = Math.min(Math.max(parseInt(q.get('h'), 10) || 844, 600), 12000);
+document.querySelector('.tel').style.height = h + 'px'; document.getElementById('f').style.height = h + 'px';
 if (/^\.\.\/[\w\/.-]+\.html([?#][\w=&%#.-]*)?$/.test(u)) document.getElementById('f').src = u;
 </script>
 </body>
