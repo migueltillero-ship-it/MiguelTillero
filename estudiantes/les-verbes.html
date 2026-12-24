@@ -765,5 +765,8 @@ addEventListener('hashchange', () => { const h = /^#(\d+)$/.exec(location.hash);
 })();
 
 </script>
+<!-- Volver atrás: botones ‹ › visibles, los mismos pasos que el teclado -->
+<script src="../assets/js/volver.js"></script>
+<script>Volver.presentacion({ anterior, siguiente, alInicio: () => cur <= 0 && step === 0, alFinal: () => cur === DECK.length - 1 && step >= DECK[cur].max });</script>
 </body>
 </html>

@@ -695,5 +695,8 @@ if ('speechSynthesis' in window) speechSynthesis.getVoices();
 const m = /^#(\d+)$/.exec(location.hash); ir(m ? +m[1] - 1 : 0, 0);
 addEventListener('hashchange', () => { const h = /^#(\d+)$/.exec(location.hash); if (h && +h[1] - 1 !== cur) ir(+h[1] - 1, 0); });
 </script>
+<!-- Volver atrás: botones ‹ › visibles, los mismos pasos que el teclado -->
+<script src="../assets/js/volver.js"></script>
+<script>Volver.presentacion({ anterior, siguiente, alInicio: () => cur <= 0 && step === 0, alFinal: () => cur === DECK.length - 1 && step >= DECK[cur].max });</script>
 </body>
 </html>

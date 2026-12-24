@@ -139,6 +139,7 @@ textarea{width:100%;min-height:220px;font:400 1.2rem/1.55 var(--display);padding
 .eslogan{text-align:center;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:26px 0 0}
 @media (max-width:640px){.fam,.c6,.dos,.dos-cols{grid-template-columns:1fr}}
 </style>
+<script src="../assets/js/volver.js"></script>
 </head>
 <body>
 <header class="hero"><div class="in">
@@ -366,7 +367,9 @@ function pintaChips(){
   const hechas = ETAPAS.filter(e => R[e.id]).length;
   $('#barra').style.width = (pos === 'balance' ? 100 : Math.round(hechas / ETAPAS.length * 100)) + '%';
 }
-function ir(p){ pos = p; guarda('pos', p); pintaChips(); pinta(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+/* Volver atrás: cada pantalla visitada se recuerda para poder regresar a ella (botón, flecha izquierda o gesto del teléfono). */
+const VOLVER = Volver.recorrido({ ir: p => ir(p, true), respaldo: () => pos !== 'inicio' ? 'inicio' : null });
+function ir(p, vuelta){ VOLVER.paso(pos, p, vuelta); pos = p; guarda('pos', p); pintaChips(); pinta(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 const conVoz = w => w.querySelectorAll('[data-voz]').forEach(a => a.onclick = e => { e.preventDefault(); hablar(a.dataset.voz); });
 
 /* ── Pantallas ────────────────────────────────────────────────────────── */
@@ -403,10 +406,12 @@ function pintaInicio(w){
 const junta = (pr, v) => pr.includes('___') ? pr.replace('___', v) : pr.endsWith('’') ? pr + v : pr + ' ' + v;
 function pintaEjercicio(w, id){
   const D = EJ[id], et = ETAPAS.find(e => e.id === id), esReto = id === 'defi';
-  let i = 0, bien = 0, primera = 0, intento = 1, respondido = false; const marcas = [];
+  let i = 0, bien = 0, primera = 0, intento = 1, respondido = false; const marcas = [], antes = [];
   const siguienteEtapa = () => { const k = ETAPAS.findIndex(e => e.id === id), sig = ETAPAS[k + 1]; return sig ? sig.id + ':expl' : 'balance'; };
   const pistaDe = it => PISTA[FAMDE[it[1]] || id] || PISTA[id] || '';
   function item(){
+    /* La pregunta anterior se puede repetir: se vuelve al puntaje que había antes de contestarla. */
+    antes[i] = [bien, primera]; Volver.local(i > 0 ? () => { i--; [bien, primera] = antes[i]; marcas.length = i; item(); } : null, 'Pregunta anterior');
     const it = D.items[i]; intento = 1; respondido = false;
     const frase = it[0].includes('___');
     const opts = it[3] && Array.isArray(it[3]) ? it[3] : D.opts;
@@ -467,6 +472,7 @@ function pintaEjercicio(w, id){
     }
   }
   function fin(){
+    Volver.local(() => { i = D.items.length - 1; [bien, primera] = antes[i]; marcas.length = i; item(); }, 'Última pregunta');
     const total = D.items.length;
     guardarEtapa(id, bien, total, primera);
     if (esReto) return finReto(bien);
