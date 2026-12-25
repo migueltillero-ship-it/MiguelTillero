@@ -468,7 +468,7 @@ function ajusterVers(){
   var vs=corps.querySelectorAll('.v');if(!vs.length)return;
   corps.style.setProperty('--fv','');corps.style.removeProperty('--colonne');
   var dispo=corps.clientWidth,max=0;
-  [].forEach.call(vs,function(v){max=Math.max(max,v.scrollWidth);});
+  var rg=document.createRange();[].forEach.call(vs,function(v){rg.selectNodeContents(v);max=Math.max(max,Math.ceil(rg.getBoundingClientRect().width));});
   var k=Math.min(1,(dispo-2)/max);
   corps.style.setProperty('--fv',k.toFixed(4));
   corps.style.setProperty('--colonne',Math.ceil(max*k+2)+'px');
