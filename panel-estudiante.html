@@ -309,7 +309,7 @@ main { max-width: 1180px; padding: 2.8rem 4% 5rem; }
 .panel::before { width: 4px; transform: none; background: var(--at-gold-brush); }
 .panel:hover { transform: none; }
 .panel h2 { font-size: 2.3rem; font-weight: 600; display: flex; align-items: center; gap: .6rem; margin-bottom: 1.3rem; }
-.panel h2::before { content: '✦'; color: var(--gold); font-size: .9rem; }
+.panel h2::before { content: none; }
 @keyframes estSube { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .panel-curso { border-radius: 24px; padding: 2.4rem 2.6rem;
   background: radial-gradient(ellipse 60% 90% at 90% 0%, rgba(201,169,110,.16) 0%, transparent 60%),
@@ -407,6 +407,12 @@ h1, h2, h3 { font-family: var(--at-font-display); }
 .ub-archivo-nombre { color:var(--text-light); font-size:0.95rem; overflow-wrap:anywhere; }
 .ub-archivo:hover { border-color:rgba(165,130,74,0.6); }
 .ub-archivo:focus-within { border-color:var(--accent-green); box-shadow:0 0 0 3px rgba(11,43,32,0.12); }
+
+/* Sin iconos ni símbolos: las tarjetas y botones hablan con palabras. */
+.material { grid-template-columns:1fr; }
+.mat-ico, .g-ico { display:none !important; }
+.campana { font-size:0.9rem !important; color:var(--primary-color) !important; padding-right:1.2rem !important; }
+.campana.hay { animation:none; }
 </style>
 </head>
 <body>
@@ -414,8 +420,8 @@ h1, h2, h3 { font-family: var(--at-font-display); }
     <a href="index.html" class="nav-brand">Miguel Tillero · Mi espacio</a>
     <div class="nav-right">
         <span id="nombre-estudiante"></span>
-        <button id="btn-campana" class="campana" type="button" title="Mis pendientes" aria-label="Mis pendientes" onclick="irAPendientes()"><i class="fa-solid fa-bell"></i><span id="campana-n" class="campana-n" hidden></span></button>
-        <button onclick="cerrarSesion()"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
+        <button id="btn-campana" class="campana" type="button" title="Mis pendientes" aria-label="Mis pendientes" onclick="irAPendientes()">Mis pendientes<span id="campana-n" class="campana-n" hidden></span></button>
+        <button onclick="cerrarSesion()">Salir</button>
     </div>
 </nav>
 
@@ -455,7 +461,7 @@ h1, h2, h3 { font-family: var(--at-font-display); }
                 también me dice mucho. Cuando termines, apunta aquí tu resultado.</p>
             <p style="margin:0 0 1.2rem;">
                 <a class="sec-btn" href="https://apprendre.tv5monde.com/fr/tcf/simulation-du-tcf"
-                   target="_blank" rel="noopener">Hacer la prueba (TV5MONDE) ↗</a>
+                   target="_blank" rel="noopener">Hacer la prueba en TV5MONDE</a>
             </p>
             <div id="ubicacion-hecha" class="msg ok" style="display:none;"></div>
             <form id="form-ubicacion" class="form-ubicacion">
@@ -493,7 +499,7 @@ h1, h2, h3 { font-family: var(--at-font-display); }
             </form>
         </div>
 
-        <a href="https://wa.me/529671836405" target="_blank" rel="noopener" class="muted">Escribirle a Miguel por WhatsApp →</a>
+        <a href="https://wa.me/529671836405" target="_blank" rel="noopener" class="muted">Escribirle a Miguel por WhatsApp</a>
     </div>
 
     <div id="contenido-panel" style="display:none;">
@@ -593,8 +599,8 @@ h1, h2, h3 { font-family: var(--at-font-display); }
             <section class="panel">
                 <h2>Mis resultados</h2>
                 <p class="muted" style="margin:-0.5rem 0 0.6rem;">Cada validación con la nota y el comentario del profesor.</p>
-                <p style="margin:0 0 0.5rem;"><a class="btn" href="desempeno.html" style="display:inline-block;text-decoration:none;">Mi desempeño en competencias →</a></p>
-                <p style="margin:0 0 1.3rem;"><a href="competencias.html">Ver las competencias que evaluamos en mi nivel →</a></p>
+                <p style="margin:0 0 0.5rem;"><a class="btn" href="desempeno.html" style="display:inline-block;text-decoration:none;">Mi desempeño en competencias</a></p>
+                <p style="margin:0 0 1.3rem;"><a href="competencias.html">Ver las competencias que evaluamos en mi nivel</a></p>
                 <div id="mis-informes"></div>
                 <div id="lista-resultados"></div>
             </section>
@@ -648,7 +654,7 @@ h1, h2, h3 { font-family: var(--at-font-display); }
                     <textarea id="ay-detalle" rows="4" maxlength="1500"
                         placeholder="Escribe un ejemplo, una frase que no te sale, o lo que pensabas que era…"></textarea>
                     <div>
-                        <button class="btn" id="ay-enviar" onclick="enviarAyuda()"><i class="fa-solid fa-paper-plane"></i> Enviar a Miguel</button>
+                        <button class="btn" id="ay-enviar" onclick="enviarAyuda()">Enviar a Miguel</button>
                     </div>
                     <div id="ay-msg" class="ay-msg" role="status"></div>
                 </div>
@@ -717,7 +723,7 @@ h1, h2, h3 { font-family: var(--at-font-display); }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="assets/js/supabase-config.js?v=1790462574"></script>
 <script src="assets/js/beca.js?v=1"></script>
-<script src="assets/js/pendientes.js?v=3"></script>
+<script src="assets/js/pendientes.js?v=4"></script>
 <script src="assets/js/datos-pago.js?v=1"></script>
 <script src="assets/js/actividad.js?v=1"></script>
 <script src="assets/js/auth-helpers.js?v=1790600000"></script>
@@ -853,7 +859,7 @@ async function cargarAvisos() {
 
     document.getElementById('lista-avisos').innerHTML = avisos.map(a => `
         <div class="aviso-item tipo-${esc(a.tipo)}">
-            <div class="a-tit"><i class="fa-solid ${ICONO_AVISO[a.tipo] || 'fa-circle-info'}"></i>${esc(a.titulo)}</div>
+            <div class="a-tit">${esc(a.titulo)}</div>
             <div class="a-msg">${esc(a.mensaje)}</div>
             ${a.hasta ? `<div class="a-fecha">Visible hasta el ${esc(fechaCorta(a.hasta))}.</div>` : ''}
         </div>
@@ -953,7 +959,7 @@ async function cargarPendientes() {
         const item = it => '<div class="pend-item t-' + it.tipo + '"><div><div class="p-tit">' + esc(it.titulo) + '</div>' +
             (it.detalle ? '<div class="p-det">' + esc(it.detalle) + '</div>' : '') +
             (it.limite ? '<div class="p-meta">Para el ' + esc(fecha(it.limite)) + '</div>' : '') + '</div>' +
-            '<div class="pend-acc">' + (it.enlace ? '<a href="' + esc(/^https?:/.test(it.enlace) ? it.enlace : it.enlace) + '">Ir a hacerlo →</a>' : '') +
+            '<div class="pend-acc">' + (it.enlace ? '<a href="' + esc(/^https?:/.test(it.enlace) ? it.enlace : it.enlace) + '">Ir a hacerlo</a>' : '') +
             (it.manual ? '<button type="button" class="suave" data-hecho="' + esc(it.id) + '">✓ Ya lo hice</button>' : '') + '</div></div>';
         const grupo = (t, arr) => arr.length ? '<div class="pend-grupo"><h3>' + t + '</h3>' + arr.map(item).join('') + '</div>' : '';
         document.getElementById('lista-pendientes').innerHTML = total
@@ -1013,8 +1019,7 @@ function sinGuionLargo(t) { return String(t || '').replace(/\s+[—–]\s+/g, ':
 function tarjetaMaterial(m, unidadHoy) {
     const esActual = m.unidad && (unidadHoy || '').includes(m.unidad.replace(/Unité\s*/, '').split('-')[0].trim());
     return `<a class="material cat-${esc(m.categoria)}${esActual ? ' actual' : ''}" href="${esc(m.url)}" target="_blank" rel="noopener">
-        <span class="mat-ico"><i class="fa-solid ${ICONO_MATERIAL[m.categoria] || 'fa-file-lines'}"></i></span>
-        <div>
+                <div>
             <span class="cat">${esc(CATEGORIA[m.categoria] || m.categoria)}${m.unidad ? ' · ' + esc(m.unidad) : ''}${esActual ? ' · ahora' : ''}</span>
             <div class="tit">${esc(sinGuionLargo(m.titulo))}</div>
             ${m.descripcion ? `<div class="des">${esc(m.descripcion)}</div>` : ''}
@@ -1058,11 +1063,11 @@ async function cargarGrabaciones(cursoId) {
         .select('*').eq('curso_id', cursoId).order('fecha', { ascending: false });
     if (error) { caja.innerHTML = '<p class="vacio">No se pudieron cargar las grabaciones. Inténtalo más tarde.</p>'; return; }
     caja.innerHTML = (data || []).map(g => `
-        <div class="grab"><span class="g-ico"><i class="fa-solid fa-video"></i></span>
+        <div class="grab"><span class="g-ico"></span>
             <div class="g-txt"><div class="g-tit">${esc(g.titulo)}</div>
                 <div class="g-meta">${esc(diaCorto(g.fecha))}${g.codigo ? ' · Código: <span class="g-cod">' + esc(g.codigo) + '</span>' : ''}</div>
                 ${g.notas ? `<div class="g-nota">${esc(g.notas)}</div>` : ''}</div>
-            <a class="btn" href="${esc(g.enlace)}" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Ver la clase</a>
+            <a class="btn" href="${esc(g.enlace)}" target="_blank" rel="noopener">Ver la clase</a>
         </div>`).join('') || '<p class="vacio">Todavía no hay clases grabadas. Cuando Miguel suba una, aparecerá aquí.</p>';
 }
 
@@ -1316,7 +1321,7 @@ async function pintarInformes() {
             <span><span style="display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#e3c98f">Informe del ciclo</span>
                 <b style="font-size:1.05rem">${esc(nombreCiclo(b.grupo))}</b>
                 <span style="display:block;font-size:.9rem;opacity:.85">Resultados por competencia, ejercicio por ejercicio, lo que sigue y el comentario del profesor</span></span>
-            <span style="font-size:1.5rem">→</span></a>`).join('');
+            </a>`).join('');
 }
 
 async function pintarEnlacesClase(grupo, insc) {
@@ -1332,19 +1337,18 @@ async function pintarEnlacesClase(grupo, insc) {
     const acciones = [];
     if (data && data.enlace_zoom) {
         acciones.push(`<a class="btn-claro" href="${esc(data.enlace_zoom)}" target="_blank" rel="noopener">
-            <i class="fa-solid fa-video"></i> Entrar a la clase</a>`);
+            Entrar a la clase</a>`);
     }
     if (data && data.enlace_whatsapp) {
         acciones.push(`<a class="btn-borde" href="${esc(data.enlace_whatsapp)}" target="_blank" rel="noopener">
-            <i class="fa-brands fa-whatsapp"></i> Grupo de WhatsApp</a>`);
+            Grupo de WhatsApp</a>`);
     }
 
     if (acciones.length) {
         caja.innerHTML = acciones.join('');
     } else if (insc.estado !== 'activa' && insc.estado !== 'finalizada') {
         caja.innerHTML = `<p class="aviso-enlaces">
-            <i class="fa-solid fa-lock"></i>
-            El enlace de la clase y el del grupo de WhatsApp se activan aquí en cuanto
+                        El enlace de la clase y el del grupo de WhatsApp se activan aquí en cuanto
             el profesor confirme tu inscripción.</p>`;
     } else {
         caja.innerHTML = '';
@@ -1429,7 +1433,7 @@ async function seleccionarInscripcion(inscripcionId) {
     (asistenciaRes.data || []).forEach(a => asistenciaPorSesion[a.sesion_id] = a);
 
     document.getElementById('tabla-planificacion').innerHTML = sesiones.map(s => `
-        <tr><td class="fecha-celda">${diaCorto(s.fecha)}</td><td>${esc(s.tema)}<br><a href="estudiantes/seance.html?s=${encodeURIComponent(s.id)}" target="_blank" rel="noopener" style="font-size:.85rem;font-weight:700">Ouvrir la séance →</a></td><td>${esc(s.contenido)}</td></tr>
+        <tr><td class="fecha-celda">${diaCorto(s.fecha)}</td><td>${esc(s.tema)}<br><a href="estudiantes/seance.html?s=${encodeURIComponent(s.id)}" target="_blank" rel="noopener" style="font-size:.85rem;font-weight:700">Ouvrir la séance</a></td><td>${esc(s.contenido)}</td></tr>
     `).join('') || '<tr><td colspan="3" class="muted">Aún no hay sesiones planificadas.</td></tr>';
 
     let presentes = 0, registradas = 0;

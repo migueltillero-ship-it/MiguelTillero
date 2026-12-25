@@ -77,7 +77,7 @@
       var a = nodo('a', 'display:block;margin:8px 0 0;padding:11px 14px;border-radius:10px;background:rgba(255,255,255,.08);'
         + 'border:1px solid rgba(201,169,110,.35);color:#fff;text-decoration:none');
       a.href = raiz + x[2];
-      a.appendChild(nodo('b', 'display:block;font-weight:600;color:#fff', x[0] + ' →'));
+      a.appendChild(nodo('b', 'display:block;font-weight:600;color:#fff', x[0]));
       a.appendChild(nodo('span', 'display:block;font-size:13px;color:#C9D3CE', x[1]));
       caja.appendChild(a);
     });
