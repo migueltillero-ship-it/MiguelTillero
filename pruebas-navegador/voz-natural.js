@@ -26,7 +26,7 @@ function montar(modo, busqueda = '?voz=Sulafat') {
         if (!existe) { this.onerror && this.onerror(); return; }
         this.onplaying && this.onplaying();
         setTimeout(() => { if (this.src === src && !this.pausado) this.onended && this.onended(); }, 40);
-      }, 10);
+      }, modo.lento && src.includes('/functions/') ? 900 : 10);
       this.pausado = false;
       return existe ? Promise.resolve() : Promise.reject(Object.assign(new Error('x'), { name: 'NotSupportedError' }));
     }
@@ -39,14 +39,15 @@ function montar(modo, busqueda = '?voz=Sulafat') {
   };
   const window = { speechSynthesis: ss, Audio };
   const ctx = { window, Audio, Event: Evento, SpeechSynthesisUtterance: Frase, speechSynthesis: ss,
-    document: { documentElement: { lang: 'es' } }, location: { search: busqueda }, URLSearchParams, setTimeout, Promise };
+    document: { documentElement: { lang: 'es' }, body: { hijos: [], appendChild(n) { this.hijos.push(n); } },
+      createElement: () => ({ style: {}, setAttribute() {}, textContent: '' }) }, location: { search: busqueda }, URLSearchParams, setTimeout, clearTimeout, Promise };
   vm.createContext(ctx); vm.runInContext(codigo, ctx);
   const decir = (t, lang = 'fr-FR', rate = 0.9) => new Promise((res) => {
     const ev = []; const u = new Frase(t); u.lang = lang; u.rate = rate;
     u.onstart = () => ev.push('start'); u.onend = () => { ev.push('end'); res(ev); };
     ss.speak(u); setTimeout(() => res(ev.concat('tiempo')), 1500);
   });
-  return { ss, Frase, pedidos, nativo, elegidas, decir };
+  return { ss, Frase, pedidos, nativo, elegidas, decir, ctx };
 }
 
 (async () => {
@@ -74,6 +75,17 @@ function montar(modo, busqueda = '?voz=Sulafat') {
   ok(ev.join() === 'start,end', 'frase nueva: la genera la función y suena (' + ev + ')');
   ok(m.pedidos.length === 2 && m.pedidos[1].includes('/functions/v1/voz?v=Sulafat&r=normal&t=Je%20finis'), 'pide la frase a la función');
   ok(m.nativo.length === 0, 'sin voz del navegador');
+
+  m = montar({ funcion: true, lento: true });
+  const espera1 = m.decir('Une phrase qui tarde.');
+  await espera(800);
+  const av = m.ctx.document.body.hijos[0];
+  ok(av && av.style.opacity === '1' && /Un momento/.test(av.textContent), 'si la frase tarda, aparece el aviso de espera');
+  ev = await espera1;
+  ok(ev.join() === 'start,end' && av.style.opacity === '0', 'el aviso se va cuando empieza a sonar');
+  m = montar({ guardado: true });
+  await m.decir('Rapide');
+  ok(m.ctx.document.body.hijos.length === 0, 'una frase guardada suena sin aviso');
 
   m = montar({});
   ev = await m.decir('Maître Corbeau');

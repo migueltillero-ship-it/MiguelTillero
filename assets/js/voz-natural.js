@@ -14,6 +14,9 @@
    frase (onstart, onend, onerror) se disparan igual, para que botones,
    grabadoras y secuencias sigan funcionando.
 
+   Mientras una frase nueva se prepara, aparece abajo un aviso discreto
+   para que la persona espere un momento; se va en cuanto empieza a sonar.
+
    Cambiar la voz de todo el sitio: VOZ_POR_DEFECTO.
    Probar otra voz en una página: ?voz=Kore en la dirección,
    o en una sola frase: u.vozNatural = 'Kore'.
@@ -76,6 +79,40 @@
   var actual = null;
   var fallos = 0;            // si el servicio no responde varias veces, volvemos a la voz de siempre
 
+  /* Aviso de espera: solo si la frase tarda más de un instante en sonar. */
+  var aviso = null, relojAviso = 0;
+  var TEXTO_AVISO = 'Un momento, la voz se está preparando. La primera vez puede tardar unos segundos.';
+  function crearAviso() {
+    if (aviso || !document.body || !document.createElement) return aviso;
+    try {
+      aviso = document.createElement('div');
+      aviso.setAttribute('role', 'status');
+      aviso.setAttribute('aria-live', 'polite');
+      aviso.textContent = TEXTO_AVISO;
+      aviso.style.cssText = 'position:fixed;left:50%;bottom:24px;z-index:2147483000;' +
+        'max-width:min(88vw,420px);padding:14px 22px;border-radius:14px;' +
+        'background:rgba(24,28,40,.92);color:#fff;font-size:15px;line-height:1.5;' +
+        'font-family:inherit;font-weight:400;text-align:justify;text-align-last:center;hyphens:none;' +
+        'box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none;' +
+        'opacity:0;transform:translate(-50%,10px);transition:opacity .35s ease,transform .35s ease;';
+      document.body.appendChild(aviso);
+    } catch (e) { aviso = null; }
+    return aviso;
+  }
+  function programarAviso() {
+    clearTimeout(relojAviso);
+    relojAviso = setTimeout(function () {
+      var a = crearAviso(); if (!a) return;
+      a.style.opacity = '1'; a.style.transform = 'translate(-50%,0)';
+      window.__vozNatural && (window.__vozNatural.esperando = true);
+    }, 700);
+  }
+  function quitarAviso() {
+    clearTimeout(relojAviso);
+    if (window.__vozNatural) window.__vozNatural.esperando = false;
+    if (aviso) { aviso.style.opacity = '0'; aviso.style.transform = 'translate(-50%,10px)'; }
+  }
+
   function avisar(u, tipo) {
     var ev;
     try { ev = new SpeechSynthesisEvent(tipo, { utterance: u }); }
@@ -114,6 +151,7 @@
   function aLaVozDeSiempre(u) {
     /* El navegador dispara él mismo onstart/onend. */
     actual = null;
+    quitarAviso();
     try { nativa(u); } catch (e) { avisar(u, 'error'); }
     /* Lo que quedaba en cola también pasa al navegador, en orden. */
     while (cola.length) { var otra = cola.shift(); try { nativa(otra); } catch (e) {} }
@@ -147,6 +185,7 @@
       audio.onplaying = function () {
         if (!vigente()) return;
         fallos = 0;
+        quitarAviso();
         if (!empezo) { empezo = true; avisar(u, 'start'); }
       };
       audio.onended = function () {
@@ -170,6 +209,7 @@
         fallo();
       });
     }
+    programarAviso();
     cargar(directo);
   }
 
@@ -185,6 +225,7 @@
   };
   ss.cancel = function () {
     cola = [];
+    quitarAviso();
     if (actual) { actual = null; try { audio.pause(); } catch (e) {} audio.onplaying = audio.onended = audio.onerror = null; }
     try { callar(); } catch (e) {}
   };
