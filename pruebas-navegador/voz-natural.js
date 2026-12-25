@@ -83,10 +83,10 @@ function montar(modo, busqueda = '?voz=Sulafat') {
   m.pedidos.length = 0; m.ss.speak(u); await espera(30);
   ok(m.pedidos[0].includes('/voz/gemini/Kore/'), 'una frase puede pedir otra voz');
   m = montar({ guardado: true }, '');
-  await m.decir('Sans voix choisie');
-  ok(m.pedidos.length === 0 && m.nativo.includes('Sans voix choisie'), 'sin voz elegida, las páginas usan la mejor voz del aparato');
+  await m.decir('Voix par défaut');
+  ok(m.pedidos.length === 1 && m.pedidos[0].includes('/voz/gemini/Charon/') && m.nativo.length === 0, 'sin ?voz, las páginas suenan con la voz elegida (Charon)');
   const w = new m.Frase('Muestra'); w.lang = 'fr-FR'; w.vozNatural = 'Achernar';
-  m.ss.speak(w); await espera(30);
+  m.pedidos.length = 0; m.ss.speak(w); await espera(30);
   ok(m.pedidos[0] && m.pedidos[0].includes('/voz/gemini/Achernar/'), 'y la página de muestras sí suena con Gemini');
   console.log(fallos ? `${fallos} con error` : 'Sin errores');
   process.exit(fallos ? 1 : 0);
