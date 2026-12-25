@@ -71,7 +71,8 @@ botón de copiar:
 - Plan gratuito de Gemini: unas 3 frases por minuto por modelo; la función
   pasa al siguiente modelo cuando uno llega al límite, y cada frase se genera
   una sola vez.
-- Voz de todo el sitio: `VOZ_POR_DEFECTO` en `voz-natural.js` (vacía = las
+- Voz de todo el sitio: **Charon** (la eligió Miguel el 24 dic 2026), en
+  `VOZ_POR_DEFECTO` de `voz-natural.js` (vacía = las
   páginas usan la mejor voz del aparato; solo las muestras piden Gemini). Muestras:
   `estudiantes/voces.html`. Pruebas: `node pruebas-navegador/voz-natural.js` y
   `node --experimental-strip-types supabase/functions/voz/prueba.mjs`.
