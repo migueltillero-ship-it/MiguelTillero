@@ -579,6 +579,10 @@ body:has(#hero.hero-rotativo) #nav:not(.scrolled) .ctrl-btn.active { background:
 .wz-sig:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(134,103,58,0.45); }
 .wz-cuenta { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; color: var(--muted); }
 .insc-form.wizard:not(.ultimo) .insc-submit { display: none; }
+/* La privacidad y la autorización del tutor se firman al final, junto al botón de enviar:
+   en los pasos anteriores no hacen falta y solo distraen. */
+.insc-form.wizard:not(.ultimo) > #bloque-tutor,
+.insc-form.wizard:not(.ultimo) > .insc-casilla { display: none; }
 @media (max-width: 560px) { .wz-bola { width: 38px; height: 38px; font-size: 0.9rem; } .wz-barra { margin: -1.9rem 19px 1.7rem; } .wz-titulo { font-size: 1.5rem; } }
 
 /* ══ Mi espacio: tres puertas de entrada ══ */
@@ -672,6 +676,7 @@ body:has(#hero.hero-rotativo) #nav:not(.scrolled) .ctrl-btn.active { background:
   min-width:9.5rem; min-height:44px; }
 .dia-marca input { width:20px; height:20px; accent-color:var(--gold); flex:0 0 auto; }
 .dia-horas { display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap; }
+.dia-horas[hidden] { display:none; }  /* las horas solo en los días marcados */
 .dia-horas label { display:flex; align-items:center; gap:0.4rem; font-size:0.92rem;
   color:var(--muted); }
 .dia-horas input[type="time"] { padding:0.5rem 0.6rem; border:1px solid var(--border);
