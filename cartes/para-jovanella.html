@@ -176,7 +176,7 @@ body:not(.flou) .inviter{opacity:1}
   box-shadow:0 1px 1px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.45),0 40px 80px rgba(0,0,0,.4)}
 .lettre::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 70% at 12% 0%,rgba(255,214,160,.16),rgba(255,214,160,0) 60%),linear-gradient(180deg,rgba(0,0,0,0) 70%,rgba(70,50,30,.07))}
-.pliure{position:absolute;left:0;right:0;height:6px;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),rgba(70,50,30,.085) 45%,rgba(255,255,255,.45) 58%,rgba(0,0,0,0))}
+.pliure{display:none!important;position:absolute;left:0;right:0;height:6px;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),rgba(70,50,30,.085) 45%,rgba(255,255,255,.45) 58%,rgba(0,0,0,0))}
 
 .entete{text-align:center;position:relative}
 .mono{font-family:var(--caps);font-weight:600;font-size:22px;letter-spacing:.06em;color:#E9E0CF;
@@ -198,6 +198,8 @@ body:not(.flou) .inviter{opacity:1}
 @media (min-width:600px){.corps p.t{text-align:justify;text-align-last:left}}
 .corps p{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
 .corps p.st{width:var(--colonne,auto);max-width:100%;margin:0 auto 1.2em;text-indent:0}
+.corps p.st,.corps p.salut,.fin{break-inside:avoid;page-break-inside:avoid}
+@media print{.pliure{display:none}.corps p.st{break-inside:avoid}}
 .v{display:block;white-space:nowrap;font-size:calc(clamp(17.5px,4.6vw,21px)*var(--fv,1));line-height:1.66;
   clip-path:inset(-20% 100% -20% 0);opacity:0;filter:blur(1.2px);transition:clip-path var(--d,1.8s) cubic-bezier(.35,.1,.45,1),opacity .4s ease,filter 1.2s ease,color 1.4s ease}
 .v.e{clip-path:inset(-20% -4% -20% -2%);opacity:1;filter:none}
