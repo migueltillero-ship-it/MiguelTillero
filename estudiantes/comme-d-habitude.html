@@ -101,8 +101,8 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
 .st p{font-size:29px;line-height:1.5;color:#C6D6CE}
 
 /* ── Método ───────────────────────────────────────────────────────────── */
-.method{position:absolute;left:120px;right:120px;top:360px;display:flex;flex-direction:column;gap:22px}
-.mrow{display:grid;grid-template-columns:720px 1fr;align-items:center;background:#fff;border-radius:22px;padding:26px 40px;border:1.5px solid rgba(201,169,110,.35);box-shadow:0 10px 28px rgba(11,43,32,.06)}
+.method{position:absolute;left:120px;right:120px;top:330px;display:flex;flex-direction:column;gap:18px}
+.mrow{display:grid;grid-template-columns:720px 1fr;align-items:center;background:#fff;border-radius:22px;padding:20px 40px;border:1.5px solid rgba(201,169,110,.35);box-shadow:0 10px 28px rgba(11,43,32,.06)}
 .mk{font-size:29px;font-weight:600;color:var(--suave)}
 .mex{font-family:var(--display);font-size:50px;color:var(--tinta)}
 .mex s{opacity:.4;text-decoration-thickness:3px;text-decoration-color:var(--g3)}
@@ -130,7 +130,7 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
 /* ── Balance ──────────────────────────────────────────────────────────── */
 .stats{position:absolute;left:120px;right:120px;top:380px;display:grid;grid-template-columns:repeat(3,1fr);gap:46px}
 .stat{border-top:2px solid rgba(223,199,152,.4);padding-top:30px}
-.big{display:block;font-family:var(--display);font-size:220px;line-height:.9;font-weight:400}
+.big{display:block;font-variant-numeric:lining-nums;font-family:var(--display);font-size:220px;line-height:.9;font-weight:400}
 .c1{color:#6FD1A9}.c2{color:#8DBBEB}.c3{color:#E7A660}
 .light .c1{color:var(--g1)}.light .c2{color:var(--g2)}.light .c3{color:var(--g3)}
 .sl{display:block;margin-top:16px;font-size:30px;color:#C6D6CE}
@@ -167,7 +167,7 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
 
 /* ── Casos ────────────────────────────────────────────────────────────── */
 .case{border:1.5px solid rgba(223,199,152,.35);border-radius:30px;padding:56px 60px;background:rgba(255,255,255,.035)}
-.dark .two{grid-template-columns:1fr 1fr;gap:56px;top:240px}
+.dark .two{grid-template-columns:1fr 1fr;gap:56px;top:300px}
 
 /* ── Verbos esenciales ────────────────────────────────────────────────── */
 .vleft{position:absolute;left:120px;top:170px;width:640px}
@@ -204,6 +204,29 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
 @media print{#nav,#bar{display:none}}
 
 .todo .slide,.todo .b,.todo .slide *{transition:none!important;animation:none!important}
+
+.num,.rn,.cf,.h1,.h2,.h3,.gt,.sh{font-variant-numeric:lining-nums}
+
+/* ── Capa sensorial ───────────────────────────────────────────────────── */
+#polvo{position:absolute;inset:0;z-index:4;pointer-events:none;transition:opacity 1.2s}
+#grain{position:absolute;inset:-50%;z-index:5;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grano 1.2s steps(4) infinite}
+@keyframes grano{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.slide.dark::after,.slide.cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.45) 100%)}
+#nav button.on{background:var(--oro);color:var(--noche)}
+.row.cur .form{color:var(--oro-tinta)}
+.row .inf.on{animation:brilla 1.4s ease}
+@keyframes brilla{0%{text-shadow:0 0 0 rgba(201,169,110,0)}35%{text-shadow:0 0 26px rgba(201,169,110,.85)}100%{text-shadow:0 0 0 rgba(201,169,110,0)}}
+.say.speaking{color:var(--g1)!important;text-shadow:0 0 18px rgba(46,139,106,.35)}
+.slide.active .h1 em,.slide.active .h2 em{background:linear-gradient(100deg,currentColor 30%,#fff3d6 50%,currentColor 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:reflejo 6s ease-in-out 1.2s infinite}
+@keyframes reflejo{0%{background-position:120% 0}55%,100%{background-position:-130% 0}}
+#gira{display:none}
+@media (orientation:portrait) and (max-width:820px){
+  #gira{display:flex;position:fixed;inset:auto 0 0 0;z-index:50;justify-content:center;padding:18px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(3,13,9,.96) 30%);color:#F6F2EA;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;pointer-events:none}
+  .gt1{font-size:24px;font-style:italic;color:#DFC798}.gt2{font-family:'Syne',sans-serif;font-size:13px;opacity:.8;margin-top:4px}
+}
+.todo #grain,.todo #polvo{display:none}
 </style>
 </head>
 <body>
@@ -242,63 +265,63 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
 <h2 class="h2 abs" style="left:120px;top:160px">Comment trouver <em>l'infinitif</em></h2>
 <div class="method">
   <div class="mrow b"><span class="mk">On enlève le sujet</span><span class="mex"><s>je</s> bouscule <i class="arw"></i> bouscul<u>er</u></span></div>
-  <div class="mrow b"><span class="mk">Le pronom réfléchi devient « se »</span><span class="mex">je <s>me</s> lève <i class="arw"></i> <u>se</u> lever</span></div>
+  <div class="mrow b"><span class="mk">Le pronom réfléchi devient « se »</span><span class="mex">je <s>me</s> lève <i class="arw"></i> <u>se</u> lever</span></div>
   <div class="mrow b"><span class="mk">On enlève la négation</span><span class="mex">tu <s>ne</s> te réveilles <s>pas</s> <i class="arw"></i> se réveiller</span></div>
-  <div class="mrow b"><span class="mk">Deux verbes : on garde les deux</span><span class="mex">je vais jouer <i class="arw"></i> aller + jouer</span></div>
-  <div class="mrow b"><span class="mk">Une forme irrégulière : on la connaît</span><span class="mex">je suis <i class="arw"></i> être · j'ai <i class="arw"></i> avoir</span></div>
+  <div class="mrow b"><span class="mk">Deux verbes : on garde les deux</span><span class="mex">je vais jouer <i class="arw"></i> aller + jouer</span></div>
+  <div class="mrow b"><span class="mk">Une forme irrégulière : on la connaît</span><span class="mex">je suis <i class="arw"></i> être · j'ai <i class="arw"></i> avoir</span></div>
 </div></section><section class="slide light corr" data-trans="slide">
 <div class="top lbl">Correction · Strophe 1</div>
 <div class="chead"><h2 class="h3">Le matin, dans la chambre</h2><span class="hint">Lis la forme, dis l'infinitif, puis vérifie</span></div>
 <div class="grid dense">
   <div class="row th"><span></span><span>Dans la chanson</span><span>Infinitif</span><span>Temps</span><span>Groupe</span></div>
-  <div class="row" data-nota="Lever prend un accent grave quand la fin est muette : je lève, mais nous levons.">
+  <div class="row" data-nota="Lever prend un accent grave quand la fin est muette : je lève, mais nous levons.">
   <span class="rn">01</span>
   <button class="form say" data-say="je me lève">je me lève</button>
   <span class="rv inf b" data-fx="left">se lever</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">02</span>
   <button class="form say" data-say="je te bouscule">je te bouscule</button>
   <span class="rv inf b" data-fx="left">bousculer</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="La négation ne … pas entoure le verbe et son pronom.">
   <span class="rn">03</span>
   <button class="form say" data-say="tu ne te réveilles pas">tu ne te réveilles pas</button>
   <span class="rv inf b" data-fx="left">se réveiller</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">04</span>
   <button class="form say" data-say="je remonte le drap">je remonte (le drap)</button>
   <span class="rv inf b" data-fx="left">remonter</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
-</div><div class="row" data-nota="Avoir peur : tener miedo.">
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
+</div><div class="row" data-nota="Avoir peur : tener miedo.">
   <span class="rn">05</span>
   <button class="form say" data-say="j&#x27;ai peur">j&#x27;ai (peur)</button>
   <span class="rv inf b" data-fx="left">avoir</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
-</div><div class="row" data-nota="Après « avoir peur que », le verbe passe au subjonctif.">
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
+</div><div class="row" data-nota="Après « avoir peur que », le verbe passe au subjonctif.">
   <span class="rn">06</span>
   <button class="form say" data-say="que tu aies froid">que tu aies (froid)</button>
   <span class="rv inf b" data-fx="left">avoir</span>
   <span class="rv tps b" data-fx="left">subjonctif présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">07</span>
   <button class="form say" data-say="ma main caresse">(ma main) caresse</button>
   <span class="rv inf b" data-fx="left">caresser</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">08</span>
   <button class="form say" data-say="tu me tournes le dos">tu me tournes (le dos)</button>
   <span class="rv inf b" data-fx="left">tourner</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
 </div>
 </div>
 <div class="note" aria-live="polite"></div></section><section class="slide light corr" data-trans="slide">
@@ -311,49 +334,49 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <button class="form say" data-say="je m&#x27;habille">je m&#x27;habille</button>
   <span class="rv inf b" data-fx="left">s&#x27;habiller</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
-</div><div class="row" data-nota="Il finit en -ir, mais on dit nous sortons, jamais nous « sortissons » : c&#x27;est le 3e groupe.">
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
+</div><div class="row" data-nota="Il finit en ‑ir, mais on dit nous sortons, jamais nous « sortissons » : c&#x27;est le 3e groupe.">
   <span class="rn">10</span>
   <button class="form say" data-say="je sors">je sors</button>
   <span class="rv inf b" data-fx="left">sortir</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">11</span>
   <button class="form say" data-say="je bois">je bois</button>
   <span class="rv inf b" data-fx="left">boire</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">12</span>
   <button class="form say" data-say="je suis en retard">je suis (en retard)</button>
   <span class="rv inf b" data-fx="left">être</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">13</span>
   <button class="form say" data-say="je quitte">je quitte</button>
   <span class="rv inf b" data-fx="left">quitter</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">14</span>
   <button class="form say" data-say="tout est gris">(tout) est (gris)</button>
   <span class="rv inf b" data-fx="left">être</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
-</div><div class="row" data-nota="Avoir froid : tener frío. Le français dit « avoir », comme l&#x27;espagnol « tener ».">
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
+</div><div class="row" data-nota="Avoir froid : tener frío. Le français dit « avoir », comme l&#x27;espagnol « tener ».">
   <span class="rn">15</span>
   <button class="form say" data-say="j&#x27;ai froid">j&#x27;ai (froid)</button>
   <span class="rv inf b" data-fx="left">avoir</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">16</span>
   <button class="form say" data-say="je relève mon col">je relève (mon col)</button>
   <span class="rv inf b" data-fx="left">relever</span>
   <span class="rv tps b" data-fx="left">présent</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
 </div>
 </div>
 <div class="note" aria-live="polite"></div></section><section class="slide light corr" data-trans="slide">
@@ -361,18 +384,18 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
 <div class="chead"><h2 class="h3">Toute la journée</h2><span class="hint">Lis la forme, dis l'infinitif, puis vérifie</span></div>
 <div class="grid">
   <div class="row th"><span></span><span>Dans la chanson</span><span>Infinitif</span><span>Temps</span><span>Groupe</span></div>
-  <div class="row" data-nota="Aller au présent suivi d&#x27;un infinitif : c&#x27;est le futur proche.">
+  <div class="row" data-nota="Aller au présent suivi d&#x27;un infinitif : c&#x27;est le futur proche.">
   <span class="rn">17</span>
   <button class="form say" data-say="je vais jouer">je vais jouer</button>
   <span class="rv inf b" data-fx="left">aller + jouer</span>
   <span class="rv tps b" data-fx="left">futur proche</span>
   <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup></span><span class="plus">+</span><span class="g g1">1<sup>er</sup></span></span>
-</div><div class="row" data-nota="Faire semblant : fingir, aparentar.">
+</div><div class="row" data-nota="Faire semblant : fingir, aparentar.">
   <span class="rn">18</span>
   <button class="form say" data-say="à faire semblant">à faire (semblant)</button>
   <span class="rv inf b" data-fx="left">faire</span>
   <span class="rv tps b" data-fx="left">infinitif</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">19</span>
   <button class="form say" data-say="je vais sourire">je vais sourire</button>
@@ -398,30 +421,30 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
 <div class="chead"><h2 class="h3">Le soir</h2><span class="hint">Lis la forme, dis l'infinitif, puis vérifie</span></div>
 <div class="grid">
   <div class="row th"><span></span><span>Dans la chanson</span><span>Infinitif</span><span>Temps</span><span>Groupe</span></div>
-  <div class="row" data-nota="Au futur, aller change de radical : j&#x27;irai, il ira.">
+  <div class="row" data-nota="Au futur, aller change de radical : j&#x27;irai, il ira.">
   <span class="rn">22</span>
   <button class="form say" data-say="le jour s&#x27;en ira">(le jour) s&#x27;en ira</button>
   <span class="rv inf b" data-fx="left">s&#x27;en aller</span>
   <span class="rv tps b" data-fx="left">futur simple</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
-</div><div class="row" data-nota="Radical du futur : reviendr-.">
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
+</div><div class="row" data-nota="Radical du futur : reviendr-.">
   <span class="rn">23</span>
   <button class="form say" data-say="je reviendrai">je reviendrai</button>
   <span class="rv inf b" data-fx="left">revenir</span>
   <span class="rv tps b" data-fx="left">futur simple</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="Sortir se conjugue avec l&#x27;auxiliaire être.">
   <span class="rn">24</span>
   <button class="form say" data-say="tu seras sortie">tu seras sortie</button>
   <span class="rv inf b" data-fx="left">être + sortir</span>
   <span class="rv tps b" data-fx="left">futur antérieur</span>
   <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup></span><span class="plus">+</span><span class="g g3">3<sup>e</sup></span></span>
-</div><div class="row" data-nota="Le participe s&#x27;accorde au féminin : rentrée.">
+</div><div class="row" data-nota="Le participe s&#x27;accorde au féminin : rentrée.">
   <span class="rn">25</span>
   <button class="form say" data-say="pas encore rentrée">(pas encore) rentrée</button>
   <span class="rv inf b" data-fx="left">rentrer</span>
   <span class="rv tps b" data-fx="left">participe passé</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">26</span>
   <button class="form say" data-say="j&#x27;irai me coucher">j&#x27;irai me coucher</button>
@@ -433,7 +456,7 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <button class="form say" data-say="je les cacherai">je les cacherai</button>
   <span class="rv inf b" data-fx="left">cacher</span>
   <span class="rv tps b" data-fx="left">futur simple</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
 </div>
 </div>
 <div class="note" aria-live="polite"></div></section><section class="slide light corr" data-trans="slide">
@@ -441,65 +464,65 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
 <div class="chead"><h2 class="h3">La nuit</h2><span class="hint">Lis la forme, dis l'infinitif, puis vérifie</span></div>
 <div class="grid">
   <div class="row th"><span></span><span>Dans la chanson</span><span>Infinitif</span><span>Temps</span><span>Groupe</span></div>
-  <div class="row" data-nota="Le refrain revient aussi : je vais jouer à faire semblant.">
+  <div class="row" data-nota="Le refrain revient aussi : je vais jouer à faire semblant.">
   <span class="rn">28</span>
   <button class="form say" data-say="tu rentreras">tu rentreras</button>
   <span class="rv inf b" data-fx="left">rentrer</span>
   <span class="rv tps b" data-fx="left">futur simple</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
-</div><div class="row" data-nota="Verbe en -re : il appartient au 3e groupe.">
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
+</div><div class="row" data-nota="Verbe en ‑re : il appartient au 3e groupe.">
   <span class="rn">29</span>
   <button class="form say" data-say="je t&#x27;attendrai">je t&#x27;attendrai</button>
   <span class="rv inf b" data-fx="left">attendre</span>
   <span class="rv tps b" data-fx="left">futur simple</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">30</span>
   <button class="form say" data-say="tu me souriras">tu me souriras</button>
   <span class="rv inf b" data-fx="left">sourire</span>
   <span class="rv tps b" data-fx="left">futur simple</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">31</span>
   <button class="form say" data-say="tu te déshabilleras">tu te déshabilleras</button>
   <span class="rv inf b" data-fx="left">se déshabiller</span>
   <span class="rv tps b" data-fx="left">futur simple</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">32</span>
   <button class="form say" data-say="tu te coucheras">tu te coucheras</button>
   <span class="rv inf b" data-fx="left">se coucher</span>
   <span class="rv tps b" data-fx="left">futur simple</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
 </div><div class="row" data-nota="">
   <span class="rn">33</span>
   <button class="form say" data-say="on s&#x27;embrassera">on s&#x27;embrassera</button>
   <span class="rv inf b" data-fx="left">s&#x27;embrasser</span>
   <span class="rv tps b" data-fx="left">futur simple</span>
-  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup> groupe</span></span>
-</div><div class="row" data-nota="Radical du futur : fer-, je ferai, on fera.">
+  <span class="rv grp b" data-fx="left"><span class="g g1">1<sup>er</sup>&nbsp;groupe</span></span>
+</div><div class="row" data-nota="Radical du futur : fer-, je ferai, on fera.">
   <span class="rn">34</span>
   <button class="form say" data-say="on fera semblant">on fera (semblant)</button>
   <span class="rv inf b" data-fx="left">faire</span>
   <span class="rv tps b" data-fx="left">futur simple</span>
-  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup> groupe</span></span>
+  <span class="rv grp b" data-fx="left"><span class="g g3">3<sup>e</sup>&nbsp;groupe</span></span>
 </div>
 </div>
 <div class="note" aria-live="polite"></div></section><section class="slide dark" data-trans="circle">
 <div class="top lbl">Le bilan</div>
-<h2 class="h2 abs" style="left:120px;top:160px">Trente-cinq formes, <em>vingt-six verbes</em></h2>
+<h2 class="h2 abs" style="left:120px;top:160px">Trente-quatre formes, <em>vingt-six verbes</em></h2>
 <div class="stats">
   <div class="stat b" data-fx="pop"><span class="big c1">15</span><span class="sl">verbes du 1<sup>er</sup> groupe</span></div>
   <div class="stat b" data-fx="pop"><span class="big c2">0</span><span class="sl">verbe du 2<sup>e</sup> groupe</span></div>
   <div class="stat b" data-fx="pop"><span class="big c3">11</span><span class="sl">verbes du 3<sup>e</sup> groupe</span></div>
 </div>
-<p class="p just abs b" style="left:120px;right:120px;top:780px">La chanson ne contient aucun verbe du deuxième groupe. Le seul candidat possible, <i>sortir</i>, finit bien en -ir, mais il appartient au troisième groupe. Nous allons voir pourquoi.</p></section><section class="slide light" data-trans="fade">
+<p class="p just abs b" style="left:120px;right:120px;top:780px">La chanson ne contient aucun verbe du deuxième groupe. Le seul candidat possible, <i>sortir</i>, finit bien en ‑ir, mais il appartient au troisième groupe. Nous allons voir pourquoi.</p></section><section class="slide light" data-trans="fade">
 <div class="top lbl">Les trois groupes</div>
 <h2 class="h2 abs" style="left:120px;top:150px">Comment on <em>reconnaît</em> un groupe</h2>
 <div class="gcols">
-  <div class="gc g1c b"><div class="gt">1<sup>er</sup> groupe</div><div class="gr">infinitif en <b>-er</b></div><p class="just">Presque tous les verbes en -er. Ils sont réguliers et très nombreux : parler, jouer, caresser.</p><div class="gx">sauf <i>aller</i></div></div>
-  <div class="gc g2c b"><div class="gt">2<sup>e</sup> groupe</div><div class="gr">infinitif en <b>-ir</b> et <b>nous -issons</b></div><p class="just">Les verbes en -ir qui prennent -iss- au pluriel : finir, choisir, grossir, maigrir.</p><div class="gx">nous fin<b>iss</b>ons</div></div>
-  <div class="gc g3c b"><div class="gt">3<sup>e</sup> groupe</div><div class="gr">tous <b>les autres</b></div><p class="just">Les verbes en -ir sans -iss-, en -oir, en -re, et aller. Ce sont les verbes irréguliers.</p><div class="gx">sortir, vouloir, faire, aller</div></div>
+  <div class="gc g1c b"><div class="gt">1<sup>er</sup> groupe</div><div class="gr">infinitif en <b>-er</b></div><p class="just">Presque tous les verbes en ‑er. Ils sont réguliers et très nombreux : parler, jouer, caresser.</p><div class="gx">sauf <i>aller</i></div></div>
+  <div class="gc g2c b"><div class="gt">2<sup>e</sup> groupe</div><div class="gr">infinitif en <b>-ir</b> et <b>nous ‑issons</b></div><p class="just">Les verbes en ‑ir qui prennent ‑iss- au pluriel : finir, choisir, grossir, maigrir.</p><div class="gx">nous fin<b>iss</b>ons</div></div>
+  <div class="gc g3c b"><div class="gt">3<sup>e</sup> groupe</div><div class="gr">tous <b>les autres</b></div><p class="just">Les verbes en ‑ir sans ‑iss-, en ‑oir, en ‑re, et aller. Ce sont les verbes irréguliers.</p><div class="gx">sortir, vouloir, faire, aller</div></div>
 </div></section><section class="slide dark" data-trans="iris">
 <div class="top lbl">Le test du deuxième groupe</div>
 <h2 class="h2 abs" style="left:120px;top:160px">Le piège de <em>sortir</em></h2>
@@ -509,17 +532,17 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <div class="tl b"><span class="tq">sortir</span><span class="tar"><i class="arw"></i></span><span class="ta">nous sortons</span><span class="tv no">3<sup>e</sup> groupe</span></div>
   <div class="tl b"><span class="tq">partir, dormir</span><span class="tar"><i class="arw"></i></span><span class="ta">nous partons, nous dormons</span><span class="tv no">3<sup>e</sup> groupe</span></div>
 </div>
-<p class="p just abs b" style="left:120px;right:120px;top:860px">Pour savoir si un verbe en -ir est du deuxième groupe, on le conjugue avec <i>nous</i>. S'il prend -iss-, il est du deuxième groupe. Sinon, il est du troisième.</p></section><section class="slide light" data-trans="fade">
+<p class="p just abs b" style="left:120px;right:120px;top:860px">Pour savoir si un verbe en ‑ir est du deuxième groupe, on le conjugue avec <i>nous</i>. S'il prend ‑iss-, il est du deuxième groupe. Sinon, il est du troisième.</p></section><section class="slide light" data-trans="fade">
 <div class="top lbl">Le classement</div>
 <h2 class="h3 abs" style="left:120px;top:150px">Les vingt-six infinitifs de la chanson</h2>
 <div class="sort">
-  <div class="scol"><div class="sh c1">1<sup>er</sup> groupe · en -er</div><div class="chips"><span class="chip c1 b" data-fx="pop">se lever</span><span class="chip c1 b" data-fx="pop">bousculer</span><span class="chip c1 b" data-fx="pop">se réveiller</span><span class="chip c1 b" data-fx="pop">remonter</span><span class="chip c1 b" data-fx="pop">caresser</span><span class="chip c1 b" data-fx="pop">tourner</span><span class="chip c1 b" data-fx="pop">s&#x27;habiller</span><span class="chip c1 b" data-fx="pop">quitter</span><span class="chip c1 b" data-fx="pop">relever</span><span class="chip c1 b" data-fx="pop">jouer</span><span class="chip c1 b" data-fx="pop">rentrer</span><span class="chip c1 b" data-fx="pop">se coucher</span><span class="chip c1 b" data-fx="pop">cacher</span><span class="chip c1 b" data-fx="pop">se déshabiller</span><span class="chip c1 b" data-fx="pop">s&#x27;embrasser</span></div></div>
+  <div class="scol"><div class="sh c1">1<sup>er</sup> groupe · en ‑er</div><div class="chips"><span class="chip c1 b" data-fx="pop">se lever</span><span class="chip c1 b" data-fx="pop">bousculer</span><span class="chip c1 b" data-fx="pop">se réveiller</span><span class="chip c1 b" data-fx="pop">remonter</span><span class="chip c1 b" data-fx="pop">caresser</span><span class="chip c1 b" data-fx="pop">tourner</span><span class="chip c1 b" data-fx="pop">s&#x27;habiller</span><span class="chip c1 b" data-fx="pop">quitter</span><span class="chip c1 b" data-fx="pop">relever</span><span class="chip c1 b" data-fx="pop">jouer</span><span class="chip c1 b" data-fx="pop">rentrer</span><span class="chip c1 b" data-fx="pop">se coucher</span><span class="chip c1 b" data-fx="pop">cacher</span><span class="chip c1 b" data-fx="pop">se déshabiller</span><span class="chip c1 b" data-fx="pop">s&#x27;embrasser</span></div></div>
   <div class="scol mid"><div class="sh c2">2<sup>e</sup> groupe</div><div class="empty">Aucun verbe</div></div>
   <div class="scol"><div class="sh c3">3<sup>e</sup> groupe</div><div class="chips"><span class="chip c3 b" data-fx="pop">avoir</span><span class="chip c3 b" data-fx="pop">être</span><span class="chip c3 b" data-fx="pop">sortir</span><span class="chip c3 b" data-fx="pop">boire</span><span class="chip c3 b" data-fx="pop">aller</span><span class="chip c3 b" data-fx="pop">faire</span><span class="chip c3 b" data-fx="pop">sourire</span><span class="chip c3 b" data-fx="pop">rire</span><span class="chip c3 b" data-fx="pop">vivre</span><span class="chip c3 b" data-fx="pop">revenir</span><span class="chip c3 b" data-fx="pop">attendre</span></div></div>
 </div></section><section class="slide dark" data-trans="fade">
 <div class="top lbl">Deux cas à retenir</div>
 <div class="two" style="top:200px">
-  <div class="case b"><h3 class="h3">Aller</h3><div class="rule"></div><p class="p just">Il finit en -er, mais il est complètement irrégulier : je vais, nous allons, ils vont, j'irai. C'est le seul verbe en -er du troisième groupe.</p></div>
+  <div class="case b"><h3 class="h3">Aller</h3><div class="rule"></div><p class="p just">Il finit en ‑er, mais il est complètement irrégulier : je vais, nous allons, ils vont, j'irai. C'est le seul verbe en ‑er du troisième groupe.</p></div>
   <div class="case b"><h3 class="h3">Être et avoir</h3><div class="rule"></div><p class="p just">Ce sont les deux auxiliaires. Certaines grammaires les mettent à part. Ils sont irréguliers, alors nous les étudions avec le troisième groupe.</p></div>
 </div></section><section class="slide dark cover" data-trans="zoom">
 <div class="photo" style="background-image:url('img/comme-d-habitude-portada.jpg');opacity:.55"></div><div class="veil"></div>
@@ -534,7 +557,7 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <h2 class="vinf a-up">être</h2>
   <div class="vtr a-up d1">ser, estar</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Tu es et il est se prononcent pareil. Vous êtes : pas de terminaison en -ez.</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Tu es et il est se prononcent pareil. Vous êtes : pas de terminaison en ‑ez.</p></div>
   <div class="song b"><span class="sk">Dans la chanson</span><span class="sv">je suis, tout est</span></div>
 </div>
 <div class="conj"><button class="cj say b" data-say="je suis"><span class="pp">je</span><span class="cf">suis<b></b></span></button><button class="cj say b" data-say="tu es"><span class="pp">tu</span><span class="cf">e<b>s</b></span></button><button class="cj say b" data-say="il est"><span class="pp">il / elle / on</span><span class="cf">es<b>t</b></span></button><button class="cj say b" data-say="nous sommes"><span class="pp">nous</span><span class="cf">somm<b>es</b></span></button><button class="cj say b" data-say="vous êtes"><span class="pp">vous</span><span class="cf">êt<b>es</b></span></button><button class="cj say b" data-say="ils sont"><span class="pp">ils / elles</span><span class="cf">s<b>ont</b></span></button></div>
@@ -544,7 +567,7 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <h2 class="vinf a-up">avoir</h2>
   <div class="vtr a-up d1">tener, haber</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Liaison obligatoire : nous‿avons, ils‿ont, avec le S qui vibre [z]. Ils sont garde le S qui siffle [s].</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Liaison obligatoire : nous‿avons, ils‿ont, avec le S qui vibre [z]. Ils sont garde le S qui siffle [s].</p></div>
   <div class="song b"><span class="sk">Dans la chanson</span><span class="sv">j&#x27;ai peur, j&#x27;ai froid</span></div>
 </div>
 <div class="conj"><button class="cj say b" data-say="j&#x27;ai"><span class="pp">j&#x27;</span><span class="cf"><b>ai</b></span></button><button class="cj say b" data-say="tu as"><span class="pp">tu</span><span class="cf"><b>as</b></span></button><button class="cj say b" data-say="il a"><span class="pp">il / elle / on</span><span class="cf"><b>a</b></span></button><button class="cj say b" data-say="nous avons"><span class="pp">nous</span><span class="cf">av<b>ons</b></span></button><button class="cj say b" data-say="vous avez"><span class="pp">vous</span><span class="cf">av<b>ez</b></span></button><button class="cj say b" data-say="ils ont"><span class="pp">ils / elles</span><span class="cf"><b>ont</b></span></button></div>
@@ -554,7 +577,7 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <h2 class="vinf a-up">aller</h2>
   <div class="vtr a-up d1">ir</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Le seul verbe en -er du 3e groupe. Avec un infinitif, il forme le futur proche.</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Le seul verbe en ‑er du 3e groupe. Avec un infinitif, il forme le futur proche.</p></div>
   <div class="song b"><span class="sk">Dans la chanson</span><span class="sv">je vais jouer, je vais sourire</span></div>
 </div>
 <div class="conj"><button class="cj say b" data-say="je vais"><span class="pp">je</span><span class="cf">v<b>ais</b></span></button><button class="cj say b" data-say="tu vas"><span class="pp">tu</span><span class="cf">v<b>as</b></span></button><button class="cj say b" data-say="il va"><span class="pp">il / elle / on</span><span class="cf">v<b>a</b></span></button><button class="cj say b" data-say="nous allons"><span class="pp">nous</span><span class="cf">all<b>ons</b></span></button><button class="cj say b" data-say="vous allez"><span class="pp">vous</span><span class="cf">all<b>ez</b></span></button><button class="cj say b" data-say="ils vont"><span class="pp">ils / elles</span><span class="cf">v<b>ont</b></span></button></div>
@@ -564,7 +587,7 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <h2 class="vinf a-up">faire</h2>
   <div class="vtr a-up d1">hacer</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Dans faisons, le « ai » se prononce comme le « e » de je. Vous faites, sans -ez.</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Dans faisons, le « ai » se prononce comme le « e » de je. Vous faites, sans ‑ez.</p></div>
   <div class="song b"><span class="sk">Dans la chanson</span><span class="sv">à faire semblant, on fera</span></div>
 </div>
 <div class="conj"><button class="cj say b" data-say="je fais"><span class="pp">je</span><span class="cf">fai<b>s</b></span></button><button class="cj say b" data-say="tu fais"><span class="pp">tu</span><span class="cf">fai<b>s</b></span></button><button class="cj say b" data-say="il fait"><span class="pp">il / elle / on</span><span class="cf">fai<b>t</b></span></button><button class="cj say b" data-say="nous faisons"><span class="pp">nous</span><span class="cf">fais<b>ons</b></span></button><button class="cj say b" data-say="vous faites"><span class="pp">vous</span><span class="cf">fait<b>es</b></span></button><button class="cj say b" data-say="ils font"><span class="pp">ils / elles</span><span class="cf">f<b>ont</b></span></button></div>
@@ -574,17 +597,17 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <h2 class="vinf a-up">dire</h2>
   <div class="vtr a-up d1">decir</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Je dis, tu dis, il dit : trois formes, un seul son. Vous dites, sans -ez.</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Je dis, tu dis, il dit : trois formes, un seul son. Vous dites, sans ‑ez.</p></div>
   
 </div>
 <div class="conj"><button class="cj say b" data-say="je dis"><span class="pp">je</span><span class="cf">di<b>s</b></span></button><button class="cj say b" data-say="tu dis"><span class="pp">tu</span><span class="cf">di<b>s</b></span></button><button class="cj say b" data-say="il dit"><span class="pp">il / elle / on</span><span class="cf">di<b>t</b></span></button><button class="cj say b" data-say="nous disons"><span class="pp">nous</span><span class="cf">dis<b>ons</b></span></button><button class="cj say b" data-say="vous dites"><span class="pp">vous</span><span class="cf">dit<b>es</b></span></button><button class="cj say b" data-say="ils disent"><span class="pp">ils / elles</span><span class="cf">dis<b>ent</b></span></button></div>
-<div class="ex b"><span class="sk">Exemple</span><button class="say exs" data-say="Qu&#x27;est-ce que tu dis ?">Qu&#x27;est-ce que tu dis ?</button></div></section><section class="slide light verb" data-trans="slide">
+<div class="ex b"><span class="sk">Exemple</span><button class="say exs" data-say="Qu&#x27;est-ce que tu dis ?">Qu&#x27;est-ce que tu dis ?</button></div></section><section class="slide light verb" data-trans="slide">
 <div class="top lbl">Verbe essentiel · 06 / 13</div>
 <div class="vleft">
   <h2 class="vinf a-up">vouloir</h2>
   <div class="vtr a-up d1">querer</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Au singulier, x, x, t. Ils veulent : on entend enfin le L.</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Au singulier, x, x, t. Ils veulent : on entend enfin le L.</p></div>
   
 </div>
 <div class="conj"><button class="cj say b" data-say="je veux"><span class="pp">je</span><span class="cf">veu<b>x</b></span></button><button class="cj say b" data-say="tu veux"><span class="pp">tu</span><span class="cf">veu<b>x</b></span></button><button class="cj say b" data-say="il veut"><span class="pp">il / elle / on</span><span class="cf">veu<b>t</b></span></button><button class="cj say b" data-say="nous voulons"><span class="pp">nous</span><span class="cf">voul<b>ons</b></span></button><button class="cj say b" data-say="vous voulez"><span class="pp">vous</span><span class="cf">voul<b>ez</b></span></button><button class="cj say b" data-say="ils veulent"><span class="pp">ils / elles</span><span class="cf">veul<b>ent</b></span></button></div>
@@ -594,7 +617,7 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <h2 class="vinf a-up">valoir</h2>
   <div class="vtr a-up d1">valer</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">On l&#x27;emploie surtout à la 3e personne : il vaut mieux, ça vaut la peine.</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">On l&#x27;emploie surtout à la 3e personne : il vaut mieux, ça vaut la peine.</p></div>
   
 </div>
 <div class="conj"><button class="cj say b" data-say="je vaux"><span class="pp">je</span><span class="cf">vau<b>x</b></span></button><button class="cj say b" data-say="tu vaux"><span class="pp">tu</span><span class="cf">vau<b>x</b></span></button><button class="cj say b" data-say="il vaut"><span class="pp">il / elle / on</span><span class="cf">vau<b>t</b></span></button><button class="cj say b" data-say="nous valons"><span class="pp">nous</span><span class="cf">val<b>ons</b></span></button><button class="cj say b" data-say="vous valez"><span class="pp">vous</span><span class="cf">val<b>ez</b></span></button><button class="cj say b" data-say="ils valent"><span class="pp">ils / elles</span><span class="cf">val<b>ent</b></span></button></div>
@@ -604,17 +627,17 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <h2 class="vinf a-up">pouvoir</h2>
   <div class="vtr a-up d1">poder</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Même modèle que vouloir : x, x, t. Ils peuvent : on entend le V.</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Même modèle que vouloir : x, x, t. Ils peuvent : on entend le V.</p></div>
   
 </div>
 <div class="conj"><button class="cj say b" data-say="je peux"><span class="pp">je</span><span class="cf">peu<b>x</b></span></button><button class="cj say b" data-say="tu peux"><span class="pp">tu</span><span class="cf">peu<b>x</b></span></button><button class="cj say b" data-say="il peut"><span class="pp">il / elle / on</span><span class="cf">peu<b>t</b></span></button><button class="cj say b" data-say="nous pouvons"><span class="pp">nous</span><span class="cf">pouv<b>ons</b></span></button><button class="cj say b" data-say="vous pouvez"><span class="pp">vous</span><span class="cf">pouv<b>ez</b></span></button><button class="cj say b" data-say="ils peuvent"><span class="pp">ils / elles</span><span class="cf">peuv<b>ent</b></span></button></div>
-<div class="ex b"><span class="sk">Exemple</span><button class="say exs" data-say="Tu peux répéter, s&#x27;il te plaît ?">Tu peux répéter, s&#x27;il te plaît ?</button></div></section><section class="slide light verb" data-trans="rise">
+<div class="ex b"><span class="sk">Exemple</span><button class="say exs" data-say="Tu peux répéter, s&#x27;il te plaît ?">Tu peux répéter, s&#x27;il te plaît ?</button></div></section><section class="slide light verb" data-trans="rise">
 <div class="top lbl">Verbe essentiel · 09 / 13</div>
 <div class="vleft">
   <h2 class="vinf a-up">savoir</h2>
   <div class="vtr a-up d1">saber</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Je sais, tu sais, il sait : un seul son, comme le « è » de mère.</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Je sais, tu sais, il sait : un seul son, comme le « è » de mère.</p></div>
   
 </div>
 <div class="conj"><button class="cj say b" data-say="je sais"><span class="pp">je</span><span class="cf">sai<b>s</b></span></button><button class="cj say b" data-say="tu sais"><span class="pp">tu</span><span class="cf">sai<b>s</b></span></button><button class="cj say b" data-say="il sait"><span class="pp">il / elle / on</span><span class="cf">sai<b>t</b></span></button><button class="cj say b" data-say="nous savons"><span class="pp">nous</span><span class="cf">sav<b>ons</b></span></button><button class="cj say b" data-say="vous savez"><span class="pp">vous</span><span class="cf">sav<b>ez</b></span></button><button class="cj say b" data-say="ils savent"><span class="pp">ils / elles</span><span class="cf">sav<b>ent</b></span></button></div>
@@ -624,7 +647,7 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <h2 class="vinf a-up">devoir</h2>
   <div class="vtr a-up d1">deber</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Le radical change : doi- au singulier, dev- avec nous et vous, doiv- avec ils.</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Le radical change : doi- au singulier, dev- avec nous et vous, doiv- avec ils.</p></div>
   
 </div>
 <div class="conj"><button class="cj say b" data-say="je dois"><span class="pp">je</span><span class="cf">doi<b>s</b></span></button><button class="cj say b" data-say="tu dois"><span class="pp">tu</span><span class="cf">doi<b>s</b></span></button><button class="cj say b" data-say="il doit"><span class="pp">il / elle / on</span><span class="cf">doi<b>t</b></span></button><button class="cj say b" data-say="nous devons"><span class="pp">nous</span><span class="cf">dev<b>ons</b></span></button><button class="cj say b" data-say="vous devez"><span class="pp">vous</span><span class="cf">dev<b>ez</b></span></button><button class="cj say b" data-say="ils doivent"><span class="pp">ils / elles</span><span class="cf">doiv<b>ent</b></span></button></div>
@@ -634,17 +657,17 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <h2 class="vinf a-up">venir</h2>
   <div class="vtr a-up d1">venir</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Ils viennent : on entend le N. Revenir se conjugue de la même façon.</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Ils viennent : on entend le N. Revenir se conjugue de la même façon.</p></div>
   <div class="song b"><span class="sk">Dans la chanson</span><span class="sv">je reviendrai</span></div>
 </div>
 <div class="conj"><button class="cj say b" data-say="je viens"><span class="pp">je</span><span class="cf">vien<b>s</b></span></button><button class="cj say b" data-say="tu viens"><span class="pp">tu</span><span class="cf">vien<b>s</b></span></button><button class="cj say b" data-say="il vient"><span class="pp">il / elle / on</span><span class="cf">vi<b>ent</b></span></button><button class="cj say b" data-say="nous venons"><span class="pp">nous</span><span class="cf">ven<b>ons</b></span></button><button class="cj say b" data-say="vous venez"><span class="pp">vous</span><span class="cf">ven<b>ez</b></span></button><button class="cj say b" data-say="ils viennent"><span class="pp">ils / elles</span><span class="cf">vienn<b>ent</b></span></button></div>
-<div class="ex b"><span class="sk">Exemple</span><button class="say exs" data-say="Tu viens avec moi au marché ?">Tu viens avec moi au marché ?</button></div></section><section class="slide light verb" data-trans="slide">
+<div class="ex b"><span class="sk">Exemple</span><button class="say exs" data-say="Tu viens avec moi au marché ?">Tu viens avec moi au marché ?</button></div></section><section class="slide light verb" data-trans="slide">
 <div class="top lbl">Verbe essentiel · 12 / 13</div>
 <div class="vleft">
   <h2 class="vinf a-up">prendre</h2>
   <div class="vtr a-up d1">tomar, agarrar</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Il prend, sans t. Ils prennent : deux N, et on les entend.</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Il prend, sans t. Ils prennent : deux N, et on les entend.</p></div>
   
 </div>
 <div class="conj"><button class="cj say b" data-say="je prends"><span class="pp">je</span><span class="cf">prend<b>s</b></span></button><button class="cj say b" data-say="tu prends"><span class="pp">tu</span><span class="cf">prend<b>s</b></span></button><button class="cj say b" data-say="il prend"><span class="pp">il / elle / on</span><span class="cf">prend<b></b></span></button><button class="cj say b" data-say="nous prenons"><span class="pp">nous</span><span class="cf">pren<b>ons</b></span></button><button class="cj say b" data-say="vous prenez"><span class="pp">vous</span><span class="cf">pren<b>ez</b></span></button><button class="cj say b" data-say="ils prennent"><span class="pp">ils / elles</span><span class="cf">prenn<b>ent</b></span></button></div>
@@ -654,18 +677,18 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <h2 class="vinf a-up">voir</h2>
   <div class="vtr a-up d1">ver</div>
   <div class="rule a-up d2"></div>
-  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Avec nous et vous, le i devient y : voyons, voyez.</p></div>
+  <div class="ear b"><span class="sk">À l'oreille</span><p class="just">Avec nous et vous, le i devient y : voyons, voyez.</p></div>
   
 </div>
 <div class="conj"><button class="cj say b" data-say="je vois"><span class="pp">je</span><span class="cf">voi<b>s</b></span></button><button class="cj say b" data-say="tu vois"><span class="pp">tu</span><span class="cf">voi<b>s</b></span></button><button class="cj say b" data-say="il voit"><span class="pp">il / elle / on</span><span class="cf">voi<b>t</b></span></button><button class="cj say b" data-say="nous voyons"><span class="pp">nous</span><span class="cf">voy<b>ons</b></span></button><button class="cj say b" data-say="vous voyez"><span class="pp">vous</span><span class="cf">voy<b>ez</b></span></button><button class="cj say b" data-say="ils voient"><span class="pp">ils / elles</span><span class="cf">voi<b>ent</b></span></button></div>
-<div class="ex b"><span class="sk">Exemple</span><button class="say exs" data-say="On se voit demain ?">On se voit demain ?</button></div></section><section class="slide dark" data-trans="circle">
+<div class="ex b"><span class="sk">Exemple</span><button class="say exs" data-say="On se voit demain ?">On se voit demain ?</button></div></section><section class="slide dark" data-trans="circle">
 <div class="top lbl">Ce qui se répète</div>
 <h2 class="h2 abs" style="left:120px;top:150px">L'ordre dans <em>l'irrégulier</em></h2>
 <div class="regs">
-  <div class="rg b"><span class="rk">-s, -s, -t</span><p class="just">La plupart des verbes du 3<sup>e</sup> groupe au singulier : je dis, tu dis, il dit ; je sais, tu sais, il sait.</p></div>
-  <div class="rg b"><span class="rk">-x, -x, -t</span><p class="just">Vouloir, pouvoir et valoir : je veux, tu peux, il vaut.</p></div>
-  <div class="rg b"><span class="rk">vous -ez</span><p class="just">Toujours, sauf trois exceptions à apprendre par cœur : vous êtes, vous faites, vous dites.</p></div>
-  <div class="rg b"><span class="rk">ils -ent</span><p class="just">Toujours, sauf quatre verbes : ils sont, ils ont, ils vont, ils font.</p></div>
+  <div class="rg b"><span class="rk">-s, ‑s, ‑t</span><p class="just">La plupart des verbes du 3<sup>e</sup> groupe au singulier : je dis, tu dis, il dit ; je sais, tu sais, il sait.</p></div>
+  <div class="rg b"><span class="rk">-x, ‑x, ‑t</span><p class="just">Vouloir, pouvoir et valoir : je veux, tu peux, il vaut.</p></div>
+  <div class="rg b"><span class="rk">vous ‑ez</span><p class="just">Toujours, sauf trois exceptions à apprendre par cœur : vous êtes, vous faites, vous dites.</p></div>
+  <div class="rg b"><span class="rk">ils ‑ent</span><p class="just">Toujours, sauf quatre verbes : ils sont, ils ont, ils vont, ils font.</p></div>
 </div></section><section class="slide dark cover" data-trans="zoom">
 <div class="photo" style="background-image:url('img/comme-d-habitude-portada.jpg');opacity:.7"></div><div class="veil"></div>
 <div class="cv">
@@ -675,7 +698,9 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   <p class="sub a-up d3">Toute la correction t'attend dans ton espace, pour réviser à ton rythme</p>
 </div></section>
 <div id="bar"><i></i></div>
-<nav id="nav"><button id="prev" type="button">Précédent</button><span id="count"></span><button id="next" type="button">Suivant</button><button id="fs" type="button">Plein écran</button></nav>
+<nav id="nav"><button id="prev" type="button">Précédent</button><span id="count"></span><button id="next" type="button">Suivant</button><button id="vx" class="on" type="button">Voix activée</button><button id="snd" type="button">Son</button><button id="fs" type="button">Plein écran</button></nav>
+<div id="grain"></div>
+<div id="gira"><div><p class="gt1">Tourne ton téléphone</p><p class="gt2">La présentation se lit mieux à l'horizontale</p></div></div>
 </div></div>
 <script>(function () {
   'use strict';
@@ -735,7 +760,7 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   }
   function avanzar() {
     var total = unidades(slides[cur]).length;
-    if (step < total) { step++; pintar(); } else ir(cur + 1, false);
+    if (step < total) { step++; pintar(); var u = unidades(slides[cur])[step - 1]; if (u && window.__alRevelar) window.__alRevelar(u); } else ir(cur + 1, false);
   }
   /* Volver atrás deshace el último paso; al llegar al inicio, va a la diapositiva anterior completa */
   function retroceder() {
@@ -751,6 +776,8 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
     else if (k === 'End') ir(slides.length - 1, true);
     else if (k === 'f' || k === 'F') pantalla();
     else if (k === 'a' || k === 'A') todo();
+    else if (k === 's' || k === 'S') toggleSon();
+    else if (k === 'v' || k === 'V') toggleVoix();
   });
   document.getElementById('next').addEventListener('click', function (e) { e.stopPropagation(); avanzar(); });
   document.getElementById('prev').addEventListener('click', function (e) { e.stopPropagation(); retroceder(); });
@@ -780,6 +807,89 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
     if (x < .18) retroceder(); else avanzar();
   });
 
+
+  /* ── Capa sensorial: ambiente sonoro, voz al revelar, polvo de oro ───────── */
+  var AC = null, soundOn = false, voiceOn = true, amb = null;
+  function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } } return AC; }
+  /* Un colchón de acordes suaves que cambia despacio (generado aquí, sin archivos de audio) */
+  var ACORDES = [[174.61, 220, 261.63, 329.63], [146.83, 220, 261.63, 349.23], [130.81, 196, 246.94, 329.63], [164.81, 207.65, 246.94, 329.63]];
+  function ambiente() {
+    var a = ac(); if (!a || amb) return;
+    var out = a.createGain(); out.gain.value = 0; out.connect(a.destination);
+    var lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(out);
+    var voces = [];
+    for (var i = 0; i < 4; i++) {
+      var o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain();
+      o.type = 'sine'; o2.type = 'triangle'; o2.detune.value = 7; g.gain.value = .045;
+      o.connect(g); o2.connect(g); g.connect(lp); o.start(); o2.start(); voces.push([o, o2]);
+    }
+    var k = 0;
+    function cambia() {
+      var t = a.currentTime, c = ACORDES[k++ % ACORDES.length];
+      voces.forEach(function (v, i) { v[0].frequency.setTargetAtTime(c[i], t, 1.6); v[1].frequency.setTargetAtTime(c[i] / 2, t, 1.6); });
+    }
+    cambia();
+    amb = { out: out, timer: setInterval(cambia, 9000) };
+    out.gain.setTargetAtTime(.5, a.currentTime, 2.5);
+  }
+  function pararAmbiente() { if (!amb) return; var a = ac(), A = amb; amb = null; clearInterval(A.timer); A.out.gain.setTargetAtTime(0, a.currentTime, .8); setTimeout(function () { try { A.out.disconnect(); } catch (e) {} }, 3000); }
+  /* Un destello sonoro breve, como una campanita, cada vez que aparece una respuesta */
+  function campana(alto) {
+    if (!soundOn) return; var a = ac(); if (!a) return; var t = a.currentTime;
+    [1, 2.01, 3.02].forEach(function (m, i) {
+      var o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = (alto ? 1046.5 : 784) * m;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05 / (i + 1), t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + 1.6);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 1.7);
+    });
+  }
+  function toggleSon() {
+    soundOn = !soundOn; document.getElementById('snd').textContent = soundOn ? 'Son activé' : 'Son';
+    document.getElementById('snd').classList.toggle('on', soundOn);
+    if (soundOn) { var a = ac(); if (a && a.resume) a.resume(); ambiente(); } else pararAmbiente();
+  }
+  function toggleVoix() {
+    voiceOn = !voiceOn; var b = document.getElementById('vx'); b.textContent = voiceOn ? 'Voix activée' : 'Voix'; b.classList.toggle('on', voiceOn);
+  }
+  window.__alRevelar = function (u) {
+    campana(u.classList.contains('row'));
+    if (!voiceOn || TODO) return;
+    if (u.classList.contains('row')) {
+      var f = u.querySelector('.form'), inf = u.querySelector('.inf');
+      if (f && inf) decir(f.getAttribute('data-say') + '. ' + inf.textContent.replace(/\+/g, ', '), f);
+    } else if (u.classList.contains('cj')) decir(u.getAttribute('data-say'), u);
+  };
+
+  /* Polvo de oro que flota en las diapositivas oscuras */
+  (function polvo() {
+    var cv = document.createElement('canvas'); cv.id = 'polvo'; cv.width = 1920; cv.height = 1080; stage.appendChild(cv);
+    var cx = cv.getContext('2d'), P = [];
+    for (var i = 0; i < 70; i++) P.push({ x: Math.random() * 1920, y: Math.random() * 1080, r: .6 + Math.random() * 2.2, v: .15 + Math.random() * .45, f: Math.random() * 6.28 });
+    function paso() {
+      cx.clearRect(0, 0, 1920, 1080);
+      var dark = slides[cur].classList.contains('dark');
+      cv.style.opacity = dark ? 1 : .35;
+      P.forEach(function (p) {
+        p.y -= p.v; p.f += .01; p.x += Math.sin(p.f) * .3;
+        if (p.y < -10) { p.y = 1090; p.x = Math.random() * 1920; }
+        var al = .25 + .35 * Math.abs(Math.sin(p.f * 1.7));
+        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283);
+        cx.fillStyle = dark ? 'rgba(223,199,152,' + al + ')' : 'rgba(125,95,47,' + al * .6 + ')'; cx.fill();
+      });
+      requestAnimationFrame(paso);
+    }
+    if (!TODO) requestAnimationFrame(paso);
+  })();
+
+  /* En el celular: deslizar con el dedo para avanzar o retroceder */
+  var tx = null;
+  stage.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) { e.preventDefault(); if (dx < 0) avanzar(); else retroceder(); }
+  });
+
+  document.getElementById('snd').addEventListener('click', function (e) { e.stopPropagation(); toggleSon(); });
+  document.getElementById('vx').addEventListener('click', function (e) { e.stopPropagation(); toggleVoix(); });
   var h = parseInt((location.hash || '').slice(1), 10);
   ir(h > 0 && h <= slides.length ? h - 1 : 0, false);
 })();
