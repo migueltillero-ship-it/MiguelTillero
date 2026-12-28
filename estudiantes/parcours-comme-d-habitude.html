@@ -29,7 +29,7 @@
   --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:var(--sans);color:var(--tinta);font-size:17px;line-height:1.6;background:radial-gradient(ellipse 120% 80% at 50% 0%,#FBF8F2 0%,var(--marfil) 45%,var(--marfil2) 100%) fixed;min-height:100vh}
+body{font-variant-numeric:lining-nums;font-family:var(--sans);color:var(--tinta);font-size:17px;line-height:1.6;background:radial-gradient(ellipse 120% 80% at 50% 0%,#FBF8F2 0%,var(--marfil) 45%,var(--marfil2) 100%) fixed;min-height:100vh}
 button{font:inherit;cursor:pointer}
 p{text-align:justify;text-justify:inter-word;hyphens:none;text-wrap:pretty}
 .top{position:sticky;top:0;z-index:10;color:var(--marfil);background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(60,170,130,.35) 0%,transparent 60%),linear-gradient(135deg,var(--noche) 0%,var(--mal) 55%,#0b3a2c 100%);box-shadow:0 8px 24px rgba(6,26,19,.25)}
@@ -59,6 +59,7 @@ h3{font-family:var(--display);font-weight:600;font-size:1.4rem;margin:0 0 6px}
 .card{background:#fff;border:1.5px solid rgba(201,169,110,.32);border-radius:22px;padding:20px 22px;box-shadow:0 14px 34px rgba(11,43,32,.07);margin:0 0 16px}
 .card.dark{background:linear-gradient(150deg,#0B2B20,#061A13);color:var(--marfil);border-color:rgba(223,199,152,.3)}
 .card.dark p{color:#C6D6CE}
+.card p{margin:0 0 .7em}.card p:last-child{margin-bottom:0}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0 0 16px}
 .gc{background:#fff;border-radius:18px;padding:16px 18px;border:1.5px solid rgba(201,169,110,.3);border-top:8px solid var(--c)}
 .gc .t{font-family:var(--display);font-size:1.5rem;color:var(--c);font-weight:600}
@@ -234,7 +235,7 @@ function etapa(e){
 function pista(it){
   const inf = it.inf;
   if (inf.includes('+')) return 'Il y a deux verbes ici. Écris les deux infinitifs, séparés par +.';
-  if (/^(se |s')/.test(inf)) return `C'est un verbe pronominal : il commence par « ${inf.startsWith("s'") ? "s'" : 'se'} ». Il commence ainsi : ${inf.slice(0, inf.startsWith("s'") ? 4 : 5)}…`;
+  if (/^(se |s')/.test(inf)) return `C'est un verbe pronominal : écris d'abord « ${inf.startsWith("s'") ? "s'" : 'se'} ». Le début du mot : ${inf.slice(0, inf.startsWith("s'") ? 4 : 5)}…`;
   if (it.g === '3') return `C'est un verbe irrégulier du troisième groupe. Il commence par « ${inf.slice(0, 2)} ».`;
   return `Enlève le sujet et remets la terminaison de l'infinitif. Il commence par « ${inf.slice(0, 3)} ».`;
 }
