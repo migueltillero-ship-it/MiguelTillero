@@ -336,7 +336,7 @@ function conjugar(){
   const una = () => {
     const q = preg[i], pr = D.pers[q.p], sol = q.v.f[q.p];
     $('#m').innerHTML = `<div class="pant"><div class="cont"><span>Conjuguer au présent</span><span>${i + 1} / ${preg.length}</span></div>
-      <div class="forma"><div><p class="lab">${esc(q.v.inf)} · ${esc(q.v.tr)}</p><div class="q">${esc(pr)} …</div></div></div>
+      <div class="forma"><div><p class="lab">${esc(q.v.inf)} · ${esc(q.v.tr)}</p><div class="q">${esc(pr === 'je' && /^[aeiouéêh]/.test(sol) ? "j'" : pr)} …</div></div></div>
       <label class="l" for="r">La forme du verbe</label><input class="r" id="r" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="écris la forme">
       <div id="fb"></div><div class="btns" id="acc"><button class="btn oro" id="ver" type="button">Vérifier</button></div></div>`;
     const inp = $('#r'); inp.focus({ preventScroll: true }); inp.onkeydown = ev => { if (ev.key === 'Enter') $('#ver').click(); };
