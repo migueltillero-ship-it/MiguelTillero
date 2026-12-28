@@ -791,10 +791,11 @@ sup{font-size:.55em;vertical-align:.7em;line-height:0}
   function decir(t, el) {
     if (!('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
+    document.querySelectorAll('.speaking').forEach(function (x) { x.classList.remove('speaking'); });
     var u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .9;
     var vs = speechSynthesis.getVoices().filter(function (v) { return /^fr/i.test(v.lang); });
     if (vs.length) u.voice = vs.find(function (v) { return /fr-FR/i.test(v.lang); }) || vs[0];
-    if (el) { el.classList.add('speaking'); u.onend = function () { el.classList.remove('speaking'); }; }
+    if (el) { el.classList.add('speaking'); u.onend = function () { el.classList.remove('speaking'); }; setTimeout(function () { el.classList.remove('speaking'); }, 4500); }
     speechSynthesis.speak(u);
   }
 
