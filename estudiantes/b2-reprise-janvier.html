@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cap sur le B2 · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/logros.js?v=1"></script>
+<script src="../assets/js/exigir-sesion.js?v=3"></script>
+<style>
+/* ===========================================================================
+   CAP SUR LE B2 · primera clase de un ciclo particular B2 (reutilizable)
+   ---------------------------------------------------------------------------
+   Pensada para la vuelta de enero de un curso particular B2 orientado al
+   DELF: fijar el rumbo del ciclo, cerrar el artículo de opinión empezado en el
+   ciclo anterior, una comprensión escrita original sobre la moda rápida, el
+   léxico del debate, la concesión con «bien que» + subjuntivo y un monólogo
+   del oral. Cada etapa explica antes de practicar y deja su resultado en
+   fichas_avance (clave «b2-reprise», ficha «janvier»). Sin datos personales:
+   la página es una plantilla y sirve a cualquier alumno B2.
+   Sistema visual: tokens Atelier (esmeralda, marfil, oro), sin iconos.
+   =========================================================================== */
+:root{--fg:#12211B;--muted:#4f6457;--line:rgba(18,33,27,.14);--em:#0B2B20;--em2:#164232;--gold:#C9A96E;--gold-ink:#7D5F2F;
+  --ivoire:#F6F2EA;--ok:#0d7f57;--ko:#b4473a;--terre:#9e4a2f;--bleu:#2B5C8F;
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.65;background:var(--ivoire);min-height:100vh}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;font-weight:500}
+.hero{position:relative;overflow:hidden;color:var(--ivoire);min-height:300px;display:flex;align-items:flex-end;
+  background:linear-gradient(180deg,rgba(6,26,19,.15) 0%,rgba(6,26,19,.82) 78%),url('img/delf-escalera.jpg') center/cover no-repeat,#061A13}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.in{max-width:900px;margin:0 auto;position:relative;width:100%}
+.hero .in{padding:34px 18px 28px}
+.hero .sur{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.hero h1{font-weight:300;font-size:clamp(2.3rem,6.5vw,3.6rem);margin:.3rem 0 .4rem;color:#fff}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero .lema{font-family:var(--display);font-style:italic;font-size:1.02rem;color:rgba(246,242,234,.78)}
+.prog{position:sticky;top:0;z-index:5;background:rgba(246,242,234,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prog .in{padding:9px 16px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips span{flex:none;font-size:.74rem;font-weight:700;padding:.28rem .75rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.chips span.on{background:var(--em);color:#fff;border-color:var(--em)}
+.chips span.hecha{background:#e9f2ec;color:var(--ok);border-color:rgba(13,127,87,.35)}
+.barra{height:5px;border-radius:99px;background:rgba(11,43,32,.12);overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em2),var(--gold));transition:width .5s}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 80px}
+.pant{animation:entra .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid rgba(201,169,110,.45);border-radius:20px;padding:24px;box-shadow:0 14px 40px rgba(11,43,32,.08);margin-top:14px}
+.kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);font-weight:700}
+.h2{font-size:clamp(1.9rem,5vw,2.6rem);margin:.35rem 0 .7rem}
+.h2 em{color:var(--gold-ink);font-style:italic}
+.card p,.card li{text-align:justify;hyphens:auto}
+.card p{margin:.55rem 0}
+.etapas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.etapas div{border-radius:14px;padding:12px 14px;background:#faf8f3;border:1px solid var(--line)}
+.etapas b{display:block;font-family:var(--display);font-size:1.25rem;line-height:1.2;color:var(--em2)}
+.etapas span{font-size:.82rem;color:var(--muted)}
+.ojo{border-left:3px solid var(--gold);background:#fbf7ee;border-radius:12px;padding:11px 15px;margin:14px 0;font-size:.95rem;text-align:justify}
+.btn{font:600 .95rem var(--sans);border:0;border-radius:999px;padding:.72rem 1.35rem;cursor:pointer;background:var(--em);color:#fff;display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
+.btn.gold{background:var(--gold-ink)}
+.btn.borde{background:#fff;color:var(--em);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+a.voz{color:var(--em2);text-decoration:underline dotted;cursor:pointer}
+.regla{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.regla div{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#fcfbf8}
+.regla h3{font-size:1.2rem;color:var(--em2);margin-bottom:4px}
+.regla p{font-size:.93rem;margin:.2rem 0;text-align:left}
+.fr{font-family:var(--display);font-size:1.15rem;font-style:italic;color:#2a2116}
+/* artículo de comprensión */
+.articulo{margin:16px 0;padding:26px 28px;border-radius:8px;background:#fffdf8;border:1px solid rgba(201,169,110,.4);box-shadow:0 8px 22px rgba(70,50,20,.08)}
+.articulo .rubrique{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terre);font-weight:700}
+.articulo h3{font-size:clamp(1.6rem,4.5vw,2.1rem);margin:.3rem 0 .5rem;color:#1b1410}
+.articulo .chapeau{font-weight:600;font-size:1rem;color:#3a3128}
+.articulo p{font-family:var(--display);font-size:1.18rem;line-height:1.55;color:#231c15}
+.articulo .num{font:700 .7rem var(--sans);color:var(--gold-ink);margin-right:6px}
+.articulo .firma{text-align:right;font-style:italic}
+/* ejercicios */
+.ej-num{text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.ej-pregunta{text-align:center;font-family:var(--display);font-size:clamp(1.45rem,4.6vw,2.1rem);margin:12px 0 4px;line-height:1.25}
+.ej-pregunta small{display:block;font-family:var(--sans);font-size:.92rem;color:var(--muted);margin-top:8px}
+.opciones{display:flex;flex-direction:column;gap:9px;max-width:620px;margin:18px auto 0}
+.opciones button{font:500 1.18rem var(--display);padding:.6rem 1.1rem;border-radius:14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;text-align:left}
+.opciones button:hover{border-color:var(--gold)}
+.opciones button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opciones button.ko{background:#fbefed;border-color:var(--ko);opacity:.75}
+.fb{text-align:center;min-height:3em;margin-top:14px;font-size:.98rem}
+.fb .bien{color:var(--ok);font-weight:700}.fb .mal{color:var(--ko);font-weight:700}
+.fb .porque{display:block;color:var(--muted);margin-top:4px;text-align:center}
+.centro{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+/* mi rumbo */
+.cap{display:grid;gap:12px;margin-top:12px}
+.cap label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:#fcfbf8}
+.cap label b{font-family:var(--display);font-size:1.2rem;color:var(--em2)}
+.cap label output{font-weight:700;color:var(--gold-ink);min-width:7.5em;text-align:right;font-size:.88rem}
+.cap input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--em2)}
+textarea.campo{width:100%;min-height:90px;font:400 1.1rem/1.55 var(--display);padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);resize:vertical;outline:none;background:#fff}
+textarea.campo:focus{border-color:var(--gold)}
+textarea.grande{min-height:320px}
+.etiq{display:block;font-weight:700;font-size:.86rem;margin:14px 0 6px;color:var(--em2)}
+.contador{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.contador span{font-size:.8rem;font-weight:700;border-radius:999px;padding:.25rem .8rem;background:#f1efe8;color:var(--muted)}
+.contador span.ok{background:#e9f2ec;color:var(--ok)}
+.reloj{font:600 2.4rem var(--display);text-align:center;color:var(--em2);margin:6px 0}
+.res{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-top:12px}
+.res .b2{height:8px;border-radius:99px;background:rgba(11,43,32,.1);overflow:hidden;grid-column:1/-1}
+.res .b2 i{display:block;height:100%;background:var(--em2)}
+@media (max-width:640px){.etapas{grid-template-columns:1fr 1fr}.regla{grid-template-columns:1fr}.articulo{padding:20px 18px}.card{padding:20px}}
+@media print{.hero,.prog,.fila,.centro{display:none!important}.card{box-shadow:none;border:0}}
+</style>
+<script src="../assets/js/volver.js"></script>
+<script src="../assets/js/voz-natural.js"></script>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="sur" lang="fr">Cours particulier · Niveau B2 · Reprise de janvier</div>
+  <h1 lang="fr">Cap sur le <em>B2</em></h1>
+  <div class="lema">Vive el francés</div>
+</div></header>
+<div class="prog"><div class="in"><div class="chips" id="chips"></div><div class="barra"><i id="barra"></i></div></div></div>
+<main class="wrap" id="wrap"></main>
+
+<script>
+/* ── Contenido ─────────────────────────────────────────────────────────── */
+const ETAPAS = [
+  { id:'cap', chip:'1 · Mi rumbo' },
+  { id:'lecture', chip:'2 · Comprensión escrita' },
+  { id:'lexique', chip:'3 · El léxico del debate' },
+  { id:'nuance', chip:'4 · Matizar y conceder' },
+  { id:'oral', chip:'5 · El monólogo' },
+  { id:'article', chip:'6 · Mi artículo, versión final' }
+];
+
+const ARTICULO = {
+  rubrique: 'Société · Mode',
+  titre: 'La mode au rythme du scroll',
+  chapeau: 'Une tendance naît le lundi sur les réseaux sociaux et meurt le vendredi. Derrière ce tourbillon, une question dérange : peut-on encore s’habiller sans abîmer la planète ?',
+  pars: [
+    'Il suffit de quelques secondes pour qu’un look devienne viral. Une influenceuse présente sa dernière commande, ouvre les colis un à un, et des milliers d’adolescents découvrent en même temps la jupe, la couleur ou l’accessoire « qu’il faut avoir ». Les spécialistes parlent de micro-tendances : des styles qui durent à peine quelques semaines avant d’être remplacés par d’autres.',
+    'Pour suivre ce rythme, certaines plateformes en ligne proposent chaque jour des milliers de nouveaux modèles à des prix défiant toute concurrence. Le résultat est connu : selon de nombreuses études, l’industrie textile compte parmi les secteurs les plus polluants au monde, et une grande partie des vêtements achetés finit à la poubelle après avoir été portée une poignée de fois.',
+    'Paradoxalement, les défilés de haute couture n’ont jamais été aussi suivis par les jeunes. Les vidéos des Fashion Weeks de Paris ou de Milan accumulent des millions de vues, et beaucoup d’adolescents connaissent mieux les créateurs que leurs parents au même âge. Mais regarder le luxe ne veut pas dire l’acheter : ce qui se voit sur le podium est souvent copié en quelques jours, en version bon marché.',
+    'Face à ce constat, une partie de la génération Z change ses habitudes. La seconde main, longtemps associée au manque de moyens, est devenue un choix assumé, presque une fierté. On revend, on échange, on transforme. Certains pays, dont la France, ont même débattu de lois pour freiner la mode ultra éphémère, par exemple en limitant sa publicité.',
+    'Faut-il pour autant culpabiliser ceux qui aiment la nouveauté ? Pour la sociologue que nous avons interrogée, la réponse est non : « Le désir de se renouveler est humain. Le véritable enjeu, c’est d’apprendre à consommer moins, mais mieux. » Reste à savoir si les algorithmes, eux, sont prêts à ralentir.'
+  ],
+  firma: 'Article rédigé pour cet atelier'
+};
+
+/* Cada ítem: [pregunta, opciones, índice correcto, justificación] */
+const EJ = {
+  lecture: [
+    ['Quel est le thème principal de l’article ?', ['L’histoire de la haute couture française','Les effets de la mode rapide et les nouvelles façons de consommer','Le métier d’influenceuse'], 1, 'Le chapeau pose la question : « peut-on encore s’habiller sans abîmer la planète ? »'],
+    ['Que sont les « micro-tendances » ?', ['Des vêtements de petite taille','Des styles qui durent seulement quelques semaines','Des marques de luxe peu connues'], 1, 'Paragraphe 1 : « des styles qui durent à peine quelques semaines ».'],
+    ['Selon l’article, l’industrie textile…', ['compte parmi les plus polluantes','pollue moins qu’avant','ne pollue que dans les pays riches'], 0, 'Paragraphe 2 : « parmi les secteurs les plus polluants au monde ».'],
+    ['Pourquoi l’auteur parle-t-il d’un « paradoxe » au paragraphe 3 ?', ['Parce que les jeunes détestent la haute couture','Parce que les jeunes suivent le luxe tout en achetant des copies bon marché','Parce que les défilés sont gratuits'], 1, 'Regarder le luxe « ne veut pas dire l’acheter » : il est copié en version bon marché.'],
+    ['Vrai ou faux ? La seconde main est aujourd’hui vécue comme une honte par la génération Z.', ['Vrai','Faux'], 1, 'Paragraphe 4 : elle est devenue « un choix assumé, presque une fierté ».'],
+    ['Quelle mesure est citée pour freiner la mode ultra éphémère ?', ['Interdire les réseaux sociaux','Limiter sa publicité','Fermer les magasins de seconde main'], 1, 'Paragraphe 4 : « par exemple en limitant sa publicité ».'],
+    ['Quelle est la position de la sociologue ?', ['Il faut culpabiliser les jeunes','Il faut consommer moins, mais mieux','Il faut arrêter d’acheter des vêtements'], 1, 'Citation : « apprendre à consommer moins, mais mieux ».'],
+    ['Comment l’article se termine-t-il ?', ['Par une solution définitive','Par une question ouverte sur le rôle des algorithmes','Par une publicité'], 1, 'Dernière phrase : « Reste à savoir si les algorithmes… sont prêts à ralentir. » C’est une ouverture, comme dans une conclusion DELF.']
+  ],
+  lexique: [
+    ['« des prix défiant toute concurrence » veut dire…', ['des prix très bas, imbattables','des prix interdits','des prix variables'], 0, 'Défier = lancer un défi : personne ne peut proposer moins cher.'],
+    ['Un « choix assumé » est un choix…', ['imposé par les autres','que l’on revendique sans gêne','fait par erreur'], 1, 'Assumer = accepter pleinement, sans honte.'],
+    ['Le contraire de « éphémère » est…', ['durable','rapide','fragile'], 0, 'Éphémère = qui dure peu. Durable = qui dure longtemps.'],
+    ['« Culpabiliser quelqu’un », c’est…', ['le féliciter','lui donner un sentiment de faute','l’ignorer'], 1, 'La culpabilité = le sentiment d’avoir fait quelque chose de mal.'],
+    ['« Le véritable enjeu » signifie…', ['le vrai jeu','ce qui est vraiment en question, l’essentiel','le gagnant'], 1, 'Un enjeu = ce que l’on peut gagner ou perdre dans une situation.'],
+    ['« Face à ce constat » introduit…', ['une réaction à une situation observée','une hypothèse','un exemple'], 0, 'Un constat = ce que l’on observe. « Face à » annonce la réaction.']
+  ],
+  nuance: [
+    ['___ la mode rapide est polluante, elle permet à beaucoup de familles de s’habiller.', ['Certes','Par conséquent','Ainsi'], 0, 'Certes… mais / elle permet : on reconnaît un point avant de le dépasser.'],
+    ['Bien que la seconde main ___ à la mode, elle reste minoritaire.', ['est','soit','sera'], 1, 'Après « bien que », toujours le subjonctif : bien qu’elle soit.'],
+    ['Les jeunes adorent les défilés. ___, ils achètent rarement du luxe.', ['Pourtant','De plus','Donc'], 0, 'Pourtant oppose deux faits qui semblent contradictoires.'],
+    ['Il serait souhaitable que les plateformes ___ leur publicité.', ['limitent','limiteront','limitaient'], 0, 'Il serait souhaitable que + subjonctif : qu’elles limitent.'],
+    ['La production textile pollue énormément ; ___, il faut changer nos habitudes.', ['en revanche','par conséquent','certes'], 1, 'Par conséquent introduit la conséquence logique.'],
+    ['Il est vrai que la nouveauté fait plaisir ; ___, elle a un coût caché.', ['toutefois','car','de plus'], 0, 'Il est vrai que… toutefois : la concession, puis la restriction.']
+  ]
+};
+
+const ORAL = {
+  sujet: 'Faut-il taxer davantage la mode ultra rapide pour protéger la planète ?',
+  etapas: [
+    ['La problemática', 'Reformula la pregunta con tus palabras, sin copiarla.'],
+    ['Tu posición', 'Una frase clara: «À mon sens…», «Je suis convaincu(e) que…».'],
+    ['Primera parte', 'Un argumento, su explicación y un ejemplo concreto.'],
+    ['Segunda parte', 'Una concesión con «certes… mais» o «bien que» + subjuntivo, y tu respuesta.'],
+    ['Conclusión', 'Un balance breve y una pregunta que abra el debate.']
+  ]
+};
+
+const CONECTORES = ['certes','toutefois','cependant','pourtant','en revanche','néanmoins','par conséquent','c’est pourquoi','en effet','de plus','en outre','par ailleurs','bien que','d’une part','d’autre part','en définitive','en somme','pour conclure','ainsi','notamment'];
+
+/* ── Estado y utilidades ──────────────────────────────────────────────── */
+const $ = s => document.querySelector(s);
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const CLAVE = 'b2-reprise', FICHA = 'janvier', PREF = 'b2rj-';
+const lee = (k, d) => { try { const v = localStorage.getItem(PREF + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } };
+const guarda = (k, v) => { try { localStorage.setItem(PREF + k, JSON.stringify(v)); } catch(e){} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+let R = lee('res', {});
+let pos = lee('pos', 'inicio');
+
+function hablar(t){ if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .92;
+  const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); }
+
+async function guardarEtapa(id, bien, total, texto){
+  R[id] = { bien, total }; guarda('res', R); pintaChips();
+  if (!sb) return false; try {
+    const { data: s } = await sb.auth.getSession(); if (!s || !s.session) return false;
+    const { error } = await sb.from('fichas_avance').upsert({ estudiante_id: s.session.user.id, clave: CLAVE, ficha: FICHA, ejercicio: id, bien, total, texto: texto || null, actualizado: new Date().toISOString() },
+      { onConflict: 'estudiante_id,clave,ficha,ejercicio' });
+    return !error;
+  } catch(e){ return false; }
+}
+
+function pintaChips(){
+  const idx = ETAPAS.findIndex(e => pos.split(':')[0] === e.id);
+  $('#chips').innerHTML = ETAPAS.map((e, i) => `<span class="${i === idx ? 'on' : (R[e.id] ? 'hecha' : '')}">${e.chip}</span>`).join('');
+  const hechas = ETAPAS.filter(e => R[e.id]).length;
+  $('#barra').style.width = (pos === 'balance' ? 100 : Math.round(hechas / ETAPAS.length * 100)) + '%';
+}
+/* Volver atrás: cada pantalla visitada se recuerda (botón «Anterior», flecha izquierda o gesto del teléfono). */
+const VOLVER = Volver.recorrido({ ir: p => ir(p, true), respaldo: () => pos !== 'inicio' ? 'inicio' : null });
+function ir(p, vuelta){ VOLVER.paso(pos, p, vuelta); pos = p; guarda('pos', p); pintaChips(); pinta(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+const siguiente = id => { const k = ETAPAS.findIndex(e => e.id === id), sig = ETAPAS[k + 1]; return sig ? sig.id + ':expl' : 'balance'; };
+
+/* ── Explicaciones ────────────────────────────────────────────────────── */
+function articuloHTML(){
+  return `<article class="articulo" lang="fr"><div class="rubrique">${ARTICULO.rubrique}</div><h3>${ARTICULO.titre}</h3>
+    <p class="chapeau">${ARTICULO.chapeau}</p>
+    ${ARTICULO.pars.map((p, i) => `<p><span class="num">${i + 1}</span>${p}</p>`).join('')}
+    <p class="firma">${ARTICULO.firma}</p></article>`;
+}
+const EXPL = {
+  cap: () => `<div class="kicker">Etapa 1 · Diez minutos</div><h2 class="h2">Mi <em>rumbo</em> para este ciclo</h2>
+    <p>Antes de retomar, mira dónde estás. Mueve cada barra según cómo te sientes hoy en cada parte del DELF B2: no es un examen, es tu punto de partida. Al cierre del ciclo volveremos a esta misma página para comparar.</p>
+    <div class="cap" id="cap"></div>
+    <label class="etiq" for="obj">Mis tres objetivos para este ciclo (en francés, si puedes)</label>
+    <textarea class="campo" id="obj" lang="fr" placeholder="Par exemple : écrire un article de 250 mots en une heure ; parler cinq minutes sans m’arrêter…"></textarea>
+    <div class="fila"><button class="btn" id="b-cap">Guardar mi rumbo y seguir</button></div>`,
+  lecture: () => `<div class="kicker">Etapa 2 · Compréhension des écrits</div><h2 class="h2">Leer como en el <em>examen</em></h2>
+    <p>Lee el artículo completo una primera vez sin detenerte, solo para captar la idea general. Luego vuelve a leerlo con las preguntas: en el DELF, cada respuesta se apoya en una frase del texto. Por eso cada corrección te muestra el pasaje que la justifica.</p>
+    <div class="ojo">Consejo de examen: subraya los conectores. Te dicen dónde el autor cambia de idea, concede o concluye.</div>
+    ${articuloHTML()}
+    <div class="fila"><button class="btn borde" id="b-oir">Escuchar el artículo</button><button class="btn" id="b-prac">Responder las preguntas</button></div>`,
+  lexique: () => `<div class="kicker">Etapa 3 · Lexique</div><h2 class="h2">El léxico del <em>debate</em></h2>
+    <p>Un texto B2 se juega en la precisión de las palabras. Estas seis expresiones salen del artículo y te van a servir en tu propia producción escrita y oral. Lee cada una en su frase antes de practicar.</p>
+    <div class="regla">
+      <div><h3>Défier toute concurrence</h3><p class="fr" lang="fr">des prix défiant toute concurrence</p><p>Imbatible, que nadie puede igualar.</p></div>
+      <div><h3>Un choix assumé</h3><p class="fr" lang="fr">un choix assumé, presque une fierté</p><p>Que se reivindica sin vergüenza.</p></div>
+      <div><h3>Éphémère, durable</h3><p class="fr" lang="fr">la mode ultra éphémère</p><p>Lo que dura poco frente a lo que dura.</p></div>
+      <div><h3>Culpabiliser</h3><p class="fr" lang="fr">faut-il culpabiliser ceux qui…</p><p>Hacer sentir culpable a alguien.</p></div>
+      <div><h3>L’enjeu</h3><p class="fr" lang="fr">le véritable enjeu, c’est…</p><p>Lo que de verdad está en juego.</p></div>
+      <div><h3>Face à ce constat</h3><p class="fr" lang="fr">face à ce constat, une partie…</p><p>Ante lo que se observa: anuncia una reacción.</p></div>
+    </div>
+    <div class="fila"><button class="btn" id="b-prac">A practicar</button></div>`,
+  nuance: () => `<div class="kicker">Etapa 4 · Grammaire de l’argumentation</div><h2 class="h2">Matizar y <em>conceder</em></h2>
+    <p>Lo que distingue un texto B2 de uno B1 no es tener razón, sino mostrar que entiendes la otra postura. Para eso sirve la concesión: reconoces un punto del otro lado y luego lo superas. Recuerda tu guía del artículo de opinión: es la segunda parte del desarrollo.</p>
+    <div class="regla">
+      <div><h3>Conceder y responder</h3><p class="fr" lang="fr">Certes…, mais… / Il est vrai que…, toutefois…</p><p>Primero el punto del otro lado, después el tuyo.</p></div>
+      <div><h3>Bien que + subjuntivo</h3><p class="fr" lang="fr">Bien que la mode soit polluante, elle…</p><p>Siempre subjuntivo después de «bien que».</p></div>
+      <div><h3>Oponer</h3><p class="fr" lang="fr">pourtant, en revanche, cependant</p><p>Dos hechos que parecen contradecirse.</p></div>
+      <div><h3>Proponer con tacto</h3><p class="fr" lang="fr">Il serait souhaitable que + subjuntivo</p><p>Una recomendación sin imponerla.</p></div>
+    </div>
+    <div class="fila"><button class="btn" id="b-prac">A practicar</button></div>`,
+  oral: () => `<div class="kicker">Etapa 5 · Production orale, monologue suivi</div><h2 class="h2">Defender un punto de <em>vista</em></h2>
+    <p>En el oral del DELF B2 tienes treinta minutos de preparación y unos veinte de prueba: primero un monólogo en el que defiendes un punto de vista a partir de un documento breve, después un debate con el jurado. Aquí preparas el monólogo sobre el tema del artículo, con el mismo plan que tu texto escrito.</p>
+    <p class="fr" lang="fr" style="text-align:center;font-size:1.4rem;margin:14px 0">« ${ORAL.sujet} »</p>
+    <div id="plan"></div>
+    <div class="reloj" id="reloj">10:00</div>
+    <div class="fila" style="justify-content:center"><button class="btn borde" id="b-reloj">Iniciar diez minutos de preparación</button></div>
+    <div class="ojo">En clase lo presentas en voz alta y conversamos como lo haría el jurado. Si quieres ensayar antes, el taller del oral DELF B2 tiene más temas y frases de apoyo.</div>
+    <div class="fila"><a class="btn borde" href="atelier-oral-delf-b2.html">Abrir el taller del oral</a><button class="btn" id="b-oral">Guardar mi preparación y seguir</button></div>`,
+  article: () => `<div class="kicker">Etapa 6 · Production écrite · Tarea</div><h2 class="h2">Mi artículo, <em>versión final</em></h2>
+    <p>En el ciclo anterior empezaste tu artículo de opinión sobre los teléfonos en la escuela, con su introducción en cuatro tiempos. Ahora lo terminas: completa el desarrollo con un argumento, una concesión y sus ejemplos, escribe la conclusión y la firma. Si prefieres, puedes escribir sobre la moda rápida con el plan de la etapa 5.</p>
+    <div class="ojo">El objetivo del examen: 250 palabras como mínimo en una hora. Diez minutos de plan, cuarenta de redacción y diez de relectura en tres pasadas (el sentido, la gramática, la ortografía).</div>
+    <label class="etiq" for="texto">Mi texto</label>
+    <textarea class="campo grande" id="texto" lang="fr" placeholder="Titre…&#10;&#10;Introduction…"></textarea>
+    <div class="contador" id="cont"></div>
+    <div class="fila"><button class="btn" id="b-art">Guardar y enviar a Miguel</button><button class="btn borde" id="b-copiar">Copiar el texto</button></div>
+    <p id="aviso-art" style="color:var(--muted);font-size:.9rem"></p>`
+};
+
+/* ── Pantallas ────────────────────────────────────────────────────────── */
+function pinta(){
+  const w = $('#wrap');
+  if (pos === 'inicio') return pintaInicio(w);
+  if (pos === 'balance') return pintaBalance(w);
+  const [id, fase] = pos.split(':');
+  if (fase === 'ej') return pintaEjercicio(w, id);
+  w.innerHTML = `<section class="pant"><div class="card">${EXPL[id]()}</div></section>`;
+  if ($('#b-prac')) $('#b-prac').onclick = () => ir(id + ':ej');
+  if ($('#b-oir')) $('#b-oir').onclick = () => hablar([ARTICULO.titre, ARTICULO.chapeau].concat(ARTICULO.pars).join(' '));
+  if (id === 'cap') montaCap();
+  if (id === 'oral') montaOral();
+  if (id === 'article') montaArticulo();
+}
+
+function pintaInicio(w){
+  const hay = Object.keys(R).length;
+  w.innerHTML = `<section class="pant"><div class="card">
+    <div class="kicker">Primera clase del ciclo · Hora y media</div>
+    <h2 class="h2">Retomamos el <em>camino</em> hacia el B2</h2>
+    <p>Qué gusto retomar. Esta página acompaña la primera clase del ciclo y se queda en tu espacio para repasar. Fijamos tu rumbo, practicamos la comprensión escrita con un artículo sobre la moda y las redes sociales, afinamos el léxico y la concesión, preparamos un monólogo del oral y cerramos con la versión final de tu artículo de opinión.</p>
+    <div class="etapas">
+      <div><b>1 · Mi rumbo</b><span>Tu punto de partida y tus objetivos</span></div>
+      <div><b>2 · Comprensión escrita</b><span>Un artículo y ocho preguntas</span></div>
+      <div><b>3 · El léxico del debate</b><span>Seis expresiones del texto</span></div>
+      <div><b>4 · Matizar y conceder</b><span>Certes, bien que, toutefois</span></div>
+      <div><b>5 · El monólogo</b><span>Un plan para el oral</span></div>
+      <div><b>6 · Mi artículo</b><span>La versión final, de tarea</span></div>
+    </div>
+    <div class="ojo">Tu avance se guarda solo, en este aparato y en tu espacio si entras con tu cuenta. Puedes regresar a cualquier pantalla con el botón «Anterior» o con el gesto de volver de tu teléfono.</div>
+    <div class="fila"><button class="btn" id="b-ini">${hay ? 'Seguir donde lo dejé' : 'Empezar'}</button>
+      ${hay ? '<button class="btn borde" id="b-cero">Empezar de cero</button>' : ''}</div></div></section>`;
+  $('#b-ini').onclick = () => { const sig = ETAPAS.find(e => !R[e.id]); ir(sig ? sig.id + ':expl' : 'balance'); };
+  if ($('#b-cero')) $('#b-cero').onclick = () => { R = {}; guarda('res', R); ir('cap:expl'); };
+}
+
+function montaCap(){
+  const NIV = ['Me cuesta mucho','Me cuesta','Voy bien','Me siento con confianza','Lista para el examen'];
+  const COMP = [['co','Comprensión oral'],['ce','Comprensión escrita'],['pe','Producción escrita'],['po','Producción oral']];
+  const prev = lee('cap', {});
+  $('#cap').innerHTML = COMP.map(([k, t]) => `<label><b>${t}</b><output id="o-${k}"></output>
+    <input type="range" min="1" max="5" step="1" id="r-${k}" value="${prev[k] || 3}" aria-label="${t}"></label>`).join('');
+  COMP.forEach(([k]) => { const r = $('#r-' + k), o = $('#o-' + k); const p = () => o.textContent = NIV[r.value - 1]; r.oninput = p; p(); });
+  $('#obj').value = prev.obj || '';
+  $('#b-cap').onclick = async () => {
+    const d = { obj: $('#obj').value.trim() }; COMP.forEach(([k]) => d[k] = +$('#r-' + k).value);
+    guarda('cap', d); await guardarEtapa('cap', 1, 1, JSON.stringify(d)); ir(siguiente('cap'));
+  };
+}
+
+function montaOral(){
+  const prev = lee('oral', {});
+  $('#plan').innerHTML = ORAL.etapas.map(([t, a], i) => `<label class="etiq" for="p-${i}">${i + 1}. ${t}</label>
+    <p style="margin:0 0 6px;font-size:.88rem;color:var(--muted);text-align:left">${a}</p>
+    <textarea class="campo" id="p-${i}" lang="fr" style="min-height:64px">${esc(prev[i] || '')}</textarea>`).join('');
+  let t = null, s = 600;
+  $('#b-reloj').onclick = () => {
+    if (t) { clearInterval(t); t = null; $('#b-reloj').textContent = 'Seguir el reloj'; return; }
+    $('#b-reloj').textContent = 'Pausar';
+    t = setInterval(() => { s = Math.max(0, s - 1); $('#reloj').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      if (!s) { clearInterval(t); t = null; $('#b-reloj').textContent = 'Tiempo cumplido'; } }, 1000);
+  };
+  $('#b-oral').onclick = async () => {
+    const d = ORAL.etapas.map((_, i) => $('#p-' + i).value.trim()); guarda('oral', d);
+    const llenos = d.filter(Boolean).length;
+    await guardarEtapa('oral', llenos, d.length, d.map((x, i) => `${ORAL.etapas[i][0]} : ${x}`).join('\n')); ir(siguiente('oral'));
+  };
+}
+
+function montaArticulo(){
+  const ta = $('#texto'); ta.value = lee('texto', '');
+  const cuenta = () => {
+    const v = ta.value, n = (v.match(/[A-Za-zÀ-ÿœŒ’'-]+/g) || []).length, low = v.toLowerCase().replace(/'/g, '’');
+    const usados = CONECTORES.filter(c => low.includes(c));
+    $('#cont').innerHTML = `<span class="${n >= 250 ? 'ok' : ''}">${n} / 250 palabras</span><span class="${usados.length >= 6 ? 'ok' : ''}">${usados.length} conectores</span>`
+      + usados.map(c => `<span class="ok" lang="fr">${c}</span>`).join('');
+    guarda('texto', v); return n;
+  };
+  ta.oninput = cuenta; cuenta();
+  $('#b-copiar').onclick = async () => { try { await navigator.clipboard.writeText(ta.value); $('#aviso-art').textContent = 'Texto copiado.'; } catch(e){ ta.select(); } };
+  $('#b-art').onclick = async () => {
+    const n = cuenta(); const ok = await guardarEtapa('article', Math.min(n, 250), 250, ta.value);
+    $('#aviso-art').textContent = ok ? 'Guardado en tu espacio: Miguel lo verá antes de la próxima clase.' : 'Guardado en este aparato. Entra con tu cuenta para que le llegue a Miguel, o copia el texto y envíaselo.';
+    setTimeout(() => ir('balance'), 1400);
+  };
+}
+
+function pintaEjercicio(w, id){
+  const items = EJ[id], et = ETAPAS.find(e => e.id === id);
+  let i = 0, bien = 0; const antes = [];
+  function item(){
+    antes[i] = bien; Volver.local(i > 0 ? () => { i--; bien = antes[i]; item(); } : null, 'Pregunta anterior');
+    const [q, ops] = items[i];
+    w.innerHTML = `<section class="pant"><div class="card">
+      <div class="ej-num">${et.chip} · ${i + 1} de ${items.length} · ${bien} correctas</div>
+      <div class="ej-pregunta" lang="fr">${esc(q).replace('___', '<u>&nbsp;&nbsp;…&nbsp;&nbsp;</u>')}</div>
+      <div class="opciones" lang="fr">${ops.map((o, k) => `<button type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div>
+      <div class="fb" id="fb"></div>
+      <div class="centro"><button class="btn gold" id="b-sig" style="display:none">${i + 1 < items.length ? 'Siguiente' : 'Ver mi resultado'}</button></div>
+      <div class="centro"><button class="btn borde" id="b-expl">Volver a la explicación</button></div></div></section>`;
+    $('#b-expl').onclick = () => ir(id + ':expl');
+    $('#b-sig').onclick = () => { if (i + 1 < items.length){ i++; item(); } else fin(); };
+    w.querySelectorAll('.opciones button').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, it = items[i], acierto = k === it[2];
+      w.querySelectorAll('.opciones button').forEach(x => { x.disabled = true; if (+x.dataset.k === it[2]) x.classList.add('ok'); });
+      if (!acierto) b.classList.add('ko'); else bien++;
+      $('#fb').innerHTML = `<span class="${acierto ? 'bien' : 'mal'}">${acierto ? 'Exacto.' : 'No es esa.'}</span><span class="porque" lang="fr">${esc(it[3])}</span>`;
+      if (id === 'nuance') hablar(it[0].replace('___', it[1][it[2]]));
+      $('#b-sig').style.display = '';
+    });
+  }
+  async function fin(){
+    await guardarEtapa(id, bien, items.length);
+    const pct = Math.round(bien / items.length * 100);
+    w.innerHTML = `<section class="pant"><div class="card"><div class="kicker">${et.chip}</div>
+      <h2 class="h2">${bien} de ${items.length}</h2>
+      <p>${pct >= 80 ? 'Muy buen resultado: esta parte ya la dominas.' : pct >= 50 ? 'Buen camino. Repasa la explicación de las que fallaste y vuelve a intentarlo cuando quieras.' : 'Vale la pena volver a la explicación con calma y repetir: lo vemos juntos en clase.'}</p>
+      <div class="fila"><button class="btn borde" id="b-rep">Repetir</button><button class="btn" id="b-sig2">Siguiente etapa</button></div></div></section>`;
+    $('#b-rep').onclick = () => ir(id + ':ej');
+    $('#b-sig2').onclick = () => ir(siguiente(id));
+  }
+  item();
+}
+
+function pintaBalance(w){
+  const filas = ETAPAS.map(e => { const r = R[e.id]; const p = r ? Math.round(r.bien / r.total * 100) : 0;
+    return `<span>${e.chip}</span><b>${r ? (['cap','oral','article'].includes(e.id) ? 'Hecho' : r.bien + ' / ' + r.total) : 'Pendiente'}</b><div class="b2"><i style="width:${r ? Math.max(p, 8) : 0}%"></i></div>`; }).join('');
+  w.innerHTML = `<section class="pant"><div class="card"><div class="kicker">Balance de la clase</div>
+    <h2 class="h2">Tu <em>recorrido</em> de hoy</h2><div class="res">${filas}</div>
+    <div class="ojo">Para la próxima clase: termina tu artículo (etapa 6) y repasa el monólogo en voz alta una vez, cronometrando cinco minutos.</div>
+    <div class="fila"><button class="btn borde" id="b-ini2">Volver al inicio</button></div></div></section>`;
+  $('#b-ini2').onclick = () => ir('inicio');
+}
+
+pintaChips(); pinta();
+</script>
+</body>
+</html>
