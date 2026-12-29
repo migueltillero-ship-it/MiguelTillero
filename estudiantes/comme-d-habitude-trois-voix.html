@@ -101,177 +101,112 @@ a.video:hover{background:var(--oroC)}
 #nav button:disabled{opacity:.3;cursor:default}
 #nav .c{pointer-events:auto;font-size:15px;letter-spacing:.2em;color:var(--suave);background:rgba(4,18,13,.6);padding:10px 18px;border-radius:30px}
 #barre{position:fixed;left:0;top:0;height:3px;background:var(--oro);transition:width .5s;z-index:11}
+
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1620px}
+.plan .card h3{font-size:40px}
+.plan .num{font-family:var(--display);font-size:64px;color:var(--oro);line-height:1}
+.cinq{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.cinq .card{padding:26px 26px}
+.cinq .card h3{font-size:36px}
+.cinq table.conj{font-size:25px}.cinq table.conj td{padding:5px 6px}.cinq table.conj td:first-child{width:auto}
+.regles{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:20px}
+.regles .card h3{font-size:34px}.regles .card p{font-size:23px}
+.regles .ex{font-size:24px;margin-top:14px;color:var(--oroC)}
+.temps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.temps .ex{font-size:28px;color:var(--oroC);margin-top:16px;line-height:1.5}
+.moments{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.moments .card h3{font-size:36px}.moments .card p{font-size:22px}
+.bacs{display:grid;gap:16px;max-width:1080px;margin-top:20px}
+.bacs.n3{grid-template-columns:repeat(3,1fr)}.bacs.n5{grid-template-columns:repeat(5,1fr)}
+.bacs .bac{min-height:170px;padding:14px}.bacs.n5 .bac .titre{font-size:17px;letter-spacing:.1em}
+.bacs.n5 .bac .mot{font-size:20px;padding:8px 14px}
+.bac.gx .titre{color:var(--oroC)}
+textarea.prod{font:inherit;font-size:27px;line-height:1.5;color:var(--marfil);background:var(--vidrio);border:1px solid var(--filo);border-radius:20px;padding:24px 28px;width:100%;max-width:1100px;height:420px;resize:none}
+.etape{font-family:var(--display);font-size:30px;color:var(--oro);font-style:italic;margin-bottom:6px}
+.ecoute.solo{grid-template-columns:1fr}
 </style>
 </head>
 <body>
 <div id="barre"></div>
 <div id="viewport"><div id="stage">
 
-<!-- 1 · Portada -->
-<section class="slide">
-  <div style="margin-top:auto;margin-bottom:auto">
-    <div class="eyebrow">Les verbes en chanson</div>
-    <h1>Comme <i>d'habitude</i></h1>
-    <p class="t" style="margin-top:40px;font-size:38px;max-width:1300px">Trois voix, trois missions : nous révisons les groupes, nous découvrons les irréguliers et nous chassons les verbes de la chanson.</p>
-    <div class="slogan">Vive el francés</div>
-  </div>
-</section>
-
-<!-- 2 · 1er grupo -->
-<section class="slide">
-  <div class="eyebrow">Révision · 1</div>
-  <h2>Le premier groupe, en <i>-er</i></h2>
-  <div class="cols">
-    <div>
-      <p class="t">Casi todos los verbos franceses son de este grupo, y todos se conjugan igual: se quita <b>-er</b> y se añade la terminación. Al oído, <b>je, tu, il y ils</b> suenan exactamente igual: la e, la es y la ent finales no se pronuncian.</p>
-      <div class="rule"></div>
-      <p class="t">En la canción hay muchos: <b>jouer, rentrer, quitter, tourner</b>, y los que llevan pronombre, como <b>se lever</b> o <b>se coucher</b>.</p>
-    </div>
-    <div class="card g1">
-      <span class="tag">jouer</span>
-      <table class="conj">
-        <tr><td>je</td><td>jou<span class="e">e</span></td></tr>
-        <tr><td>tu</td><td>jou<span class="e">es</span></td></tr>
-        <tr><td>il, elle, on</td><td>jou<span class="e">e</span></td></tr>
-        <tr><td>nous</td><td>jou<span class="e">ons</span></td></tr>
-        <tr><td>vous</td><td>jou<span class="e">ez</span></td></tr>
-        <tr><td>ils, elles</td><td>jou<span class="e">ent</span></td></tr>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- 3 · 2º grupo -->
-<section class="slide">
-  <div class="eyebrow">Révision · 2</div>
-  <h2>Le deuxième groupe, en <i>-ir</i></h2>
-  <div class="cols">
-    <div class="card g2">
-      <span class="tag">finir · con -iss-</span>
-      <table class="conj">
-        <tr><td>je</td><td>fin<span class="e">is</span></td></tr>
-        <tr><td>tu</td><td>fin<span class="e">is</span></td></tr>
-        <tr><td>il, elle, on</td><td>fin<span class="e">it</span></td></tr>
-        <tr><td>nous</td><td>fin<span class="e">issons</span></td></tr>
-        <tr><td>vous</td><td>fin<span class="e">issez</span></td></tr>
-        <tr><td>ils, elles</td><td>fin<span class="e">issent</span></td></tr>
-      </table>
-    </div>
-    <div class="card g2">
-      <span class="tag">sortir · sin -iss-</span>
-      <table class="conj">
-        <tr><td>je</td><td>sor<span class="e">s</span></td></tr>
-        <tr><td>tu</td><td>sor<span class="e">s</span></td></tr>
-        <tr><td>il, elle, on</td><td>sor<span class="e">t</span></td></tr>
-        <tr><td>nous</td><td>sort<span class="e">ons</span></td></tr>
-        <tr><td>vous</td><td>sort<span class="e">ez</span></td></tr>
-        <tr><td>ils, elles</td><td>sort<span class="e">ent</span></td></tr>
-      </table>
-    </div>
-  </div>
-  <p class="t" style="margin-top:34px">Dos familias: <b>finir, grossir, choisir</b> añaden -iss- en el plural; <b>partir, sortir, dormir</b> pierden la consonante en el singular. <b>Sortir</b> aparece en la canción.</p>
-</section>
-
-<!-- 4 · Irregulares -->
-<section class="slide">
-  <div class="eyebrow">Introduction</div>
-  <h2>Les irréguliers : <i>le troisième groupe</i></h2>
-  <p class="t" style="margin-bottom:34px">Son pocos, pero son los que más se usan. Se reconocen por el infinitivo: en <b>-re</b> (boire, rire, vivre, attendre), en <b>-oir</b> (vouloir, pouvoir) y algunos que no siguen ninguna regla, como <b>aller</b>. Estos cuatro aparecen en la canción y hay que saberlos de memoria.</p>
-  <div class="quatre">
-    <div class="card g3"><span class="tag">être</span><table class="conj"><tr><td>je</td><td class="e">suis</td></tr><tr><td>tu</td><td class="e">es</td></tr><tr><td>il</td><td class="e">est</td></tr><tr><td>nous</td><td class="e">sommes</td></tr><tr><td>vous</td><td class="e">êtes</td></tr><tr><td>ils</td><td class="e">sont</td></tr></table></div>
-    <div class="card g3"><span class="tag">avoir</span><table class="conj"><tr><td>j'</td><td class="e">ai</td></tr><tr><td>tu</td><td class="e">as</td></tr><tr><td>il</td><td class="e">a</td></tr><tr><td>nous</td><td class="e">avons</td></tr><tr><td>vous</td><td class="e">avez</td></tr><tr><td>ils</td><td class="e">ont</td></tr></table></div>
-    <div class="card g3"><span class="tag">aller</span><table class="conj"><tr><td>je</td><td class="e">vais</td></tr><tr><td>tu</td><td class="e">vas</td></tr><tr><td>il</td><td class="e">va</td></tr><tr><td>nous</td><td class="e">allons</td></tr><tr><td>vous</td><td class="e">allez</td></tr><tr><td>ils</td><td class="e">vont</td></tr></table></div>
-    <div class="card g3"><span class="tag">faire</span><table class="conj"><tr><td>je</td><td class="e">fais</td></tr><tr><td>tu</td><td class="e">fais</td></tr><tr><td>il</td><td class="e">fait</td></tr><tr><td>nous</td><td class="e">faisons</td></tr><tr><td>vous</td><td class="e">faites</td></tr><tr><td>ils</td><td class="e">font</td></tr></table></div>
-  </div>
-</section>
-
-<!-- 5 · La canción -->
-<section class="slide">
-  <div class="eyebrow">Avant d'écouter</div>
-  <h2>Une journée, <i>comme d'habitude</i></h2>
-  <p class="t">Claude François la canta por primera vez en 1967. Cuenta un día cualquiera de un hombre, desde que se despierta hasta la noche, en una pareja donde el amor se ha ido apagando y cada uno repite los mismos gestos. Dos años más tarde, en inglés, se convierte en <b>My Way</b>.</p>
-  <div class="rule"></div>
-  <p class="t">Vamos a escucharla tres veces, en tres voces distintas. Cada escucha tiene una misión: primero <b>identificar</b> los verbos, después <b>clasificarlos</b> en su grupo y al final <b>conjugarlos</b>. Para avanzar rápido, lee la misión antes de abrir el video.</p>
-</section>
-
-<!-- 6 · Pokora · identificar -->
-<section class="slide">
-  <div class="eyebrow">Écoute 1 · identifier</div>
-  <div class="ecoute">
-    <div class="voix">
-      <div class="n">M. Pokora</div>
-      <div class="y">2016 · une version d'aujourd'hui</div>
-      <p>La versión más reciente, con un ritmo actual. Escúchala entera una vez y marca los verbos mientras suenan.</p>
-      <a class="video" href="https://www.youtube.com/watch?v=GeTn56-lahg" target="_blank" rel="noopener">Ver el video</a>
-    </div>
-    <div class="mission">
-      <div class="m">Mission 1</div>
-      <h3>¿Qué verbos escuchas?</h3>
-      <p>Toca cada infinitivo cuyo verbo oigas en la canción. Cuidado: hay seis intrusos que no aparecen. Al terminar, pulsa Corregir.</p>
-      <div class="banque" id="b1"></div>
-      <div class="ctrl"><button class="btn" data-act="corr1">Corregir</button><button class="btn" data-act="reset1">Empezar de nuevo</button><span class="score" id="s1"></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7 · Claude François · clasificar -->
-<section class="slide">
-  <div class="eyebrow">Écoute 2 · classer</div>
-  <div class="ecoute">
-    <div class="voix">
-      <div class="n">Claude François</div>
-      <div class="y">1967 · la version originale</div>
-      <p>La versión original. Mientras la escuchas, piensa en el infinitivo de cada verbo y en su terminación.</p>
-      <a class="video" href="https://www.youtube.com/watch?v=8VxHDKigVYo" target="_blank" rel="noopener">Ver el video</a>
-    </div>
-    <div class="mission">
-      <div class="m">Mission 2</div>
-      <h3>¿A qué grupo pertenece?</h3>
-      <p>Toca un verbo y después la caja de su grupo. Pista: hay un grupo casi vacío.</p>
-      <div class="banque" id="b2"></div>
-      <div class="groupes">
-        <div class="bac g1" data-g="1"><div class="titre">1er groupe · -er</div></div>
-        <div class="bac g2" data-g="2"><div class="titre">2e groupe · -ir</div></div>
-        <div class="bac g3" data-g="3"><div class="titre">3e groupe</div></div>
-      </div>
-      <div class="ctrl"><button class="btn" data-act="corr2">Corregir</button><button class="btn" data-act="reset2">Empezar de nuevo</button><span class="score" id="s2"></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 · Mireille Mathieu · conjugar -->
-<section class="slide">
-  <div class="eyebrow">Écoute 3 · conjuguer</div>
-  <div class="ecoute">
-    <div class="voix">
-      <div class="n">Mireille Mathieu</div>
-      <div class="y">une voix de femme</div>
-      <p>Primero conjuga, después escucha: comprueba si oyes las formas que escribiste.</p>
-      <a class="video" href="https://www.youtube.com/watch?v=xIg-lixCkLM" target="_blank" rel="noopener">Ver el video</a>
-    </div>
-    <div class="mission">
-      <div class="m">Mission 3</div>
-      <h3>Conjuga en presente</h3>
-      <p>Escribe la forma del verbo con el sujeto indicado. Los acentos cuentan, las mayúsculas no.</p>
-      <div class="conjug" id="b3"></div>
-      <div class="ctrl"><button class="btn" data-act="corr3">Corregir</button><button class="btn" data-act="sol3">Ver las respuestas</button><span class="score" id="s3"></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 9 · Cierre -->
-<section class="slide">
-  <div class="eyebrow">Ce que je sais faire</div>
-  <h2>Avant la prochaine <i>écoute</i></h2>
-  <ul class="liste" id="auto">
-    <li>Conjugo un verbo del primer grupo y sé que je, tu, il y ils suenan igual.</li>
-    <li>Distingo las dos familias del segundo grupo: finir y sortir.</li>
-    <li>Conjugo de memoria être, avoir, aller y faire.</li>
-    <li>Reconozco los verbos de Comme d'habitude y digo a qué grupo pertenecen.</li>
-  </ul>
-  <p class="t" style="margin-top:34px">Para seguir en casa, en tu espacio está la práctica <b>Comme d'habitude · infinitivo y grupo</b>. Toca cada frase de esta lista cuando la sientas tuya.</p>
-</section>
-
+<section class="slide"><div style="margin-top:auto;margin-bottom:auto">
+<div class="eyebrow">Les verbes en chanson</div><h1>Comme <i>d'habitude</i></h1>
+<p class="t" style="margin-top:40px;font-size:38px;max-width:1350px">Trois voix, six missions : nous révisons les groupes, nous découvrons les irréguliers et les temps de la chanson, puis nous chassons, classons et conjuguons ses verbes.</p>
+<div class="slogan">Vive el francés</div></div></section>
+<section class="slide"><div class="eyebrow">Le plan de la séance</div><h2>Six étapes, <i>une chanson</i></h2><div class="plan">
+<div class="card"><div class="num">1</div><h3>Le premier groupe</h3><p>La regla de -er, la pronunciación y los verbos con pronombre.</p></div>
+<div class="card"><div class="num">2</div><h3>Le deuxième groupe</h3><p>Las dos familias en -ir: finir y sortir, y la prueba de nous.</p></div>
+<div class="card"><div class="num">3</div><h3>Les irréguliers</h3><p>Cómo reconocerlos y los nueve que aparecen en la canción.</p></div>
+<div class="card"><div class="num">4</div><h3>Trouver l'infinitif</h3><p>Cinco reglas para pasar de la forma que oyes al verbo del diccionario.</p></div>
+<div class="card"><div class="num">5</div><h3>Trois temps</h3><p>Presente, futuro próximo y futuro simple: lo que va a sonar.</p></div>
+<div class="card"><div class="num">6</div><h3>Trois écoutes</h3><p>Pokora, Claude François y Mireille Mathieu, con dos misiones cada una.</p></div>
+</div></section>
+<section class="slide"><div class="eyebrow">Étape 1 · révision</div><h2>Le premier groupe, en <i>-er</i></h2><div class="cols"><div><p class="t">Casi todos los verbos franceses son de este grupo, y todos se conjugan igual: se quita <b>-er</b> y se añade la terminación. Al oído, <b>je, tu, il e ils</b> suenan exactamente igual, porque la e, la es y la ent finales no se pronuncian.</p><div class="rule"></div><p class="t">En la canción hay quince: <b>jouer, rentrer, quitter, tourner, caresser, cacher</b> y los que llevan pronombre, como <b>se lever</b> o <b>se coucher</b>.</p></div><div class="card g1"><span class="tag">jouer</span><table class="conj"><tr><td>je</td><td>jou<span class="e">e</span></td></tr><tr><td>tu</td><td>jou<span class="e">es</span></td></tr><tr><td>il, elle, on</td><td>jou<span class="e">e</span></td></tr><tr><td>nous</td><td>jou<span class="e">ons</span></td></tr><tr><td>vous</td><td>jou<span class="e">ez</span></td></tr><tr><td>ils, elles</td><td>jou<span class="e">ent</span></td></tr></table></div></div></section>
+<section class="slide"><div class="eyebrow">Étape 1 · les détails</div><h2>Trois petites <i>surprises</i></h2><div class="plan">
+<div class="card g1"><h3>Lever : un accent</h3><p>Cuando la terminación no se oye, la e se abre y lleva acento grave: je l<b>è</b>ve, tu l<b>è</b>ves, ils l<b>è</b>vent. Con nous y vous vuelve a ser e: nous levons, vous levez.</p></div>
+<div class="card g1"><h3>Manger : une e</h3><p>Para que la g siga sonando suave delante de o, se añade una e: nous mang<b>e</b>ons. Lo mismo con nager y voyager.</p></div>
+<div class="card g1"><h3>Commencer : une ç</h3><p>Para que la c siga sonando como s delante de o, se escribe ç: nous commen<b>ç</b>ons. Lo mismo con lancer y placer.</p></div>
+</div><p class="t" style="margin-top:34px">Son cambios de ortografía, no de grupo: los tres siguen siendo verbos regulares del primer grupo.</p></section>
+<section class="slide"><div class="eyebrow">Étape 1 · les verbes avec pronom</div><h2>Se lever, <i>s’habiller</i></h2><div class="cols"><div><p class="t">Muchos verbos de la rutina llevan un pronombre que cambia con el sujeto: <b>me, te, se, nous, vous, se</b>. En el diccionario aparecen con <b>se</b> delante del infinitivo.</p><div class="rule"></div><p class="t">Delante de vocal o de h muda, me, te y se pierden la e: <b>je m’habille, tu t’habilles, il s’habille</b>. En la canción hay seis: se lever, se réveiller, s’habiller, se coucher, se déshabiller y s’embrasser.</p></div><div class="card g1"><span class="tag">se lever</span><table class="conj"><tr><td>je</td><td class="e">me lève</td></tr><tr><td>tu</td><td class="e">te lèves</td></tr><tr><td>il, elle, on</td><td class="e">se lève</td></tr><tr><td>nous</td><td class="e">nous levons</td></tr><tr><td>vous</td><td class="e">vous levez</td></tr><tr><td>ils, elles</td><td class="e">se lèvent</td></tr></table></div></div></section>
+<section class="slide"><div class="eyebrow">Étape 2 · révision</div><h2>Le deuxième groupe, en <i>-ir</i></h2><div class="cols"><div class="card g2"><span class="tag">finir · avec -iss-</span><table class="conj"><tr><td>je</td><td>fin<span class="e">is</span></td></tr><tr><td>tu</td><td>fin<span class="e">is</span></td></tr><tr><td>il, elle, on</td><td>fin<span class="e">it</span></td></tr><tr><td>nous</td><td>fin<span class="e">issons</span></td></tr><tr><td>vous</td><td>fin<span class="e">issez</span></td></tr><tr><td>ils, elles</td><td>fin<span class="e">issent</span></td></tr></table></div><div class="card g2"><span class="tag">sortir · sans -iss-</span><table class="conj"><tr><td>je</td><td>sor<span class="e">s</span></td></tr><tr><td>tu</td><td>sor<span class="e">s</span></td></tr><tr><td>il, elle, on</td><td>sor<span class="e">t</span></td></tr><tr><td>nous</td><td>sort<span class="e">ons</span></td></tr><tr><td>vous</td><td>sort<span class="e">ez</span></td></tr><tr><td>ils, elles</td><td>sort<span class="e">ent</span></td></tr></table></div></div><p class="t" style="margin-top:30px">Dos familias en el mismo grupo: <b>finir, choisir, grossir</b> añaden -iss- en el plural; <b>partir, sortir, dormir</b> pierden la consonante final de la raíz en el singular.</p></section>
+<section class="slide"><div class="eyebrow">Étape 2 · la prueba de nous</div><h2>¿Con <i>-iss-</i> o sin él?</h2><div class="cols"><div><p class="t">Para saber de qué familia es un verbo en -ir, se conjuga con <b>nous</b>. Si aparece -iss-, es de la familia de finir: nous fin<b>iss</b>ons, nous chois<b>iss</b>ons. Si no, es de la familia de sortir: nous sortons, nous partons, nous dormons.</p><div class="rule"></div><p class="t">En el singular, la familia de sortir pierde la consonante de la raíz: dor<b>m</b>ir da je dors, par<b>t</b>ir da je pars. En la canción solo hay uno de este grupo, <b>sortir</b>.</p></div><div class="card g2"><span class="tag">dormir · partir</span><table class="conj"><tr><td>je</td><td class="e">dors · pars</td></tr><tr><td>tu</td><td class="e">dors · pars</td></tr><tr><td>il</td><td class="e">dort · part</td></tr><tr><td>nous</td><td class="e">dormons · partons</td></tr><tr><td>vous</td><td class="e">dormez · partez</td></tr><tr><td>ils</td><td class="e">dorment · partent</td></tr></table></div></div></section>
+<section class="slide"><div class="eyebrow">Étape 2 · échauffement</div><div class="ecoute solo"><div class="mission">
+<div class="m">Avant les irréguliers</div><h3>Seis formas, sin mirar</h3><p>Escribe la forma en presente. Los acentos cuentan, las mayúsculas no.</p>
+<div class="conjug" data-conj="rapide"></div>
+<div class="ctrl"><button class="btn" data-corr="rapide">Corregir</button><button class="btn" data-sol="rapide">Ver las respuestas</button><span class="score" data-score="rapide"></span></div></div></div></section>
+<section class="slide"><div class="eyebrow">Étape 3 · introduction</div><h2>Les irréguliers : <i>le troisième groupe</i></h2>
+<p class="t">Son pocos, pero son los que más se usan, y cada uno tiene su propia forma de conjugarse. Se reconocen por el infinitivo:</p><div class="rule"></div>
+<div class="plan">
+<div class="card g3"><h3>En -re</h3><p>boire, rire, sourire, vivre, attendre, prendre, faire.</p></div>
+<div class="card g3"><h3>En -oir</h3><p>avoir, vouloir, pouvoir, savoir, devoir, voir.</p></div>
+<div class="card g3"><h3>Los rebeldes</h3><p>être, aller y la familia de venir: revenir, devenir. Aller es el único verbo en -er que no es del primer grupo.</p></div>
+</div></section>
+<section class="slide"><div class="eyebrow">Étape 3 · les quatre piliers</div><h2>Être, avoir, aller, <i>faire</i></h2><p class="t" style="margin-bottom:30px">Los cuatro aparecen en la canción y se usan en todas partes: hay que saberlos de memoria. Fíjate en ils sont, ils ont, ils vont, ils font: los cuatro terminan en -ont.</p><div class="quatre"><div class="card g3"><span class="tag">être</span><table class="conj"><tr><td>je</td><td class="e">suis</td></tr><tr><td>tu</td><td class="e">es</td></tr><tr><td>il</td><td class="e">est</td></tr><tr><td>nous</td><td class="e">sommes</td></tr><tr><td>vous</td><td class="e">êtes</td></tr><tr><td>ils</td><td class="e">sont</td></tr></table></div><div class="card g3"><span class="tag">avoir</span><table class="conj"><tr><td>j’</td><td class="e">ai</td></tr><tr><td>tu</td><td class="e">as</td></tr><tr><td>il</td><td class="e">a</td></tr><tr><td>nous</td><td class="e">avons</td></tr><tr><td>vous</td><td class="e">avez</td></tr><tr><td>ils</td><td class="e">ont</td></tr></table></div><div class="card g3"><span class="tag">aller</span><table class="conj"><tr><td>je</td><td class="e">vais</td></tr><tr><td>tu</td><td class="e">vas</td></tr><tr><td>il</td><td class="e">va</td></tr><tr><td>nous</td><td class="e">allons</td></tr><tr><td>vous</td><td class="e">allez</td></tr><tr><td>ils</td><td class="e">vont</td></tr></table></div><div class="card g3"><span class="tag">faire</span><table class="conj"><tr><td>je</td><td class="e">fais</td></tr><tr><td>tu</td><td class="e">fais</td></tr><tr><td>il</td><td class="e">fait</td></tr><tr><td>nous</td><td class="e">faisons</td></tr><tr><td>vous</td><td class="e">faites</td></tr><tr><td>ils</td><td class="e">font</td></tr></table></div></div></section>
+<section class="slide"><div class="eyebrow">Étape 3 · les irréguliers de la chanson</div><h2>Cinq verbes <i>de plus</i></h2><div class="cinq"><div class="card g3"><span class="tag">boire</span><table class="conj"><tr><td>je</td><td class="e">bois</td></tr><tr><td>tu</td><td class="e">bois</td></tr><tr><td>il</td><td class="e">boit</td></tr><tr><td>nous</td><td class="e">buvons</td></tr><tr><td>vous</td><td class="e">buvez</td></tr><tr><td>ils</td><td class="e">boivent</td></tr></table></div><div class="card g3"><span class="tag">rire</span><table class="conj"><tr><td>je</td><td class="e">ris</td></tr><tr><td>tu</td><td class="e">ris</td></tr><tr><td>il</td><td class="e">rit</td></tr><tr><td>nous</td><td class="e">rions</td></tr><tr><td>vous</td><td class="e">riez</td></tr><tr><td>ils</td><td class="e">rient</td></tr></table></div><div class="card g3"><span class="tag">vivre</span><table class="conj"><tr><td>je</td><td class="e">vis</td></tr><tr><td>tu</td><td class="e">vis</td></tr><tr><td>il</td><td class="e">vit</td></tr><tr><td>nous</td><td class="e">vivons</td></tr><tr><td>vous</td><td class="e">vivez</td></tr><tr><td>ils</td><td class="e">vivent</td></tr></table></div><div class="card g3"><span class="tag">attendre</span><table class="conj"><tr><td>j’</td><td class="e">attends</td></tr><tr><td>tu</td><td class="e">attends</td></tr><tr><td>il</td><td class="e">attend</td></tr><tr><td>nous</td><td class="e">attendons</td></tr><tr><td>vous</td><td class="e">attendez</td></tr><tr><td>ils</td><td class="e">attendent</td></tr></table></div><div class="card g3"><span class="tag">revenir</span><table class="conj"><tr><td>je</td><td class="e">reviens</td></tr><tr><td>tu</td><td class="e">reviens</td></tr><tr><td>il</td><td class="e">revient</td></tr><tr><td>nous</td><td class="e">revenons</td></tr><tr><td>vous</td><td class="e">revenez</td></tr><tr><td>ils</td><td class="e">reviennent</td></tr></table></div></div><p class="t" style="margin-top:28px"><b>Sourire</b> se conjuga como rire: je souris, nous sourions. En <b>attendre</b>, la d no se oye en el singular: j’attends suena igual que il attend.</p></section>
+<section class="slide"><div class="eyebrow">Étape 4 · la méthode</div><h2>De la forme à <i>l'infinitif</i></h2>
+<p class="t">En la canción oirás formas conjugadas. Para encontrar el verbo del diccionario, sigue estas cinco reglas:</p>
+<div class="regles">
+<div class="card"><h3>Quitar el sujeto</h3><p>Lo que queda es la raíz con su terminación.</p><div class="ex">tu danses → danser</div></div>
+<div class="card"><h3>El pronombre pasa a se</h3><p>me, te, nous o vous se vuelven se.</p><div class="ex">je me réveille → se réveiller</div></div>
+<div class="card"><h3>Quitar la negación</h3><p>ne y pas rodean el verbo: se quitan los dos.</p><div class="ex">il ne mange pas → manger</div></div>
+<div class="card"><h3>Dos verbos, dos infinitivos</h3><p>Con aller delante, se apuntan los dos.</p><div class="ex">je vais chanter → aller + chanter</div></div>
+<div class="card"><h3>Lo irregular, de memoria</h3><p>Algunas formas no se parecen a su infinitivo.</p><div class="ex">nous sommes → être</div></div>
+</div></section>
+<section class="slide"><div class="eyebrow">Étape 5 · les temps de la chanson</div><h2>Trois temps, <i>trois moments</i></h2>
+<p class="t" style="margin-bottom:30px">La canción empieza en presente, sigue con lo que va a pasar durante el día y termina imaginando la noche. No hace falta conjugar los futuros todavía: basta con reconocerlos.</p>
+<div class="temps">
+<div class="card"><h3>Le présent</h3><p>Lo que pasa ahora, cada mañana.</p><div class="ex">je me lève<br>je bois un café</div></div>
+<div class="card"><h3>Le futur proche</h3><p>aller en presente + infinitivo: lo que va a pasar.</p><div class="ex">je vais travailler<br>tu vas sortir</div></div>
+<div class="card"><h3>Le futur simple</h3><p>El infinitivo + -ai, -as, -a: se reconoce por la r antes de la terminación.</p><div class="ex">je rentrerai<br>tu dormiras</div></div>
+</div></section>
+<section class="slide"><div class="eyebrow">Avant d'écouter</div><h2>Une journée en <i>cinq moments</i></h2>
+<p class="t" style="margin-bottom:28px">Claude François la canta por primera vez en 1967; dos años después, en inglés, se convierte en <b>My Way</b>. Cuenta un día cualquiera de un hombre en una pareja donde el amor se ha ido apagando:</p>
+<div class="moments">
+<div class="card"><h3>Le matin</h3><p>Se despierta antes que ella, que sigue dormida y de espaldas.</p></div>
+<div class="card"><h3>Le départ</h3><p>Se viste, toma algo deprisa y sale solo, con frío y con retraso.</p></div>
+<div class="card"><h3>La journée</h3><p>Sabe que va a pasar el día fingiendo, como siempre.</p></div>
+<div class="card"><h3>Le soir</h3><p>Vuelve a casa y ella todavía no ha llegado.</p></div>
+<div class="card"><h3>La nuit</h3><p>La espera, y los dos repiten los gestos de siempre.</p></div>
+</div></section>
+<section class="slide"><div class="eyebrow">Écoute 1 · identifier</div><div class="ecoute"><div class="voix"><div class="n">M. Pokora</div><div class="y">2016 · une version d’aujourd’hui</div><p>La versión más reciente, con un ritmo actual. Escúchala entera y marca los verbos mientras suenan.</p><a class="video" href="https://www.youtube.com/watch?v=GeTn56-lahg" target="_blank" rel="noopener">Ver el video</a></div><div class="mission"><div class="m">Mission 1</div><h3>¿Qué verbos escuchas?</h3><p>Toca cada infinitivo cuyo verbo oigas en la canción. Cuidado: hay siete intrusos que no aparecen. Al terminar, pulsa Corregir.</p><div class="banque" data-bank="ident"></div><div class="ctrl"><button class="btn" data-corr="ident">Corregir</button><button class="btn" data-reset="ident">Empezar de nuevo</button><span class="score" data-score="ident"></span></div></div></div></section>
+<section class="slide"><div class="eyebrow">Écoute 1 · situer</div><div class="ecoute"><div class="voix"><div class="n">M. Pokora</div><div class="y">la même écoute</div><p>Con lo que recuerdas de la escucha, o volviendo a escuchar un fragmento, sitúa cada verbo en el momento del día en que aparece.</p><a class="video" href="https://www.youtube.com/watch?v=GeTn56-lahg" target="_blank" rel="noopener">Ver el video</a></div><div class="mission"><div class="m">Mission 2</div><h3>¿En qué momento del día?</h3><p>Toca un verbo y después la caja de su momento. Cada verbo aparece en un solo momento.</p><div class="banque" data-sortbank="moment"></div><div class="bacs n5" data-bacs="moment"><div class="bac gx" data-b="m"><div class="titre">Le matin</div></div><div class="bac gx" data-b="d"><div class="titre">Le départ</div></div><div class="bac gx" data-b="j"><div class="titre">La journée</div></div><div class="bac gx" data-b="s"><div class="titre">Le soir</div></div><div class="bac gx" data-b="n"><div class="titre">La nuit</div></div></div><div class="ctrl"><button class="btn" data-corr="moment">Corregir</button><button class="btn" data-reset="moment">Empezar de nuevo</button><span class="score" data-score="moment"></span></div></div></div></section>
+<section class="slide"><div class="eyebrow">Écoute 2 · classer</div><div class="ecoute"><div class="voix"><div class="n">Claude François</div><div class="y">1967 · la version originale</div><p>La versión original. Mientras la escuchas, piensa en el infinitivo de cada verbo y en su terminación.</p><a class="video" href="https://www.youtube.com/watch?v=8VxHDKigVYo" target="_blank" rel="noopener">Ver el video</a></div><div class="mission"><div class="m">Mission 3</div><h3>¿A qué grupo pertenece?</h3><p>Toca un verbo y después la caja de su grupo. Pista: hay un grupo con un solo verbo.</p><div class="banque" data-sortbank="groupe"></div><div class="bacs n3" data-bacs="groupe"><div class="bac g1" data-b="1"><div class="titre">1er groupe · -er</div></div><div class="bac g2" data-b="2"><div class="titre">2e groupe · -ir</div></div><div class="bac g3" data-b="3"><div class="titre">3e groupe</div></div></div><div class="ctrl"><button class="btn" data-corr="groupe">Corregir</button><button class="btn" data-reset="groupe">Empezar de nuevo</button><span class="score" data-score="groupe"></span></div></div></div></section>
+<section class="slide"><div class="eyebrow">Écoute 2 · reconnaître le temps</div><div class="ecoute"><div class="voix"><div class="n">Claude François</div><div class="y">la même écoute</div><p>Escucha cómo cambia el tiempo de los verbos a medida que avanza el día.</p><a class="video" href="https://www.youtube.com/watch?v=8VxHDKigVYo" target="_blank" rel="noopener">Ver el video</a></div><div class="mission"><div class="m">Mission 4</div><h3>¿Qué tiempo oyes?</h3><p>Cada verbo aparece en la canción en uno de estos tres tiempos. Toca el verbo y después su tiempo.</p><div class="banque" data-sortbank="temps"></div><div class="bacs n3" data-bacs="temps"><div class="bac g1" data-b="p"><div class="titre">Présent</div></div><div class="bac g2" data-b="fp"><div class="titre">Futur proche</div></div><div class="bac g3" data-b="fs"><div class="titre">Futur simple</div></div></div><div class="ctrl"><button class="btn" data-corr="temps">Corregir</button><button class="btn" data-reset="temps">Empezar de nuevo</button><span class="score" data-score="temps"></span></div></div></div></section>
+<section class="slide"><div class="eyebrow">Écoute 3 · conjuguer</div><div class="ecoute"><div class="voix"><div class="n">Mireille Mathieu</div><div class="y">une voix de femme</div><p>Primero conjuga, después escucha: comprueba qué formas aparecen en su voz.</p><a class="video" href="https://www.youtube.com/watch?v=xIg-lixCkLM" target="_blank" rel="noopener">Ver el video</a></div><div class="mission"><div class="m">Mission 5</div><h3>Conjuga en presente</h3><p>Escribe la forma del verbo con el sujeto indicado. Los acentos cuentan, las mayúsculas no.</p><div class="conjug" data-conj="conj"></div><div class="ctrl"><button class="btn" data-corr="conj">Corregir</button><button class="btn" data-sol="conj">Ver las respuestas</button><span class="score" data-score="conj"></span></div></div></div></section>
+<section class="slide"><div class="eyebrow">Écoute 3 · transformer</div><div class="ecoute"><div class="voix"><div class="n">Mireille Mathieu</div><div class="y">la même écoute</div><p>Pasa del presente al futuro próximo, como hace la canción cuando habla del día que empieza.</p><a class="video" href="https://www.youtube.com/watch?v=xIg-lixCkLM" target="_blank" rel="noopener">Ver el video</a></div><div class="mission"><div class="m">Mission 6</div><h3>Del presente al futuro próximo</h3><p>Escribe la frase con aller en presente y el verbo en infinitivo. Ejemplo: je joue → je vais jouer.</p><div class="conjug" data-conj="fp"></div><div class="ctrl"><button class="btn" data-corr="fp">Corregir</button><button class="btn" data-sol="fp">Ver las respuestas</button><span class="score" data-score="fp"></span></div></div></div></section>
+<section class="slide"><div class="eyebrow">Production</div><div class="ecoute solo"><div class="mission"><div class="m">À toi</div><h3>Ma journée, comme d'habitude</h3>
+<p>Escribe tu propio día en seis u ocho frases, con al menos un verbo de cada grupo y uno con pronombre. Empieza por la mañana y termina en la noche. Lo que escribes se queda guardado en este aparato.</p>
+<textarea class="prod" id="prod" placeholder="Le matin, je me lève..."></textarea>
+<div class="ctrl"><button class="btn" id="copier">Copiar mi texto</button><span class="score" id="prodmsg"></span></div></div></div></section>
+<section class="slide"><div class="eyebrow">Ce que je sais faire</div><h2>Avant la prochaine <i>écoute</i></h2><ul class="liste" id="auto">
+<li>Conjugo un verbo del primer grupo, también con pronombre, y sé que je, tu, il e ils suenan igual.</li>
+<li>Distingo las dos familias del segundo grupo con la prueba de nous.</li>
+<li>Conjugo de memoria être, avoir, aller y faire, y reconozco boire, rire, vivre, attendre y revenir.</li>
+<li>Encuentro el infinitivo de una forma conjugada.</li>
+<li>Reconozco el presente, el futuro próximo y el futuro simple al escucharlos.</li>
+<li>Cuento mi día en francés con los verbos de la canción.</li></ul>
+<p class="t" style="margin-top:30px">Para seguir en casa, en tu espacio está la práctica <b>Comme d'habitude · infinitivo y grupo</b>. Toca cada frase de esta lista cuando la sientas tuya.</p></section>
 </div></div>
 
 <nav id="nav">
@@ -282,66 +217,59 @@ a.video:hover{background:var(--oroC)}
 
 <script>
 (function(){
-  /* Escalado del escenario 1920x1080 */
-  var stage=document.getElementById('stage');
-  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
-  addEventListener('resize',fit);fit();
-
-  /* Navegación con vuelta atrás */
-  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
-  var prev=document.getElementById('prev'),next=document.getElementById('next'),cnt=document.getElementById('cnt'),barre=document.getElementById('barre');
-  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
-    prev.disabled=i===0;next.disabled=i===slides.length-1;cnt.textContent=(i+1)+' / '+slides.length;barre.style.width=((i+1)/slides.length*100)+'%';
-    history.replaceState(null,'','#'+(i+1));}
-  prev.onclick=function(){show(i-1)};next.onclick=function(){show(i+1)};
-  addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;
-    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
-    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
-    else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}});
-  var h=parseInt(location.hash.slice(1),10);show(h>0?h-1:0);
-
-  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-  function melange(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
-
-  /* Misión 1: identificar (infinitivos de la canción + intrusos) */
-  var EN=['se lever','se réveiller','s\u2019habiller','quitter','jouer','rentrer','se coucher','tourner','caresser','cacher','avoir','être','sortir','boire','aller','faire','sourire','rire','vivre','attendre','revenir'];
-  var INTRUS=['manger','parler','finir','choisir','dormir','prendre'];
-  var b1=document.getElementById('b1');
-  function m1(){b1.innerHTML='';document.getElementById('s1').textContent='';
-    melange(EN.concat(INTRUS)).forEach(function(v){var m=el('button','mot',v);m.dataset.in=EN.indexOf(v)>=0?'1':'0';m.onclick=function(){m.classList.toggle('sel')};b1.appendChild(m)});}
-  m1();
-
-  /* Misión 2: clasificar (convención del curso: -ir sin -iss en el 2º grupo) */
-  var GR={'se lever':1,'se réveiller':1,'s\u2019habiller':1,'quitter':1,'jouer':1,'rentrer':1,'se coucher':1,'tourner':1,'sortir':2,'avoir':3,'être':3,'boire':3,'aller':3,'faire':3,'rire':3,'vivre':3,'attendre':3,'revenir':3};
-  var b2=document.getElementById('b2'),actif=null;
-  function m2(){b2.innerHTML='';document.getElementById('s2').textContent='';
-    document.querySelectorAll('.bac').forEach(function(b){[].slice.call(b.querySelectorAll('.mot')).forEach(function(m){m.remove()})});
-    melange(Object.keys(GR)).forEach(function(v){var m=el('button','mot',v);m.dataset.g=GR[v];
-      m.onclick=function(ev){ev.stopPropagation();if(actif)actif.classList.remove('sel');actif=(actif===m)?null:m;if(actif)m.classList.add('sel')};b2.appendChild(m)});}
-  document.querySelectorAll('.bac').forEach(function(b){b.onclick=function(){if(!actif)return;actif.classList.remove('sel','bon','faux');b.appendChild(actif);actif=null}});
-  b2.onclick=function(){if(actif){actif.classList.remove('sel','bon','faux');b2.appendChild(actif);actif=null}};
-  m2();
-
-  /* Misión 3: conjugar */
-  var CJ=[['je','se lever','me lève'],['il','sortir','sort'],['je','boire','bois'],['tu','rire','ris'],['nous','attendre','attendons'],['je','faire','fais'],['je','aller','vais'],['tu','être','es'],['ils','avoir','ont'],['tu','s\u2019habiller','t\u2019habilles']];
-  var b3=document.getElementById('b3');
-  CJ.forEach(function(c,k){var l=el('div','ligne');l.appendChild(el('span','inf',c[0]+' \u00b7 '+c[1]));var inp=el('input');inp.setAttribute('aria-label',c[0]+' '+c[1]);inp.dataset.k=k;inp.autocomplete='off';inp.spellcheck=false;l.appendChild(inp);l.appendChild(el('span','sol',''));b3.appendChild(l)});
-  function norm(s){return s.toLowerCase().replace(/[\u2019']/g,'\u2019').replace(/\s+/g,' ').trim().replace(/^(je|j\u2019|tu|il|elle|on|nous|vous|ils|elles)\s+/,'')}
-
-  document.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-act');if(!a)return;
-    if(a==='corr1'){var ok=0,tot=EN.length,err=0;[].slice.call(b1.children).forEach(function(m){m.classList.remove('bon','faux','manque');var s=m.classList.contains('sel'),inn=m.dataset.in==='1';
-        if(s&&inn){m.classList.add('bon');ok++}else if(s&&!inn){m.classList.add('faux');err++}else if(!s&&inn){m.classList.add('manque')}});
-      document.getElementById('s1').textContent=ok+' de '+tot+' verbos encontrados'+(err?', '+err+' intruso'+(err>1?'s':''):'');}
-    if(a==='reset1')m1();
-    if(a==='corr2'){var ok2=0,n=0;document.querySelectorAll('.bac').forEach(function(b){[].slice.call(b.querySelectorAll('.mot')).forEach(function(m){n++;var b2ok=m.dataset.g===b.dataset.g;m.classList.remove('bon','faux');m.classList.add(b2ok?'bon':'faux');if(b2ok)ok2++})});
-      document.getElementById('s2').textContent=ok2+' de '+Object.keys(GR).length+' bien clasificados';}
-    if(a==='reset2')m2();
-    if(a==='corr3'||a==='sol3'){var ok3=0;[].slice.call(b3.querySelectorAll('input')).forEach(function(inp){var c=CJ[+inp.dataset.k];var bien=norm(inp.value)===c[2];
-        inp.classList.remove('bon','faux');if(inp.value.trim())inp.classList.add(bien?'bon':'faux');if(bien)ok3++;
-        inp.parentNode.querySelector('.sol').textContent=(a==='sol3'||(!bien&&inp.value.trim()))?c[0].replace(/^je$/,c[2].charAt(0).match(/[aeiouh]/)?'j\u2019':'je')+' '+c[2]:''});
-      document.getElementById('s3').textContent=ok3+' de '+CJ.length+' correctas';}
-  });
-  document.querySelectorAll('#auto li').forEach(function(li){li.style.cursor='pointer';li.onclick=function(){li.classList.toggle('ok')}});
+var stage=document.getElementById('stage');
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+addEventListener('resize',fit);fit();
+var slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+var prev=document.getElementById('prev'),next=document.getElementById('next'),cnt=document.getElementById('cnt'),barre=document.getElementById('barre');
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+ prev.disabled=i===0;next.disabled=i===slides.length-1;cnt.textContent=(i+1)+' / '+slides.length;barre.style.width=((i+1)/slides.length*100)+'%';history.replaceState(null,'','#'+(i+1));}
+prev.onclick=function(){show(i-1)};next.onclick=function(){show(i+1)};
+addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+ else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement){if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}else document.exitFullscreen()}});
+var h=parseInt(location.hash.slice(1),10);show(h>0?h-1:0);
+var D={"ident": {"en": ["se lever", "se réveiller", "s’habiller", "quitter", "jouer", "rentrer", "se coucher", "tourner", "caresser", "cacher", "avoir", "être", "sortir", "boire", "aller", "faire", "sourire", "rire", "vivre", "attendre", "revenir"], "intrus": ["manger", "parler", "finir", "choisir", "dormir", "prendre", "chanter"]}, "moment": {"se lever": "m", "se réveiller": "m", "caresser": "m", "tourner": "m", "s’habiller": "d", "boire": "d", "quitter": "d", "jouer": "j", "rire": "j", "vivre": "j", "revenir": "s", "cacher": "s", "attendre": "n", "se déshabiller": "n", "s’embrasser": "n"}, "groupe": {"se lever": "1", "se réveiller": "1", "s’habiller": "1", "quitter": "1", "jouer": "1", "rentrer": "1", "se coucher": "1", "tourner": "1", "caresser": "1", "sortir": "2", "avoir": "3", "être": "3", "boire": "3", "aller": "3", "faire": "3", "rire": "3", "vivre": "3", "attendre": "3", "revenir": "3"}, "temps": {"se lever": "p", "se réveiller": "p", "caresser": "p", "s’habiller": "p", "boire": "p", "quitter": "p", "jouer": "fp", "rire": "fp", "vivre": "fp", "revenir": "fs", "cacher": "fs", "attendre": "fs", "se déshabiller": "fs", "s’embrasser": "fs"}, "rapide": [["tu", "jouer", "joues"], ["nous", "manger", "mangeons"], ["je", "se lever", "me lève"], ["vous", "finir", "finissez"], ["il", "dormir", "dort"], ["ils", "choisir", "choisissent"]], "conj": [["je", "se lever", "me lève"], ["il", "sortir", "sort"], ["je", "boire", "bois"], ["tu", "rire", "ris"], ["nous", "attendre", "attendons"], ["je", "faire", "fais"], ["nous", "aller", "allons"], ["tu", "être", "es"], ["ils", "avoir", "ont"], ["tu", "s’habiller", "t’habilles"], ["vous", "faire", "faites"], ["nous", "boire", "buvons"], ["ils", "revenir", "reviennent"], ["je", "vivre", "vis"], ["elle", "sourire", "sourit"], ["vous", "être", "êtes"]], "fp": [["je", "joue", "vais jouer"], ["tu", "sors", "vas sortir"], ["il", "boit", "va boire"], ["nous", "rentrons", "allons rentrer"], ["vous", "riez", "allez rire"], ["ils", "vivent", "vont vivre"]]};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function mix(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function q(s){return document.querySelector(s)}
+function score(k,t){var s=q('[data-score="'+k+'"]');if(s)s.textContent=t}
+/* banco para identificar */
+function initBank(k){var b=q('[data-bank="'+k+'"]');if(!b)return;b.innerHTML='';score(k,'');
+ mix(D[k].en.concat(D[k].intrus)).forEach(function(v){var m=el('button','mot',v);m.dataset.in=D[k].en.indexOf(v)>=0?'1':'0';m.onclick=function(){m.classList.toggle('sel')};b.appendChild(m)});}
+/* clasificar en cajas */
+var actif=null;
+function initSort(k){var b=q('[data-sortbank="'+k+'"]');if(!b)return;b.innerHTML='';score(k,'');
+ [].slice.call(document.querySelectorAll('[data-bacs="'+k+'"] .mot')).forEach(function(m){m.remove()});
+ mix(Object.keys(D[k])).forEach(function(v){var m=el('button','mot',v);m.dataset.ok=D[k][v];
+  m.onclick=function(ev){ev.stopPropagation();if(actif)actif.classList.remove('sel');actif=(actif===m)?null:m;if(actif)m.classList.add('sel')};b.appendChild(m)});
+ b.onclick=function(){if(actif){actif.classList.remove('sel','bon','faux');b.appendChild(actif);actif=null}};}
+document.querySelectorAll('.bac').forEach(function(bac){bac.onclick=function(){if(!actif)return;actif.classList.remove('sel','bon','faux');bac.appendChild(actif);actif=null}});
+/* conjugar */
+function initConj(k){var b=q('[data-conj="'+k+'"]');if(!b)return;
+ D[k].forEach(function(c,n){var l=el('div','ligne');l.appendChild(el('span','inf',c[0]+' \u00b7 '+c[1]));var inp=el('input');inp.dataset.n=n;inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('aria-label',c[0]+' '+c[1]);l.appendChild(inp);l.appendChild(el('span','sol',''));b.appendChild(l)});}
+function norm(s){return s.toLowerCase().replace(/['\u2019]/g,'\u2019').replace(/\s+/g,' ').trim().replace(/^(je|j\u2019|tu|il|elle|on|nous|vous|ils|elles)\s+/,'').replace(/^j\u2019/,'')}
+function sujet(p,f){return p==='je'&&/^[aeiouhéèê]/.test(f)?'j\u2019'+f:p+' '+f}
+['ident'].forEach(initBank);['moment','groupe','temps'].forEach(initSort);['rapide','conj','fp'].forEach(initConj);
+document.addEventListener('click',function(e){var t=e.target;if(!t.getAttribute)return;
+ var k=t.getAttribute('data-corr'),r=t.getAttribute('data-reset'),so=t.getAttribute('data-sol');
+ if(r){if(D[r].en)initBank(r);else initSort(r);return}
+ if(k&&D[k].en){var ok=0,err=0;[].slice.call(q('[data-bank="'+k+'"]').children).forEach(function(m){m.classList.remove('bon','faux','manque');var s=m.classList.contains('sel'),inn=m.dataset.in==='1';
+   if(s&&inn){m.classList.add('bon');ok++}else if(s){m.classList.add('faux');err++}else if(inn)m.classList.add('manque')});
+   score(k,ok+' de '+D[k].en.length+' verbos encontrados'+(err?', '+err+' intruso'+(err>1?'s':''):''));return}
+ if(k&&!Array.isArray(D[k])){var ok2=0,tot=Object.keys(D[k]).length;[].slice.call(document.querySelectorAll('[data-bacs="'+k+'"] .bac')).forEach(function(bac){[].slice.call(bac.querySelectorAll('.mot')).forEach(function(m){var b=m.dataset.ok===bac.dataset.b;m.classList.remove('bon','faux');m.classList.add(b?'bon':'faux');if(b)ok2++})});
+   score(k,ok2+' de '+tot+' bien colocados');return}
+ var c=k||so;if(c&&Array.isArray(D[c])){var ok3=0;[].slice.call(q('[data-conj="'+c+'"]').querySelectorAll('input')).forEach(function(inp){var d=D[c][+inp.dataset.n];var bien=norm(inp.value)===norm(sujet(d[0],d[2]));
+   inp.classList.remove('bon','faux');if(inp.value.trim())inp.classList.add(bien?'bon':'faux');if(bien)ok3++;
+   inp.parentNode.querySelector('.sol').textContent=(so||(!bien&&inp.value.trim()))?sujet(d[0],d[2]):''});
+   score(c,ok3+' de '+D[c].length+' correctas')}});
+var prod=document.getElementById('prod'),KEY='cdh-trois-voix-journee';
+try{prod.value=localStorage.getItem(KEY)||''}catch(x){}
+prod.addEventListener('input',function(){try{localStorage.setItem(KEY,prod.value)}catch(x){}});
+document.getElementById('copier').onclick=function(){var m=document.getElementById('prodmsg');
+ if(navigator.clipboard)navigator.clipboard.writeText(prod.value).then(function(){m.textContent='Texto copiado'},function(){m.textContent='No se pudo copiar'});};
+document.querySelectorAll('#auto li').forEach(function(li){li.style.cursor='pointer';li.onclick=function(){li.classList.toggle('ok')}});
 })();
 </script>
 </body>
