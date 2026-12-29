@@ -118,7 +118,7 @@
     promesaGIS = new Promise(function (ok, mal) {
       if (window.google && google.accounts && google.accounts.id) return ok();
       var s = document.createElement('script');
-      s.src = 'https://accounts.google.com/gsi/client';
+      s.src = 'https://accounts.google.com/gsi/client?hl=es';
       s.async = true;
       s.onload = function () { ok(); };
       s.onerror = function () { promesaGIS = null; mal(new Error('sin-ventana-google')); };
