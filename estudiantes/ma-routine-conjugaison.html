@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ma routine, verbe par verbe · Vive el francés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790500000"></script>
+<script src="../assets/js/logros.js?v=1"></script>
+<script src="../assets/js/exigir-sesion.js?v=3"></script>
+<script src="../assets/js/voz-natural.js"></script>
+<style>
+/* ===========================================================================
+   MA ROUTINE, VERBE PAR VERBE · práctica complementaria de Comme d'habitude
+   Conjugación en contexto de los tres grupos con los verbos de la rutina:
+   un día completo, de la mañana a la noche, con cada persona (je, tu,
+   il/elle, nous, vous, ils), una etapa de elección, el futuro próximo y una
+   producción propia.
+   Convención del curso (Miguel, 28 dic 2026): los verbos en -ir sin -iss-
+   (partir, sortir, dormir) van en el 2º grupo, en la familia sin -iss-.
+   Material reutilizable: no lleva datos de ningún alumno; el nombre llega de
+   su perfil al entrar con su sesión.
+   Resultados en fichas_avance (clave «mt-ma-routine», ficha «ma-routine»,
+   un ejercicio por etapa). Su logro está en logros_mapa.
+   =========================================================================== */
+:root{--noche:#04120D;--mal:#0B2B20;--bos:#164232;--marfil:#F6F2EA;--oro:#C9A96E;--oroC:#DFC798;
+  --suave:#C6D6CE;--g1:#3FB58A;--g2:#5A9BE0;--g3:#E0954A;--ok:#3FB58A;--ko:#E0786A;
+  --vidrio:rgba(255,255,255,.045);--filo:rgba(223,199,152,.28);
+  --display:'Cormorant Garamond',Georgia,serif;--sans:'Syne',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--sans);color:var(--marfil);font-size:17px;line-height:1.6;min-height:100vh;
+  background:radial-gradient(ellipse 90% 60% at 85% 0%,#174634 0%,transparent 60%),radial-gradient(ellipse 80% 60% at 0% 100%,#0f3a2b 0%,transparent 60%),linear-gradient(180deg,#0B2B20 0%,var(--noche) 100%) fixed}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+.wrap{max-width:980px;margin:0 auto;padding:46px 24px 130px}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--oro);margin:0 0 14px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(40px,7vw,68px);line-height:1.05;margin:0}
+h1 i,h2 i{color:var(--oroC);font-weight:500}
+.slogan{font-family:var(--display);font-style:italic;font-size:17px;color:var(--oro);margin:14px 0 0}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0 0 8px}
+.sub{font-family:var(--display);font-style:italic;font-size:21px;color:var(--oroC);margin:0 0 22px}
+p.t{text-align:justify;text-justify:inter-word;hyphens:none;color:var(--suave);margin:0 0 16px}
+p.t b{color:var(--marfil)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 34px}
+.chip{font-size:13px;letter-spacing:.06em;padding:8px 14px;border-radius:30px;border:1px solid var(--filo);background:var(--vidrio);color:var(--suave)}
+.chip.on{border-color:var(--oro);color:var(--oroC);background:rgba(201,169,110,.14)}
+.chip.hecho{color:var(--g1);border-color:rgba(63,181,138,.5)}
+.panel{background:var(--vidrio);border:1px solid var(--filo);border-radius:22px;padding:28px 30px;margin-bottom:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}.wrap{padding-top:30px}}
+.gcard{border-radius:18px;border:1px solid var(--filo);padding:18px 20px;background:rgba(255,255,255,.03)}
+.gcard h3{font-family:var(--display);font-size:25px;margin:0 0 6px}
+.gcard p{margin:0;font-size:15px;color:var(--suave);text-align:justify}
+.gcard .term{font-size:15px;margin-top:10px;color:var(--marfil)}
+.g1 h3{color:var(--g1)}.g2 h3{color:var(--g2)}.g3 h3{color:var(--g3)}
+.item{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(223,199,152,.14)}
+.item:last-child{border-bottom:0}
+.frase{font-size:19px;line-height:1.7}
+.frase input{font:inherit;font-size:18px;color:var(--marfil);background:rgba(255,255,255,.06);border:1px solid var(--filo);border-radius:10px;padding:4px 10px;width:12em;max-width:100%;margin:0 4px}
+.frase input.bon{border-color:var(--ok);background:rgba(63,181,138,.18)}
+.frase input.faux{border-color:var(--ko);background:rgba(224,120,106,.14)}
+.frase .inf{color:var(--oroC);font-size:16px}
+.ecouter{font-size:13px;letter-spacing:.08em;padding:8px 14px;border-radius:30px;border:1px solid var(--filo);color:var(--oroC);white-space:nowrap}
+.retro{grid-column:1/-1;font-size:15px;color:var(--suave);text-align:justify;display:none}
+.retro.on{display:block}
+.retro b{color:var(--oroC)}
+.gtag{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:2px 9px;border-radius:20px;border:1px solid currentColor;margin-right:6px}
+.tg1{color:var(--g1)}.tg2{color:var(--g2)}.tg3{color:var(--g3)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{font-size:17px;padding:8px 16px;border-radius:24px;border:1px solid var(--filo);background:rgba(255,255,255,.04)}
+.opt.sel{border-color:var(--oro);background:rgba(201,169,110,.22)}
+.opt.bon{border-color:var(--ok);background:rgba(63,181,138,.22)}
+.opt.faux{border-color:var(--ko);background:rgba(224,120,106,.16)}
+.transf .base{font-size:19px;margin-bottom:8px}
+.transf input{font:inherit;font-size:18px;width:100%;color:var(--marfil);background:rgba(255,255,255,.06);border:1px solid var(--filo);border-radius:12px;padding:10px 14px}
+.transf input.bon{border-color:var(--ok);background:rgba(63,181,138,.18)}
+.transf input.faux{border-color:var(--ko);background:rgba(224,120,106,.14)}
+textarea{font:inherit;font-size:18px;line-height:1.6;width:100%;min-height:300px;color:var(--marfil);background:rgba(255,255,255,.06);border:1px solid var(--filo);border-radius:16px;padding:18px 20px;resize:vertical}
+.check{list-style:none;padding:0;margin:16px 0 0}
+.check li{padding:6px 0 6px 30px;position:relative;color:var(--suave);font-size:15px}
+.check li:before{content:"";position:absolute;left:0;top:11px;width:14px;height:14px;border-radius:50%;border:2px solid var(--filo)}
+.check li.ok{color:var(--marfil)}.check li.ok:before{background:var(--g1);border-color:var(--g1)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.btn{font-size:15px;font-weight:600;letter-spacing:.06em;padding:12px 22px;border-radius:40px;border:1px solid var(--oro);color:var(--oroC)}
+.btn.plein{background:var(--oro);color:#12211B}
+.score{font-size:16px;color:var(--oroC)}
+.bilan .ligne{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(223,199,152,.14)}
+.bilan .ligne span:last-child{color:var(--oroC);white-space:nowrap}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(180deg,transparent,rgba(4,18,13,.94) 40%);z-index:5}
+#nav button{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:12px 20px;border-radius:40px;border:1px solid var(--filo);background:rgba(4,18,13,.85);color:var(--oroC)}
+#nav button:disabled{opacity:.3;cursor:default}
+#nav .c{font-size:12px;letter-spacing:.2em;color:var(--suave)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Pratique complémentaire · Comme d'habitude</div>
+    <h1>Ma routine, <i>verbe par verbe</i></h1>
+    <div class="slogan">Vive el francés</div>
+  </header>
+  <nav class="chips" id="chips" aria-label="Etapas"></nav>
+  <section id="pantalla"></section>
+</main>
+<div id="nav"><button id="prev">Anterior</button><span class="c" id="cnt"></span><button id="next">Siguiente</button></div>
+
+<script>
+/* ── Contenido: un día completo, persona por persona ───────────────────── */
+const ETAPAS = [
+ {id:'matin', chip:'Le matin', tit:'Le matin', sub:'Je : ma propre journée', tipo:'hueco',
+  intro:'Es tu mañana, contada con je. Escribe el verbo en presente en el hueco. Si el verbo lleva pronombre, escríbelo también: je me lève.',
+  items:[
+   ['Je','se réveiller','me réveille','à six heures et demie.','1','Verbo con pronombre: me delante del verbo.'],
+   ['Je','se lever','me lève','tout de suite.','1','Lever lleva acento grave cuando la terminación no se oye: je lève.'],
+   ['Je','prendre','prends','une douche chaude.','3','Prendre: je prends, con d y s.'],
+   ['Je','choisir','choisis','mes vêtements.','2','Familia con -iss-: en el singular, -is, -is, -it.'],
+   ['Je','s\u2019habiller','m\u2019habille','devant le miroir.','1','Delante de vocal o de h muda, me pierde la e: je m\u2019habille.'],
+   ['Je','boire','bois','un café sans sucre.','3','Boire: je bois, tu bois, il boit.'],
+   ['Je','manger','mange','une tartine au beurre.','1','Primer grupo regular: je mange.'],
+   ['Je','être','suis','en retard, comme d\u2019habitude.','3','Être: je suis.']
+  ]},
+ {id:'depart', chip:'Le départ', tit:'Le départ', sub:'Tu : la mañana de un amigo', tipo:'hueco',
+  intro:'Ahora le hablas a un amigo y le describes su mañana con tu. Recuerda: con tu, casi todos los verbos terminan en -s.',
+  items:[
+   ['Tu','sortir','sors','de la maison à huit heures.','2','Familia sin -iss-: sortir pierde la t en el singular, tu sors.'],
+   ['Tu','fermer','fermes','la porte à clé.','1','Primer grupo: tu fermes, la -es no se oye.'],
+   ['Tu','attendre','attends','le bus au coin de la rue.','3','Attendre: tu attends, la d se escribe pero no se oye.'],
+   ['Tu','aller','vas','au travail en bus.','3','Aller: je vais, tu vas.'],
+   ['Tu','partir','pars','toujours à la même heure.','2','Familia sin -iss-: partir pierde la t, tu pars.'],
+   ['Tu','avoir','as','froid ce matin.','3','Avoir froid: tener frío. Tu as.']
+  ]},
+ {id:'journee', chip:'La journée', tit:'La journée', sub:'Il, elle : la journée de Léa', tipo:'hueco',
+  intro:'Léa trabaja en una oficina. Cuenta su día con elle. En el singular, el primer grupo termina en -e y los otros dos suelen terminar en -t.',
+  items:[
+   ['Elle','travailler','travaille','dans un bureau au centre-ville.','1','Primer grupo: elle travaille.'],
+   ['Elle','finir','finit','son rapport avant midi.','2','Familia con -iss-: elle finit.'],
+   ['Elle','déjeuner','déjeune','avec ses collègues.','1','Primer grupo: elle déjeune.'],
+   ['Elle','faire','fait','une pause à quatre heures.','3','Faire: il fait, elle fait.'],
+   ['Elle','réfléchir','réfléchit','beaucoup pendant les réunions.','2','Familia con -iss-: elle réfléchit.'],
+   ['Elle','vouloir','veut','rentrer tôt ce soir.','3','Vouloir: je veux, tu veux, elle veut.'],
+   ['Elle','dormir','dort','un peu dans le train.','2','Familia sin -iss-: dormir pierde la m, elle dort.']
+  ]},
+ {id:'soir', chip:'Le soir', tit:'Le soir', sub:'Nous : en familia', tipo:'hueco',
+  intro:'Por la noche, en casa, todos juntos. Con nous, los tres grupos terminan en -ons, pero cada uno a su manera.',
+  items:[
+   ['Nous','rentrer','rentrons','à la maison vers sept heures.','1','Primer grupo: nous rentrons.'],
+   ['Nous','commencer','commençons','le dîner ensemble.','1','Delante de o, la c se escribe ç para seguir sonando como s.'],
+   ['Nous','manger','mangeons','en famille.','1','Delante de o, se añade una e para que la g siga suave.'],
+   ['Nous','choisir','choisissons','un film.','2','Familia con -iss-: nous choisissons.'],
+   ['Nous','faire','faisons','la vaisselle.','3','Faire: nous faisons; el ai suena como la e de je.'],
+   ['Nous','boire','buvons','une tisane.','3','Boire cambia de raíz: nous buvons.'],
+   ['Nous','être','sommes','fatigués mais contents.','3','Être: nous sommes.']
+  ]},
+ {id:'nuit', chip:'La nuit', tit:'La nuit', sub:'Vous e ils : antes de dormir', tipo:'hueco',
+  intro:'Preguntas a unos amigos por su noche con vous, y cuentas la de los niños con ils. Con vous, casi todo termina en -ez; con ils, en -ent, que no se oye.',
+  items:[
+   ['Vous','se coucher','vous couchez','à quelle heure ?','1','Con vous, el pronombre también es vous: vous vous couchez.'],
+   ['Vous','lire','lisez','un peu avant de dormir ?','3','Lire: nous lisons, vous lisez.'],
+   ['Vous','dire','dites','bonne nuit aux enfants.','3','Dire: vous dites, sin -ez, como vous faites y vous êtes.'],
+   ['Les enfants','dormir','dorment','déjà.','2','Familia sin -iss-: ils dorment, la m vuelve en el plural.'],
+   ['Ils','rêver','rêvent','de vacances.','1','Primer grupo: ils rêvent, la -ent no se oye.'],
+   ['Ils','se réveiller','se réveillent','parfois la nuit.','1','Con ils, el pronombre es se: ils se réveillent.']
+  ]},
+ {id:'choix', chip:'Qui fait quoi', tit:'Qui fait quoi ?', sub:'Elegir la forma correcta', tipo:'eleccion',
+  intro:'Toca la forma que corresponde al sujeto. Aquí están las trampas que más se repiten.',
+  items:[
+   ['Nous ___ le bus de huit heures.',['prenons','prenez','prennent'],0,'Prendre: nous prenons.'],
+   ['Vous ___ du sport le samedi ?',['faisez','faites','font'],1,'Vous faites, nunca faisez.'],
+   ['Ils ___ toujours en retard.',['ont','sont','vont'],1,'Ser o estar: ils sont. Ils ont es tener.'],
+   ['Les enfants ___ leurs devoirs.',['finent','finisent','finissent'],2,'Familia con -iss-: ils finissent.'],
+   ['Je ___ à six heures.',['me lève','me leve','me lèves'],0,'Je me lève, con acento y sin s.'],
+   ['Mes parents ___ dîner chez nous.',['viennent','venent','vienent'],0,'Venir: ils viennent, con dos n.'],
+   ['Tu ___ le matin ou le soir ?',['sors','sort','sortes'],0,'Familia sin -iss-: tu sors.'],
+   ['Elle ___ un café.',['boit','bois','buve'],0,'Boire: elle boit.']
+  ]},
+ {id:'demain', chip:'Demain', tit:'Demain', sub:'El futuro próximo', tipo:'transf',
+  intro:'Mañana harás lo mismo. Pasa cada frase al futuro próximo: aller en presente y el verbo en infinitivo. Si el verbo lleva pronombre, el pronombre va delante del infinitivo: je vais me lever.',
+  items:[
+   ['Je me lève à six heures.','je vais me lever à six heures','Je vais me lever: el pronombre cambia con el sujeto y va delante del infinitivo.'],
+   ['Tu bois un café.','tu vas boire un café','Tu vas + infinitivo.'],
+   ['Elle finit son rapport.','elle va finir son rapport','Elle va + infinitivo.'],
+   ['Nous sortons ensemble.','nous allons sortir ensemble','Nous allons + infinitivo.'],
+   ['Vous prenez le train.','vous allez prendre le train','Vous allez + infinitivo.'],
+   ['Ils dorment tôt.','ils vont dormir tôt','Ils vont + infinitivo.']
+  ]},
+ {id:'production', chip:'Ma routine', tit:'Ma routine', sub:'Tu propio día, de la mañana a la noche', tipo:'prod',
+  intro:'Escribe tu rutina en ocho a diez frases, en presente. Usa al menos un verbo de cada grupo y uno con pronombre, y termina con lo que vas a hacer mañana, en futuro próximo. Lo que escribes se guarda en tu espacio para que lo revisemos juntos.'}
+];
+const PERSONAS = ['je','j\u2019','tu','il','elle','on','nous','vous','ils','elles'];
+const GN = {'1':'1er groupe','2':'2e groupe','3':'3e groupe'};
+
+/* ── Utilidades ────────────────────────────────────────────────────────── */
+const $ = s => document.querySelector(s);
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const CLAVE = 'mt-ma-routine', FICHA = 'ma-routine';
+const lee = (k, d) => { try { const v = localStorage.getItem('mr-' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } };
+const guarda = (k, v) => { try { localStorage.setItem('mr-' + k, JSON.stringify(v)); } catch(e){} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sinAc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const limpia = s => String(s || '').toLowerCase().replace(/['`\u2019]/g, '\u2019').replace(/[.,;:!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+function sinSujeto(s){ for (const p of PERSONAS){ if (p.endsWith('\u2019') ? s.startsWith(p) : s.startsWith(p + ' ')) return s.slice(p.length).trim(); } return s; }
+function compara(dato, esperado){
+  const a = limpia(dato), e = limpia(esperado);
+  if (!a) return 'vacio';
+  if (a === e || sinSujeto(a) === e) return 'bien';
+  if (sinAc(a) === sinAc(e) || sinAc(sinSujeto(a)) === sinAc(e)) return 'acento';
+  return 'mal';
+}
+function hablar(t){ if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = .9; speechSynthesis.speak(u); }
+
+let R = lee('res', {});
+let NOMBRE = lee('nombre', '');
+let pos = lee('pos', 0);
+const PANT = ['inicio', ...ETAPAS.map(e => e.id), 'bilan'];
+if (typeof pos !== 'number' || pos < 0 || pos >= PANT.length) pos = 0;
+
+/* ── Sesión y guardado en la plataforma ────────────────────────────────── */
+async function sesion(){ if (!sb) return null; try { return (await sb.auth.getSession()).data.session; } catch(e){ return null; } }
+async function sube(ej, bien, total, texto){
+  const s = await sesion(); if (!s) return;
+  try { await sb.from('fichas_avance').upsert({ estudiante_id: s.user.id, clave: CLAVE, ficha: FICHA, ejercicio: ej, bien, total, texto, actualizado: new Date().toISOString() },
+    { onConflict: 'estudiante_id,clave,ficha,ejercicio' }); } catch(e){}
+}
+function guardarEtapa(id, bien, total, extra){
+  const prev = R[id] || { intentos: 0, hist: [] };
+  const mejor = Math.max(bien, prev.mejor || 0);
+  const r = { bien: mejor, mejor, ultima: bien, total, intentos: (prev.intentos || 0) + 1, hist: [...(prev.hist || []), [new Date().toISOString().slice(0,10), bien, total]].slice(-8) };
+  R[id] = r; guarda('res', R); pintaChips();
+  sube(id, mejor, total, JSON.stringify(Object.assign({ intentos: r.intentos, ultima: bien, hist: r.hist }, extra || {})));
+}
+async function cargaNombre(){
+  const s = await sesion(); if (!s) return;
+  try { const { data: p } = await sb.from('profiles').select('nombre_completo, nombre_preferido').eq('id', s.user.id).maybeSingle();
+    const n = p ? ((p.nombre_preferido || '').trim() || (p.nombre_completo || '').trim().split(/\s+/)[0] || '') : '';
+    if (n && n !== NOMBRE){ NOMBRE = n; guarda('nombre', n); if (PANT[pos] === 'inicio' || PANT[pos] === 'bilan') pinta(); } } catch(e){}
+}
+async function revisaSesion(){
+  const s = await sesion(); if (!s) return;
+  try {
+    const { data } = await sb.from('fichas_avance').select('ejercicio,bien,total,texto').eq('estudiante_id', s.user.id).eq('clave', CLAVE);
+    let cambio = false;
+    (data || []).forEach(d => { if (!R[d.ejercicio]){ let x = {}; try { x = JSON.parse(d.texto || '{}') || {}; } catch(e){}
+      R[d.ejercicio] = { bien: d.bien, mejor: d.bien, total: d.total, intentos: x.intentos || 1, hist: x.hist || [] };
+      if (d.ejercicio === 'production' && x.texte && !lee('texte', '')) guarda('texte', x.texte); cambio = true; } });
+    if (cambio){ guarda('res', R); pintaChips(); pinta(); }
+    const subidos = new Set((data || []).map(d => d.ejercicio));
+    for (const id of Object.keys(R)) if (!subidos.has(id)) await sube(id, R[id].bien, R[id].total, JSON.stringify({ intentos: R[id].intentos, hist: R[id].hist }));
+  } catch(e){}
+}
+
+/* ── Navegación con vuelta atrás ───────────────────────────────────────── */
+function nombreChip(id){ if (id === 'inicio') return 'Inicio'; if (id === 'bilan') return 'Mon bilan'; return ETAPAS.find(e => e.id === id).chip; }
+function pintaChips(){
+  $('#chips').innerHTML = PANT.map((id, k) => `<button class="chip${k === pos ? ' on' : ''}${R[id] ? ' hecho' : ''}" data-ir="${k}">${esc(nombreChip(id))}</button>`).join('');
+}
+function ir(k){ pos = Math.max(0, Math.min(PANT.length - 1, k)); guarda('pos', pos); pinta(); scrollTo({ top: 0, behavior: 'smooth' }); }
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(+b.dataset.ir); });
+$('#prev').onclick = () => ir(pos - 1); $('#next').onclick = () => ir(pos + 1);
+addEventListener('keydown', e => { const t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight') ir(pos + 1); else if (e.key === 'ArrowLeft') ir(pos - 1); });
+
+/* ── Pantallas ─────────────────────────────────────────────────────────── */
+function pinta(){
+  pintaChips();
+  $('#prev').disabled = pos === 0; $('#next').disabled = pos === PANT.length - 1;
+  $('#cnt').textContent = (pos + 1) + ' / ' + PANT.length;
+  const id = PANT[pos], P = $('#pantalla');
+  if (id === 'inicio') return pintaInicio(P);
+  if (id === 'bilan') return pintaBilan(P);
+  const E = ETAPAS.find(e => e.id === id);
+  if (E.tipo === 'hueco') pintaHueco(P, E);
+  else if (E.tipo === 'eleccion') pintaEleccion(P, E);
+  else if (E.tipo === 'transf') pintaTransf(P, E);
+  else pintaProd(P, E);
+}
+function pintaInicio(P){
+  const saludo = NOMBRE ? NOMBRE + ', vamos' : 'Vamos';
+  P.innerHTML = `<h2>Un día <i>completo</i></h2><div class="sub">Los tres grupos, con los verbos de la rutina</div>
+  <p class="t">${esc(saludo)} a contar un día entero, de la mañana a la noche, con los verbos de Comme d'habitude y los de la rutina de todos los días. Cada etapa cambia de persona: je, tu, elle, nous, vous e ils. Así practicas cada terminación en su contexto, no en una tabla.</p>
+  <p class="t">Si fallas, recibes una pista y puedes volver a intentarlo. Tu mejor resultado de cada etapa se guarda en tu espacio y en tu álbum de logros.</p>
+  <div class="panel"><div class="eyebrow">Rappel</div><div class="grid3">
+   <div class="gcard g1"><h3>1er groupe</h3><p>Infinitivo en -er, menos aller. Se quita -er y se añade la terminación.</p><div class="term">-e, -es, -e, -ons, -ez, -ent</div></div>
+   <div class="gcard g2"><h3>2e groupe</h3><p>Infinitivo en -ir. Con -iss- en el plural (finir) o sin él (sortir, partir, dormir).</p><div class="term">-is, -is, -it, -issons, -issez, -issent<br>-s, -s, -t, -ons, -ez, -ent</div></div>
+   <div class="gcard g3"><h3>3e groupe</h3><p>Los irregulares: en -re, en -oir, aller, être y la familia de venir. Cada uno a su manera.</p><div class="term">je suis, j'ai, je vais, je fais, je bois, je prends</div></div>
+  </div></div>
+  <div class="ctrl"><button class="btn plein" data-ir="1">Empezar por la mañana</button></div>`;
+  P.querySelector('[data-ir]').onclick = () => ir(1);
+}
+function cabecera(E){ return `<div class="eyebrow">Étape ${ETAPAS.indexOf(E) + 1} de ${ETAPAS.length}</div><h2>${esc(E.tit)}</h2><div class="sub">${esc(E.sub)}</div><p class="t">${esc(E.intro)}</p>`; }
+function pie(id){ return `<div class="ctrl"><button class="btn plein" data-act="corr">Corregir</button><button class="btn" data-act="sol">Ver las respuestas</button><span class="score" id="sc"></span></div>`; }
+function textoFrase(it, valor){ return `${it[0]} ${valor} ${it[3]}`.replace(' ’', '’'); }
+
+function pintaHueco(P, E){
+  P.innerHTML = cabecera(E) + '<div class="panel">' + E.items.map((it, n) => `<div class="item">
+    <div class="frase">${esc(it[0])} <input data-n="${n}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(it[0] + ' ' + it[1])}"> ${esc(it[3])} <span class="inf">(${esc(it[1])})</span></div>
+    <button class="ecouter" data-hablar="${n}">Escuchar</button>
+    <div class="retro" id="r${n}"></div></div>`).join('') + '</div>' + pie();
+  let intentos = 0;
+  P.querySelectorAll('[data-hablar]').forEach(b => b.onclick = () => { const it = E.items[+b.dataset.hablar]; hablar(textoFrase(it, it[2])); });
+  P.querySelector('[data-act=corr]').onclick = () => { intentos++; let bien = 0;
+    P.querySelectorAll('input').forEach(inp => { const it = E.items[+inp.dataset.n], r = compara(inp.value, it[2]), box = $('#r' + inp.dataset.n);
+      inp.classList.remove('bon', 'faux'); box.classList.remove('on');
+      if (r === 'bien'){ inp.classList.add('bon'); bien++; }
+      else if (r !== 'vacio'){ inp.classList.add('faux'); box.classList.add('on');
+        box.innerHTML = `<span class="gtag tg${it[4]}">${GN[it[4]]}</span>` + (r === 'acento' ? '<b>Casi: revisa el acento.</b> ' : '') + esc(it[5]) + (intentos > 1 ? ` <b>Respuesta: ${esc(it[0] === 'Je' && /^[aeiouhéèê]/i.test(it[2]) ? 'j\u2019' + it[2] : it[0].toLowerCase() + ' ' + it[2])}</b>` : ''); } });
+    $('#sc').textContent = bien + ' de ' + E.items.length + (bien === E.items.length ? '. Très bien.' : intentos === 1 ? '. Lee las pistas y vuelve a corregir.' : '');
+    guardarEtapa(E.id, bien, E.items.length); };
+  P.querySelector('[data-act=sol]').onclick = () => { P.querySelectorAll('input').forEach(inp => { const it = E.items[+inp.dataset.n], box = $('#r' + inp.dataset.n);
+    box.classList.add('on'); box.innerHTML = `<span class="gtag tg${it[4]}">${GN[it[4]]}</span><b>${esc(textoFrase(it, it[2]))}</b> ${esc(it[5])}`; }); };
+}
+function pintaEleccion(P, E){
+  const sel = {};
+  P.innerHTML = cabecera(E) + '<div class="panel">' + E.items.map((it, n) => `<div class="item"><div><div class="frase">${esc(it[0])}</div>
+    <div class="opts">${it[1].map((o, k) => `<button class="opt" data-n="${n}" data-k="${k}">${esc(o)}</button>`).join('')}</div></div>
+    <button class="ecouter" data-hablar="${n}">Escuchar</button><div class="retro" id="r${n}"></div></div>`).join('') + '</div>' + pie();
+  P.querySelectorAll('.opt').forEach(b => b.onclick = () => { const n = b.dataset.n; sel[n] = +b.dataset.k;
+    P.querySelectorAll(`.opt[data-n="${n}"]`).forEach(x => x.classList.toggle('sel', x === b)); });
+  P.querySelectorAll('[data-hablar]').forEach(b => b.onclick = () => { const it = E.items[+b.dataset.hablar]; hablar(it[0].replace('___', it[1][it[2]])); });
+  const corrige = mostrar => { let bien = 0;
+    E.items.forEach((it, n) => { const box = $('#r' + n); box.classList.remove('on');
+      P.querySelectorAll(`.opt[data-n="${n}"]`).forEach(x => { x.classList.remove('bon', 'faux'); const k = +x.dataset.k;
+        if (k === it[2] && (mostrar || sel[n] === k)) x.classList.add('bon'); else if (sel[n] === k) x.classList.add('faux'); });
+      if (sel[n] === it[2]) bien++; else if (sel[n] !== undefined || mostrar){ box.classList.add('on'); box.textContent = it[3]; } });
+    return bien; };
+  P.querySelector('[data-act=corr]').onclick = () => { const b = corrige(false); $('#sc').textContent = b + ' de ' + E.items.length; guardarEtapa(E.id, b, E.items.length); };
+  P.querySelector('[data-act=sol]').onclick = () => corrige(true);
+}
+function pintaTransf(P, E){
+  P.innerHTML = cabecera(E) + '<div class="panel">' + E.items.map((it, n) => `<div class="item transf"><div><div class="base">${esc(it[0])}</div>
+    <input data-n="${n}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(it[0])}"></div>
+    <button class="ecouter" data-hablar="${n}">Escuchar</button><div class="retro" id="r${n}"></div></div>`).join('') + '</div>' + pie();
+  P.querySelectorAll('[data-hablar]').forEach(b => b.onclick = () => hablar(E.items[+b.dataset.hablar][1]));
+  const frase = s => s.charAt(0).toUpperCase() + s.slice(1) + '.';
+  P.querySelector('[data-act=corr]').onclick = () => { let bien = 0;
+    P.querySelectorAll('input').forEach(inp => { const it = E.items[+inp.dataset.n], box = $('#r' + inp.dataset.n);
+      const a = limpia(inp.value), e = limpia(it[1]); inp.classList.remove('bon', 'faux'); box.classList.remove('on');
+      if (!a) return; if (a === e){ inp.classList.add('bon'); bien++; }
+      else { inp.classList.add('faux'); box.classList.add('on'); box.innerHTML = (sinAc(a) === sinAc(e) ? '<b>Casi: revisa el acento.</b> ' : '') + esc(it[2]); } });
+    $('#sc').textContent = bien + ' de ' + E.items.length; guardarEtapa(E.id, bien, E.items.length); };
+  P.querySelector('[data-act=sol]').onclick = () => P.querySelectorAll('input').forEach(inp => { const it = E.items[+inp.dataset.n], box = $('#r' + inp.dataset.n);
+    box.classList.add('on'); box.innerHTML = '<b>' + esc(frase(it[1])) + '</b> ' + esc(it[2]); });
+}
+function pintaProd(P, E){
+  P.innerHTML = cabecera(E) + `<div class="panel"><textarea id="texte" placeholder="Le matin, je me réveille à..."></textarea>
+    <ul class="check" id="chk">
+     <li data-c="frases">Ocho frases o más</li><li data-c="g1">Un verbo del primer grupo (-er)</li><li data-c="g2">Un verbo del segundo grupo (-ir)</li>
+     <li data-c="g3">Un verbo irregular (être, avoir, aller, faire, boire, prendre...)</li><li data-c="pron">Un verbo con pronombre (je me..., je m'...)</li><li data-c="fp">Una frase en futuro próximo (je vais + infinitivo)</li></ul>
+    <div class="ctrl"><button class="btn plein" id="enviar">Guardar en mi espacio</button><span class="score" id="sc"></span></div></div>`;
+  const ta = $('#texte'); ta.value = lee('texte', '');
+  const G2 = /\b(finis|finit|choisis|choisit|réfléchis|réfléchit|sors|sort|pars|part|dors|dort|sortons|partons|dormons|finissons|choisissons)\b/i;
+  const G3 = /\b(suis|es|est|sommes|ai|as|avons|vais|vas|va|allons|fais|fait|faisons|bois|boit|buvons|prends|prend|prenons|veux|veut|peux|peut|lis|lit|dis|dit|viens|vient|reviens|attends|attend|ris|rit|vis|vit)\b/i;
+  const revisa = () => { const t = ta.value, ok = {
+      frases: t.split(/[.!?]+/).filter(x => x.trim().split(/\s+/).length >= 3).length >= 8,
+      g1: /\b(je|j'|j’|tu|il|elle|on|nous|vous|ils|elles)\s+(m[e’']\s*|t[e’']\s*|s[e’']\s*|nous\s+|vous\s+)?\w+(e|es|ons|ez|ent)\b/i.test(t),
+      g2: G2.test(t), g3: G3.test(t), pron: /\b(je me|je m['’]|tu te|tu t['’]|il se|elle se|nous nous|vous vous|ils se)\b/i.test(t),
+      fp: /\b(vais|vas|va|allons|allez|vont)\s+(me\s+|te\s+|se\s+|m['’]|t['’]|s['’])?\w+(er|ir|re|oir)\b/i.test(t) };
+    P.querySelectorAll('#chk li').forEach(li => li.classList.toggle('ok', !!ok[li.dataset.c])); return ok; };
+  ta.addEventListener('input', () => { guarda('texte', ta.value); revisa(); }); revisa();
+  $('#enviar').onclick = async () => { const ok = revisa(), n = Object.values(ok).filter(Boolean).length;
+    const s = await sesion();
+    guardarEtapa('production', n, 6, { texte: ta.value });
+    $('#sc').textContent = s ? 'Guardado. Lo revisamos juntos en la próxima clase.' : 'Guardado en este aparato. Entra con tu cuenta para que llegue a tu espacio.'; };
+}
+function pintaBilan(P){
+  const filas = ETAPAS.map(e => { const r = R[e.id]; return `<div class="ligne"><span>${esc(e.tit)} · ${esc(e.sub)}</span><span>${r ? r.mejor + ' de ' + r.total + (r.intentos > 1 ? ' · ' + r.intentos + ' intentos' : '') : 'por hacer'}</span></div>`; }).join('');
+  const hechas = ETAPAS.filter(e => R[e.id]).length;
+  P.innerHTML = `<h2>Mon <i>bilan</i></h2><div class="sub">${NOMBRE ? esc(NOMBRE) + ', esto es lo que llevas' : 'Esto es lo que llevas'}</div>
+   <p class="t">Has hecho ${hechas} de ${ETAPAS.length} etapas. Cada etapa muestra tu mejor resultado; puedes volver a cualquiera con los botones de arriba o con Anterior.</p>
+   <div class="panel bilan">${filas}</div>
+   <div class="ctrl"><a class="btn" href="mon-album.html">Ver mi álbum de logros</a><a class="btn" href="mon-espace.html">Volver a mi espacio</a></div>`;
+}
+
+pinta(); revisaSesion(); cargaNombre();
+</script>
+</body>
+</html>
