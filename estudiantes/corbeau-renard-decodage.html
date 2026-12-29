@@ -356,7 +356,7 @@ function navegar(textoSig, opciones){
   return `<div class="navegar">
     <button class="btn fantasma" id="atras" ${pos === 0 ? 'disabled' : ''}>Anterior</button>
     ${opciones.centro || '<span></span>'}
-    <button class="btn" id="sig">${textoSig || 'Siguiente'}</button></div>`;
+    <button class="btn${opciones.discreto ? ' fantasma' : ''}" id="sig">${textoSig || 'Siguiente'}</button></div>`;
 }
 function conectarNavegar(alSiguiente){
   const a = el('atras'), s = el('sig');
@@ -564,7 +564,7 @@ function pantallaFrase(i, paso){
       <div class="verso-caja">${fraseHTML(i, t)}</div>
       <div class="ayudas"><button class="chip" id="oir">Escuchar la voz modelo</button></div>
       <div id="grab"></div>
-      ${navegar(ya ? 'Siguiente' : 'Lo grabo después', { centro: ya ? '<span class="sello">Ya guardaste tu voz en esta frase</span>' : '' })}
+      ${navegar(ya ? 'Siguiente' : 'Lo grabo después', { discreto: !ya, centro: ya ? '<span class="sello">Ya guardaste tu voz en esta frase</span>' : '' })}
     </section>`;
     el('oir').onclick = () => hablar(textoPlano(f.versos));
     Grabadora.montar(el('grab'), {
