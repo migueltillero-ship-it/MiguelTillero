@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <link rel="stylesheet" href="assets/css/sitio.css?v=movil2">
-<link rel="stylesheet" href="assets/css/fondos.css?v=google1">
+<link rel="stylesheet" href="assets/css/fondos.css?v=google2">
 <link rel="stylesheet" href="assets/css/ajustes.css?v=atelier1">
 <style>
 .hero-langs {
@@ -351,6 +351,7 @@
            Supabase (lo comprueba assets/js/entrar-con-google.js). -->
       <div class="lg-google" id="lg-google" hidden>
         <p class="lg-o"><span data-es="o bien" data-fr="ou bien" data-en="or">o bien</span></p>
+        <div class="lg-gis" id="google-gis" hidden></div>
         <button type="button" class="lg-boton-google" id="btn-google"><span data-es="Entrar con Google" data-fr="Se connecter avec Google" data-en="Sign in with Google">Entrar con Google</span></button>
       </div>
       <div id="msg-login" class="msg"></div>
@@ -752,18 +753,27 @@ async function continuarConSesion(data, msgEl, btn) {
     var caja = document.getElementById('lg-google');
     var boton = document.getElementById('btn-google');
     var msgEl = document.getElementById('msg-login');
-    EntrarConGoogle.disponible().then(function (si) { if (si) { caja.hidden = false; EntrarConGoogle.preparar(); } });
+    /* Con Google activado se pone su botón oficial: abre la ventana de Google
+       encima de esta página y Google nombra este sitio. Si su librería no
+       carga, queda el botón propio, que va por redirección. */
+    EntrarConGoogle.disponible().then(function (si) {
+        if (!si) return;
+        caja.hidden = false;
+        EntrarConGoogle.montarBoton(document.getElementById('google-gis'), boton, function (r) {
+            if (r.error) {
+                console.warn('Entrada con Google sin completar.', r.error);
+                mostrarMsg(msgEl, 'No se completó la entrada con Google. Vuelve a intentarlo en un momento.', 'error');
+                return;
+            }
+            mostrarMsg(msgEl, 'Entrando con tu cuenta de Google…', 'ok');
+            continuarConSesion({ user: r.user, session: r.sesion }, msgEl, null);
+        });
+    });
 
     boton.addEventListener('click', function () {
         boton.disabled = true;
         msgEl.style.display = 'none';
-        EntrarConGoogle.entrar('login.html').then(function (r) {
-            if (r.cancelado) { boton.disabled = false; return; }
-            if (r.sesion) {
-                mostrarMsg(msgEl, 'Entrando con tu cuenta de Google…', 'ok');
-                return continuarConSesion({ user: r.user, session: r.sesion }, msgEl, boton);
-            }
-        }).catch(function () {
+        EntrarConGoogle.iniciar('login.html').catch(function () {
             boton.disabled = false;
             mostrarMsg(msgEl, 'No pude abrir la entrada con Google. Vuelve a intentarlo en un momento.', 'error');
         });

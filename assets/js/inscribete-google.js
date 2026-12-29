@@ -79,21 +79,27 @@
 
   EntrarConGoogle.disponible().then(function (si) {
     hayGoogle = si;
-    if (si) EntrarConGoogle.preparar();
-    if (si && !cuenta) caja.hidden = false;
+    if (!si) return;
+    if (!cuenta) caja.hidden = false;
+    /* El botón oficial de Google abre su ventana encima del formulario: no
+       se sale de la página, así que nada de lo escrito se pierde. */
+    EntrarConGoogle.montarBoton(document.getElementById('google-gis-insc'), boton, function (r) {
+      if (r.error) {
+        console.warn('Conexión con Google sin completar.', r.error);
+        avisarError('No se completó la conexión con Google. Vuelve a intentarlo, o elige una contraseña.');
+        return;
+      }
+      avisarError('');
+      modoGoogle(r.user);
+    });
   });
 
+  /* Respaldo si la librería de Google no carga: redirección, guardando antes lo escrito. */
   boton.addEventListener('click', function () {
     avisarError('');
     boton.disabled = true;
-    /* Por si hace falta la redirección: lo escrito se guarda antes de salir. */
     EntrarConGoogle.guardarFormulario(form);
-    EntrarConGoogle.entrar('inscribete.html').then(function (r) {
-      if (r.redirige) return;
-      EntrarConGoogle.olvidarFormulario();
-      boton.disabled = false;
-      if (r.sesion && r.user) modoGoogle(r.user);
-    }).catch(function () {
+    EntrarConGoogle.iniciar('inscribete.html').catch(function () {
       boton.disabled = false;
       avisarError('No pude abrir la entrada con Google. Vuelve a intentarlo en un momento, o elige una contraseña.');
     });

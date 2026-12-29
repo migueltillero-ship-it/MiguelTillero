@@ -136,65 +136,45 @@
       .then(function (buf) { return aHex(new Uint8Array(buf)); });
   }
 
-  /* Resuelve con { session, user }, con 'cancelado' si la persona cerró la
-     ventana, o con null si la ventana no pudo mostrarse. */
-  function entrarDirecto() {
+  /* Pone el botón oficial de Google dentro de «contenedor». Al pulsarlo se
+     abre la ventana de Google encima del sitio y, al elegir la cuenta, se
+     crea la sesión sin salir de la página. «alEntrar» recibe
+     { sesion, user } o { error }. Si la librería de Google no carga, se
+     deja el botón propio, que usa la redirección. Devuelve una promesa que
+     dice si el botón de Google quedó puesto. */
+  function montarBoton(contenedor, botonPropio, alEntrar) {
     var c = cliente();
-    if (!c || !c.auth || typeof c.auth.signInWithIdToken !== 'function' ||
-        !window.crypto || !crypto.subtle || typeof TextEncoder === 'undefined') return Promise.resolve(null);
+    if (!contenedor || !c || !c.auth || typeof c.auth.signInWithIdToken !== 'function' ||
+        !window.crypto || !crypto.subtle || typeof TextEncoder === 'undefined') return Promise.resolve(false);
     var crudo = nonceNuevo();
     return Promise.all([cargarGIS(), sha256(crudo)]).then(function (r) {
-      var hash = r[1];
-      return new Promise(function (resolver, rechazar) {
-        var cerrado = false;
-        function fin(v) { if (!cerrado) { cerrado = true; resolver(v); } }
-        function falla(e) { if (!cerrado) { cerrado = true; rechazar(e); } }
-        google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
-          nonce: hash,
-          auto_select: false,
-          cancel_on_tap_outside: true,
-          context: 'signin',
-          use_fedcm_for_prompt: true,
-          itp_support: true,
-          callback: function (resp) {
-            if (!resp || !resp.credential) return fin(null);
-            c.auth.signInWithIdToken({ provider: 'google', token: resp.credential, nonce: crudo })
-              .then(function (x) {
-                if (x && x.error) return falla(x.error);
-                fin(x && x.data && x.data.session ? { session: x.data.session, user: x.data.user || x.data.session.user } : null);
-              }, falla);
-          }
-        });
-        google.accounts.id.prompt(function (n) {
-          try {
-            if (n.isNotDisplayed && n.isNotDisplayed()) return fin(null);
-            if (n.isSkippedMoment && n.isSkippedMoment()) {
-              var motivo = n.getSkippedReason ? n.getSkippedReason() : '';
-              return fin(motivo === 'user_cancel' || motivo === 'tap_outside' ? 'cancelado' : null);
-            }
-            if (n.isDismissedMoment && n.isDismissedMoment() && n.getDismissedReason && n.getDismissedReason() !== 'credential_returned') fin('cancelado');
-          } catch (e) { fin(null); }
-        });
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        nonce: r[1],
+        ux_mode: 'popup',
+        auto_select: false,
+        context: 'signin',
+        itp_support: true,
+        callback: function (resp) {
+          if (!resp || !resp.credential) return alEntrar({ error: new Error('sin-credencial') });
+          c.auth.signInWithIdToken({ provider: 'google', token: resp.credential, nonce: crudo })
+            .then(function (x) {
+              if (x && x.error) return alEntrar({ error: x.error });
+              var ses = x && x.data && x.data.session;
+              if (!ses) return alEntrar({ error: new Error('sin-sesion') });
+              alEntrar({ sesion: ses, user: x.data.user || ses.user });
+            }, function (e) { alEntrar({ error: e }); });
+        }
       });
-    }).catch(function (e) {
-      if (e && e.message && /ventana-google/.test(e.message)) return null;
-      throw e;
-    });
-  }
-
-  /* La puerta única para los botones: primero la ventana de Google y, si
-     no se puede, la redirección. Resuelve con { sesion, user },
-     { cancelado: true } o { redirige: true }. */
-  function entrar(pagina) {
-    return entrarDirecto().then(null, function (e) {
-      console.warn('La ventana de Google no completó la entrada; se usa la redirección.', e);
-      return null;
-    }).then(function (r) {
-      if (r === 'cancelado') return { cancelado: true };
-      if (r && r.session) return { sesion: r.session, user: r.user };
-      return iniciar(pagina).then(function () { return { redirige: true }; });
-    });
+      var ancho = Math.round(Math.min(400, Math.max(240, (contenedor.parentNode || contenedor).getBoundingClientRect().width || 360)));
+      google.accounts.id.renderButton(contenedor, {
+        type: 'standard', theme: 'outline', size: 'large', shape: 'pill',
+        text: 'continue_with', logo_alignment: 'center', width: ancho, locale: 'es'
+      });
+      contenedor.hidden = false;
+      if (botonPropio) botonPropio.hidden = true;
+      return true;
+    }).catch(function () { return false; });
   }
 
   /* Espera a que el cliente termine de leer la sesión que trajo Google. */
@@ -287,8 +267,7 @@
 
   window.EntrarConGoogle = {
     disponible: disponible,
-    preparar: function () { cargarGIS().catch(function () {}); },
-    entrar: entrar,
+    montarBoton: montarBoton,
     olvidarFormulario: function () { quitarMarca(MARCA_FORMULARIO); },
     iniciar: iniciar,
     volvioDeGoogle: volvioDeGoogle,
