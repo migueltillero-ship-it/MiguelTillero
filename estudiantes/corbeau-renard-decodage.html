@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Le Corbeau et le Renard · lectura y decodificación | Miguel Tillero</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="La fábula de La Fontaine verso por verso: leer, marcar los sonidos con tu propio código, transcribir, grabarte y anotar tus dudas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/atelier-tokens.css">
+<style>
+/* Una idea por pantalla sobre terciopelo esmeralda, como el resto de la fábula.
+   Sin iconos: cada botón dice lo que hace. */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; background:var(--at-velvet); background-attachment:fixed; color:var(--at-ink-on-dark);
+  font-family:var(--at-font-body); line-height:1.6; overflow-x:hidden;}
+button,textarea,input{font:inherit}
+.oculto{display:none !important}
+
+.barra{position:fixed; inset:0 0 auto 0; z-index:10; display:flex; align-items:center; gap:1rem;
+  padding:0.7rem clamp(0.9rem,3vw,2rem); padding-top:max(0.7rem, env(safe-area-inset-top));
+  background:linear-gradient(180deg, rgba(4,17,12,.94), rgba(4,17,12,0));}
+.barra a{color:var(--at-ink-on-dark-soft); text-decoration:none; font-size:0.85rem; min-height:var(--at-tap-min); display:inline-flex; align-items:center}
+.barra a:hover{color:var(--at-gold)}
+.pista{flex:1; height:6px; border-radius:var(--at-radius-pill); background:rgba(246,242,234,.12); overflow:hidden;}
+.pista i{display:block; height:100%; width:0; background:var(--at-gold-brush); transition:width .5s ease;}
+.cuenta{font-size:0.82rem; color:var(--at-ink-on-dark-soft); white-space:nowrap}
+
+.escenario{min-height:100vh; min-height:100dvh; display:flex; align-items:center; justify-content:center;
+  padding:5.2rem clamp(1rem,4vw,3rem) 3rem;}
+.pantalla{width:100%; max-width:920px; text-align:center; animation:entra .5s ease both;}
+@keyframes entra{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+
+.eyebrow{font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--at-gold); margin:0 0 0.7rem;}
+h1{font-family:var(--at-font-display); font-weight:300; font-size:clamp(2.3rem,6.6vw,4.3rem); line-height:1.06; margin:0 0 0.5rem;}
+h1 em{color:var(--at-gold); font-style:italic}
+h2{font-family:var(--at-font-display); font-weight:400; font-size:clamp(1.8rem,4.6vw,2.8rem); line-height:1.12; margin:0 0 1rem;}
+h2 em{color:var(--at-gold); font-style:italic}
+.lema{font-family:var(--at-font-display); font-style:italic; font-size:clamp(1rem,2.2vw,1.2rem); color:var(--at-ink-on-dark-soft); margin:0 0 1.4rem}
+.lead, .texto p{font-size:clamp(1rem,2.1vw,1.12rem); color:var(--at-ink-on-dark-soft); max-width:62ch; margin:0 auto 1.1rem;
+  text-align:justify; text-align-last:center; hyphens:auto; -webkit-hyphens:auto;}
+.texto{max-width:62ch; margin:0 auto}
+.texto p{text-align-last:left}
+.texto p strong, .lead strong{color:var(--at-ink-on-dark); font-weight:600}
+.texto em, .lead em{color:var(--at-ink-on-dark); font-style:italic}
+
+.aviso{max-width:640px; margin:0 auto 1.2rem; padding:0.8rem 1rem; border-radius:var(--at-radius-sm);
+  background:rgba(201,169,110,.10); border:1px solid var(--at-gold-line); color:var(--at-ink-on-dark); font-size:0.92rem; text-align:justify; text-align-last:center}
+.aviso a{color:var(--at-gold)}
+
+/* Los cinco pasos del método */
+.pasos{list-style:none; counter-reset:p; padding:0; margin:1.2rem auto 1.6rem; max-width:640px; text-align:left; display:grid; gap:0.7rem}
+.pasos li{counter-increment:p; display:grid; grid-template-columns:2.6rem 1fr; gap:0.9rem; align-items:start;
+  background:rgba(246,242,234,.05); border:1px solid var(--at-gold-line); border-radius:var(--at-radius-md); padding:0.85rem 1rem}
+.pasos li::before{content:counter(p); font-family:var(--at-font-display); font-size:1.9rem; line-height:1; color:var(--at-gold); text-align:center}
+.pasos b{display:block; font-family:var(--at-font-display); font-size:1.3rem; font-weight:600; color:var(--at-ink-on-dark); line-height:1.2}
+.pasos span{display:block; font-size:0.95rem; color:var(--at-ink-on-dark-soft); text-align:justify; hyphens:auto; -webkit-hyphens:auto}
+
+/* Las tablas de ejemplos de cada explicación */
+.reglas{display:grid; gap:0.7rem; margin:1.2rem auto 1.4rem; max-width:680px; text-align:left}
+.regla{display:grid; grid-template-columns:minmax(7.5rem,auto) 1fr; gap:0.4rem 1.1rem; align-items:baseline;
+  background:rgba(246,242,234,.05); border:1px solid var(--at-gold-line); border-radius:var(--at-radius-md); padding:0.8rem 1rem}
+.regla .grafia{font-family:var(--at-font-display); font-size:1.45rem; color:var(--at-gold); font-weight:600}
+.regla .suena{font-size:0.95rem; color:var(--at-ink-on-dark-soft); text-align:justify}
+.regla .ejemplos{grid-column:1 / -1; font-family:var(--at-font-display); font-size:1.4rem; color:#FFFDF8; display:flex; flex-wrap:wrap; gap:0.2rem 1.3rem}
+.regla .ejemplos button{background:none; border:0; padding:0; color:inherit; cursor:pointer; font:inherit; border-bottom:1px dotted rgba(246,242,234,.3)}
+.regla .ejemplos button:hover{border-bottom-color:var(--at-gold)}
+.ojo{max-width:680px; margin:0 auto 1.4rem; text-align:left; padding:0.85rem 1.1rem; border-left:3px solid var(--at-gold);
+  background:rgba(201,169,110,.08); border-radius:0 var(--at-radius-sm) var(--at-radius-sm) 0}
+.ojo b{display:block; color:var(--at-gold); font-size:0.78rem; letter-spacing:0.16em; text-transform:uppercase; margin-bottom:0.2rem}
+.ojo p{margin:0; font-size:0.95rem; color:var(--at-ink-on-dark-soft); text-align:justify; hyphens:auto; -webkit-hyphens:auto}
+.ojo em{color:var(--at-ink-on-dark)}
+
+/* Las marcas: cada categoría con el color que eligió la alumna */
+.mk{border-radius:3px; padding:0 1px; box-shadow:inset 0 -3px 0 var(--c); background:var(--f)}
+.arco-ej{color:var(--c); font-weight:600}
+
+/* Tu código */
+.codigo{display:grid; gap:0.8rem; max-width:660px; margin:1.2rem auto 1.6rem; text-align:left}
+.cat{background:rgba(246,242,234,.05); border:1px solid var(--at-gold-line); border-radius:var(--at-radius-md); padding:0.9rem 1rem}
+.cat-cab{display:flex; flex-wrap:wrap; gap:0.6rem 1rem; align-items:center; justify-content:space-between}
+.cat-cab b{font-family:var(--at-font-display); font-size:1.3rem; font-weight:600}
+.cat label{font-size:0.8rem; color:var(--at-ink-on-dark-soft); display:block; margin:0.6rem 0 0.25rem}
+.cat input{width:100%; background:rgba(4,17,12,.5); color:var(--at-ink-on-dark); border:1px solid var(--at-gold-line);
+  border-radius:var(--at-radius-sm); padding:0.55rem 0.75rem}
+.colores{display:flex; gap:0.45rem; flex-wrap:wrap}
+.color{width:34px; height:34px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0}
+.color[aria-pressed="true"]{border-color:#FFFDF8; box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.muestra{font-family:var(--at-font-display); font-size:1.35rem; margin-top:0.5rem; color:#FFFDF8}
+
+/* El verso para leer y para marcar */
+.verso-caja{display:inline-block; text-align:left; max-width:100%; margin:0.4rem auto 0.6rem}
+.verso{display:block; font-family:var(--at-font-display); font-size:clamp(1.45rem,4.8vw,2.5rem); line-height:1.75; color:#FFFDF8;
+  padding-left:1.2em; text-indent:-1.2em}
+.verso.m10{margin-left:1.2em}
+.verso.m8{margin-left:2.4em}
+.palabra{display:inline-block; text-indent:0; white-space:nowrap}
+.punt{display:inline-block; text-indent:0; color:var(--at-ink-on-dark-soft)}
+.l{display:inline-block; border-radius:3px; padding:0 0.5px}
+.l.mk{padding:0 1px}
+.j{display:inline-block; width:0.42em; position:relative; text-indent:0; vertical-align:baseline}
+.j .arco{position:absolute; left:50%; bottom:0.05em; transform:translateX(-50%); font-weight:600; color:var(--c)}
+.j.si .arco::before{content:'‿'}
+.marcando{touch-action:none; user-select:none; -webkit-user-select:none; cursor:crosshair}
+.marcando .l{cursor:pointer}
+.marcando .l:hover{outline:1px dashed rgba(246,242,234,.35)}
+.liaison-modo .j{cursor:pointer}
+.liaison-modo .j::after{content:''; position:absolute; left:8%; right:8%; bottom:0.1em; height:0.5em; border-bottom:2px dashed rgba(246,242,234,.4); border-radius:0 0 50% 50%}
+.liaison-modo .j.si::after{display:none}
+.traduccion{font-size:0.98rem; color:var(--at-ink-on-dark-soft); font-style:italic; margin:0.3rem auto 0; max-width:52ch; text-wrap:balance}
+
+/* Las herramientas para marcar */
+.herramientas{display:flex; flex-wrap:wrap; gap:0.45rem; justify-content:center; margin:1rem auto 0.6rem; max-width:760px}
+.herr{display:inline-flex; align-items:center; gap:0.5rem; min-height:42px; padding:0.4rem 0.9rem; border-radius:var(--at-radius-pill); cursor:pointer;
+  background:rgba(246,242,234,.06); border:1px solid var(--at-gold-line); color:var(--at-ink-on-dark); font-size:0.88rem}
+.herr .punto{width:14px; height:14px; border-radius:50%; background:var(--c)}
+.herr[aria-pressed="true"]{border-color:#FFFDF8; background:rgba(246,242,234,.16); font-weight:600}
+.consigna{font-size:0.92rem; color:var(--at-ink-on-dark-soft); max-width:56ch; margin:0.2rem auto 0; text-wrap:balance}
+
+.ayudas{display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap; margin:0.9rem 0 0.4rem;}
+.chip{background:rgba(246,242,234,.06); border:1px solid var(--at-gold-line); color:var(--at-ink-on-dark);
+  border-radius:var(--at-radius-pill); padding:0.45rem 1rem; min-height:40px; cursor:pointer; font-size:0.88rem}
+.chip:hover,.chip[aria-pressed="true"]{border-color:var(--at-gold); color:var(--at-gold)}
+.paciencia{font-size:0.78rem; font-style:italic; color:var(--at-ink-on-dark-soft); margin:0.2rem auto 0; max-width:46ch; text-wrap:balance}
+
+textarea{width:100%; max-width:680px; min-height:7.5rem; display:block; margin:0.8rem auto 0; resize:vertical;
+  background:rgba(4,17,12,.55); color:#FFFDF8; border:1px solid var(--at-gold-line); border-radius:var(--at-radius-md);
+  padding:0.9rem 1rem; font-family:var(--at-font-display); font-size:1.3rem; line-height:1.5}
+textarea:focus, .cat input:focus{outline:2px solid var(--at-gold); outline-offset:2px}
+.guardado{font-size:0.82rem; color:#8FD6B2; min-height:1.3em; margin:0.4rem 0 0}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; min-height:var(--at-tap-min);
+  padding:0.65rem 1.3rem; border-radius:var(--at-radius-pill); cursor:pointer; font-weight:600; font-size:0.94rem;
+  border:1px solid var(--at-gold); background:var(--at-gold-brush); color:var(--at-emerald-950); text-decoration:none;}
+.btn:hover:not(:disabled){background:var(--at-gold-brush-hover)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn.fantasma{background:transparent; color:var(--at-ink-on-dark); border-color:var(--at-gold-line)}
+.btn.fantasma:hover:not(:disabled){color:var(--at-gold); border-color:var(--at-gold); background:transparent}
+.btn.grande{font-size:1.05rem; padding:0.85rem 1.8rem}
+.navegar{display:flex; justify-content:space-between; align-items:center; margin-top:1.8rem; gap:1rem}
+.botones{display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:center}
+.sello{color:#8FD6B2; font-size:0.9rem}
+
+/* El balance: la fábula entera con las marcas */
+.leyenda{display:flex; flex-wrap:wrap; gap:0.4rem 1.2rem; justify-content:center; margin:0.4rem auto 1.4rem; font-size:0.88rem; color:var(--at-ink-on-dark-soft)}
+.leyenda span{display:inline-flex; gap:0.45rem; align-items:center}
+.leyenda i{width:14px; height:14px; border-radius:50%; background:var(--c); display:inline-block}
+.balance{display:grid; gap:1rem; max-width:760px; margin:0 auto; text-align:left}
+.bal{background:rgba(246,242,234,.04); border:1px solid var(--at-gold-line); border-radius:var(--at-radius-md); padding:0.9rem 1.1rem}
+.bal .verso{font-size:clamp(1.15rem,3vw,1.55rem); line-height:1.7}
+.bal .nota{margin:0.45rem 0 0; font-size:0.93rem; color:var(--at-ink-on-dark-soft); text-align:justify; hyphens:auto; -webkit-hyphens:auto}
+.bal .nota b{color:var(--at-gold); font-weight:600; font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase; margin-right:0.4rem}
+.bal .trans{font-family:var(--at-font-display); font-style:italic; font-size:1.15rem; color:#FFFDF8}
+.bal audio{width:100%; margin-top:0.5rem}
+.bal-cab{display:flex; justify-content:space-between; gap:1rem; align-items:baseline}
+.bal-cab span{font-size:0.75rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--at-gold)}
+.bal-cab button{background:none; border:0; color:var(--at-ink-on-dark-soft); cursor:pointer; font-size:0.82rem; text-decoration:underline}
+
+@media (max-width:560px){
+  .navegar{flex-direction:column-reverse}
+  .navegar .btn{width:100%}
+  .regla{grid-template-columns:1fr}
+  .pasos li{grid-template-columns:2rem 1fr}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important} }
+</style>
+<script src="../assets/js/voz-natural.js"></script>
+<script src="../assets/js/fable-corbeau.js?v=1"></script>
+</head>
+<body>
+
+<header class="barra">
+  <a href="mon-espace.html">Mi espacio</a>
+  <div class="pista" aria-hidden="true"><i id="pista"></i></div>
+  <span class="cuenta" id="cuenta"></span>
+</header>
+
+<main class="escenario" id="escenario">
+  <div class="pantalla"><p class="lead">Preparando tu fábula…</p></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../assets/js/supabase-config.js?v=1790462574"></script>
+<script src="../assets/js/logros.js?v=1"></script>
+<script src="../assets/js/actividad.js?v=1"></script>
+<script src="../assets/js/grabadora.js?v=1"></script>
+<script>
+/* Le Corbeau et le Renard · lectura y decodificación, para trabajar a solas.
+ *
+ * Cada frase de la fábula pasa por cinco pasos, uno por pantalla: leerla y
+ * escucharla, marcar sus sonidos con el código de colores que la alumna se
+ * inventa (vocales compuestas, nasales, S que silba, S que vibra, liaisons),
+ * transcribirla a su manera, grabarse y anotar sus dudas. Antes de empezar,
+ * una explicación por tema con ejemplos sacados de la propia fábula.
+ *
+ * Dónde queda cada cosa:
+ *  - marcas, transcripción y dudas: fichas_avance, clave 'corbeau-decodage',
+ *    ficha 'frase-NN', ejercicio 'decodage', en texto (JSON). Cada frase
+ *    trabajada entra al álbum de logros (disparador logro_desde_ficha).
+ *  - la voz: grabaciones, ejercicio 'corbeau-decodage', item 'Frase NN'
+ *    (y 'La fable entière' si graba la fábula completa).
+ * También se guarda en el navegador, para no perder nada si falla la red.
+ *
+ * El material no lleva datos de nadie: sirve tal cual para cualquier alumno.
+ * ?vista=1 la abre sin cuenta y sin guardar (para probarla o proyectarla);
+ * &paso=N abre esa pantalla. Con la sesión de Miguel, ?alumno=<id> muestra el
+ * trabajo de esa persona (marcas, transcripciones, dudas y grabaciones).
+ */
+const CLAVE = 'corbeau-decodage';
+const EJERCICIO_VOZ = 'corbeau-decodage';
+const ITEM_ENTERA = 'La fable entière';
+const PARAMS = new URLSearchParams(location.search);
+const VISTA = PARAMS.has('vista');
+const PRUEBA = VISTA && PARAMS.has('prueba');   // un tono en lugar del micrófono, solo en vista
+const FRASES = window.FABLE_CORBEAU;
+const sb = typeof supabaseClient !== 'undefined' ? supabaseClient : null;
+const esc = document.getElementById('escenario');
+const el = id => document.getElementById(id);
+const html = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const dos = n => String(n).padStart(2, '0');
+const itemVoz = i => 'Frase ' + dos(i + 1);
+const fichaDe = i => 'frase-' + dos(i + 1);
+
+/* ── El código de colores ─────────────────────────────────────────────── */
+const PALETA = ['#E3C891', '#8FD6B2', '#8EC1F2', '#F2A2A2', '#CDB0F2', '#F2C38E', '#B7E07A', '#F28FCB'];
+const CATS = [
+  { id:'vc', defecto:'Vocales compuestas', color:'#E3C891' },
+  { id:'na', defecto:'Nasales',            color:'#8FD6B2' },
+  { id:'ss', defecto:'S que silba',        color:'#8EC1F2' },
+  { id:'sz', defecto:'S que vibra',        color:'#F2A2A2' },
+  { id:'li', defecto:'Liaisons',           color:'#CDB0F2' }
+];
+function codigoPorDefecto(){ const c = {}; CATS.forEach(k => { c[k.id] = { n:k.defecto, c:k.color }; }); return c; }
+function rgba(hex, a){ const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
+function estiloCat(cat, codigo){ const c = (codigo || CODIGO)[cat]; return c ? '--c:' + c.c + ';--f:' + rgba(c.c, .3) : ''; }
+function nombreCat(cat, codigo){ const c = (codigo || CODIGO)[cat]; return c ? c.n : ''; }
+
+/* ── Estado: en memoria, en el navegador y en la plataforma ───────────── */
+let usuario = null, perfil = null;
+let CODIGO = codigoPorDefecto();
+let TRABAJO = FRASES.map(() => ({ m:{}, l:{}, t:'', d:'', ts:0 }));
+const grabs = {};        // item -> fila de «grabaciones»
+let pos = 0;
+const almacen = () => 'crd:' + (usuario ? usuario : (VISTA ? 'vista' : 'anon'));
+function leeLocal(){
+  try {
+    const v = JSON.parse(localStorage.getItem(almacen()) || 'null'); if (!v) return;
+    if (v.codigo) CODIGO = Object.assign(codigoPorDefecto(), v.codigo);
+    if (Array.isArray(v.trabajo)) v.trabajo.forEach((t, i) => { if (TRABAJO[i] && t) TRABAJO[i] = Object.assign({ m:{}, l:{}, t:'', d:'', ts:0 }, t); });
+    if (typeof v.pos === 'number') pos = v.pos;
+  } catch(e){}
+}
+function guardaLocal(){ if (VISTA) return; try { localStorage.setItem(almacen(), JSON.stringify({ codigo:CODIGO, trabajo:TRABAJO, pos })); } catch(e){} }
+
+function tieneAlgo(t){ return Object.keys(t.m).length || Object.keys(t.l).length || (t.t || '').trim() || (t.d || '').trim(); }
+async function guardarFrase(i){
+  const t = TRABAJO[i]; t.ts = Date.now(); guardaLocal();
+  if (VISTA || !sb || !usuario || !tieneAlgo(t)) return true;
+  try {
+    const texto = JSON.stringify({ v:1, codigo:CODIGO, m:t.m, l:t.l, t:(t.t || '').trim(), d:(t.d || '').trim() });
+    const { error } = await sb.from('fichas_avance').upsert({ estudiante_id:usuario, clave:CLAVE, ficha:fichaDe(i), ejercicio:'decodage',
+      bien:0, total:0, texto, actualizado:new Date().toISOString() }, { onConflict:'estudiante_id,clave,ficha,ejercicio' });
+    if (window.MT_LOGROS && MT_LOGROS.revisar) MT_LOGROS.revisar();
+    return !error;
+  } catch(e){ return false; }
+}
+function filasATrabajo(filas, destino){
+  let codigo = null, masNuevo = 0;
+  (filas || []).forEach(f => {
+    const k = parseInt(String(f.ficha).replace('frase-', ''), 10) - 1;
+    if (!(k >= 0 && k < FRASES.length)) return;
+    let d = null; try { d = JSON.parse(f.texto || 'null'); } catch(e){}
+    if (!d) return;
+    const ts = Date.parse(f.actualizado) || 0;
+    if (destino[k].ts > ts) return;           // lo del navegador es más reciente
+    destino[k] = { m:d.m || {}, l:d.l || {}, t:d.t || '', d:d.d || '', ts };
+    if (d.codigo && ts >= masNuevo){ codigo = d.codigo; masNuevo = ts; }
+  });
+  return codigo;
+}
+
+/* ── El verso, letra por letra ────────────────────────────────────────── */
+const LETRA = /[A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]/;
+function tokens(verso){ return verso.replace(/[‿_]/g, ' ').split(' ').filter(Boolean); }
+function textoPlano(versos){ return versos.join(' ').replace(/[‿_]/g, ' '); }
+function versoHTML(i, v, trabajo, codigo){
+  const toks = tokens(FRASES[i].versos[v]);
+  let out = '';
+  toks.forEach((tok, w) => {
+    const esPalabra = LETRA.test(tok);
+    if (w > 0){
+      const antes = LETRA.test(toks[w - 1]);
+      if (antes && esPalabra){
+        const kj = v + '-' + (w - 1), si = trabajo && trabajo.l[kj];
+        out += '<span class="j' + (si ? ' si' : '') + '" data-j="' + kj + '" style="' + estiloCat('li', codigo) + '"><span class="arco"></span></span>';
+      } else out += ' ';
+    }
+    if (!esPalabra){ out += '<span class="punt">' + html(tok) + '</span>'; return; }
+    out += '<span class="palabra">';
+    Array.from(tok).forEach((ch, c) => {
+      if (!LETRA.test(ch)){ out += html(ch); return; }
+      const k = v + '-' + w + '-' + c, cat = trabajo && trabajo.m[k];
+      out += '<span class="l' + (cat ? ' mk' : '') + '" data-k="' + k + '"' + (cat ? ' style="' + estiloCat(cat, codigo) + '"' : '') + '>' + html(ch) + '</span>';
+    });
+    out += '</span>';
+  });
+  return '<span class="verso m' + (FRASES[i].med[v] || 12) + '">' + out + '</span>';
+}
+function fraseHTML(i, trabajo, codigo){ return FRASES[i].versos.map((v, k) => versoHTML(i, k, trabajo, codigo)).join(''); }
+
+/* Ejemplos de las explicaciones: «M[aî]tre» marca lo que va entre corchetes. */
+function ej(s, cat){
+  return s.replace(/\[([^\]]+)\]/g, (m, x) => x === '‿'
+    ? '<span class="arco-ej" style="' + estiloCat(cat) + '">‿</span>'
+    : '<span class="mk" style="' + estiloCat(cat) + '">' + x + '</span>');
+}
+function ejemplos(lista, cat){
+  return '<div class="ejemplos">' + lista.map(p => '<button type="button" data-voz="' + html(p.replace(/[\[\]]/g, '').replace(/‿/g, ' ')) + '">' + ej(p, cat) + '</button>').join('') + '</div>';
+}
+
+/* ── La voz modelo ────────────────────────────────────────────────────── */
+/* El mismo texto y el mismo ritmo que la fábula frase a frase: así suena la
+   voz ya grabada para cada frase en lugar de generar otra. */
+function hablar(t, ritmo){
+  if (!('speechSynthesis' in window)) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = ritmo || .78;
+    const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch(e){}
+}
+function activaVoces(raiz){ raiz.querySelectorAll('[data-voz]').forEach(b => b.onclick = () => hablar(b.dataset.voz, .8)); }
+
+/* ── El recorrido: una pantalla por idea ──────────────────────────────── */
+const INTRO = ['portada', 'metodo', 'codigo', 'e-vc', 'e-na', 'e-s', 'e-li'];
+const PASOS_FRASE = ['leer', 'marcar', 'transcribir', 'grabar', 'dudas'];
+const PASOS = INTRO.concat(...FRASES.map((f, i) => PASOS_FRASE.map(p => 'f' + i + ':' + p)), ['final']);
+
+function fraseLista(i){ const t = TRABAJO[i]; return Object.keys(t.m).length > 0 && (t.t || '').trim().length > 0; }
+function progreso(){
+  el('pista').style.width = Math.round(pos / (PASOS.length - 1) * 100) + '%';
+  const n = FRASES.filter((f, i) => fraseLista(i)).length;
+  el('cuenta').textContent = n + ' / ' + FRASES.length + ' frases';
+}
+function ir(n){
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  pos = Math.max(0, Math.min(PASOS.length - 1, n)); guardaLocal(); progreso();
+  const id = PASOS[pos];
+  if (id.includes(':')){ const [f, paso] = id.slice(1).split(':'); pantallaFrase(+f, paso); }
+  else (PANTALLAS[id] || PANTALLAS.portada)();
+  window.scrollTo(0, 0);
+}
+const siguiente = () => ir(pos + 1), anterior = () => ir(pos - 1);
+function navegar(textoSig, opciones){
+  opciones = opciones || {};
+  return `<div class="navegar">
+    <button class="btn fantasma" id="atras" ${pos === 0 ? 'disabled' : ''}>Anterior</button>
+    ${opciones.centro || '<span></span>'}
+    <button class="btn" id="sig">${textoSig || 'Siguiente'}</button></div>`;
+}
+function conectarNavegar(alSiguiente){
+  const a = el('atras'), s = el('sig');
+  if (a) a.onclick = anterior;
+  if (s) s.onclick = alSiguiente || siguiente;
+}
+document.addEventListener('keydown', e => {
+  if (/^(TEXTAREA|INPUT)$/.test((document.activeElement || {}).tagName || '')) return;
+  if (e.key === 'ArrowLeft' && pos > 0){ e.preventDefault(); anterior(); }
+  if (e.key === 'ArrowRight'){ const s = el('sig'); if (s && !s.disabled){ e.preventDefault(); s.click(); } }
+});
+
+function nombre(){ if (!perfil) return ''; return (perfil.nombre_preferido || '').trim() || (perfil.nombre_completo || '').trim().split(/\s+/)[0] || ''; }
+
+const PANTALLAS = {
+  portada(){
+    const empezado = pos > 0 || TRABAJO.some(tieneAlgo);
+    const n = nombre();
+    esc.innerHTML = `<section class="pantalla">
+      ${VISTA ? '<p class="aviso">Vista previa: todo funciona, pero nada se guarda.</p>' : ''}
+      ${!VISTA && !usuario ? '<p class="aviso">Puedes trabajar ya mismo: tu avance queda en este aparato. Para que Miguel lo vea, <a href="../login.html">entra con tu cuenta</a> y vuelve a abrir esta página desde tu espacio.</p>' : ''}
+      <p class="eyebrow">Jean de La Fontaine · 1668</p>
+      <h1>Le Corbeau <em>et le Renard</em></h1>
+      <p class="lema">Lectura y decodificación, verso por verso</p>
+      <p class="lead">${n ? n + ', esta' : 'Esta'} fábula ya te suena. Ahora vas a leerla como lo hace un buen lector de francés: mirando cada letra, reconociendo qué sonido esconde y uniendo las palabras con su música. Trabajas a tu ritmo, frase por frase, y todo lo que hagas queda guardado para revisarlo juntos en clase.</p>
+      <div class="botones"><button class="btn grande" id="empezar">${empezado ? 'Seguir donde me quedé' : 'Empezar'}</button>
+      ${empezado ? '<button class="btn fantasma grande" id="balance">Ver mi fábula decodificada</button>' : ''}</div>
+    </section>`;
+    el('empezar').onclick = () => ir(empezado && pos > 0 ? pos : 1);
+    if (el('balance')) el('balance').onclick = () => ir(PASOS.length - 1);
+  },
+
+  metodo(){
+    esc.innerHTML = `<section class="pantalla">
+      <p class="eyebrow">Cómo vas a trabajar</p>
+      <h2>Cinco pasos <em>para cada frase</em></h2>
+      <p class="lead">La fábula está dividida en doce frases. Con cada una harás siempre lo mismo, en este orden, y así al final tendrás el texto completo leído, marcado, transcrito y grabado con tu voz.</p>
+      <ol class="pasos">
+        <li><div><b>Leer y escuchar</b><span>Lee la frase verso por verso en voz alta. Escucha la voz modelo las veces que quieras y, si lo necesitas, mira qué significa.</span></div></li>
+        <li><div><b>Marcar con tu código</b><span>Con tus colores, marca las vocales compuestas, las nasales, la S que silba, la S que vibra y las liaisons.</span></div></li>
+        <li><div><b>Transcribir</b><span>Escribe la frase como suena, con tu propio sistema de letras, el que a ti te sirva para leerla bien.</span></div></li>
+        <li><div><b>Grabarte</b><span>Lee la frase en voz alta y grábate. Escúchate y repite hasta que te guste cómo suena.</span></div></li>
+        <li><div><b>Anotar tus dudas</b><span>Escribe lo que no tuviste claro. Lo revisamos juntos en la próxima clase.</span></div></li>
+      </ol>
+      ${navegar('Crear mi código')}
+    </section>`;
+    conectarNavegar();
+  },
+
+  codigo(){
+    esc.innerHTML = `<section class="pantalla">
+      <p class="eyebrow">Antes de empezar</p>
+      <h2>Tu código <em>de colores</em></h2>
+      <p class="lead">Cada tipo de sonido tendrá su color y su nombre, los que tú elijas. Ya vienen unos propuestos: cámbialos como quieras para que el código sea tuyo y lo reconozcas de un vistazo.</p>
+      <div class="codigo" id="codigo">${CATS.map(k => `
+        <div class="cat" data-cat="${k.id}">
+          <div class="cat-cab"><b style="color:${CODIGO[k.id].c}">${html(CODIGO[k.id].n)}</b>
+            <div class="colores">${PALETA.map(c => `<button type="button" class="color" data-c="${c}" style="background:${c}" aria-label="Color ${c}" aria-pressed="${CODIGO[k.id].c === c}"></button>`).join('')}</div></div>
+          <label for="n-${k.id}">El nombre que le das</label>
+          <input id="n-${k.id}" maxlength="28" value="${html(CODIGO[k.id].n)}">
+          <div class="muestra">${muestraCat(k.id)}</div>
+        </div>`).join('')}
+      </div>
+      ${navegar('Me gusta así')}
+    </section>`;
+    esc.querySelectorAll('.cat').forEach(caja => {
+      const id = caja.dataset.cat;
+      const pinta = () => { caja.querySelector('b').style.color = CODIGO[id].c; caja.querySelector('b').textContent = CODIGO[id].n;
+        caja.querySelector('.muestra').innerHTML = muestraCat(id);
+        caja.querySelectorAll('.color').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === CODIGO[id].c)); guardaLocal(); };
+      caja.querySelectorAll('.color').forEach(b => b.onclick = () => { CODIGO[id].c = b.dataset.c; pinta(); });
+      caja.querySelector('input').oninput = e => { CODIGO[id].n = e.target.value.trim() || CATS.find(k => k.id === id).defecto; pinta(); };
+    });
+    conectarNavegar();
+  },
+
+  'e-vc'(){
+    esc.innerHTML = `<section class="pantalla">
+      <p class="eyebrow">Lo que vas a buscar · 1 de 4</p>
+      <h2>Las vocales <em>compuestas</em></h2>
+      <div class="texto"><p>Son dos o tres letras que, juntas, suenan como <strong>una sola vocal</strong>. El español casi no las tiene, por eso el ojo tiende a leerlas letra por letra. Estas son las que aparecen en la fábula; toca cualquier ejemplo para escucharlo.</p></div>
+      <div class="reglas">
+        <div class="regla"><span class="grafia">ai · aî · ei</span><span class="suena">Una e abierta, como la de «perro».</span>${ejemplos(['M[aî]tre', 'ten[ai]t', 'l[ai]sse', 'prendr[ai]t'], 'vc')}</div>
+        <div class="regla"><span class="grafia">au · eau</span><span class="suena">Una o, redonda y cerrada.</span>${ejemplos(['Corb[eau]', 'b[eau]', '[au]x', 'v[au]t'], 'vc')}</div>
+        <div class="regla"><span class="grafia">ou</span><span class="suena">La u del español, como en «luna».</span>${ejemplos(['v[ou]s', 't[ou]t', '[ou]vre', 'p[ou]r'], 'vc')}</div>
+        <div class="regla"><span class="grafia">eu</span><span class="suena">Labios redondos como para decir o, y la lengua diciendo e.</span>${ejemplos(['p[eu]', 'od[eu]r', 'flatt[eu]r'], 'vc')}</div>
+        <div class="regla"><span class="grafia">oi</span><span class="suena">Suena «ua», en un solo golpe de voz.</span>${ejemplos(['b[oi]s', 'v[oi]x', 'j[oi]e', 'pr[oi]e'], 'vc')}</div>
+      </div>
+      <div class="ojo"><b>Error frecuente</b><p>Leer cada letra por separado: <em>Maître</em> no es «ma-i-tre», sino una sola vocal, «metr». Cuando veas dos vocales juntas, pregúntate primero si forman una compuesta.</p></div>
+      ${navegar()}
+    </section>`;
+    activaVoces(esc); conectarNavegar();
+  },
+
+  'e-na'(){
+    esc.innerHTML = `<section class="pantalla">
+      <p class="eyebrow">Lo que vas a buscar · 2 de 4</p>
+      <h2>Las <em>nasales</em></h2>
+      <div class="texto"><p>Cuando una vocal va seguida de <strong>n</strong> o de <strong>m</strong> en la misma sílaba, se vuelve nasal: el aire sale también por la nariz y la n o la m ya no se pronuncian. Como lo vimos en clase, todas suenan igual, como en <em>un</em>.</p></div>
+      <div class="reglas">
+        <div class="regla"><span class="grafia">an · am</span><span class="suena">El mismo sonido nasal de «un».</span>${ejemplos(['s[an]s', 'l[an]gage'], 'na')}</div>
+        <div class="regla"><span class="grafia">en · em</span><span class="suena">El mismo sonido nasal de «un».</span>${ejemplos(['m[en]tir', 's[en]t', 's[em]blez', 'dép[en]s', 'pr[en]drait'], 'na')}</div>
+        <div class="regla"><span class="grafia">in · un</span><span class="suena">El mismo sonido nasal de «un».</span>${ejemplos(['t[in]t', '[un]', 'bi[en]'], 'na')}</div>
+      </div>
+      <div class="ojo"><b>Error frecuente</b><p>Si después de la n o de la m viene una vocal, ya no hay nasal y la consonante se pronuncia: <em>Re-nard</em>, <em>fro-mage</em>, <em>ra-mage</em>. Y en la nasal, la n nunca suena: no se dice «sans» con n al final.</p></div>
+      ${navegar()}
+    </section>`;
+    activaVoces(esc); conectarNavegar();
+  },
+
+  'e-s'(){
+    esc.innerHTML = `<section class="pantalla">
+      <p class="eyebrow">Lo que vas a buscar · 3 de 4</p>
+      <h2>La S que silba <em>y la S que vibra</em></h2>
+      <div class="texto"><p>La misma letra tiene dos voces. La <strong>S que silba</strong> suena como una serpiente, igual que la s del español. La <strong>S que vibra</strong> suena como una abeja: pon los dedos en la garganta y sentirás que vibra. Fíjate también en las otras letras que pueden sonar así.</p></div>
+      <div class="reglas">
+        <div class="regla"><span class="grafia">S que silba</span><span class="suena">La s al principio de palabra o junto a una consonante, la doble ss, la ç, y la c delante de e o de i.</span>${ejemplos(['[s]ur', '[s]ans', 'Mon[s]ieur', 'lai[ss]e', 'le[ç]on', '[c]es', '[c]elui'], 'ss')}</div>
+        <div class="regla"><span class="grafia">S que vibra</span><span class="suena">La s sola entre dos vocales, y la s o la x que se une a la palabra siguiente en una liaison.</span>${ejemplos(['sai[s]it', 'vou[s]‿êtes', 'de[s]‿hôtes', 'honteu[x]‿et'], 'sz')}</div>
+      </div>
+      <div class="ojo"><b>Error frecuente</b><p>Pronunciar la s del final de palabra: en <em>mots</em>, <em>bois</em> o <em>plus</em> no suena, y esas no se marcan. En <em>saisit</em> hay de las dos: la primera silba y la segunda, entre dos vocales, vibra.</p></div>
+      ${navegar()}
+    </section>`;
+    activaVoces(esc); conectarNavegar();
+  },
+
+  'e-li'(){
+    esc.innerHTML = `<section class="pantalla">
+      <p class="eyebrow">Lo que vas a buscar · 4 de 4</p>
+      <h2>Las <em>liaisons</em></h2>
+      <div class="texto"><p>Cuando una palabra termina en una consonante que no suena y la siguiente empieza por vocal o por h muda, esa consonante <strong>despierta</strong> y se une a la palabra siguiente, como si fueran una sola. Unas liaisons son obligatorias, por ejemplo después de <em>un</em>, <em>des</em> o <em>vous</em>; otras se hacen al recitar poesía, y la fábula está en verso.</p></div>
+      <div class="reglas">
+        <div class="regla"><span class="grafia">Obligatorias</span><span class="suena">Determinante o pronombre ante vocal.</span>${ejemplos(['un[‿]arbre', 'vous[‿]êtes', 'des[‿]hôtes'], 'li')}</div>
+        <div class="regla"><span class="grafia">Al recitar</span><span class="suena">Le dan al verso su música y su medida.</span>${ejemplos(['tenait[‿]en', 'tint[‿]à', 'bien[‿]un', 'mais[‿]un'], 'li')}</div>
+      </div>
+      <div class="ojo"><b>Cómo marcarlas</b><p>En el paso de marcar, elige «${html(nombreCat('li'))}» y toca el hueco entre las dos palabras: aparecerá el arco. Después de <em>et</em> nunca hay liaison, ni delante de una consonante.</p></div>
+      ${navegar('Empezar con la frase 1')}
+    </section>`;
+    activaVoces(esc); conectarNavegar();
+  },
+
+  final(){ pantallaBalance(); }
+};
+function muestraCat(id){
+  const M = { vc:'M[aî]tre Corb[eau]', na:'s[an]s m[en]tir', ss:'[s]ur le[ç]on', sz:'sai[s]it', li:'vous[‿]êtes' };
+  return ej(M[id], id);
+}
+
+/* ── Los cinco pasos de cada frase ────────────────────────────────────── */
+function cabFrase(i, paso){
+  const n = PASOS_FRASE.indexOf(paso) + 1;
+  return `<p class="eyebrow">Frase ${i + 1} de ${FRASES.length} · paso ${n} de 5</p>`;
+}
+function pantallaFrase(i, paso){
+  const t = TRABAJO[i], f = FRASES[i];
+  const ultima = i === FRASES.length - 1;
+  if (paso === 'leer'){
+    esc.innerHTML = `<section class="pantalla">${cabFrase(i, paso)}
+      <h2>Leer <em>y escuchar</em></h2>
+      <div class="verso-caja">${fraseHTML(i, null)}</div>
+      <p class="traduccion oculto" id="trad">${html(f.es)}</p>
+      <div class="ayudas"><button class="chip" id="oir">Escuchar la frase</button><button class="chip" id="ver-trad" aria-pressed="false">¿Qué dice?</button></div>
+      <p class="paciencia">La voz puede tardar unos segundos en sonar la primera vez.</p>
+      <div class="texto" style="margin-top:1rem"><p>Lee la frase en voz alta, un verso cada vez, despacio y luego a tu ritmo normal. Escucha la voz modelo antes o después, las veces que quieras, hasta que la leas con soltura.</p></div>
+      ${navegar('Pasar a marcar')}
+    </section>`;
+    el('oir').onclick = () => hablar(textoPlano(f.versos));
+    el('ver-trad').onclick = function(){ const on = el('trad').classList.toggle('oculto') === false; this.setAttribute('aria-pressed', on); };
+    conectarNavegar();
+  }
+  else if (paso === 'marcar'){
+    esc.innerHTML = `<section class="pantalla">${cabFrase(i, paso)}
+      <h2>Marcar <em>con tu código</em></h2>
+      <div class="herramientas" id="herr">${CATS.map(k => `<button type="button" class="herr" data-cat="${k.id}" style="${estiloCat(k.id)}" aria-pressed="false"><span class="punto"></span>${html(nombreCat(k.id))}</button>`).join('')}
+        <button type="button" class="herr" data-cat="goma" aria-pressed="false">Borrar</button></div>
+      <p class="consigna" id="consigna">Elige un color y toca las letras, o desliza el dedo sobre ellas. Toca otra vez una letra marcada para quitarle la marca.</p>
+      <div class="verso-caja marcando" id="lienzo">${fraseHTML(i, t)}</div>
+      <div class="ayudas"><button class="chip" id="oir">Escuchar la frase</button><button class="chip" id="limpiar">Quitar todas las marcas</button></div>
+      <p class="guardado" id="guardado"></p>
+      ${navegar('Pasar a transcribir')}
+    </section>`;
+    el('oir').onclick = () => hablar(textoPlano(f.versos));
+    pincel(i);
+    el('limpiar').onclick = () => { t.m = {}; t.l = {}; repinta(i); guardarFrase(i); };
+    conectarNavegar(async () => { await guardarFrase(i); siguiente(); });
+  }
+  else if (paso === 'transcribir'){
+    esc.innerHTML = `<section class="pantalla">${cabFrase(i, paso)}
+      <h2><em>Transcribir</em></h2>
+      <div class="verso-caja">${fraseHTML(i, t)}</div>
+      <div class="texto"><p>Escribe la frase como suena, con tu propio sistema: letras del español, tildes, guiones para separar las sílabas, el arco de las liaisons, lo que te ayude a leerla bien. Por ejemplo, <em>Maître Corbeau</em> podría quedar como «metr korbó».</p></div>
+      <textarea id="trans" lang="es" spellcheck="false" placeholder="Así suena para mí…">${html(t.t)}</textarea>
+      <div class="ayudas"><button class="chip" id="oir">Escuchar la frase</button></div>
+      <p class="guardado" id="guardado"></p>
+      ${navegar('Pasar a grabarme')}
+    </section>`;
+    el('oir').onclick = () => hablar(textoPlano(f.versos));
+    let espera = 0;
+    el('trans').oninput = e => { t.t = e.target.value; guardaLocal(); clearTimeout(espera); espera = setTimeout(() => avisaGuardado(guardarFrase(i)), 1200); };
+    conectarNavegar(async () => { clearTimeout(espera); await guardarFrase(i); siguiente(); });
+  }
+  else if (paso === 'grabar'){
+    const ya = grabs[itemVoz(i)];
+    esc.innerHTML = `<section class="pantalla">${cabFrase(i, paso)}
+      <h2><em>Grabarte</em></h2>
+      <div class="verso-caja">${fraseHTML(i, t)}</div>
+      <div class="ayudas"><button class="chip" id="oir">Escuchar la voz modelo</button></div>
+      <div id="grab"></div>
+      ${navegar(ya ? 'Siguiente' : 'Lo grabo después', { centro: ya ? '<span class="sello">Ya guardaste tu voz en esta frase</span>' : '' })}
+    </section>`;
+    el('oir').onclick = () => hablar(textoPlano(f.versos));
+    Grabadora.montar(el('grab'), {
+      invitacion: ya ? 'Si quieres, grábala otra vez: la nueva toma reemplaza la anterior.' : 'Mirando tus marcas, toca «Grabar» y lee la frase en voz alta.',
+      textoValidar: 'Me gusta así, guardarla',
+      pedirMicro: PRUEBA ? tono : null,
+      guardar: (blob, seg, estado) => guardarVoz(itemVoz(i), blob, seg, estado),
+      alValidar: siguiente
+    });
+    conectarNavegar();
+  }
+  else if (paso === 'dudas'){
+    esc.innerHTML = `<section class="pantalla">${cabFrase(i, paso)}
+      <h2>Tus <em>dudas</em></h2>
+      <div class="verso-caja">${fraseHTML(i, t)}</div>
+      <div class="texto"><p>¿Qué letra no supiste cómo marcar, qué palabra te costó leer, qué te sonó distinto de lo que esperabas? Escríbelo con tus palabras. Si esta frase te salió sin dudas, puedes seguir adelante.</p></div>
+      <textarea id="dudas" lang="es" placeholder="Por ejemplo: no sé si en «…» la s silba o vibra.">${html(t.d)}</textarea>
+      <p class="guardado" id="guardado"></p>
+      ${navegar(ultima ? 'Ver mi fábula decodificada' : 'Seguir con la frase ' + (i + 2))}
+    </section>`;
+    let espera = 0;
+    el('dudas').oninput = e => { t.d = e.target.value; guardaLocal(); clearTimeout(espera); espera = setTimeout(() => avisaGuardado(guardarFrase(i)), 1200); };
+    conectarNavegar(async () => { clearTimeout(espera); await guardarFrase(i); siguiente(); });
+  }
+}
+async function avisaGuardado(promesa){
+  const ok = await promesa, g = el('guardado'); if (!g) return;
+  g.textContent = VISTA ? '' : (ok ? (usuario ? 'Guardado en tu espacio.' : 'Guardado en este aparato.') : 'Guardado en este aparato; se subirá a tu espacio cuando vuelva la conexión.');
+}
+
+/* El pincel: tocar o deslizar sobre las letras; las liaisons, en los huecos. */
+let herramienta = null;
+function pincel(i){
+  const t = TRABAJO[i], lienzo = el('lienzo'), consigna = el('consigna');
+  const botones = el('herr').querySelectorAll('.herr');
+  function elegir(cat){
+    herramienta = cat;
+    botones.forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+    lienzo.classList.toggle('liaison-modo', cat === 'li' || cat === 'goma');
+    consigna.textContent = cat === 'li' ? 'Toca el hueco entre dos palabras para poner o quitar el arco de la liaison.'
+      : cat === 'goma' ? 'Toca o desliza sobre las letras, o toca un arco, para borrar su marca.'
+      : 'Toca las letras, o desliza el dedo sobre ellas, para marcarlas con «' + nombreCat(cat) + '». Toca otra vez una letra marcada para quitarle la marca.';
+  }
+  botones.forEach(b => b.onclick = () => elegir(b.dataset.cat));
+  elegir(herramienta && (herramienta === 'goma' || CODIGO[herramienta]) ? herramienta : 'vc');
+
+  let modo = null, tocadas = null;
+  function aplica(span){
+    const k = span.dataset.k; if (tocadas.has(k)) return; tocadas.add(k);
+    if (modo === 'poner') t.m[k] = herramienta; else delete t.m[k];
+    pintaLetra(span, t.m[k]);
+  }
+  lienzo.addEventListener('pointerdown', e => {
+    const j = e.target.closest('.j');
+    if (j && (herramienta === 'li' || herramienta === 'goma')){
+      const kj = j.dataset.j;
+      if (herramienta === 'goma' || t.l[kj]) delete t.l[kj]; else t.l[kj] = 1;
+      j.classList.toggle('si', !!t.l[kj]); j.setAttribute('style', estiloCat('li'));
+      guardaLocal(); return;
+    }
+    const span = e.target.closest('.l');
+    if (!span || herramienta === 'li') return;
+    e.preventDefault();
+    modo = herramienta === 'goma' || t.m[span.dataset.k] === herramienta ? 'quitar' : 'poner';
+    tocadas = new Set(); aplica(span);
+    try { lienzo.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  lienzo.addEventListener('pointermove', e => {
+    if (!modo) return;
+    const bajo = document.elementFromPoint(e.clientX, e.clientY);
+    const span = bajo && bajo.closest && bajo.closest('.l');
+    if (span && lienzo.contains(span)) aplica(span);
+  });
+  const fin = () => { if (modo){ modo = null; guardaLocal(); } };
+  lienzo.addEventListener('pointerup', fin); lienzo.addEventListener('pointercancel', fin);
+}
+function pintaLetra(span, cat){
+  span.classList.toggle('mk', !!cat);
+  if (cat) span.setAttribute('style', estiloCat(cat)); else span.removeAttribute('style');
+}
+function repinta(i){ const l = el('lienzo'); if (l){ l.innerHTML = fraseHTML(i, TRABAJO[i]); } }
+
+/* ── La voz de la alumna ──────────────────────────────────────────────── */
+function tono(){
+  const a = new (window.AudioContext || window.webkitAudioContext)();
+  const o = a.createOscillator(), d = a.createMediaStreamDestination(); o.connect(d); o.start();
+  return Promise.resolve(d.stream);
+}
+async function guardarVoz(item, blob, segundos, estado){
+  if (VISTA){ grabs[item] = { vista:true }; return true; }
+  if (!sb || !usuario){ estado.textContent = 'Para guardar tu voz, entra con tu cuenta y vuelve a abrir esta página desde tu espacio.'; return false; }
+  const fila = await Grabadora.subir({ sb, perfilId:usuario, ejercicio:EJERCICIO_VOZ, item, blob, segundos, anterior:grabs[item] });
+  if (!fila){ estado.textContent = 'No se pudo guardar la grabación. Vuelve a tocar el botón en un momento.'; return false; }
+  grabs[item] = fila;
+  if (window.MT_LOGROS && MT_LOGROS.revisar) MT_LOGROS.revisar();
+  return true;
+}
+
+/* ── El balance: la fábula entera, marcada, con lo que escribió ──────── */
+function leyendaHTML(codigo){
+  return '<div class="leyenda">' + CATS.map(k => '<span style="' + estiloCat(k.id, codigo) + '"><i></i>' + html(nombreCat(k.id, codigo)) + '</span>').join('') + '</div>';
+}
+function balanceHTML(trabajo, codigo, audios, conEditar){
+  return '<div class="balance">' + FRASES.map((f, i) => {
+    const t = trabajo[i];
+    return `<div class="bal"><div class="bal-cab"><span>Frase ${i + 1}</span>${conEditar ? `<button type="button" data-ir="${i}">Volver a esta frase</button>` : ''}</div>
+      <div class="verso-caja">${fraseHTML(i, t, codigo)}</div>
+      ${(t.t || '').trim() ? `<p class="nota"><b>Transcripción</b><span class="trans">${html(t.t.trim())}</span></p>` : '<p class="nota"><b>Transcripción</b>todavía sin escribir.</p>'}
+      ${(t.d || '').trim() ? `<p class="nota"><b>Dudas</b>${html(t.d.trim())}</p>` : ''}
+      ${audios && audios[itemVoz(i)] ? `<audio controls preload="none" src="${html(audios[itemVoz(i)])}"></audio>` : ''}
+    </div>`;
+  }).join('') + (audios && audios[ITEM_ENTERA] ? `<div class="bal"><div class="bal-cab"><span>La fábula completa</span></div><audio controls preload="none" src="${html(audios[ITEM_ENTERA])}"></audio></div>` : '') + '</div>';
+}
+function pantallaBalance(){
+  const listas = FRASES.filter((f, i) => fraseLista(i)).length;
+  const voces = FRASES.filter((f, i) => grabs[itemVoz(i)]).length;
+  const dudas = TRABAJO.filter(t => (t.d || '').trim()).length;
+  const n = nombre();
+  const todo = listas === FRASES.length;
+  esc.innerHTML = `<section class="pantalla">
+    <p class="eyebrow">Le Corbeau et le Renard · tu trabajo</p>
+    <h1>${todo ? 'Bravo' + (n ? ', <em>' + html(n) + '</em>' : '') + ' !' : 'Tu fábula <em>decodificada</em>'}</h1>
+    <p class="lead">${todo
+      ? 'Leíste, marcaste y transcribiste la fábula entera. Ese ojo que ahora reconoce cada sonido antes de pronunciarlo es justo lo que hace a un buen lector de francés.'
+      : 'Aquí está todo lo que llevas hecho. Puedes volver a cualquier frase para completarla o mejorarla cuando quieras.'}
+      Llevas ${listas} de ${FRASES.length} frases marcadas y transcritas, ${voces} grabada${voces === 1 ? '' : 's'} con tu voz${dudas ? ' y ' + dudas + ' con dudas anotadas, que revisaremos juntos en clase' : ''}.</p>
+    ${leyendaHTML(CODIGO)}
+    ${balanceHTML(TRABAJO, CODIGO, null, true)}
+    <div class="texto" style="margin-top:1.6rem"><p>Si te animas, te espera un último reto, totalmente opcional: leer la fábula completa de principio a fin, con tus marcas a la vista, y grabarla.</p></div>
+    <div class="botones"><button class="btn grande" id="reto">${grabs[ITEM_ENTERA] ? 'Grabar otra vez la fábula completa' : 'Grabar la fábula completa'}</button>
+      <a class="btn fantasma grande" href="mon-espace.html">Volver a mi espacio</a></div>
+    <div class="navegar"><button class="btn fantasma" id="atras">Anterior</button><span></span><button class="btn fantasma" id="inicio">Volver al inicio</button></div>
+  </section>`;
+  esc.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(PASOS.indexOf('f' + b.dataset.ir + ':marcar')));
+  el('atras').onclick = anterior;
+  el('inicio').onclick = () => ir(0);
+  el('reto').onclick = pantallaEntera;
+}
+function pantallaEntera(){
+  esc.innerHTML = `<section class="pantalla">
+    <p class="eyebrow">El reto final, opcional</p>
+    <h2>La fable <em>complète</em></h2>
+    <p class="lead">Desde «Maître Corbeau» hasta «ne l’y prendrait plus», sin prisa. Apóyate en tus colores, respira en cada punto y deja que la historia se cuente sola.</p>
+    <div class="balance" style="max-width:640px">${FRASES.map((f, i) => `<div class="verso-caja" style="margin:0">${fraseHTML(i, TRABAJO[i])}</div>`).join('')}</div>
+    <div id="grab"></div>
+    <div class="navegar"><button class="btn fantasma" id="atras">Volver a mi fábula</button><span></span><span></span></div>
+  </section>`;
+  el('atras').onclick = pantallaBalance;
+  Grabadora.montar(el('grab'), {
+    invitacion: 'Cuando quieras, toca «Grabar» y cuenta la fábula completa.',
+    pedirMicro: PRUEBA ? tono : null,
+    guardar: (blob, seg, estado) => guardarVoz(ITEM_ENTERA, blob, seg, estado),
+    alValidar: () => {
+      esc.innerHTML = `<section class="pantalla"><h1>Magnifique !</h1>
+        <p class="lead">La fábula completa, con tu voz. Es un trabajo precioso: Miguel la escuchará con calma y te escribirá.</p>
+        <div class="botones"><button class="btn fantasma grande" id="mi-fabula">Ver mi fábula decodificada</button><a class="btn grande" href="mon-espace.html">Volver a mi espacio</a></div></section>`;
+      el('mi-fabula').onclick = pantallaBalance;
+    }
+  });
+}
+
+/* ── Para Miguel: el trabajo de un alumno, para revisarlo ─────────────── */
+async function vistaDocente(id){
+  esc.innerHTML = '<div class="pantalla"><p class="lead">Cargando el trabajo…</p></div>';
+  const [p, fa, gr] = await Promise.all([
+    sb.from('profiles').select('nombre_preferido, nombre_completo').eq('id', id).maybeSingle(),
+    sb.from('fichas_avance').select('*').eq('estudiante_id', id).eq('clave', CLAVE),
+    sb.from('grabaciones').select('*').eq('estudiante_id', id).eq('ejercicio', EJERCICIO_VOZ).order('enviado_en', { ascending:false })
+  ]);
+  const trabajo = FRASES.map(() => ({ m:{}, l:{}, t:'', d:'', ts:0 }));
+  const codigo = Object.assign(codigoPorDefecto(), filasATrabajo(fa.data, trabajo) || {});
+  const audios = {};
+  for (const g of (gr.data || [])){
+    if (audios[g.item]) continue;
+    try { const u = await sb.storage.from('grabaciones').createSignedUrl(g.archivo, 3600); if (u.data) audios[g.item] = u.data.signedUrl; } catch(e){}
+  }
+  const quien = p.data ? ((p.data.nombre_preferido || '').trim() || p.data.nombre_completo || '') : '';
+  el('pista').style.width = '100%'; el('cuenta').textContent = '';
+  esc.innerHTML = `<section class="pantalla">
+    <p class="eyebrow">Revisión · Le Corbeau et le Renard</p>
+    <h2>La decodificación <em>${html(quien)}</em></h2>
+    <p class="lead">${trabajo.filter(t => tieneAlgo(t)).length} de ${FRASES.length} frases trabajadas y ${FRASES.filter((f, i) => audios[itemVoz(i)]).length} grabadas.</p>
+    ${leyendaHTML(codigo)}
+    ${balanceHTML(trabajo, codigo, audios, false)}
+  </section>`;
+}
+
+/* ── Arranque ─────────────────────────────────────────────────────────── */
+async function iniciar(){
+  if (!VISTA && sb){
+    try {
+      const { data } = await sb.auth.getSession();
+      if (data && data.session){
+        usuario = data.session.user.id;
+        const pr = await sb.from('profiles').select('id, nombre_preferido, nombre_completo, role').eq('id', usuario).maybeSingle();
+        perfil = pr.data || null;
+      }
+    } catch(e){}
+  }
+  const alumno = PARAMS.get('alumno');
+  if (alumno && perfil && (perfil.role === 'docente' || perfil.role === 'admin')) return vistaDocente(alumno);
+
+  leeLocal();
+  if (usuario && sb){
+    try {
+      const [fa, gr] = await Promise.all([
+        sb.from('fichas_avance').select('*').eq('estudiante_id', usuario).eq('clave', CLAVE),
+        sb.from('grabaciones').select('*').eq('estudiante_id', usuario).eq('ejercicio', EJERCICIO_VOZ).order('enviado_en', { ascending:false })
+      ]);
+      const codigo = filasATrabajo(fa.data, TRABAJO);
+      if (codigo && !localStorage.getItem(almacen())) CODIGO = Object.assign(codigoPorDefecto(), codigo);
+      (gr.data || []).forEach(g => { if (!grabs[g.item]) grabs[g.item] = g; });
+    } catch(e){}
+  }
+  const pedido = parseInt(PARAMS.get('paso'), 10);
+  const guardado = pos;
+  pos = 0;
+  if (VISTA && pedido >= 0) ir(pedido);
+  else { pos = guardado; progreso(); PANTALLAS.portada(); }
+}
+/* Para las pruebas automáticas: abrir una pantalla por su nombre. */
+window.__ir = id => ir(PASOS.indexOf(id));
+iniciar();
+</script>
+</body>
+</html>
