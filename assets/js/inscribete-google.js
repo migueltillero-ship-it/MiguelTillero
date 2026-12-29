@@ -79,14 +79,21 @@
 
   EntrarConGoogle.disponible().then(function (si) {
     hayGoogle = si;
+    if (si) EntrarConGoogle.preparar();
     if (si && !cuenta) caja.hidden = false;
   });
 
   boton.addEventListener('click', function () {
     avisarError('');
     boton.disabled = true;
+    /* Por si hace falta la redirección: lo escrito se guarda antes de salir. */
     EntrarConGoogle.guardarFormulario(form);
-    EntrarConGoogle.iniciar('inscribete.html').catch(function () {
+    EntrarConGoogle.entrar('inscribete.html').then(function (r) {
+      if (r.redirige) return;
+      EntrarConGoogle.olvidarFormulario();
+      boton.disabled = false;
+      if (r.sesion && r.user) modoGoogle(r.user);
+    }).catch(function () {
       boton.disabled = false;
       avisarError('No pude abrir la entrada con Google. Vuelve a intentarlo en un momento, o elige una contraseña.');
     });

@@ -103,6 +103,100 @@
     });
   }
 
+  /* ── Entrada en la misma página, con la ventana de Google ──────────────
+     Por defecto, el recorrido por redirección pasa por Supabase y Google
+     dice «continuar a yfrdlzveleevkjqekdoq.supabase.co». Con la ventana de
+     Google (Google Identity Services) la entrada nace en el propio sitio, así
+     que Google nombra el sitio de Miguel, y la sesión se crea sin salir de la
+     página. Si el navegador no puede mostrar esa ventana, se usa la
+     redirección de siempre. El ID de cliente es público: va en la dirección
+     de Google en cada entrada. El secreto nunca está aquí. */
+  var GOOGLE_CLIENT_ID = '818493088379-qd5o0vb3cv5ml7der4rb4tjlolufecua.apps.googleusercontent.com';
+  var promesaGIS = null;
+  function cargarGIS() {
+    if (promesaGIS) return promesaGIS;
+    promesaGIS = new Promise(function (ok, mal) {
+      if (window.google && google.accounts && google.accounts.id) return ok();
+      var s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client';
+      s.async = true;
+      s.onload = function () { ok(); };
+      s.onerror = function () { promesaGIS = null; mal(new Error('sin-ventana-google')); };
+      document.head.appendChild(s);
+      setTimeout(function () { mal(new Error('ventana-google-lenta')); }, 8000);
+    });
+    return promesaGIS;
+  }
+  function aHex(bytes) {
+    return Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function nonceNuevo() { var a = new Uint8Array(32); crypto.getRandomValues(a); return aHex(a); }
+  function sha256(texto) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto))
+      .then(function (buf) { return aHex(new Uint8Array(buf)); });
+  }
+
+  /* Resuelve con { session, user }, con 'cancelado' si la persona cerró la
+     ventana, o con null si la ventana no pudo mostrarse. */
+  function entrarDirecto() {
+    var c = cliente();
+    if (!c || !c.auth || typeof c.auth.signInWithIdToken !== 'function' ||
+        !window.crypto || !crypto.subtle || typeof TextEncoder === 'undefined') return Promise.resolve(null);
+    var crudo = nonceNuevo();
+    return Promise.all([cargarGIS(), sha256(crudo)]).then(function (r) {
+      var hash = r[1];
+      return new Promise(function (resolver, rechazar) {
+        var cerrado = false;
+        function fin(v) { if (!cerrado) { cerrado = true; resolver(v); } }
+        function falla(e) { if (!cerrado) { cerrado = true; rechazar(e); } }
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          nonce: hash,
+          auto_select: false,
+          cancel_on_tap_outside: true,
+          context: 'signin',
+          use_fedcm_for_prompt: true,
+          itp_support: true,
+          callback: function (resp) {
+            if (!resp || !resp.credential) return fin(null);
+            c.auth.signInWithIdToken({ provider: 'google', token: resp.credential, nonce: crudo })
+              .then(function (x) {
+                if (x && x.error) return falla(x.error);
+                fin(x && x.data && x.data.session ? { session: x.data.session, user: x.data.user || x.data.session.user } : null);
+              }, falla);
+          }
+        });
+        google.accounts.id.prompt(function (n) {
+          try {
+            if (n.isNotDisplayed && n.isNotDisplayed()) return fin(null);
+            if (n.isSkippedMoment && n.isSkippedMoment()) {
+              var motivo = n.getSkippedReason ? n.getSkippedReason() : '';
+              return fin(motivo === 'user_cancel' || motivo === 'tap_outside' ? 'cancelado' : null);
+            }
+            if (n.isDismissedMoment && n.isDismissedMoment() && n.getDismissedReason && n.getDismissedReason() !== 'credential_returned') fin('cancelado');
+          } catch (e) { fin(null); }
+        });
+      });
+    }).catch(function (e) {
+      if (e && e.message && /ventana-google/.test(e.message)) return null;
+      throw e;
+    });
+  }
+
+  /* La puerta única para los botones: primero la ventana de Google y, si
+     no se puede, la redirección. Resuelve con { sesion, user },
+     { cancelado: true } o { redirige: true }. */
+  function entrar(pagina) {
+    return entrarDirecto().then(null, function (e) {
+      console.warn('La ventana de Google no completó la entrada; se usa la redirección.', e);
+      return null;
+    }).then(function (r) {
+      if (r === 'cancelado') return { cancelado: true };
+      if (r && r.session) return { sesion: r.session, user: r.user };
+      return iniciar(pagina).then(function () { return { redirige: true }; });
+    });
+  }
+
   /* Espera a que el cliente termine de leer la sesión que trajo Google. */
   function esperarSesion(ms) {
     var c = cliente();
@@ -193,6 +287,9 @@
 
   window.EntrarConGoogle = {
     disponible: disponible,
+    preparar: function () { cargarGIS().catch(function () {}); },
+    entrar: entrar,
+    olvidarFormulario: function () { quitarMarca(MARCA_FORMULARIO); },
     iniciar: iniciar,
     volvioDeGoogle: volvioDeGoogle,
     errorDeVuelta: errorDeVuelta,

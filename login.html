@@ -273,7 +273,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="assets/js/supabase-config.js?v=1790500000"></script>
-<script src="assets/js/entrar-con-google.js?v=1"></script>
+<script src="assets/js/entrar-con-google.js?v=2"></script>
 <script src="assets/js/auth-helpers.js?v=1790600000"></script>
 <script src="assets/js/eventos-publicos.js"></script>
 
@@ -752,12 +752,18 @@ async function continuarConSesion(data, msgEl, btn) {
     var caja = document.getElementById('lg-google');
     var boton = document.getElementById('btn-google');
     var msgEl = document.getElementById('msg-login');
-    EntrarConGoogle.disponible().then(function (si) { if (si) caja.hidden = false; });
+    EntrarConGoogle.disponible().then(function (si) { if (si) { caja.hidden = false; EntrarConGoogle.preparar(); } });
 
     boton.addEventListener('click', function () {
         boton.disabled = true;
         msgEl.style.display = 'none';
-        EntrarConGoogle.iniciar('login.html').catch(function () {
+        EntrarConGoogle.entrar('login.html').then(function (r) {
+            if (r.cancelado) { boton.disabled = false; return; }
+            if (r.sesion) {
+                mostrarMsg(msgEl, 'Entrando con tu cuenta de Google…', 'ok');
+                return continuarConSesion({ user: r.user, session: r.sesion }, msgEl, boton);
+            }
+        }).catch(function () {
             boton.disabled = false;
             mostrarMsg(msgEl, 'No pude abrir la entrada con Google. Vuelve a intentarlo en un momento.', 'error');
         });
