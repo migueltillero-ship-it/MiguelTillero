@@ -262,3 +262,49 @@ fieldset.at-bloque { min-width: 0; margin: 0 0 1.4rem; }
 @media (max-width: 760px) {
   .wz-nav { padding-right: 4.2rem; }
 }
+
+/* ── Entrar con Google (paso «Tu acceso» y aviso de llegada) ──────────────
+   Botón de marfil con filete dorado y sin icono: una segunda puerta serena
+   junto a la contraseña. Contraste: tinta #12211B sobre papel 15.7 : 1. */
+.acceso-google[hidden], .acceso-google-listo[hidden], #acceso-clave[hidden],
+.aviso-google[hidden], .acceso-google-error[hidden] { display: none !important; }
+.acceso-google { margin: 1.2rem 0 0.4rem; }
+.boton-google {
+  width: 100%; min-height: 50px; display: inline-flex; align-items: center; justify-content: center;
+  padding: .95rem 1.3rem; border-radius: var(--at-radius-pill); cursor: pointer;
+  font-family: var(--at-font-body); font-weight: 700; font-size: 1.02rem; letter-spacing: .01em;
+  color: var(--at-ink); background: #fff; border: 1px solid var(--at-gold-deep);
+  transition: transform .3s, box-shadow .3s, background .3s;
+}
+.boton-google:hover { transform: translateY(-2px); box-shadow: var(--at-shadow-hover); }
+.boton-google:focus-visible { outline: none; box-shadow: var(--af-foco); }
+.boton-google:disabled { opacity: .6; cursor: wait; transform: none; }
+.acceso-google-nota { display: block; margin: .7rem 0 0; text-align: justify; hyphens: auto; }
+.acceso-google-error { margin: .7rem 0 0; color: #8f2727; }
+.acceso-o {
+  display: flex; align-items: center; gap: .9rem; margin: 1.4rem 0 1rem;
+  font-family: var(--at-font-body); font-size: .92rem; color: var(--at-ink-soft);
+}
+.acceso-o::before, .acceso-o::after { content: ''; flex: 1; height: 1px; background: var(--at-gold-line); }
+.acceso-google-listo {
+  margin: 1.2rem 0 .4rem; padding: 1.2rem 1.4rem; border-radius: var(--at-radius-sm);
+  background: rgba(201,169,110,.08); border: 1px solid var(--at-gold-line);
+}
+.acceso-google-titulo, .aviso-google-titulo {
+  font-family: var(--at-font-display); font-weight: 600; font-size: 1.45rem; line-height: 1.2;
+  color: var(--at-ink); margin: 0 0 .45rem;
+}
+.acceso-google-listo .insc-ayuda { margin: 0 0 .8rem; text-align: justify; hyphens: auto; }
+.enlace-sutil {
+  background: none; border: 0; padding: .3rem 0; min-height: var(--at-tap-min); cursor: pointer;
+  font-family: var(--at-font-body); font-weight: 600; font-size: .95rem; color: var(--at-gold-ink);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.enlace-sutil:hover { color: var(--at-emerald-ink); }
+input.fijado-google { background: var(--at-ivory-soft); color: var(--at-ink-soft); }
+.aviso-google {
+  max-width: 800px; margin: 0 auto 1.6rem; padding: 1.4rem 1.8rem; border-radius: var(--at-radius-md);
+  background: var(--at-paper); border: 1px solid var(--at-gold-line); box-shadow: var(--at-shadow-card);
+}
+.aviso-google p { margin: 0; color: var(--at-ink-soft); font-size: 1.02rem; line-height: 1.6; text-align: justify; hyphens: auto; }
+.aviso-google p.aviso-google-titulo { color: var(--at-ink); font-size: 1.45rem; margin-bottom: .45rem; }

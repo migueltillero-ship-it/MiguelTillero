@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <link rel="stylesheet" href="assets/css/sitio.css?v=movil2">
-<link rel="stylesheet" href="assets/css/fondos.css?v=atelier2">
+<link rel="stylesheet" href="assets/css/fondos.css?v=google1">
 <link rel="stylesheet" href="assets/css/ajustes.css?v=atelier1">
 <style>
 .hero-langs {
@@ -273,6 +273,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="assets/js/supabase-config.js?v=1790500000"></script>
+<script src="assets/js/entrar-con-google.js?v=1"></script>
 <script src="assets/js/auth-helpers.js?v=1790600000"></script>
 <script src="assets/js/eventos-publicos.js"></script>
 
@@ -346,6 +347,12 @@
         </div>
         <button type="submit" class="lg-entrar" id="btn-login"><i class="fa-solid fa-right-to-bracket"></i> <span data-es="Entrar" data-fr="Entrer" data-en="Sign in">Entrar</span></button>
       </form>
+      <!-- Entrar con Google: aparece solo cuando Google está activado en
+           Supabase (lo comprueba assets/js/entrar-con-google.js). -->
+      <div class="lg-google" id="lg-google" hidden>
+        <p class="lg-o"><span data-es="o bien" data-fr="ou bien" data-en="or">o bien</span></p>
+        <button type="button" class="lg-boton-google" id="btn-google"><span data-es="Entrar con Google" data-fr="Se connecter avec Google" data-en="Sign in with Google">Entrar con Google</span></button>
+      </div>
       <div id="msg-login" class="msg"></div>
       <div class="lg-links">
         <a href="#" id="link-recuperar"><span data-es="¿Olvidaste tu contraseña?" data-fr="Mot de passe oublié ?" data-en="Forgot your password?">¿Olvidaste tu contraseña?</span></a>
@@ -640,7 +647,12 @@ document.getElementById('form-login').addEventListener('submit', async (e) => {
         btn.disabled = false;
         return;
     }
+    await continuarConSesion(data, msgEl, btn);
+});
 
+/* Lo que pasa después de entrar es igual con contraseña que con Google:
+   leer el perfil, comprobar que la sesión quedó guardada y saltar al panel. */
+async function continuarConSesion(data, msgEl, btn) {
     // Fijamos la sesión explícitamente en el cliente. Sin esto, en algunos
     // navegadores las consultas siguientes salen sin el token y la base de
     // datos nos trata como visitante anónimo (devuelve cero filas).
@@ -687,7 +699,17 @@ document.getElementById('form-login').addEventListener('submit', async (e) => {
     if (!perfil) {
         const detalle = ultimoError ? `${ultimoError.code || '?'}: ${ultimoError.message}` : 'la consulta no devolvió ninguna fila';
         mostrarMsg(msgEl, 'Iniciaste sesión pero no pudimos leer tu perfil. Detalle: ' + detalle, 'error');
-        btn.disabled = false;
+        if (btn) btn.disabled = false;
+        return;
+    }
+
+    /* Una cuenta que solo entra con Google y nunca llenó la inscripción se
+       acaba de crear aquí mismo: la mandamos a Inscríbete, con su nombre y su
+       correo ya escritos, para que siga el recorrido de siempre. */
+    if (perfil.role === 'estudiante' && !perfil.telefono && window.EntrarConGoogle && EntrarConGoogle.soloGoogle(data.user)) {
+        try { sessionStorage.setItem('mt_google_completar', '1'); } catch (e) {}
+        mostrarMsg(msgEl, 'Tu cuenta de Google ya quedó lista. Te llevo a completar tu inscripción…', 'ok');
+        setTimeout(function () { window.location.href = 'inscribete.html'; }, 900);
         return;
     }
 
@@ -722,7 +744,41 @@ document.getElementById('form-login').addEventListener('submit', async (e) => {
         if (volver === 'propuesta.html' || volver === 'contrato.html' || volver === 'opinion.html' || volver === 'reglamento-ilustrado.html' || volver === 'reglamento-ilustrado.html?inmersiva=1' || /^estudiantes\/[A-Za-z0-9_-]+\.html$/.test(volver || '')) destino = volver;
     } catch (e) {}
     window.location.href = destino;
-});
+}
+
+/* ── Entrar con Google ── */
+(function () {
+    if (!window.EntrarConGoogle || !supabaseConfigurado) return;
+    var caja = document.getElementById('lg-google');
+    var boton = document.getElementById('btn-google');
+    var msgEl = document.getElementById('msg-login');
+    EntrarConGoogle.disponible().then(function (si) { if (si) caja.hidden = false; });
+
+    boton.addEventListener('click', function () {
+        boton.disabled = true;
+        msgEl.style.display = 'none';
+        EntrarConGoogle.iniciar('login.html').catch(function () {
+            boton.disabled = false;
+            mostrarMsg(msgEl, 'No pude abrir la entrada con Google. Vuelve a intentarlo en un momento.', 'error');
+        });
+    });
+
+    /* De vuelta de Google: la sesión llega en la dirección. */
+    if (!EntrarConGoogle.volvioDeGoogle()) return;
+    var fallo = EntrarConGoogle.errorDeVuelta();
+    if (fallo) { EntrarConGoogle.terminarVuelta(); mostrarMsg(msgEl, fallo, 'error'); return; }
+    boton.disabled = true;
+    mostrarMsg(msgEl, 'Entrando con tu cuenta de Google…', 'ok');
+    EntrarConGoogle.esperarSesion(8000).then(function (sesion) {
+        EntrarConGoogle.terminarVuelta();
+        if (!sesion) {
+            boton.disabled = false;
+            mostrarMsg(msgEl, 'No se completó la entrada con Google. Vuelve a intentarlo.', 'error');
+            return;
+        }
+        return continuarConSesion({ user: sesion.user, session: sesion }, msgEl, boton);
+    });
+})();
 
 document.getElementById('link-recuperar').addEventListener('click', async (e) => {
     e.preventDefault();

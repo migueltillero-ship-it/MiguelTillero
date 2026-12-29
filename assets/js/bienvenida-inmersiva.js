@@ -36,6 +36,9 @@
     if (cuenta === 'ya-existia') {
       return { kicker: 'Lo que sigue', titulo: 'Tu espacio te espera', texto: 'Ya tenías cuenta en la plataforma: entra con tu contraseña de siempre. En estos días te llega tu propuesta.', final: true };
     }
+    if (cuenta === 'google') {
+      return { kicker: 'Lo que sigue', titulo: 'Tu espacio ya está abierto', texto: 'Entra con tu cuenta de Google: el primer módulo de fonética te espera. En estos días te llega tu propuesta.', final: true };
+    }
     if (cuenta && cuenta !== 'creada') {
       return { kicker: 'Lo que sigue', titulo: 'Tu inscripción ya me llegó', texto: 'Tu espacio en la plataforma te lo abro yo y te escribo en estos días con tu acceso y tu propuesta.', final: true };
     }

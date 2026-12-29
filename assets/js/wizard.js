@@ -76,6 +76,25 @@
   if (typeof setOriginal === 'function') {
     window.setLang = function () { var r = setOriginal.apply(this, arguments); titulo.textContent = textoTitulo(grupos[actual]); return r; };
   }
+  /* Al volver de Google se recupera lo escrito y se avanza hasta el primer
+     paso al que le falte algo (o hasta el último), sin saltarse ninguna
+     comprobación. */
+  window.InscWizard = {
+    avanzarHastaDondeSePueda: function () {
+      var n = 0;
+      for (; n < grupos.length - 1; n++) {
+        ir(n);
+        var campos = grupos[n].querySelectorAll('input, select, textarea'), ok = true;
+        for (var i = 0; i < campos.length; i++) {
+          if (!campos[i].getClientRects().length) continue;
+          if (!campos[i].checkValidity()) { ok = false; break; }
+        }
+        if (!ok) break;
+      }
+      ir(n);
+    },
+    irAlPrimero: function () { ir(0); }
+  };
   ir(0);
   if (typeof setLang === 'function') { try { setLang(document.documentElement.lang || 'es'); } catch (e) {} }
 })();

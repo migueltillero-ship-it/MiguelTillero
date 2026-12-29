@@ -623,6 +623,16 @@ body:has(#hero.hero-rotativo) #nav:not(.scrolled) .ctrl-btn.active { background:
 .lg-links { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
 .lg-links a { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 0.98rem; color: var(--gold2); text-decoration: none; }
 .lg-links a:hover { color: var(--cyan); text-decoration: underline; }
+/* Entrar con Google: botón de marfil con filete dorado, sin icono, para que
+   se lea como una segunda puerta tranquila junto a «Entrar». */
+.lg-google[hidden] { display: none; }
+.lg-o { display: flex; align-items: center; gap: 0.9rem; margin: 1.3rem 0 1rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; color: var(--at-ink-soft); }
+.lg-o::before, .lg-o::after { content: ''; flex: 1; height: 1px; background: var(--at-gold-line); }
+.lg-boton-google { width: 100%; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.9rem 1.2rem; border-radius: 999px; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.02rem; letter-spacing: 0.01em; color: var(--at-ink); background: var(--at-paper); border: 1px solid var(--at-gold-deep); transition: background .3s, box-shadow .3s, transform .3s; }
+.lg-boton-google:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(6,26,19,0.12); }
+.lg-boton-google:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(201,169,110,.35); }
+.lg-boton-google:disabled { opacity: .6; cursor: wait; transform: none; }
 .pf-logo-nu { height: 44px; width: auto; }
 .pf-logo-zelle { height: 38px; width: auto; }
 .insc-form.wizard .insc-legend { display: none; }

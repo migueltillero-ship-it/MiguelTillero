@@ -1334,6 +1334,7 @@ window.addEventListener('DOMContentLoaded', function() {
         'ya-existia': 'ya tenía cuenta',
         'fallo':      'NO se pudo crear — hay que dársela a mano',
         'sin-clave':  'no eligió contraseña',
+        'google':     'creada con su cuenta de Google, ya puede entrar',
         'sin-cliente':'no se pudo contactar la plataforma'
       }[d.cuenta] || 'sin dato');
     }
@@ -1354,6 +1355,8 @@ window.addEventListener('DOMContentLoaded', function() {
     function lineaEspacio() {
       if (d.cuenta === 'creada') return 'Tu espacio en la plataforma ya está abierto, con todo su material: ' +
         'confirma tu correo con el enlace que te llega aparte y entra. El acceso no depende del pago. ';
+      if (d.cuenta === 'google') return 'Tu espacio en la plataforma ya está abierto, con todo su material: ' +
+        'entra con tu cuenta de Google desde https://migueltillero-ship-it.github.io/MiguelTillero/login.html. El acceso no depende del pago. ';
       if (d.cuenta === 'ya-existia') return 'Ya tenías cuenta en la plataforma: entra con tu contraseña de siempre. ' +
         'El acceso no depende del pago. ';
       return 'Tu espacio en la plataforma te lo abro yo en estos días y te escribo con tu acceso. ' +
@@ -1411,9 +1414,10 @@ window.addEventListener('DOMContentLoaded', function() {
 
     /* Sin cuenta creada, «Entrar a mi espacio» lleva a un inicio de sesión
        que no puede funcionar: en su lugar, un WhatsApp para hablar conmigo. */
-    function cuentaLista() { return d.cuenta === 'creada' || d.cuenta === 'ya-existia'; }
+    function cuentaLista() { return d.cuenta === 'creada' || d.cuenta === 'ya-existia' || d.cuenta === 'google'; }
     function accionesFinales() {
       var reglamento = { texto: 'Ver mi reglamento', href: 'reglamento-ilustrado.html?inmersiva=1&formato=' + encodeURIComponent(d.formato || 'particular') + '&lugar=' + encodeURIComponent(d.lugar || 'en_linea') };
+      if (d.cuenta === 'google') return [{ texto: 'Entrar a mi espacio', href: 'panel-estudiante.html' }, reglamento];
       if (cuentaLista()) return [{ texto: 'Entrar a mi espacio', href: 'login.html' }, reglamento];
       return [{ texto: 'Escribirme por WhatsApp', href: 'https://wa.me/529671836405?text=' + encodeURIComponent('Hola Miguel, acabo de enviar mi inscripción.') }, reglamento];
     }
@@ -1470,6 +1474,11 @@ window.addEventListener('DOMContentLoaded', function() {
      * problema de la cuenta sería el peor intercambio posible.
      */
     function crearCuenta() {
+      /* Con Google la cuenta ya existe (se creó al volver de Google): solo
+         falta dejarle el nombre y el teléfono de la inscripción. */
+      if (window.InscripcionGoogle && window.InscripcionGoogle.activa()) {
+        return window.InscripcionGoogle.completar(d);
+      }
       if (!clave) return Promise.resolve('sin-clave');
       try {
         if (typeof supabaseClient === 'undefined' || !supabaseClient) return Promise.resolve('sin-cliente');
@@ -1498,6 +1507,7 @@ window.addEventListener('DOMContentLoaded', function() {
         'creada':     'Te mandé un correo a ' + d.email + ' para confirmar tu cuenta. Ábrelo y ya podrás entrar a tu espacio.',
         'ya-existia': 'Ese correo ya tenía cuenta en la plataforma, así que entra con tu contraseña de siempre.',
         'fallo':      'Tu solicitud llegó, pero no pude crear tu cuenta en este momento. Te escribo yo para dártela.',
+        'google':     'Tu espacio ya está abierto: entra cuando quieras con tu cuenta de Google.',
         'sin-clave':  '', 'sin-cliente': ''
       };
       caja.textContent = textos[estado] || '';
