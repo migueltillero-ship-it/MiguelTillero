@@ -45,7 +45,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--or-4);outline-offset:4px;border-radius:6px}
 
 /* ---------- La mesa ---------- */
-.mesa{position:fixed;inset:0;z-index:0;background:#060A18 url(img/elias/fondo-vertical.jpg) 50% 40%/cover no-repeat;overflow:hidden}
+.mesa{position:fixed;inset:-3%;z-index:0;background:#060A18 url(img/elias/fondo-vertical.jpg) 50% 40%/cover no-repeat;overflow:hidden;animation:respira 46s ease-in-out infinite alternate;will-change:transform}
+@keyframes respira{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-1%,-1.2%,0)}}
+@media (prefers-reduced-motion:reduce){.mesa{animation:none}}
 @media (min-aspect-ratio:1/1){.mesa{background-image:url(img/elias/fondo-horizontal.jpg);background-position:50% 45%}}
 /* El fondo es San Cristóbal de noche, bajo las estrellas; los fuegos artificiales se dibujan encima. */
 .mesa::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,24,.18),rgba(6,10,24,0) 40%,rgba(4,6,16,.5))}
@@ -230,7 +232,7 @@ body:not(.flou) .inviter{opacity:1}
 /* ---------- Mandos ---------- */
 .mandos{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom));pointer-events:none}
 .mandos button{pointer-events:auto}
-#son{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,169,110,.5);background:rgba(34,20,10,.86);box-shadow:0 6px 18px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .8s}
+#son{display:none!important;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,169,110,.5);background:rgba(34,20,10,.86);box-shadow:0 6px 18px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .8s}
 #son.vis{opacity:1}
 #son i{display:flex;gap:3px;align-items:flex-end;height:14px}
 #son i b{width:2px;background:var(--or-4);border-radius:1px;animation:eq 1.1s ease-in-out infinite}
@@ -357,18 +359,36 @@ function par(cls){var p={cls:cls||'t',f:[].slice.call(arguments,1)};G.push(p);re
 function strophe(){var p={cls:'st',f:[].slice.call(arguments).filter(Boolean)};if(p.f.length)G.push(p);return p;}
 
 par('salut',"Querido Elías:");
-strophe("Ya se nos despide el año",
-        "con cohetes en San Cris,",
-        "y antes de que den las doce",
-        "yo te escribo, Elías, a ti.");
-strophe("Mi gran amigo de siempre",
-        "se llama también Elías;",
-        "tú eres el segundo, y digo:",
-        "ese nombre da alegrías.");
-strophe("Siempre te veo en tu moto",
-        "cumpliendo con tu misión,",
-        "para arriba y para abajo,",
-        "con más prisa que un avión.");
+par('t',"Estos últimos días del año son, para casi todos, días de pausa.",
+        "Uno baja el ritmo, se sirve un café sin prisa y empieza a hacer cuentas: lo que salió bien, lo que no tanto, lo que quedó pendiente para el otro año.");
+par('t',"Haciendo las mías, me di cuenta de algo curioso: justo cuando el año ya iba de salida, y yo ya no le esperaba nada, me dio un premio.",
+        "Y ese premio, aunque pongas tu cara de pocos amigos al leerlo, fuiste tú.");
+par('t',"Por eso hoy, 31 de diciembre, mientras San Cristóbal se prepara para los cohetes, me senté con calma a escribirte estos versos.",
+        "Me los tomé en serio, aunque no tanto como para que te asustes.");
+strophe("El año, cuando ya se iba",
+        "con la maleta en la mano,",
+        "volvió a asomarse a la puerta",
+        "y me dejó su regalo.");
+strophe("Llegó en moto, con su casco,",
+        "serio como un general,",
+        "de esos que andan por San Cris",
+        "sin tiempo pa' saludar.");
+strophe("Para arriba y para abajo,",
+        "cumpliendo con su misión,",
+        "con más prisa que un cohete",
+        "y más puntual que el reloj.");
+strophe("Y yo, que soy muy curioso,",
+        "descubrí con el camino",
+        "que debajo de ese casco",
+        "se esconde un tesoro fino:");
+strophe("un corazón de los grandes,",
+        "noble y bueno de a deveras,",
+        "que tú guardas bien guardado",
+        "como un tesoro en la selva.");
+strophe("Por eso la cara seria",
+        "y ese humor de perro bravo:",
+        "son la reja del tesoro,",
+        "pero yo ya te he cachado.");
 strophe("Y hace poco, ¡qué detalle!,",
         "del negocio de tus jefes",
         "me trajiste unos taquitos",
@@ -377,14 +397,6 @@ strophe("Yo te quedo a deber una",
         "comida, y yo siempre cumplo:",
         "pronto te invito a comer,",
         "y me va a dar mucho gusto.");
-strophe("Tienes el corazón grande,",
-        "noble y bueno de a deveras,",
-        "pero lo tienes guardado",
-        "como un tesoro en la selva.");
-strophe("Por eso la cara seria",
-        "y ese humor de perro bravo:",
-        "son la reja del tesoro,",
-        "pero yo ya te he cachado.");
 strophe("Te admiro por tu entereza,",
         "por tus ganas de ir pa'lante;",
         "tienes mucho para dar",
@@ -407,12 +419,16 @@ strophe("No vengo a jurar amores",
         "no trae anillo escondido.");
 strophe("Eso sí, no te lo niego:",
         "me gustas, y no poquito,",
-        "y quiero seguir conociendo",
+        "quiero seguir conociendo",
         "a un hombre que está bien chido.");
 strophe("El camino que me quede,",
         "ya sea largo, ya sea corto,",
         "yo me apunto de copiloto,",
         "bien agarrado en tu moto.");
+strophe("Mi gran amigo de siempre",
+        "se llama también Elías;",
+        "tú eres el segundo, y digo:",
+        "ese nombre da alegrías.");
 strophe("Que este dos mil veintisiete",
         "te traiga salud y suerte,",
         "calles sin baches ni tráfico",
@@ -421,6 +437,9 @@ strophe("Y si un día te hace falta",
         "una mano, aquí me tienes.",
         "Hoy se va un año y llega otro:",
         "¡lo mejor es lo que viene!");
+par('t',"Ahora sí, a recibir el año.",
+        "Cuando truenen los cohetes, acuérdate de que por aquí anda un venezolano brindando por ti, con una comida pendiente y una sonrisa que es por tu culpa.",
+        "Que el 2027 te encuentre con el tanque lleno y el camino libre.");
 par('voeu',"¡Feliz año nuevo, Elías!");
 CIERRE="Un abrazo fuerte,";
 
@@ -432,7 +451,7 @@ var UI={
 };
 $('ouvrir').textContent=UI.ouvrir;
 $('cachet').setAttribute('aria-label',UI.ouvrir);
-$('note-son').textContent=UI.son;
+$('note-son').textContent='';$('note-son').hidden=true;
 $('titre').textContent=UI.titre;
 $('date').textContent=UI.date;
 $('nom-env').innerHTML=UI.env;
@@ -554,42 +573,83 @@ function boucle(now){
       ge.addColorStop(1,'rgba(178,204,255,0)');
       xE.fillStyle=ge;xE.beginPath();xE.arc(S.x,S.y,S.r*4,0,6.283);xE.fill();});
     xE.globalCompositeOperation='source-over';}
-  /* Fuegos artificiales de fin de año: cohetes que suben y se abren en
-     dorados, blancos y algún plateado. */
-  var FW=boucle.fw||(boucle.fw={cohetes:[],chispas:[],proximo:t+1.2});
-  if(!REDUIT&&t>FW.proximo&&FW.chispas.length<900){
-    var nC=Math.random()<.22?2:1;
-    for(var c=0;c<nC;c++){
-      FW.cohetes.push({x:W*(.12+Math.random()*.76),y:H+10,tx:0,ty:H*(.08+Math.random()*.32),v:0,h:Math.random()<.6?42+Math.random()*10:(Math.random()<.5?210:8),b:Math.random()<.75?1:0});
-      var K=FW.cohetes[FW.cohetes.length-1];K.tx=K.x+(Math.random()-.5)*W*.08;K.v=(K.y-K.ty)/(55+Math.random()*25);
-    }
-    FW.proximo=t+1.1+Math.random()*2.2;
+  /* Fuegos artificiales de fin de año. Cada chispa deja su estela (se guardan
+     sus últimas posiciones) y brilla con un destello precalculado; hay cuatro
+     clases de cohete: peonía, sauce dorado que cae despacio, anillo y crisantemo
+     que cambia de color, con chisporroteo al apagarse. */
+  var FW=boucle.fw;
+  if(!FW){
+    FW=boucle.fw={cohetes:[],chispas:[],destellos:[],proximo:t+.8,sprites:{},tl:t};
+    FW.sprite=function(h,s,l){var k=h+'|'+s+'|'+l;if(FW.sprites[k])return FW.sprites[k];
+      var c=document.createElement('canvas'),R=32;c.width=c.height=R*2;var g=c.getContext('2d');
+      var gr=g.createRadialGradient(R,R,0,R,R,R);
+      gr.addColorStop(0,'hsla('+h+','+s+'%,97%,1)');gr.addColorStop(.12,'hsla('+h+','+s+'%,'+l+'%,.95)');
+      gr.addColorStop(.34,'hsla('+h+','+s+'%,'+(l-8)+'%,.32)');gr.addColorStop(1,'hsla('+h+','+s+'%,'+(l-20)+'%,0)');
+      g.fillStyle=gr;g.fillRect(0,0,R*2,R*2);FW.sprites[k]=c;return c;};
+    FW.paletas=[[44,92,62],[38,88,58],[48,30,88],[205,40,78],[8,78,62],[28,95,60]];
+    FW.lanzar=function(x,alto,tipo){
+      var p=FW.paletas[Math.floor(Math.random()*FW.paletas.length)];
+      if(!tipo){var r=Math.random();tipo=r<.34?'peonia':r<.6?'sauce':r<.78?'anillo':'crisantemo';}
+      if(tipo==='sauce')p=[40,90,60];
+      FW.cohetes.push({x:x,y:H+8,px:x,py:H+8,vx:(Math.random()-.5)*.9,vy:-(Math.sqrt(2*.055*(H+8-alto))),tipo:tipo,p:p,p2:FW.paletas[Math.floor(Math.random()*FW.paletas.length)]});
+    };
+    FW.abrir=function(R){
+      var m=Math.min(W,H),esc=Math.max(.7,Math.min(1.35,m/700)),n,i,a,s,P;
+      var base={x:R.x,y:R.y,hist:[]};
+      if(R.tipo==='anillo'){n=W<600?56:84;var inc=Math.random()*1.2;
+        for(i=0;i<n;i++){a=i/n*6.283;s=3.3*esc;
+          FW.chispas.push({x:R.x,y:R.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s*(.55+inc*.35),l:1,d:.0105,arr:.968,g:.03,p:R.p,hist:[],k:7,crepita:false});}
+      } else {
+        n=R.tipo==='sauce'?(W<600?70:110):(W<600?90:150);
+        for(i=0;i<n;i++){a=Math.random()*6.283;var u=Math.random();s=(R.tipo==='sauce'?2.6:3.6)*esc*Math.cbrt(u*.85+.15);
+          P={x:R.x,y:R.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,hist:[],p:R.p,crepita:Math.random()<.35};
+          if(R.tipo==='sauce'){P.d=.0048+Math.random()*.002;P.arr=.955;P.g=.028;P.k=16;P.crepita=Math.random()<.5;}
+          else if(R.tipo==='crisantemo'){P.d=.0085+Math.random()*.003;P.arr=.965;P.g=.034;P.k=9;P.cambio=R.p2;}
+          else {P.d=.0095+Math.random()*.004;P.arr=.962;P.g=.036;P.k=6;}
+          FW.chispas.push(P);}
+      }
+      FW.destellos.push({x:R.x,y:R.y,l:1,r:m*(R.tipo==='sauce'?.42:.34),p:R.p});
+    };
+    FW.final=function(){if(REDUIT)return;for(var i=0;i<9;i++)(function(i){setTimeout(function(){FW.lanzar(W*(.15+Math.random()*.7),H*(.1+Math.random()*.25),i%3===1?'sauce':null);},i*420+Math.random()*200);})(i);};
+    window.fuegosFinales=FW.final;
+  }
+  var dt=Math.min(2.5,Math.max(.5,(t-FW.tl)*60));FW.tl=t;
+  if(!REDUIT&&t>FW.proximo&&FW.chispas.length<(W<600?700:1400)){
+    var salva=Math.random()<.25?3:(Math.random()<.35?2:1);
+    for(var sv=0;sv<salva;sv++)(function(sv){setTimeout(function(){FW.lanzar(W*(.12+Math.random()*.76),H*(.07+Math.random()*.3));},sv*260);})(sv);
+    FW.proximo=t+1.6+Math.random()*2.4;
   }
   xl.globalCompositeOperation='lighter';
+  /* destellos: el cielo se ilumina un instante alrededor de cada apertura */
+  for(var di=FW.destellos.length-1;di>=0;di--){var D=FW.destellos[di];D.l-=.045*dt;if(D.l<=0){FW.destellos.splice(di,1);continue;}
+    var gD=xl.createRadialGradient(D.x,D.y,0,D.x,D.y,D.r);
+    gD.addColorStop(0,'hsla('+D.p[0]+',80%,80%,'+(.16*D.l)+')');gD.addColorStop(1,'hsla('+D.p[0]+',80%,60%,0)');
+    xl.fillStyle=gD;xl.beginPath();xl.arc(D.x,D.y,D.r,0,6.283);xl.fill();}
+  /* cohetes que suben, con su cola de chispitas */
   for(var ci=FW.cohetes.length-1;ci>=0;ci--){var R=FW.cohetes[ci];
-    R.y-=R.v;R.x+=(R.tx-R.x)*.02;R.v*=.992;
-    var gr=xl.createRadialGradient(R.x,R.y,0,R.x,R.y,5);gr.addColorStop(0,'rgba(255,240,210,.95)');gr.addColorStop(1,'rgba(255,200,120,0)');
-    xl.fillStyle=gr;xl.beginPath();xl.arc(R.x,R.y,5,0,6.283);xl.fill();
-    xl.strokeStyle='rgba(255,214,150,.28)';xl.lineWidth=1.2;xl.beginPath();xl.moveTo(R.x,R.y);xl.lineTo(R.x,R.y+R.v*7);xl.stroke();
-    if(R.y<=R.ty||R.v<1.2){
-      var n=70+Math.floor(Math.random()*60),vit=2.2+Math.random()*1.6,sat=R.h===8?70:(R.h===210?35:85);
-      for(var pi=0;pi<n;pi++){var a=Math.random()*6.283,s=vit*(.35+.65*Math.sqrt(Math.random()));
-        FW.chispas.push({x:R.x,y:R.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,d:.007+Math.random()*.008,h:R.h,s:sat,
-          lum:R.b&&Math.random()<.45?92:62+Math.random()*16,r:1.1+Math.random()*1.3,par:Math.random()<.3});}
-      var fl=xl.createRadialGradient(R.x,R.y,0,R.x,R.y,90);fl.addColorStop(0,'rgba(255,236,200,.22)');fl.addColorStop(1,'rgba(255,220,170,0)');
-      xl.fillStyle=fl;xl.beginPath();xl.arc(R.x,R.y,90,0,6.283);xl.fill();
-      FW.cohetes.splice(ci,1);}
+    R.px=R.x;R.py=R.y;R.x+=R.vx*dt;R.y+=R.vy*dt;R.vy+=.055*dt;
+    xl.strokeStyle='rgba(255,214,160,.55)';xl.lineWidth=1.4;xl.lineCap='round';
+    xl.beginPath();xl.moveTo(R.x,R.y);xl.lineTo(R.x-R.vx*6,R.y-R.vy*6);xl.stroke();
+    var sp=FW.sprite(36,90,70);xl.drawImage(sp,R.x-6,R.y-6,12,12);
+    if(Math.random()<.7)FW.chispas.push({x:R.x,y:R.y,vx:(Math.random()-.5)*.6,vy:Math.random()*.8,l:.55,d:.03,arr:.94,g:.02,p:[34,90,62],hist:[],k:2,crepita:false});
+    if(R.vy>=-.6){FW.abrir(R);FW.cohetes.splice(ci,1);}
   }
+  /* chispas con estela */
   for(var si=FW.chispas.length-1;si>=0;si--){var P=FW.chispas[si];
-    P.x+=P.vx;P.y+=P.vy;P.vx*=.982;P.vy=P.vy*.982+.035;P.l-=P.d;
+    P.hist.push(P.x,P.y);if(P.hist.length>P.k*2)P.hist.splice(0,2);
+    P.vx*=Math.pow(P.arr,dt);P.vy=P.vy*Math.pow(P.arr,dt)+P.g*dt;P.x+=P.vx*dt;P.y+=P.vy*dt;P.l-=P.d*dt;
     if(P.l<=0){FW.chispas.splice(si,1);continue;}
-    var al=P.l*(P.par?(.55+.45*Math.sin(t*28+si)):1);
-    var rr=P.r*(1.6+P.l*1.4);
-    var gs=xl.createRadialGradient(P.x,P.y,0,P.x,P.y,rr*2.4);
-    gs.addColorStop(0,'hsla('+P.h+','+P.s+'%,'+P.lum+'%,'+al+')');
-    gs.addColorStop(.4,'hsla('+P.h+','+P.s+'%,'+(P.lum-12)+'%,'+(al*.35)+')');
-    gs.addColorStop(1,'hsla('+P.h+','+P.s+'%,50%,0)');
-    xl.fillStyle=gs;xl.beginPath();xl.arc(P.x,P.y,rr*2.4,0,6.283);xl.fill();
+    var col=(P.cambio&&P.l<.55)?P.cambio:P.p,al=Math.min(1,P.l*1.25);
+    if(P.crepita&&P.l<.32)al*=Math.random()<.5?1:.08;
+    var hs=P.hist;
+    if(hs.length>=4){xl.lineCap='round';
+      for(var q=2;q<hs.length;q+=2){var f=q/hs.length;
+        xl.strokeStyle='hsla('+col[0]+','+col[1]+'%,'+col[2]+'%,'+(al*f*.6)+')';xl.lineWidth=1.6*f+.3;
+        xl.beginPath();xl.moveTo(hs[q-2],hs[q-1]);xl.lineTo(hs[q],hs[q+1]||P.y);xl.stroke();}
+      xl.strokeStyle='hsla('+col[0]+','+col[1]+'%,'+Math.min(95,col[2]+18)+'%,'+al+')';xl.lineWidth=1.8;
+      xl.beginPath();xl.moveTo(hs[hs.length-2],hs[hs.length-1]);xl.lineTo(P.x,P.y);xl.stroke();}
+    var tam=(P.k>3?9:5)*(.45+.55*P.l);
+    xl.globalAlpha=al;xl.drawImage(FW.sprite(col[0],col[1],col[2]),P.x-tam,P.y-tam,tam*2,tam*2);xl.globalAlpha=1;
   }
   xl.globalCompositeOperation='source-over';
 
@@ -778,7 +838,6 @@ function preparerDedans(){
 
 function ouvrir(){
   if(ouvert)return;ouvert=true;
-  lancerMusique();
   if(REDUIT){seuil.classList.add('parti');montrerLettre(true);return;}
   ajusterVers();preparerDedans();
   env.classList.add('ouvre');
@@ -864,6 +923,7 @@ function suivre(e){
 }
 function terminer(){
   fini=true;document.body.classList.add('fini');corps.classList.remove('lecture');[].forEach.call(corps.querySelectorAll('.v.cur'),function(x){x.classList.remove('cur');});action.textContent=UI.relire;
+  setTimeout(function(){if(window.fuegosFinales)window.fuegosFinales();},1400);
   setTimeout(function(){$('titre').classList.remove('brille');void $('titre').offsetWidth;$('titre').classList.add('brille');},800);
 }
 function toutAfficher(){
